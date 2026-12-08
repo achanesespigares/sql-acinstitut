@@ -51,7 +51,7 @@ function render({ el }) {
   let db = null, tipos = new Map();
 
   // la base de datos entera del libro: academia.sql y lo que añade cada capítulo (academia-NN.sql)
-  const ARCHIVOS = ["academia.sql", "academia-06.sql", "academia-08.sql", "academia-11.sql", "academia-13.sql"];
+  const ARCHIVOS = ["academia.sql", "academia-06.sql", "academia-08.sql", "academia-11.sql", "academia-13.sql", "academia-14.sql"];
   const datos = () => Promise.all(ARCHIVOS.map(a => fetch(new URL("../datos/" + a, import.meta.url)).then(r => r.text())))
     .then(ts => ts.join("\n"));
   async function nueva() {
@@ -68,6 +68,9 @@ function render({ el }) {
     if (!tipos.has(oid)) tipos.set(oid, (await db.query("SELECT format_type($1, NULL) AS t", [oid])).rows[0].t);
     return tipos.get(oid);
   }
+  // PGlite entrega las listas (text[], integer[]…) ya convertidas: se escriben como psql, {u,"a b",NULL}
+  const lista = v => !Array.isArray(v) ? v : "{" + v.map(x => x === null ? "NULL" : Array.isArray(x) ? lista(x) :
+    (String(x) === "" || /[\s,{}"\\]/.test(String(x)) || /^null$/i.test(String(x)) ? '"' + String(x).replace(/["\\]/g, "\\$&") + '"' : String(x))).join(",") + "}";
   async function pinta(resultados) {
     res.innerHTML = "";
     for (const r of resultados) {
@@ -80,7 +83,7 @@ function render({ el }) {
       }
       const ts = await Promise.all(r.fields.map(f => tipo(f.dataTypeID)));
       const filas = r.rows.map(f => "<tr>" + r.fields.map((c, i) => {
-        const v = f[c.name];
+        const v = lista(f[c.name]);
         return v === null || v === undefined ? '<td><span class="nulo">NULL</span></td>' : "<td" + (NUMERICOS.test(ts[i]) ? ' class="n"' : "") + ">" + esc(v) + "</td>";
       }).join("") + "</tr>").join("");
       caja.innerHTML = '<div class="lq-barra negro"><span>Resultado</span><span>' + r.rows.length + (r.rows.length === 1 ? " fila" : " filas") + "</span></div>" +

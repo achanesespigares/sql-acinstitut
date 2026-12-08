@@ -1,0 +1,113 @@
+ letras | mayusculas | inicial | trozo | sin_tilde 
+--------+------------+---------+-------+-----------
+      5 | LUCÍA      | L       | b     | Lucia
+(1 row)
+
+ like_l | regex_l | regex_ancla 
+--------+---------+-------------
+ f      | t       | t
+(1 row)
+
+ cumple | no_cumple 
+--------+-----------
+        | 
+(1 row)
+
+ vacio_es_null | largo 
+---------------+-------
+ f             |     0
+(1 row)
+
+   sin_g    |   con_g   
+------------+-----------
+ 622345 678 | 622345678
+(1 row)
+
+ cumplen | no_cumplen | todos 
+---------+------------+-------
+       5 |          2 |     8
+(1 row)
+
+ nombre |    tipo     
+--------+-------------
+ Iker   | mal escrito
+(1 row)
+
+ nombre 
+--------
+ Aisha
+ Elena
+ Lucía
+(3 rows)
+
+ nombre 
+--------
+ Aisha
+ Elena
+ Lucía
+ Nora
+(4 rows)
+
+ nombre 
+--------
+ Aisha
+ Elena
+ Lucía
+ Marc
+ Nora
+ Pau
+(6 rows)
+
+ count 
+-------
+     3
+(1 row)
+
+ nombre |    telefono     
+--------+-----------------
+ Aisha  | +34 699 112 233
+ Hugo   | 655-443-322
+ Marc   | 622 345 678
+(3 rows)
+
+ nombre | con_split  | con_patron  
+--------+------------+-------------
+ Aisha  | gmail.com  | gmail.com
+ Elena  | xtec.cat   | xtec.cat
+ Hugo   | gmail.com  | gmail.com
+ Iker   |            | @outlook.es
+ Lucía  | gmail.com  | gmail.com
+ Marc   | outlook.es | outlook.es
+ Nora   |            | 
+ Pau    | gmail      | gmail
+(8 rows)
+
+ nombre | empieza | sin_tildes 
+--------+---------+------------
+ Aisha  | t       | t
+ Elena  | t       | t
+ Hugo   | t       | t
+ Iker   | t       | t
+ Lucía  | f       | t
+ Marc   | t       | t
+ Nora   |         | 
+ Pau    | t       | t
+(8 rows)
+
+ sin_barra | con_barra 
+-----------+-----------
+ t         | f
+(1 row)
+
+ nombre | vocales 
+--------+---------
+ Aisha  |       3
+ Elena  |       3
+ Lucía  |       3
+ Hugo   |       2
+ Iker   |       2
+ Nora   |       2
+ Pau    |       2
+ Marc   |       1
+(8 rows)
+

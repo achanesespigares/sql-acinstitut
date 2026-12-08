@@ -1,0 +1,395 @@
+{
+ "codigo": "SELECT split_part(correo, '@', 2) AS dominio, count(*) AS alumnos\nFROM alumnos\nGROUP BY split_part(correo, '@', 2)\nORDER BY alumnos DESC, dominio;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 145,
+   "salida": "  dominio   | alumnos \n------------+---------\n gmail.com  |       3\n            |       1\n gmail      |       1\n outlook.es |       1\n xtec.cat   |       1\n            |       1\n(6 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     65
+    ],
+    "FROM": [
+     66,
+     78
+    ],
+    "GROUP BY": [
+     79,
+     114
+    ],
+    "ORDER BY": [
+     115,
+     145
+    ]
+   },
+   "agrega": true,
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "nacimiento",
+       "tipo": "date"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "telefono",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@gmail.com",
+       "612345678"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@outlook.es",
+       "622 345 678"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@gmail.com",
+       "+34 699 112 233"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@gmail",
+       "934567890"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@xtec.cat",
+       "61234567"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@gmail.com",
+       "655-443-322"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@outlook.es",
+       null
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "GROUP BY",
+     "consulta": "SELECT *, DENSE_RANK() OVER (ORDER BY SPLIT_PART(correo, '@', 2)) AS \"__grupo\" FROM alumnos ORDER BY SPLIT_PART(correo, '@', 2)",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "nacimiento",
+       "tipo": "date"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "telefono",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__grupo",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@outlook.es",
+       null,
+       "1"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@gmail",
+       "934567890",
+       "2"
+      ],
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@gmail.com",
+       "612345678",
+       "3"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@gmail.com",
+       "+34 699 112 233",
+       "3"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@gmail.com",
+       "655-443-322",
+       "3"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@outlook.es",
+       "622 345 678",
+       "4"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@xtec.cat",
+       "61234567",
+       "5"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900",
+       "6"
+      ]
+     ],
+     "total": 8,
+     "claves": [
+      "SPLIT_PART(correo, '@', 2)"
+     ]
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT SPLIT_PART(correo, '@', 2) AS dominio, COUNT(*) AS alumnos FROM alumnos GROUP BY SPLIT_PART(correo, '@', 2)",
+     "columnas": [
+      {
+       "nombre": "dominio",
+       "tipo": "text"
+      },
+      {
+       "nombre": "alumnos",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       null,
+       "1"
+      ],
+      [
+       "xtec.cat",
+       "1"
+      ],
+      [
+       "gmail",
+       "1"
+      ],
+      [
+       "outlook.es",
+       "1"
+      ],
+      [
+       "",
+       "1"
+      ],
+      [
+       "gmail.com",
+       "3"
+      ]
+     ],
+     "total": 6
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT SPLIT_PART(correo, '@', 2) AS dominio, COUNT(*) AS alumnos FROM alumnos GROUP BY SPLIT_PART(correo, '@', 2) ORDER BY alumnos DESC, dominio",
+     "columnas": [
+      {
+       "nombre": "dominio",
+       "tipo": "text"
+      },
+      {
+       "nombre": "alumnos",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "gmail.com",
+       "3"
+      ],
+      [
+       "",
+       "1"
+      ],
+      [
+       "gmail",
+       "1"
+      ],
+      [
+       "outlook.es",
+       "1"
+      ],
+      [
+       "xtec.cat",
+       "1"
+      ],
+      [
+       null,
+       "1"
+      ]
+     ],
+     "total": 6
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,638 @@
+{
+ "codigo": "SELECT nombre, correo\nFROM alumnos\nWHERE correo ~ '^[a-z0-9._]+@[a-z0-9-]+(\\.[a-z0-9-]+)+$'\nORDER BY nombre;\nSELECT nombre, correo\nFROM alumnos\nWHERE correo !~ '^[a-z0-9._]+@[a-z0-9-]+(\\.[a-z0-9-]+)+$'\nORDER BY nombre;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 107,
+   "salida": " nombre |         correo         \n--------+------------------------\n Aisha  | aisha.benali@gmail.com\n Elena  | elena.ruiz@xtec.cat\n Hugo   | hugo.lopez@gmail.com\n Lucía  | lucia.martin@gmail.com\n Marc   | marc.puig@outlook.es\n(5 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     21
+    ],
+    "FROM": [
+     22,
+     34
+    ],
+    "WHERE": [
+     35,
+     91
+    ],
+    "ORDER BY": [
+     92,
+     107
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, correo ~ '^[a-z0-9._]+@[a-z0-9-]+(\\.[a-z0-9-]+)+$' AS \"__where\" FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "nacimiento",
+       "tipo": "date"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "telefono",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@gmail.com",
+       "612345678",
+       "t"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@outlook.es",
+       "622 345 678",
+       "t"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@gmail.com",
+       "+34 699 112 233",
+       "t"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@gmail",
+       "934567890",
+       "f"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@xtec.cat",
+       "61234567",
+       "t"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@gmail.com",
+       "655-443-322",
+       "t"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900",
+       null
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@outlook.es",
+       null,
+       "f"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM alumnos WHERE correo ~ '^[a-z0-9._]+@[a-z0-9-]+(\\.[a-z0-9-]+)+$'",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "nacimiento",
+       "tipo": "date"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "telefono",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@gmail.com",
+       "612345678"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@outlook.es",
+       "622 345 678"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@gmail.com",
+       "+34 699 112 233"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@xtec.cat",
+       "61234567"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@gmail.com",
+       "655-443-322"
+      ]
+     ],
+     "total": 5
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT nombre, correo FROM alumnos WHERE correo ~ '^[a-z0-9._]+@[a-z0-9-]+(\\.[a-z0-9-]+)+$'",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "lucia.martin@gmail.com"
+      ],
+      [
+       "Marc",
+       "marc.puig@outlook.es"
+      ],
+      [
+       "Aisha",
+       "aisha.benali@gmail.com"
+      ],
+      [
+       "Elena",
+       "elena.ruiz@xtec.cat"
+      ],
+      [
+       "Hugo",
+       "hugo.lopez@gmail.com"
+      ]
+     ],
+     "total": 5
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT nombre, correo FROM alumnos WHERE correo ~ '^[a-z0-9._]+@[a-z0-9-]+(\\.[a-z0-9-]+)+$' ORDER BY nombre",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "aisha.benali@gmail.com"
+      ],
+      [
+       "Elena",
+       "elena.ruiz@xtec.cat"
+      ],
+      [
+       "Hugo",
+       "hugo.lopez@gmail.com"
+      ],
+      [
+       "Lucía",
+       "lucia.martin@gmail.com"
+      ],
+      [
+       "Marc",
+       "marc.puig@outlook.es"
+      ]
+     ],
+     "total": 5
+    }
+   ]
+  },
+  {
+   "inicio": 109,
+   "fin": 217,
+   "salida": " nombre |        correo         \n--------+-----------------------\n Iker   | iker.sanz@@outlook.es\n Pau    | pau.serra@gmail\n(2 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     109,
+     130
+    ],
+    "FROM": [
+     131,
+     143
+    ],
+    "WHERE": [
+     144,
+     201
+    ],
+    "ORDER BY": [
+     202,
+     217
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, NOT correo ~ '^[a-z0-9._]+@[a-z0-9-]+(\\.[a-z0-9-]+)+$' AS \"__where\" FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "nacimiento",
+       "tipo": "date"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "telefono",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@gmail.com",
+       "612345678",
+       "f"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@outlook.es",
+       "622 345 678",
+       "f"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@gmail.com",
+       "+34 699 112 233",
+       "f"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@gmail",
+       "934567890",
+       "t"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@xtec.cat",
+       "61234567",
+       "f"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@gmail.com",
+       "655-443-322",
+       "f"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900",
+       null
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@outlook.es",
+       null,
+       "t"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM alumnos WHERE NOT correo ~ '^[a-z0-9._]+@[a-z0-9-]+(\\.[a-z0-9-]+)+$'",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "nacimiento",
+       "tipo": "date"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "telefono",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@gmail",
+       "934567890"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@outlook.es",
+       null
+      ]
+     ],
+     "total": 2
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT nombre, correo FROM alumnos WHERE NOT correo ~ '^[a-z0-9._]+@[a-z0-9-]+(\\.[a-z0-9-]+)+$'",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Pau",
+       "pau.serra@gmail"
+      ],
+      [
+       "Iker",
+       "iker.sanz@@outlook.es"
+      ]
+     ],
+     "total": 2
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT nombre, correo FROM alumnos WHERE NOT correo ~ '^[a-z0-9._]+@[a-z0-9-]+(\\.[a-z0-9-]+)+$' ORDER BY nombre",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Iker",
+       "iker.sanz@@outlook.es"
+      ],
+      [
+       "Pau",
+       "pau.serra@gmail"
+      ]
+     ],
+     "total": 2
+    }
+   ]
+  }
+ ]
+}

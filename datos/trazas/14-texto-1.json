@@ -1,0 +1,330 @@
+{
+ "codigo": "SELECT nombre, length(nombre) AS letras, octet_length(nombre) AS bytes,\n       upper(nombre) AS mayusculas, left(nombre, 1) AS inicial\nFROM alumnos\nORDER BY nombre;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 163,
+   "salida": " nombre | letras | bytes | mayusculas | inicial \n--------+--------+-------+------------+---------\n Aisha  |      5 |     5 | AISHA      | A\n Elena  |      5 |     5 | ELENA      | E\n Hugo   |      4 |     4 | HUGO       | H\n Iker   |      4 |     4 | IKER       | I\n Lucía  |      5 |     6 | LUCÍA      | L\n Marc   |      4 |     4 | MARC       | M\n Nora   |      4 |     4 | NORA       | N\n Pau    |      3 |     3 | PAU        | P\n(8 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     134
+    ],
+    "FROM": [
+     135,
+     147
+    ],
+    "ORDER BY": [
+     148,
+     163
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "nacimiento",
+       "tipo": "date"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "telefono",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@gmail.com",
+       "612345678"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@outlook.es",
+       "622 345 678"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@gmail.com",
+       "+34 699 112 233"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@gmail",
+       "934567890"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@xtec.cat",
+       "61234567"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@gmail.com",
+       "655-443-322"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@outlook.es",
+       null
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT nombre, LENGTH(nombre) AS letras, OCTET_LENGTH(nombre) AS bytes, UPPER(nombre) AS mayusculas, LEFT(nombre, 1) AS inicial FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "letras",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "bytes",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "mayusculas",
+       "tipo": "text"
+      },
+      {
+       "nombre": "inicial",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "5",
+       "6",
+       "LUCÍA",
+       "L"
+      ],
+      [
+       "Marc",
+       "4",
+       "4",
+       "MARC",
+       "M"
+      ],
+      [
+       "Aisha",
+       "5",
+       "5",
+       "AISHA",
+       "A"
+      ],
+      [
+       "Pau",
+       "3",
+       "3",
+       "PAU",
+       "P"
+      ],
+      [
+       "Elena",
+       "5",
+       "5",
+       "ELENA",
+       "E"
+      ],
+      [
+       "Hugo",
+       "4",
+       "4",
+       "HUGO",
+       "H"
+      ],
+      [
+       "Nora",
+       "4",
+       "4",
+       "NORA",
+       "N"
+      ],
+      [
+       "Iker",
+       "4",
+       "4",
+       "IKER",
+       "I"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT nombre, LENGTH(nombre) AS letras, OCTET_LENGTH(nombre) AS bytes, UPPER(nombre) AS mayusculas, LEFT(nombre, 1) AS inicial FROM alumnos ORDER BY nombre",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "letras",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "bytes",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "mayusculas",
+       "tipo": "text"
+      },
+      {
+       "nombre": "inicial",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "5",
+       "5",
+       "AISHA",
+       "A"
+      ],
+      [
+       "Elena",
+       "5",
+       "5",
+       "ELENA",
+       "E"
+      ],
+      [
+       "Hugo",
+       "4",
+       "4",
+       "HUGO",
+       "H"
+      ],
+      [
+       "Iker",
+       "4",
+       "4",
+       "IKER",
+       "I"
+      ],
+      [
+       "Lucía",
+       "5",
+       "6",
+       "LUCÍA",
+       "L"
+      ],
+      [
+       "Marc",
+       "4",
+       "4",
+       "MARC",
+       "M"
+      ],
+      [
+       "Nora",
+       "4",
+       "4",
+       "NORA",
+       "N"
+      ],
+      [
+       "Pau",
+       "3",
+       "3",
+       "PAU",
+       "P"
+      ]
+     ],
+     "total": 8
+    }
+   ]
+  }
+ ]
+}

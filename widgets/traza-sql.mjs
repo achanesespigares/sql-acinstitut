@@ -46,6 +46,7 @@ pre.tq-codigo{ margin:0; font:400 14px/1.85 var(--mono); overflow-x:auto; backgr
 .tq th .tc{ display:block; font:500 10.5px/1.2 var(--titulo); letter-spacing:.04em; color:var(--acento); margin-top:3px; }
 .tq td{ padding:5px 10px; border-bottom:1px solid var(--fila); white-space:pre; }
 .tq td.n{ text-align:right; }
+.tq td .vacio{ font:500 12px/1 var(--mono); color:var(--banda); }
 .tq td .nulo{ font:600 10.5px/1 var(--titulo); letter-spacing:.06em; color:var(--banda); border:1px dashed var(--filete); border-radius:3px; padding:2px 4px; }
 .tq tr.fuera td{ color:#AAA; text-decoration:line-through; text-decoration-color:#CCC; }
 .tq tr.fuera td .ver{ text-decoration:none; }
@@ -234,6 +235,8 @@ function dibuja(el, C, D) {
   function celda(v, tipo, cambia, fv) {
     const cl = [NUMERICOS.test(tipo) ? "n" : "", cambia ? "cambia" : "", fv ? "fv" : ""].filter(Boolean).join(" ");
     if (v === null) return "<td" + (cambia ? ' class="cambia"' : "") + '><span class="nulo">NULL</span></td>';
+    // un texto vacío no es NULL: se marca para que no parezca una celda sin nada
+    if (v === "") return "<td" + (cl ? ' class="' + cl + '"' : "") + '><span class="vacio" title="texto vacío">\'\'</span></td>';
     return "<td" + (cl ? ' class="' + cl + '"' : "") + ">" + esc(v) + "</td>";
   }
   const veredicto = v => v === "t" ? '<span class="ver t">verdadero</span>' : v === "f" ? '<span class="ver f">falso</span>' : '<span class="ver u">NULL</span>';
@@ -498,6 +501,9 @@ function dibuja(el, C, D) {
         else if (p.agrega) t = codigo(sel) + ": las funciones de agregado (count, sum, avg…) resumen todas las filas en una. Sin GROUP BY, la tabla entera es un solo grupo, y sale una sola fila" +
           (previa && previa.total === 0 ? ", aunque no quede ninguna: count da 0" + (/\b(sum|avg|min|max)\s*\(/i.test(sel) ? ", y sum, avg, min o max dan NULL." : ".") : ".");
         else t = codigo(sel) + ": ahora, y no antes, se calculan las columnas pedidas, fila a fila. " + (vis === 1 ? "Queda " : "Quedan ") + cols(vis) + ".";
+        // una función del SELECT que devuelve varias filas (regexp_matches con 'g', unnest…): las filas se multiplican
+        if (p.tramos && p.tramos.FROM && !p.tramos["GROUP BY"] && !p.agrega && previa && e.total > previa.total)
+          t += " Pero ahora hay más filas que antes: de " + previa.total + " salen " + e.total + ". Una función del SELECT devuelve varios valores para una misma fila, y cada valor sale en una fila propia, con el resto de la fila repetido.";
         if (correlDentro("SELECT")) t += notaCorrel;
         break;
       }

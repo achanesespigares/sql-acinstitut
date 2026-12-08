@@ -1,0 +1,304 @@
+{
+ "codigo": "WITH limpios AS (\n    SELECT nombre, telefono,\n           regexp_replace(telefono, '^\\+34|[^0-9]', '', 'g') AS cifras\n    FROM alumnos\n)\nSELECT nombre, telefono, cifras,\n       CASE WHEN cifras IS NULL THEN 'sin teléfono'\n            WHEN cifras ~ '^[67][0-9]{8}$' THEN 'móvil'\n            WHEN cifras ~ '^[89][0-9]{8}$' THEN 'fijo'\n            ELSE 'mal escrito'\n       END AS tipo\nFROM limpios\nORDER BY nombre;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 411,
+   "salida": " nombre |    telefono     |  cifras   |     tipo     \n--------+-----------------+-----------+--------------\n Aisha  | +34 699 112 233 | 699112233 | móvil\n Elena  | 61234567        | 61234567  | mal escrito\n Hugo   | 655-443-322     | 655443322 | móvil\n Iker   |                 |           | sin teléfono\n Lucía  | 612345678       | 612345678 | móvil\n Marc   | 622 345 678     | 622345678 | móvil\n Nora   | 677889900       | 677889900 | móvil\n Pau    | 934567890       | 934567890 | fijo\n(8 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     137,
+     382
+    ],
+    "FROM": [
+     383,
+     395
+    ],
+    "ORDER BY": [
+     396,
+     411
+    ],
+    "WITH·1": [
+     5,
+     136
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "WITH",
+     "cte": 1,
+     "nombre": "limpios",
+     "consulta": "WITH limpios AS (SELECT nombre, telefono, REGEXP_REPLACE(telefono, '^\\+34|[^0-9]', '', 'g') AS cifras FROM alumnos) SELECT * FROM limpios",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "telefono",
+       "tipo": "text"
+      },
+      {
+       "nombre": "cifras",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "612345678",
+       "612345678"
+      ],
+      [
+       "Marc",
+       "622 345 678",
+       "622345678"
+      ],
+      [
+       "Aisha",
+       "+34 699 112 233",
+       "699112233"
+      ],
+      [
+       "Pau",
+       "934567890",
+       "934567890"
+      ],
+      [
+       "Elena",
+       "61234567",
+       "61234567"
+      ],
+      [
+       "Hugo",
+       "655-443-322",
+       "655443322"
+      ],
+      [
+       "Nora",
+       "677889900",
+       "677889900"
+      ],
+      [
+       "Iker",
+       null,
+       null
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "FROM",
+     "consulta": "WITH limpios AS (SELECT nombre, telefono, REGEXP_REPLACE(telefono, '^\\+34|[^0-9]', '', 'g') AS cifras FROM alumnos) SELECT * FROM limpios",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "telefono",
+       "tipo": "text"
+      },
+      {
+       "nombre": "cifras",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "612345678",
+       "612345678"
+      ],
+      [
+       "Marc",
+       "622 345 678",
+       "622345678"
+      ],
+      [
+       "Aisha",
+       "+34 699 112 233",
+       "699112233"
+      ],
+      [
+       "Pau",
+       "934567890",
+       "934567890"
+      ],
+      [
+       "Elena",
+       "61234567",
+       "61234567"
+      ],
+      [
+       "Hugo",
+       "655-443-322",
+       "655443322"
+      ],
+      [
+       "Nora",
+       "677889900",
+       "677889900"
+      ],
+      [
+       "Iker",
+       null,
+       null
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "WITH limpios AS (SELECT nombre, telefono, REGEXP_REPLACE(telefono, '^\\+34|[^0-9]', '', 'g') AS cifras FROM alumnos) SELECT nombre, telefono, cifras, CASE WHEN cifras IS NULL THEN 'sin teléfono' WHEN cifras ~ '^[67][0-9]{8}$' THEN 'móvil' WHEN cifras ~ '^[89][0-9]{8}$' THEN 'fijo' ELSE 'mal escrito' END AS tipo FROM limpios",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "telefono",
+       "tipo": "text"
+      },
+      {
+       "nombre": "cifras",
+       "tipo": "text"
+      },
+      {
+       "nombre": "tipo",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "612345678",
+       "612345678",
+       "móvil"
+      ],
+      [
+       "Marc",
+       "622 345 678",
+       "622345678",
+       "móvil"
+      ],
+      [
+       "Aisha",
+       "+34 699 112 233",
+       "699112233",
+       "móvil"
+      ],
+      [
+       "Pau",
+       "934567890",
+       "934567890",
+       "fijo"
+      ],
+      [
+       "Elena",
+       "61234567",
+       "61234567",
+       "mal escrito"
+      ],
+      [
+       "Hugo",
+       "655-443-322",
+       "655443322",
+       "móvil"
+      ],
+      [
+       "Nora",
+       "677889900",
+       "677889900",
+       "móvil"
+      ],
+      [
+       "Iker",
+       null,
+       null,
+       "sin teléfono"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "WITH limpios AS (SELECT nombre, telefono, REGEXP_REPLACE(telefono, '^\\+34|[^0-9]', '', 'g') AS cifras FROM alumnos) SELECT nombre, telefono, cifras, CASE WHEN cifras IS NULL THEN 'sin teléfono' WHEN cifras ~ '^[67][0-9]{8}$' THEN 'móvil' WHEN cifras ~ '^[89][0-9]{8}$' THEN 'fijo' ELSE 'mal escrito' END AS tipo FROM limpios ORDER BY nombre",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "telefono",
+       "tipo": "text"
+      },
+      {
+       "nombre": "cifras",
+       "tipo": "text"
+      },
+      {
+       "nombre": "tipo",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "+34 699 112 233",
+       "699112233",
+       "móvil"
+      ],
+      [
+       "Elena",
+       "61234567",
+       "61234567",
+       "mal escrito"
+      ],
+      [
+       "Hugo",
+       "655-443-322",
+       "655443322",
+       "móvil"
+      ],
+      [
+       "Iker",
+       null,
+       null,
+       "sin teléfono"
+      ],
+      [
+       "Lucía",
+       "612345678",
+       "612345678",
+       "móvil"
+      ],
+      [
+       "Marc",
+       "622 345 678",
+       "622345678",
+       "móvil"
+      ],
+      [
+       "Nora",
+       "677889900",
+       "677889900",
+       "móvil"
+      ],
+      [
+       "Pau",
+       "934567890",
+       "934567890",
+       "fijo"
+      ]
+     ],
+     "total": 8
+    }
+   ],
+   "ctes": [
+    "limpios"
+   ]
+  }
+ ]
+}

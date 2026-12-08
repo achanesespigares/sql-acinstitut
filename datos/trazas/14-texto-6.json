@@ -1,0 +1,672 @@
+{
+ "codigo": "SELECT nombre, correo,\n       substring(correo from '(.*)@') AS codicioso,\n       substring(correo from '(.*?)@') AS perezoso\nFROM alumnos\nWHERE grupo = '2B'\nORDER BY nombre;\nSELECT nombre, regexp_matches(nombre, '[aeiouáéíóú]', 'gi') AS vocal\nFROM alumnos\nWHERE grupo = '2A';\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 173,
+   "salida": " nombre |         correo         |  codicioso   |   perezoso   \n--------+------------------------+--------------+--------------\n Aisha  | aisha.benali@gmail.com | aisha.benali | aisha.benali\n Hugo   | hugo.lopez@gmail.com   | hugo.lopez   | hugo.lopez\n Iker   | iker.sanz@@outlook.es  | iker.sanz@   | iker.sanz\n Pau    | pau.serra@gmail        | pau.serra    | pau.serra\n(4 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     125
+    ],
+    "FROM": [
+     126,
+     138
+    ],
+    "WHERE": [
+     139,
+     157
+    ],
+    "ORDER BY": [
+     158,
+     173
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, grupo = '2B' AS \"__where\" FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "nacimiento",
+       "tipo": "date"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "telefono",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@gmail.com",
+       "612345678",
+       "f"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@outlook.es",
+       "622 345 678",
+       "f"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@gmail.com",
+       "+34 699 112 233",
+       "t"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@gmail",
+       "934567890",
+       "t"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@xtec.cat",
+       "61234567",
+       "f"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@gmail.com",
+       "655-443-322",
+       "t"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900",
+       "f"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@outlook.es",
+       null,
+       "t"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM alumnos WHERE grupo = '2B'",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "nacimiento",
+       "tipo": "date"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "telefono",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@gmail.com",
+       "+34 699 112 233"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@gmail",
+       "934567890"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@gmail.com",
+       "655-443-322"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@outlook.es",
+       null
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT nombre, correo, SUBSTRING(correo FROM '(.*)@') AS codicioso, SUBSTRING(correo FROM '(.*?)@') AS perezoso FROM alumnos WHERE grupo = '2B'",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "codicioso",
+       "tipo": "text"
+      },
+      {
+       "nombre": "perezoso",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "aisha.benali@gmail.com",
+       "aisha.benali",
+       "aisha.benali"
+      ],
+      [
+       "Pau",
+       "pau.serra@gmail",
+       "pau.serra",
+       "pau.serra"
+      ],
+      [
+       "Hugo",
+       "hugo.lopez@gmail.com",
+       "hugo.lopez",
+       "hugo.lopez"
+      ],
+      [
+       "Iker",
+       "iker.sanz@@outlook.es",
+       "iker.sanz@",
+       "iker.sanz"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT nombre, correo, SUBSTRING(correo FROM '(.*)@') AS codicioso, SUBSTRING(correo FROM '(.*?)@') AS perezoso FROM alumnos WHERE grupo = '2B' ORDER BY nombre",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "codicioso",
+       "tipo": "text"
+      },
+      {
+       "nombre": "perezoso",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "aisha.benali@gmail.com",
+       "aisha.benali",
+       "aisha.benali"
+      ],
+      [
+       "Hugo",
+       "hugo.lopez@gmail.com",
+       "hugo.lopez",
+       "hugo.lopez"
+      ],
+      [
+       "Iker",
+       "iker.sanz@@outlook.es",
+       "iker.sanz@",
+       "iker.sanz"
+      ],
+      [
+       "Pau",
+       "pau.serra@gmail",
+       "pau.serra",
+       "pau.serra"
+      ]
+     ],
+     "total": 4
+    }
+   ]
+  },
+  {
+   "inicio": 175,
+   "fin": 275,
+   "salida": " nombre | vocal \n--------+-------\n Lucía  | {u}\n Lucía  | {í}\n Lucía  | {a}\n Marc   | {a}\n Elena  | {E}\n Elena  | {e}\n Elena  | {a}\n Nora   | {o}\n Nora   | {a}\n(9 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     175,
+     243
+    ],
+    "FROM": [
+     244,
+     256
+    ],
+    "WHERE": [
+     257,
+     275
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, grupo = '2A' AS \"__where\" FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "nacimiento",
+       "tipo": "date"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "telefono",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@gmail.com",
+       "612345678",
+       "t"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@outlook.es",
+       "622 345 678",
+       "t"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@gmail.com",
+       "+34 699 112 233",
+       "f"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@gmail",
+       "934567890",
+       "f"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@xtec.cat",
+       "61234567",
+       "t"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@gmail.com",
+       "655-443-322",
+       "f"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900",
+       "t"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@outlook.es",
+       null,
+       "f"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM alumnos WHERE grupo = '2A'",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "nacimiento",
+       "tipo": "date"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "telefono",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@gmail.com",
+       "612345678"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@outlook.es",
+       "622 345 678"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@xtec.cat",
+       "61234567"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT nombre, REGEXP_MATCHES(nombre, '[aeiouáéíóú]', 'gi') AS vocal FROM alumnos WHERE grupo = '2A'",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "vocal",
+       "tipo": "text[]"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "{u}"
+      ],
+      [
+       "Lucía",
+       "{í}"
+      ],
+      [
+       "Lucía",
+       "{a}"
+      ],
+      [
+       "Marc",
+       "{a}"
+      ],
+      [
+       "Elena",
+       "{E}"
+      ],
+      [
+       "Elena",
+       "{e}"
+      ],
+      [
+       "Elena",
+       "{a}"
+      ],
+      [
+       "Nora",
+       "{o}"
+      ],
+      [
+       "Nora",
+       "{a}"
+      ]
+     ],
+     "total": 9
+    }
+   ]
+  }
+ ]
+}
