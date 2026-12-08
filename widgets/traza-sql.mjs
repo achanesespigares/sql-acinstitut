@@ -423,6 +423,7 @@ function dibuja(el, C, D) {
       case "WITH": {
         t = codigo("WITH " + e.nombre + " AS (…)") + ": PostgreSQL calcula primero esta consulta, y su resultado se llama " + codigo(e.nombre) + ": " + filas(e.total) + " y " + cols(vis) + ".";
         t += " En lo que viene después, " + codigo(e.nombre) + " se usa como una tabla más" + (e.cte > 1 ? ", igual que los WITH de antes." : ".");
+        if (/\b(corr|regr_\w+|covar_\w+)\s*\(/i.test(textoDe(p, "WITH·" + e.cte))) t += " " + codigo("corr") + " y las funciones " + codigo("regr_…") + " miran parejas de valores: una fila a la que le falte uno de los dos no cuenta.";
         break;
       }
       case "VUELTA": {
@@ -450,7 +451,9 @@ function dibuja(el, C, D) {
       }
       case "JOIN": {
         const izq = previa ? previa.total : 0, der = izq ? Math.round(e.total / izq) : 0;
-        t = codigo(textoDe(p, "JOIN·" + e.join)) + ": junta cada una de las " + filas(izq) + " que hay con cada una de las " + der + " de " + codigo(nombreTabla(e.tabla)) +
+        t = der === 1
+          ? codigo(textoDe(p, "JOIN·" + e.join)) + ": " + codigo(nombreTabla(e.tabla)) + " tiene una sola fila, y se pega a cada una de las " + filas(izq) + " que hay: " + izq + " × 1 = " + e.total + " parejas."
+          : codigo(textoDe(p, "JOIN·" + e.join)) + ": junta cada una de las " + filas(izq) + " que hay con cada una de las " + der + " de " + codigo(nombreTabla(e.tabla)) +
           ": " + izq + " × " + der + " = " + e.total + " parejas, todas las combinaciones.";
         if (e.cruzado) t += " Sin ON, se quedan todas." + recuento("__where", "la condición del WHERE");
         else t += recuento("__on", "el ON");
@@ -505,6 +508,9 @@ function dibuja(el, C, D) {
         else if (p.agrega) t = codigo(sel) + ": las funciones de agregado (count, sum, avg…) resumen todas las filas en una. Sin GROUP BY, la tabla entera es un solo grupo, y sale una sola fila" +
           (previa && previa.total === 0 ? ", aunque no quede ninguna: count da 0" + (/\b(sum|avg|min|max)\s*\(/i.test(sel) ? ", y sum, avg, min o max dan NULL." : ".") : ".");
         else t = codigo(sel) + ": ahora, y no antes, se calculan las columnas pedidas, fila a fila. " + (vis === 1 ? "Queda " : "Quedan ") + cols(vis) + ".";
+        // funciones de estadística: las que necesitan orden y las que miran parejas
+        if (/\bWITHIN\s+GROUP\b/i.test(sel)) t += " Las funciones con " + codigo("WITHIN GROUP (ORDER BY …)") + " ordenan antes las filas que resumen: la mediana, los percentiles y la moda necesitan ese orden para encontrar su valor.";
+        if (/\b(corr|regr_\w+|covar_\w+)\s*\(/i.test(sel)) t += " " + codigo("corr") + " y las funciones " + codigo("regr_…") + " miran parejas de valores: una fila a la que le falte uno de los dos no cuenta.";
         // una función del SELECT que devuelve varias filas (regexp_matches con 'g', unnest…): las filas se multiplican
         if (p.tramos && p.tramos.FROM && !p.tramos["GROUP BY"] && !p.agrega && previa && e.total > previa.total)
           t += " Pero ahora hay más filas que antes: de " + previa.total + " salen " + e.total + ". Una función del SELECT devuelve varios valores para una misma fila, y cada valor sale en una fila propia, con el resto de la fila repetido.";

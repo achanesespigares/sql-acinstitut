@@ -1,0 +1,232 @@
+{
+ "codigo": "SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY nota) AS mediana,\n       percentile_disc(0.5) WITHIN GROUP (ORDER BY nota) AS mediana_disc,\n       percentile_cont(ARRAY[0.25, 0.5, 0.75]) WITHIN GROUP (ORDER BY nota) AS cuartiles\nFROM notas\nWHERE asignatura_id = 2;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 266,
+   "salida": " mediana | mediana_disc |          cuartiles          \n---------+--------------+-----------------------------\n     6.7 |          6.4 | {5.8,6.7,7.675000000000001}\n(1 row)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     231
+    ],
+    "FROM": [
+     232,
+     242
+    ],
+    "WHERE": [
+     243,
+     266
+    ]
+   },
+   "agrega": true,
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, asignatura_id = 2 AS \"__where\" FROM notas",
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "asignatura_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "1",
+       "8.5",
+       "f"
+      ],
+      [
+       "2",
+       "1",
+       "6.0",
+       "f"
+      ],
+      [
+       "3",
+       "1",
+       "9.2",
+       "f"
+      ],
+      [
+       "4",
+       "1",
+       "4.8",
+       "f"
+      ],
+      [
+       "5",
+       "1",
+       "7.1",
+       "f"
+      ],
+      [
+       "6",
+       "1",
+       "5.5",
+       "f"
+      ],
+      [
+       "8",
+       "1",
+       "6.7",
+       "f"
+      ],
+      [
+       "1",
+       "2",
+       "7.9",
+       "t"
+      ],
+      [
+       "3",
+       "2",
+       "8.8",
+       "t"
+      ],
+      [
+       "4",
+       "2",
+       "5.6",
+       "t"
+      ],
+      [
+       "6",
+       "2",
+       "4.5",
+       "t"
+      ],
+      [
+       "7",
+       "2",
+       "6.4",
+       "t"
+      ],
+      [
+       "8",
+       "2",
+       "7.0",
+       "t"
+      ],
+      [
+       "2",
+       "3",
+       "5.2",
+       "f"
+      ],
+      [
+       "3",
+       "3",
+       "9.5",
+       "f"
+      ],
+      [
+       "5",
+       "3",
+       "6.8",
+       "f"
+      ],
+      [
+       "7",
+       "3",
+       "8.1",
+       "f"
+      ]
+     ],
+     "total": 17
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM notas WHERE asignatura_id = 2",
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "asignatura_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "2",
+       "7.9"
+      ],
+      [
+       "3",
+       "2",
+       "8.8"
+      ],
+      [
+       "4",
+       "2",
+       "5.6"
+      ],
+      [
+       "6",
+       "2",
+       "4.5"
+      ],
+      [
+       "7",
+       "2",
+       "6.4"
+      ],
+      [
+       "8",
+       "2",
+       "7.0"
+      ]
+     ],
+     "total": 6
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY nota) AS mediana, PERCENTILE_DISC(0.5) WITHIN GROUP (ORDER BY nota) AS mediana_disc, PERCENTILE_CONT(ARRAY[0.25, 0.5, 0.75]) WITHIN GROUP (ORDER BY nota) AS cuartiles FROM notas WHERE asignatura_id = 2",
+     "columnas": [
+      {
+       "nombre": "mediana",
+       "tipo": "double precision"
+      },
+      {
+       "nombre": "mediana_disc",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "cuartiles",
+       "tipo": "double precision[]"
+      }
+     ],
+     "filas": [
+      [
+       "6.7",
+       "6.4",
+       "{5.8,6.7,7.675000000000001}"
+      ]
+     ],
+     "total": 1
+    }
+   ]
+  }
+ ]
+}

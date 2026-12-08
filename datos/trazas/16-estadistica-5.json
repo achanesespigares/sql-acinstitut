@@ -1,0 +1,451 @@
+{
+ "codigo": "WITH pares AS (\n    SELECT alumno_id,\n           max(nota) FILTER (WHERE asignatura_id = 1) AS mates,\n           max(nota) FILTER (WHERE asignatura_id = 2) AS fisica\n    FROM notas\n    GROUP BY alumno_id\n)\nSELECT alumno_id, mates, fisica\nFROM pares\nORDER BY alumno_id;\nWITH pares AS (\n    SELECT alumno_id,\n           max(nota) FILTER (WHERE asignatura_id = 1) AS mates,\n           max(nota) FILTER (WHERE asignatura_id = 2) AS fisica\n    FROM notas\n    GROUP BY alumno_id\n)\nSELECT regr_count(fisica, mates) AS parejas,\n       round(corr(fisica, mates)::numeric, 2) AS correlacion\nFROM pares;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 267,
+   "salida": " alumno_id | mates | fisica \n-----------+-------+--------\n         1 |   8.5 |    7.9\n         2 |   6.0 |       \n         3 |   9.2 |    8.8\n         4 |   4.8 |    5.6\n         5 |   7.1 |       \n         6 |   5.5 |    4.5\n         7 |       |    6.4\n         8 |   6.7 |    7.0\n(8 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     206,
+     237
+    ],
+    "FROM": [
+     238,
+     248
+    ],
+    "ORDER BY": [
+     249,
+     267
+    ],
+    "WITH·1": [
+     5,
+     205
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "WITH",
+     "cte": 1,
+     "nombre": "pares",
+     "consulta": "WITH pares AS (SELECT alumno_id, MAX(nota) FILTER(WHERE asignatura_id = 1) AS mates, MAX(nota) FILTER(WHERE asignatura_id = 2) AS fisica FROM notas GROUP BY alumno_id) SELECT * FROM pares",
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "mates",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "fisica",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "3",
+       "9.2",
+       "8.8"
+      ],
+      [
+       "5",
+       "7.1",
+       null
+      ],
+      [
+       "4",
+       "4.8",
+       "5.6"
+      ],
+      [
+       "6",
+       "5.5",
+       "4.5"
+      ],
+      [
+       "2",
+       "6.0",
+       null
+      ],
+      [
+       "7",
+       null,
+       "6.4"
+      ],
+      [
+       "1",
+       "8.5",
+       "7.9"
+      ],
+      [
+       "8",
+       "6.7",
+       "7.0"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "FROM",
+     "consulta": "WITH pares AS (SELECT alumno_id, MAX(nota) FILTER(WHERE asignatura_id = 1) AS mates, MAX(nota) FILTER(WHERE asignatura_id = 2) AS fisica FROM notas GROUP BY alumno_id) SELECT * FROM pares",
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "mates",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "fisica",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "3",
+       "9.2",
+       "8.8"
+      ],
+      [
+       "5",
+       "7.1",
+       null
+      ],
+      [
+       "4",
+       "4.8",
+       "5.6"
+      ],
+      [
+       "6",
+       "5.5",
+       "4.5"
+      ],
+      [
+       "2",
+       "6.0",
+       null
+      ],
+      [
+       "7",
+       null,
+       "6.4"
+      ],
+      [
+       "1",
+       "8.5",
+       "7.9"
+      ],
+      [
+       "8",
+       "6.7",
+       "7.0"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "WITH pares AS (SELECT alumno_id, MAX(nota) FILTER(WHERE asignatura_id = 1) AS mates, MAX(nota) FILTER(WHERE asignatura_id = 2) AS fisica FROM notas GROUP BY alumno_id) SELECT alumno_id, mates, fisica FROM pares",
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "mates",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "fisica",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "3",
+       "9.2",
+       "8.8"
+      ],
+      [
+       "5",
+       "7.1",
+       null
+      ],
+      [
+       "4",
+       "4.8",
+       "5.6"
+      ],
+      [
+       "6",
+       "5.5",
+       "4.5"
+      ],
+      [
+       "2",
+       "6.0",
+       null
+      ],
+      [
+       "7",
+       null,
+       "6.4"
+      ],
+      [
+       "1",
+       "8.5",
+       "7.9"
+      ],
+      [
+       "8",
+       "6.7",
+       "7.0"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "WITH pares AS (SELECT alumno_id, MAX(nota) FILTER(WHERE asignatura_id = 1) AS mates, MAX(nota) FILTER(WHERE asignatura_id = 2) AS fisica FROM notas GROUP BY alumno_id) SELECT alumno_id, mates, fisica FROM pares ORDER BY alumno_id",
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "mates",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "fisica",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "8.5",
+       "7.9"
+      ],
+      [
+       "2",
+       "6.0",
+       null
+      ],
+      [
+       "3",
+       "9.2",
+       "8.8"
+      ],
+      [
+       "4",
+       "4.8",
+       "5.6"
+      ],
+      [
+       "5",
+       "7.1",
+       null
+      ],
+      [
+       "6",
+       "5.5",
+       "4.5"
+      ],
+      [
+       "7",
+       null,
+       "6.4"
+      ],
+      [
+       "8",
+       "6.7",
+       "7.0"
+      ]
+     ],
+     "total": 8
+    }
+   ],
+   "ctes": [
+    "pares"
+   ]
+  },
+  {
+   "inicio": 269,
+   "fin": 591,
+   "salida": " parejas | correlacion \n---------+-------------\n       5 |        0.92\n(1 row)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     475,
+     580
+    ],
+    "FROM": [
+     581,
+     591
+    ],
+    "WITH·1": [
+     274,
+     474
+    ]
+   },
+   "agrega": true,
+   "etapas": [
+    {
+     "etapa": "WITH",
+     "cte": 1,
+     "nombre": "pares",
+     "consulta": "WITH pares AS (SELECT alumno_id, MAX(nota) FILTER(WHERE asignatura_id = 1) AS mates, MAX(nota) FILTER(WHERE asignatura_id = 2) AS fisica FROM notas GROUP BY alumno_id) SELECT * FROM pares",
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "mates",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "fisica",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "3",
+       "9.2",
+       "8.8"
+      ],
+      [
+       "5",
+       "7.1",
+       null
+      ],
+      [
+       "4",
+       "4.8",
+       "5.6"
+      ],
+      [
+       "6",
+       "5.5",
+       "4.5"
+      ],
+      [
+       "2",
+       "6.0",
+       null
+      ],
+      [
+       "7",
+       null,
+       "6.4"
+      ],
+      [
+       "1",
+       "8.5",
+       "7.9"
+      ],
+      [
+       "8",
+       "6.7",
+       "7.0"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "FROM",
+     "consulta": "WITH pares AS (SELECT alumno_id, MAX(nota) FILTER(WHERE asignatura_id = 1) AS mates, MAX(nota) FILTER(WHERE asignatura_id = 2) AS fisica FROM notas GROUP BY alumno_id) SELECT * FROM pares",
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "mates",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "fisica",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "3",
+       "9.2",
+       "8.8"
+      ],
+      [
+       "5",
+       "7.1",
+       null
+      ],
+      [
+       "4",
+       "4.8",
+       "5.6"
+      ],
+      [
+       "6",
+       "5.5",
+       "4.5"
+      ],
+      [
+       "2",
+       "6.0",
+       null
+      ],
+      [
+       "7",
+       null,
+       "6.4"
+      ],
+      [
+       "1",
+       "8.5",
+       "7.9"
+      ],
+      [
+       "8",
+       "6.7",
+       "7.0"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "WITH pares AS (SELECT alumno_id, MAX(nota) FILTER(WHERE asignatura_id = 1) AS mates, MAX(nota) FILTER(WHERE asignatura_id = 2) AS fisica FROM notas GROUP BY alumno_id) SELECT REGR_COUNT(fisica, mates) AS parejas, ROUND(CAST(CORR(fisica, mates) AS DECIMAL), 2) AS correlacion FROM pares",
+     "columnas": [
+      {
+       "nombre": "parejas",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "correlacion",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "5",
+       "0.92"
+      ]
+     ],
+     "total": 1
+    }
+   ],
+   "ctes": [
+    "pares"
+   ]
+  }
+ ]
+}
