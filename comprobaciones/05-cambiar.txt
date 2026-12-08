@@ -1,0 +1,64 @@
+ grupo | alumnos | con_nota 
+-------+---------+----------
+ 2A    |       4 |        3
+ 2B    |       5 |        4
+(2 rows)
+
+ grupo | media 
+-------+-------
+ 2A    |  7.28
+ 2B    |  6.55
+(2 rows)
+
+ nombre 
+--------
+ Lucía
+ Aisha
+ Pau
+ Elena
+ Hugo
+ Nora
+(6 rows)
+
+ de_sabadell 
+-------------
+           2
+(1 row)
+
+ de_18 
+-------
+     6
+(1 row)
+
+ con_igual 
+-----------
+         0
+(1 row)
+
+ con_is 
+--------
+      1
+(1 row)
+
+ cambiadas 
+-----------
+         8
+(1 row)
+
+ nombre | nota 
+--------+------
+ Aisha  | 10.2
+ Nora   |     
+(2 rows)
+
+ nombre | nota 
+--------+------
+ Aisha  |  9.7
+ Pau    |  5.3
+ Hugo   |  6.0
+ Iker   |  7.2
+(4 rows)
+
+psql:40: ERROR:  invalid input syntax for type integer: "Terrassa"
+LINE 1: INSERT INTO alumnos VALUES (9, 'Sara', 'Terrassa', 17, '2B')...
+                                               ^

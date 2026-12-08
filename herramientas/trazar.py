@@ -9,8 +9,10 @@ Para cada programa (programas/NOMBRE.sql):
 3. Vuelve a empezar con la base de datos limpia y ejecuta las instrucciones una a una. De cada
    SELECT saca sus etapas, en el orden en que PostgreSQL las hace de verdad (FROM, WHERE,
    GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, LIMIT), y le pide a PostgreSQL la tabla que hay
-   después de cada una. Todas las tablas de la traza son resultados de PostgreSQL: el visualizador
-   no calcula nada.
+   después de cada una. De un INSERT, UPDATE o DELETE guarda la tabla antes (con lo que vale el WHERE
+   en cada fila) y después (con las filas nuevas o cambiadas marcadas); de un CREATE TABLE, la tabla
+   recién creada. Todas las tablas de la traza son resultados de PostgreSQL: el visualizador no
+   calcula nada.
 
 La base de datos se crea con la ordenación de texto «C» (por bytes), la misma que usa PGlite, el
 PostgreSQL del laboratorio: así, lo que el lector ve en el laboratorio es lo mismo que en el libro.
@@ -74,7 +76,9 @@ def instrucciones(texto):
 
 # las palabras que abren cada cláusula de un SELECT, al nivel de fuera (no dentro de un paréntesis)
 CLAUSULAS = {"SELECT": "SELECT", "FROM": "FROM", "WHERE": "WHERE", "GROUP_BY": "GROUP BY", "HAVING": "HAVING",
-             "ORDER_BY": "ORDER BY", "LIMIT": "LIMIT", "OFFSET": "OFFSET", "WINDOW": "WINDOW"}
+             "ORDER_BY": "ORDER BY", "LIMIT": "LIMIT", "OFFSET": "OFFSET", "WINDOW": "WINDOW",
+             # y las de las instrucciones que cambian datos
+             "SET": "SET", "VALUES": "VALUES", "RETURNING": "RETURNING"}
 
 
 def tramos(texto, base):
@@ -159,6 +163,30 @@ def tabla(c, consulta):
     return {"columnas": cols, "filas": [list(f) for f in filas[:MAX_FILAS]], "total": len(filas)}
 
 
+# ── las instrucciones que cambian una tabla: la tabla antes y después ───────────────────────────
+def existe(c, nombre):
+    return c.execute("SELECT to_regclass(%s) IS NOT NULL", (nombre,)).fetchone()[0] == "t"
+
+
+def foto(c, nombre, condicion=None):
+    """La tabla entera, ordenada por su primera columna; con condicion, lo que vale en cada fila (__where)."""
+    extra = f", ({condicion}) AS \"__where\"" if condicion is not None else ""
+    return tabla(c, f"SELECT *{extra} FROM {nombre} ORDER BY 1")
+
+
+def marca_nuevas(antes, despues):
+    """Añade __nueva a las filas de «después» que no estaban «antes» (las insertadas o cambiadas)."""
+    quedan = [tuple(f) for f in antes["filas"]]
+    despues["columnas"].append({"nombre": "__nueva", "tipo": "boolean"})
+    for f in despues["filas"]:
+        t = tuple(f)
+        if t in quedan:
+            quedan.remove(t)
+            f.append("f")
+        else:
+            f.append("t")
+
+
 # ── psql: la ventana de psql de cada instrucción ────────────────────────────────────────────────
 def salida_psql(texto, trozos):
     """Ejecuta el programa entero en psql y reparte su salida entre las instrucciones."""
@@ -167,7 +195,8 @@ def salida_psql(texto, trozos):
         partes.append(f"\\echo {MARCA.format(i)}\n" + texto[a:b] + ";\n")
     entrada = "\\set ON_ERROR_STOP 0\n" + "".join(partes) + f"\\echo {MARCA.format(len(trozos))}\n"
     # psql escribe los resultados en stdout y los errores en stderr: se juntan en una sola salida, en orden
-    r = subprocess.run(["psql", "-X", "-q", "-d", BD], input=entrada, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    # sin -q: psql escribe también lo que ha hecho cada instrucción que no es un SELECT (INSERT 0 1, UPDATE 4…)
+    r = subprocess.run(["psql", "-X", "-d", BD], input=entrada, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                        text=True, env={**os.environ, "PGCLIENTENCODING": "UTF8", "LC_ALL": "C.UTF-8"})
     salida = r.stdout
     out = []
@@ -217,8 +246,36 @@ def traza(ruta):
                         break
             else:
                 paso["tipo"] = (arbol.key if arbol is not None else "otra")
+                paso["tramos"] = tramos(sql, a)
+                destino = None
+                if isinstance(arbol, (exp.Insert, exp.Update, exp.Delete, exp.Create)) and arbol.this is not None:
+                    t = arbol.this.this if isinstance(arbol.this, exp.Schema) else arbol.this
+                    if isinstance(t, exp.Table):
+                        destino = t.sql(dialect="postgres")
+                if destino:
+                    paso["tabla"] = destino
+                    if isinstance(arbol, (exp.Update, exp.Delete)) and existe(c, destino):
+                        w = arbol.args.get("where")
+                        paso["antes"] = foto(c, destino, w.this.sql(dialect="postgres") if w is not None else "true")
+                        paso["con_where"] = w is not None
+                    elif isinstance(arbol, exp.Insert) and existe(c, destino):
+                        paso["antes"] = foto(c, destino)
                 try:
-                    c.execute(sql)
+                    cur = c.execute(sql)
+                    paso["filas_afectadas"] = cur.rowcount
+                    paso["estado"] = cur.statusmessage
+                    if cur.description:   # RETURNING: lo que devuelve la instrucción
+                        res = cur.pgresult
+                        tipos = [c.execute("SELECT format_type(%s, %s)", (res.ftype(i), res.fmod(i) if res.fmod(i) >= 0 else None)).fetchone()[0]
+                                 for i in range(res.nfields)]
+                        filas = cur.fetchall()
+                        paso["devuelve"] = {"columnas": [{"nombre": d.name, "tipo": t} for d, t in zip(cur.description, tipos)],
+                                            "filas": [list(f) for f in filas[:MAX_FILAS]], "total": len(filas)}
+                    if destino and existe(c, destino):
+                        paso["despues"] = foto(c, destino)
+                        if "antes" in paso and isinstance(arbol, (exp.Insert, exp.Update)):
+                            antes_sin = {"filas": [f[:-1] for f in paso["antes"]["filas"]]} if isinstance(arbol, exp.Update) else paso["antes"]
+                            marca_nuevas(antes_sin, paso["despues"])
                 except psycopg.Error as err:
                     paso["error"] = {"mensaje": err.diag.message_primary}
             pasos.append(paso)

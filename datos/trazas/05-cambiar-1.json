@@ -1,0 +1,168 @@
+{
+ "codigo": "CREATE TABLE asignaturas (\n    nombre text NOT NULL,\n    horas  integer\n);\nINSERT INTO asignaturas (nombre, horas)\nVALUES ('Matemáticas', 4), ('Física', 3), ('Química', 3);\nSELECT * FROM asignaturas;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 73,
+   "salida": "CREATE TABLE\n",
+   "tipo": "create",
+   "tramos": {},
+   "tabla": "asignaturas",
+   "filas_afectadas": -1,
+   "estado": "CREATE TABLE",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "horas",
+      "tipo": "integer"
+     }
+    ],
+    "filas": [],
+    "total": 0
+   }
+  },
+  {
+   "inicio": 75,
+   "fin": 171,
+   "salida": "INSERT 0 3\n",
+   "tipo": "insert",
+   "tramos": {
+    "VALUES": [
+     115,
+     171
+    ]
+   },
+   "tabla": "asignaturas",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "horas",
+      "tipo": "integer"
+     }
+    ],
+    "filas": [],
+    "total": 0
+   },
+   "filas_afectadas": 3,
+   "estado": "INSERT 0 3",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "horas",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "__nueva",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "Física",
+      "3",
+      "t"
+     ],
+     [
+      "Matemáticas",
+      "4",
+      "t"
+     ],
+     [
+      "Química",
+      "3",
+      "t"
+     ]
+    ],
+    "total": 3
+   }
+  },
+  {
+   "inicio": 173,
+   "fin": 198,
+   "salida": "   nombre    | horas \n-------------+-------\n Matemáticas |     4\n Física      |     3\n Química     |     3\n(3 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     173,
+     181
+    ],
+    "FROM": [
+     182,
+     198
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM asignaturas",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "horas",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [
+      [
+       "Matemáticas",
+       "4"
+      ],
+      [
+       "Física",
+       "3"
+      ],
+      [
+       "Química",
+       "3"
+      ]
+     ],
+     "total": 3
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT * FROM asignaturas",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "horas",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [
+      [
+       "Matemáticas",
+       "4"
+      ],
+      [
+       "Física",
+       "3"
+      ],
+      [
+       "Química",
+       "3"
+      ]
+     ],
+     "total": 3
+    }
+   ]
+  }
+ ]
+}

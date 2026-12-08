@@ -1,0 +1,537 @@
+{
+ "codigo": "UPDATE alumnos\nSET nota = 7.5\nWHERE nombre = 'Nora';\nSELECT grupo, round(avg(nota), 2) AS media, count(nota) AS con_nota\nFROM alumnos\nGROUP BY grupo\nORDER BY grupo;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 51,
+   "salida": "UPDATE 1\n",
+   "tipo": "update",
+   "tramos": {
+    "SET": [
+     15,
+     29
+    ],
+    "WHERE": [
+     30,
+     51
+    ]
+   },
+   "tabla": "alumnos",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "edad",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "ciudad",
+      "tipo": "text"
+     },
+     {
+      "nombre": "grupo",
+      "tipo": "text"
+     },
+     {
+      "nombre": "nota",
+      "tipo": "numeric(3,1)"
+     },
+     {
+      "nombre": "__where",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Lucía",
+      "17",
+      "Barcelona",
+      "2A",
+      "8.5",
+      "f"
+     ],
+     [
+      "2",
+      "Marc",
+      "18",
+      "Badalona",
+      "2A",
+      "6.0",
+      "f"
+     ],
+     [
+      "3",
+      "Aisha",
+      "17",
+      "Barcelona",
+      "2B",
+      "9.2",
+      "f"
+     ],
+     [
+      "4",
+      "Pau",
+      "19",
+      "Sabadell",
+      "2B",
+      "4.8",
+      "f"
+     ],
+     [
+      "5",
+      "Elena",
+      "18",
+      null,
+      "2A",
+      "7.1",
+      "f"
+     ],
+     [
+      "6",
+      "Hugo",
+      "17",
+      "Terrassa",
+      "2B",
+      "5.5",
+      "f"
+     ],
+     [
+      "7",
+      "Nora",
+      "18",
+      "Barcelona",
+      "2A",
+      null,
+      "t"
+     ],
+     [
+      "8",
+      "Iker",
+      "20",
+      "Badalona",
+      "2B",
+      "6.7",
+      "f"
+     ]
+    ],
+    "total": 8
+   },
+   "con_where": true,
+   "filas_afectadas": 1,
+   "estado": "UPDATE 1",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "edad",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "ciudad",
+      "tipo": "text"
+     },
+     {
+      "nombre": "grupo",
+      "tipo": "text"
+     },
+     {
+      "nombre": "nota",
+      "tipo": "numeric(3,1)"
+     },
+     {
+      "nombre": "__nueva",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Lucía",
+      "17",
+      "Barcelona",
+      "2A",
+      "8.5",
+      "f"
+     ],
+     [
+      "2",
+      "Marc",
+      "18",
+      "Badalona",
+      "2A",
+      "6.0",
+      "f"
+     ],
+     [
+      "3",
+      "Aisha",
+      "17",
+      "Barcelona",
+      "2B",
+      "9.2",
+      "f"
+     ],
+     [
+      "4",
+      "Pau",
+      "19",
+      "Sabadell",
+      "2B",
+      "4.8",
+      "f"
+     ],
+     [
+      "5",
+      "Elena",
+      "18",
+      null,
+      "2A",
+      "7.1",
+      "f"
+     ],
+     [
+      "6",
+      "Hugo",
+      "17",
+      "Terrassa",
+      "2B",
+      "5.5",
+      "f"
+     ],
+     [
+      "7",
+      "Nora",
+      "18",
+      "Barcelona",
+      "2A",
+      "7.5",
+      "t"
+     ],
+     [
+      "8",
+      "Iker",
+      "20",
+      "Badalona",
+      "2B",
+      "6.7",
+      "f"
+     ]
+    ],
+    "total": 8
+   }
+  },
+  {
+   "inicio": 53,
+   "fin": 163,
+   "salida": " grupo | media | con_nota \n-------+-------+----------\n 2A    |  7.28 |        4\n 2B    |  6.55 |        4\n(2 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     53,
+     120
+    ],
+    "FROM": [
+     121,
+     133
+    ],
+    "GROUP BY": [
+     134,
+     148
+    ],
+    "ORDER BY": [
+     149,
+     163
+    ]
+   },
+   "agrega": true,
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       "7.5"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "GROUP BY",
+     "consulta": "SELECT *, DENSE_RANK() OVER (ORDER BY grupo) AS \"__grupo\" FROM alumnos ORDER BY grupo",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "__grupo",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       "7.5",
+       "1"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "1"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "1"
+      ],
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "1"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2"
+      ]
+     ],
+     "total": 8,
+     "claves": [
+      "grupo"
+     ]
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT grupo, ROUND(CAST(AVG(nota) AS DECIMAL), 2) AS media, COUNT(nota) AS con_nota FROM alumnos GROUP BY grupo",
+     "columnas": [
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "media",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "con_nota",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "7.28",
+       "4"
+      ],
+      [
+       "2B",
+       "6.55",
+       "4"
+      ]
+     ],
+     "total": 2
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT grupo, ROUND(CAST(AVG(nota) AS DECIMAL), 2) AS media, COUNT(nota) AS con_nota FROM alumnos GROUP BY grupo ORDER BY grupo",
+     "columnas": [
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "media",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "con_nota",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "7.28",
+       "4"
+      ],
+      [
+       "2B",
+       "6.55",
+       "4"
+      ]
+     ],
+     "total": 2
+    }
+   ]
+  }
+ ]
+}

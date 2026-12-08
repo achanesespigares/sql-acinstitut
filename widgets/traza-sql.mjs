@@ -55,6 +55,9 @@ pre.tq-codigo{ margin:0; font:400 14px/1.85 var(--mono); overflow-x:auto; backgr
 .tq .ver.u{ background:var(--fondo); color:var(--banda); border:1px dashed var(--filete); }
 .tq tr.g1 td{ background:#fff; } .tq tr.g2 td{ background:#FAF6F4; }
 .tq tr.ini td{ border-top:2px solid var(--acento); }
+.tq tr.toca td{ background:#F2DDE2; }
+.tq tr.nueva td{ background:var(--sisuave); }
+.tq td.cambia{ background:#CFE3D8 !important; font-weight:700; color:var(--si); }
 .tq td.gr{ font:700 11px/1 var(--titulo); color:var(--acento); white-space:nowrap; }
 .tq-pie{ font:500 12px/1.3 var(--texto); color:var(--banda); padding:6px 12px 8px; }
 .tq-narr{ min-height:4.4em; padding:10px 12px; background:var(--suave); border-left:4px solid var(--acento); }
@@ -141,7 +144,11 @@ function dibuja(el, C, D) {
     if (p.tipo === "select") {
       p.etapas.forEach((e, j) => pasos.push({ p, i, e, j, ultima: j === p.etapas.length - 1 && !p.error }));
       if (p.error) pasos.push({ p, i, error: true });
-    } else pasos.push({ p, i, ultima: true });
+    } else if (p.antes && (p.tipo === "update" || p.tipo === "delete")) {
+      // primero, las filas que cumplen el WHERE; después, la tabla cambiada
+      pasos.push({ p, i, fase: "antes" });
+      pasos.push({ p, i, fase: "despues", ultima: !p.error, error: !!p.error });
+    } else pasos.push({ p, i, fase: "despues", ultima: !p.error, error: !!p.error });
   });
 
   q(".tq-tit").textContent = C.titulo || "";
@@ -177,28 +184,41 @@ function dibuja(el, C, D) {
       .join('<span class="fle" aria-hidden="true">→</span>');
   }
 
-  function celda(v, tipo) {
-    if (v === null) return '<td><span class="nulo">NULL</span></td>';
-    return "<td" + (NUMERICOS.test(tipo) ? ' class="n"' : "") + ">" + esc(v) + "</td>";
+  function celda(v, tipo, cambia) {
+    const cl = [NUMERICOS.test(tipo) ? "n" : "", cambia ? "cambia" : ""].filter(Boolean).join(" ");
+    if (v === null) return "<td" + (cambia ? ' class="cambia"' : "") + '><span class="nulo">NULL</span></td>';
+    return "<td" + (cl ? ' class="' + cl + '"' : "") + ">" + esc(v) + "</td>";
   }
   const veredicto = v => v === "t" ? '<span class="ver t">verdadero</span>' : v === "f" ? '<span class="ver f">falso</span>' : '<span class="ver u">NULL</span>';
 
-  function pintaTabla(e) {
+  function pintaTabla(e, modo) {
+    // modo: {tipo, fase, antes} cuando la tabla es la de una instrucción que cambia datos
     const env = q(".tq-tabla-env"), pie = q(".tq-pie");
     if (!e) { q(".tq-bloque-tabla").style.display = "none"; return; }
     q(".tq-bloque-tabla").style.display = "";
-    const especial = new Set(["__where", "__grupo", "__having"]);
+    const especial = new Set(["__where", "__grupo", "__having", "__nueva"]);
+    const iN = e.columnas.findIndex(c => c.nombre === "__nueva");
+    const cambio = modo && modo.fase;   // la tabla de un INSERT, UPDATE o DELETE
+    // en un UPDATE, la fila de antes con la misma primera columna, para ver qué celdas cambian
+    const previas = {};
+    if (modo && modo.tipo === "update" && modo.antes) modo.antes.filas.forEach(f => { previas[f[0]] = f; });
     const vis = e.columnas.map((c, i) => ({ ...c, i })).filter(c => !especial.has(c.nombre));
     const iW = e.columnas.findIndex(c => c.nombre === "__where");
     const iG = e.columnas.findIndex(c => c.nombre === "__grupo");
     const iH = e.columnas.findIndex(c => c.nombre === "__having");
-    const extra = iW >= 0 ? "<th><span class='nc'>WHERE</span><span class='tc'>¿pasa?</span></th>" :
+    const pregunta = cambio ? (modo.tipo === "delete" ? "¿se borra?" : "¿se cambia?") : "¿pasa?";
+    const extra = iW >= 0 ? "<th><span class='nc'>WHERE</span><span class='tc'>" + pregunta + "</span></th>" :
       iH >= 0 ? "<th><span class='nc'>HAVING</span><span class='tc'>¿pasa?</span></th>" :
       iG >= 0 ? "<th><span class='nc'>grupo</span><span class='tc'>&nbsp;</span></th>" : "";
     let previo = null;
     const cuerpo = e.filas.map(f => {
       let cl = "", ex = "";
-      if (iW >= 0) { if (f[iW] !== "t") cl = "fuera"; ex = '<td class="vd">' + veredicto(f[iW]) + "</td>"; }
+      if (iW >= 0) { if (cambio) { if (f[iW] === "t") cl = "toca"; } else if (f[iW] !== "t") cl = "fuera"; ex = '<td class="vd">' + veredicto(f[iW]) + "</td>"; }
+      if (iN >= 0 && f[iN] === "t") {
+        cl = "nueva";
+        const ant = previas[f[0]];
+        if (ant) return '<tr class="nueva">' + vis.map(c => celda(f[c.i], c.tipo, ant[c.i] !== f[c.i])).join("") + "</tr>";
+      }
       if (iH >= 0) { if (f[iH] !== "t") cl = "fuera"; ex = '<td class="vd">' + veredicto(f[iH]) + "</td>"; }
       if (iG >= 0) { const g = f[iG]; cl = (Number(g) % 2 ? "g1" : "g2") + (previo !== null && g !== previo ? " ini" : ""); ex = '<td class="gr">' + (g !== previo ? "grupo " + esc(g) : "") + "</td>"; previo = g; }
       return '<tr class="' + cl + '">' + ex + vis.map(c => celda(f[c.i], c.tipo)).join("") + "</tr>";
@@ -208,7 +228,12 @@ function dibuja(el, C, D) {
         "</tr></thead><tbody>" + cuerpo + "</tbody></table>"
       : '<p class="tq-vacio">Una tabla sin columnas.</p>';
     if (!e.filas.length) env.insertAdjacentHTML("beforeend", '<p class="tq-vacio">Ninguna fila.</p>');
-    q(".tq-tabla-tit").textContent = "Tabla después de " + (NOMBRES[e.etapa] || e.etapa);
+    // en una pantalla estrecha, que se vea la primera celda que ha cambiado
+    const td = env.querySelector("td.cambia");
+    env.scrollLeft = td ? Math.max(0, td.offsetLeft + td.offsetWidth - env.clientWidth + 12) : 0;
+    q(".tq-tabla-tit").textContent = cambio
+      ? "Tabla " + modo.tabla + (modo.fase === "antes" ? " antes del " : modo.fase === "error" ? ", sin cambios" : " después del ") + (modo.fase === "error" ? "" : (modo.tipo === "create" ? "CREATE TABLE" : modo.tipo.toUpperCase()))
+      : "Tabla después de " + (NOMBRES[e.etapa] || e.etapa);
     q(".tq-tabla-tam").textContent = iH >= 0 ? e.total + " grupos" : filas(e.total) + " × " + cols(vis.length);
     pie.textContent = e.total > e.filas.length ? "Se ven las " + e.filas.length + " primeras de " + e.total + " filas." : "";
     pie.style.display = pie.textContent ? "" : "none";
@@ -219,11 +244,11 @@ function dibuja(el, C, D) {
 
   function narra(paso) {
     const p = paso.p;
-    if (paso.error) {
+    if (paso.error && p.tipo === "select") {
       const en = p.error.etapa ? " en la etapa " + codigo(p.error.etapa) : "";
       return "PostgreSQL se para" + en + ": " + esc(p.error.mensaje) + ". No hay resultado, y psql escribe el error.";
     }
-    if (p.tipo !== "select") return p.error ? "Error: " + esc(p.error.mensaje) + "." : "PostgreSQL ejecuta la instrucción.";
+    if (p.tipo !== "select") return narraCambio(paso);
     const e = paso.e, previa = paso.j > 0 ? p.etapas[paso.j - 1] : null;
     const vis = e.columnas.filter(c => !c.nombre.startsWith("__")).length;
     let t = "";
@@ -273,7 +298,7 @@ function dibuja(el, C, D) {
         if (!p.tramos || !p.tramos.FROM) t = codigo(sel) + ": sin FROM no hay tabla que leer. PostgreSQL calcula una sola fila con lo que le pides.";
         else if (p.tramos["GROUP BY"]) t = codigo(sel) + ": ahora, y no antes, se calculan las columnas pedidas, una fila por grupo: las funciones como count o avg resumen las filas de cada grupo. Quedan " + filas(e.total) + " y " + cols(vis) + ".";
         else if (p.agrega) t = codigo(sel) + ": las funciones de agregado (count, sum, avg…) resumen todas las filas en una. Sin GROUP BY, la tabla entera es un solo grupo, y sale una sola fila" +
-          (previa && previa.total === 0 ? ", aunque no quede ninguna: count da 0, y las demás, NULL." : ".");
+          (previa && previa.total === 0 ? ", aunque no quede ninguna: count da 0" + (/\b(sum|avg|min|max)\s*\(/i.test(sel) ? ", y sum, avg, min o max dan NULL." : ".") : ".");
         else t = codigo(sel) + ": ahora, y no antes, se calculan las columnas pedidas, fila a fila. Quedan " + cols(vis) + ".";
         break;
       }
@@ -289,6 +314,43 @@ function dibuja(el, C, D) {
     }
     if (paso.ultima) t += " Es el resultado: debajo, lo que escribe psql.";
     return t;
+  }
+
+  function narraCambio(paso) {
+    const p = paso.p, tabla = p.tabla ? codigo(p.tabla) : "";
+    const n = p.filas_afectadas;
+    const de = (k, s, pl) => k + " " + (k === 1 ? s : pl);
+    if (p.error) return "PostgreSQL rechaza la instrucción: " + esc(p.error.mensaje) + ". No cambia nada" + (tabla ? " en " + tabla : "") + ", y psql escribe el error.";
+    switch (p.tipo) {
+      case "create":
+        return "<code>CREATE TABLE</code> crea la tabla " + tabla + ", con " + cols(p.despues ? p.despues.columnas.length : 0) +
+          " y ninguna fila. Cada columna tiene un tipo, y PostgreSQL no dejará guardar en ella un valor de otro tipo.";
+      case "insert": {
+        const nuevas = p.despues ? p.despues.filas.filter(f => f[f.length - 1] === "t") : [];
+        let s = "<code>INSERT</code> añade " + de(n, "fila", "filas") + " a " + tabla + ", en color. Ahora tiene " + filas(p.despues ? p.despues.total : 0) + ".";
+        if (nuevas.some(f => f.slice(0, -1).includes(null))) s += " Las columnas que no se dan quedan en NULL.";
+        return s + " psql escribe " + codigo(p.estado) + ": el último número son las filas añadidas (el 0 de en medio es de versiones antiguas y ya no significa nada).";
+      }
+      case "update":
+      case "delete": {
+        const verbo = p.tipo === "update" ? "cambiar" : "borrar";
+        if (paso.fase === "antes") {
+          const v = p.antes.filas.map(f => f[f.length - 1]);
+          const si = v.filter(x => x === "t").length, nulos = v.filter(x => x === null).length;
+          if (!p.con_where) return "Sin <code>WHERE</code>, la instrucción va a " + verbo + " <b>todas</b> las filas de " + tabla + ": " + p.antes.total + ".";
+          return codigo(textoDe(p, "WHERE")) + ": primero se buscan las filas que hay que " + verbo + ", como en un SELECT. La condición es verdadera en " +
+            si + " de " + p.antes.total + "." + (nulos ? " Donde da NULL, la fila no se toca: NULL no es verdadero." : "");
+        }
+        if (p.tipo === "update")
+          return codigo(textoDe(p, "SET")) + ": cambia " + (n === 1 ? "esa fila" : "esas " + filas(n)) + ". En color, lo que ha cambiado; las demás filas siguen igual. psql escribe " + codigo(p.estado) + ".";
+        const quedan = p.despues ? p.despues.total : 0;
+        return (n === 1 ? "Se borra esa fila" : "Se borran esas " + filas(n)) + ": " + tabla + (quedan ? " se queda con " + filas(quedan) : " se queda vacía, sin ninguna fila") + ". psql escribe " + codigo(p.estado) + ".";
+      }
+      case "transaction": return "<code>BEGIN</code> abre una transacción: desde aquí, los cambios son provisionales hasta un <code>COMMIT</code>, que los guarda, o un <code>ROLLBACK</code>, que los deshace.";
+      case "rollback": return "<code>ROLLBACK</code> deshace todo lo hecho desde el <code>BEGIN</code>, como si no hubiera pasado nada.";
+      case "commit": return "<code>COMMIT</code> guarda para siempre todo lo hecho desde el <code>BEGIN</code>.";
+    }
+    return "PostgreSQL ejecuta la instrucción. psql escribe " + codigo(p.estado || "") + ".";
   }
 
   function pintaPsql(n) {
@@ -319,9 +381,18 @@ function dibuja(el, C, D) {
         const rs = nombres.map(x => p.tramos[x]).filter(Boolean);
         if (rs.length) marca = [Math.min(...rs.map(r => r[0])), Math.max(...rs.map(r => r[1]))];
       }
+      if (p.tipo !== "select" && p.tramos) {
+        const r = paso.fase === "antes" ? p.tramos.WHERE : (p.tipo === "update" ? p.tramos.SET : null);
+        if (r) marca = r;
+      }
       pintaCodigo(marca || [p.inicio, p.fin], [p.inicio, p.fin], !!paso.error);
       pintaTubo(paso);
-      pintaTabla(paso.e || null);
+      if (p.tipo === "select") pintaTabla(paso.e || null);
+      else {
+        const fase = p.error ? "error" : paso.fase;
+        const tab = fase === "antes" || fase === "error" ? p.antes : p.despues;
+        pintaTabla(tab || null, tab ? { tipo: p.tipo, fase, tabla: p.tabla, antes: p.antes } : null);
+      }
       q(".tq-narr").innerHTML = narra(paso);
       q(".tq-narr").classList.toggle("error", !!paso.error);
       const l1 = lineaDe(p.inicio), l2 = lineaDe(p.fin);
