@@ -1,0 +1,247 @@
+{
+ "codigo": "CREATE FUNCTION notas_de(quien text)\nRETURNS TABLE (asignatura text, nota numeric)\nLANGUAGE sql STABLE\nBEGIN ATOMIC\n  SELECT s.nombre, n.nota\n  FROM notas n\n  JOIN alumnos a ON a.id = n.alumno_id\n  JOIN asignaturas s ON s.id = n.asignatura_id\n  WHERE a.nombre = quien\n  ORDER BY s.id;\nEND;\nSELECT * FROM notas_de('Aisha');\nSELECT count(*) AS notas, round(avg(nota), 2) AS media\nFROM notas_de('Nora');\nSELECT * FROM notas_de('Zoe');\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 288,
+   "salida": "CREATE FUNCTION\n",
+   "tipo": "create",
+   "tramos": {
+    "SELECT": [
+     118,
+     141
+    ],
+    "FROM": [
+     144,
+     156
+    ],
+    "JOIN·1": [
+     159,
+     173
+    ],
+    "ON·1": [
+     174,
+     195
+    ],
+    "JOIN·2": [
+     198,
+     216
+    ],
+    "ON·2": [
+     217,
+     242
+    ],
+    "WHERE": [
+     245,
+     267
+    ],
+    "ORDER BY": [
+     270,
+     288
+    ]
+   },
+   "filas_afectadas": -1,
+   "estado": "CREATE FUNCTION"
+  },
+  {
+   "inicio": 290,
+   "fin": 321,
+   "salida": " asignatura  | nota \n-------------+------\n Matemáticas |  9.2\n Física      |  8.8\n Química     |  9.5\n(3 rows)\n\n",
+   "funciones": [
+    "notas_de"
+   ],
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     290,
+     298
+    ],
+    "FROM": [
+     299,
+     321
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM NOTAS_DE('Aisha')",
+     "columnas": [
+      {
+       "nombre": "asignatura",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "Matemáticas",
+       "9.2"
+      ],
+      [
+       "Física",
+       "8.8"
+      ],
+      [
+       "Química",
+       "9.5"
+      ]
+     ],
+     "total": 3
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT * FROM NOTAS_DE('Aisha')",
+     "columnas": [
+      {
+       "nombre": "asignatura",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "Matemáticas",
+       "9.2"
+      ],
+      [
+       "Física",
+       "8.8"
+      ],
+      [
+       "Química",
+       "9.5"
+      ]
+     ],
+     "total": 3
+    }
+   ]
+  },
+  {
+   "inicio": 323,
+   "fin": 399,
+   "salida": " notas | media \n-------+-------\n     2 |  7.25\n(1 row)\n\n",
+   "funciones": [
+    "notas_de"
+   ],
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     323,
+     377
+    ],
+    "FROM": [
+     378,
+     399
+    ]
+   },
+   "agrega": true,
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM NOTAS_DE('Nora')",
+     "columnas": [
+      {
+       "nombre": "asignatura",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "Física",
+       "6.4"
+      ],
+      [
+       "Química",
+       "8.1"
+      ]
+     ],
+     "total": 2
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT COUNT(*) AS notas, ROUND(CAST(AVG(nota) AS DECIMAL), 2) AS media FROM NOTAS_DE('Nora')",
+     "columnas": [
+      {
+       "nombre": "notas",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "media",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "2",
+       "7.25"
+      ]
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "inicio": 401,
+   "fin": 430,
+   "salida": " asignatura | nota \n------------+------\n(0 rows)\n\n",
+   "funciones": [
+    "notas_de"
+   ],
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     401,
+     409
+    ],
+    "FROM": [
+     410,
+     430
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM NOTAS_DE('Zoe')",
+     "columnas": [
+      {
+       "nombre": "asignatura",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [],
+     "total": 0
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT * FROM NOTAS_DE('Zoe')",
+     "columnas": [
+      {
+       "nombre": "asignatura",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [],
+     "total": 0
+    }
+   ]
+  }
+ ]
+}

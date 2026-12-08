@@ -1,0 +1,921 @@
+{
+ "codigo": "CREATE TABLE fisica_tabla AS\nSELECT a.nombre, n.nota\nFROM notas n JOIN alumnos a ON a.id = n.alumno_id\nWHERE n.asignatura_id = 2;\nCREATE VIEW fisica_vista AS\nSELECT a.nombre, n.nota\nFROM notas n JOIN alumnos a ON a.id = n.alumno_id\nWHERE n.asignatura_id = 2;\nUPDATE notas SET nota = 5.0\nWHERE alumno_id = 6 AND asignatura_id = 2;\nSELECT t.nombre, t.nota AS en_la_tabla, v.nota AS en_la_vista\nFROM fisica_tabla t\nJOIN fisica_vista v ON v.nombre = t.nombre\nWHERE t.nota <> v.nota;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 128,
+   "salida": "SELECT 6\n",
+   "tipo": "create",
+   "tramos": {
+    "SELECT": [
+     29,
+     52
+    ],
+    "FROM": [
+     53,
+     65
+    ],
+    "JOIN·1": [
+     66,
+     80
+    ],
+    "ON·1": [
+     81,
+     102
+    ],
+    "WHERE": [
+     103,
+     128
+    ]
+   },
+   "tabla": "fisica_tabla",
+   "filas_afectadas": 6,
+   "estado": "SELECT 6",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "nota",
+      "tipo": "numeric(3,1)"
+     }
+    ],
+    "filas": [
+     [
+      "Aisha",
+      "8.8"
+     ],
+     [
+      "Hugo",
+      "4.5"
+     ],
+     [
+      "Iker",
+      "7.0"
+     ],
+     [
+      "Lucía",
+      "7.9"
+     ],
+     [
+      "Nora",
+      "6.4"
+     ],
+     [
+      "Pau",
+      "5.6"
+     ]
+    ],
+    "total": 6
+   }
+  },
+  {
+   "inicio": 130,
+   "fin": 257,
+   "salida": "CREATE VIEW\n",
+   "tipo": "create",
+   "tramos": {
+    "SELECT": [
+     158,
+     181
+    ],
+    "FROM": [
+     182,
+     194
+    ],
+    "JOIN·1": [
+     195,
+     209
+    ],
+    "ON·1": [
+     210,
+     231
+    ],
+    "WHERE": [
+     232,
+     257
+    ]
+   },
+   "crea_vista": true,
+   "tabla": "fisica_vista",
+   "filas_afectadas": -1,
+   "estado": "CREATE VIEW",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "nota",
+      "tipo": "numeric(3,1)"
+     }
+    ],
+    "filas": [
+     [
+      "Aisha",
+      "8.8"
+     ],
+     [
+      "Hugo",
+      "4.5"
+     ],
+     [
+      "Iker",
+      "7.0"
+     ],
+     [
+      "Lucía",
+      "7.9"
+     ],
+     [
+      "Nora",
+      "6.4"
+     ],
+     [
+      "Pau",
+      "5.6"
+     ]
+    ],
+    "total": 6
+   }
+  },
+  {
+   "inicio": 259,
+   "fin": 328,
+   "salida": "UPDATE 1\n",
+   "tipo": "update",
+   "tramos": {
+    "SET": [
+     272,
+     286
+    ],
+    "WHERE": [
+     287,
+     328
+    ]
+   },
+   "tabla": "notas",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "alumno_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "asignatura_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nota",
+      "tipo": "numeric(3,1)"
+     },
+     {
+      "nombre": "__where",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "1",
+      "8.5",
+      "f"
+     ],
+     [
+      "1",
+      "2",
+      "7.9",
+      "f"
+     ],
+     [
+      "2",
+      "1",
+      "6.0",
+      "f"
+     ],
+     [
+      "2",
+      "3",
+      "5.2",
+      "f"
+     ],
+     [
+      "3",
+      "1",
+      "9.2",
+      "f"
+     ],
+     [
+      "3",
+      "2",
+      "8.8",
+      "f"
+     ],
+     [
+      "3",
+      "3",
+      "9.5",
+      "f"
+     ],
+     [
+      "4",
+      "1",
+      "4.8",
+      "f"
+     ],
+     [
+      "4",
+      "2",
+      "5.6",
+      "f"
+     ],
+     [
+      "5",
+      "1",
+      "7.1",
+      "f"
+     ],
+     [
+      "5",
+      "3",
+      "6.8",
+      "f"
+     ],
+     [
+      "6",
+      "1",
+      "5.5",
+      "f"
+     ],
+     [
+      "6",
+      "2",
+      "4.5",
+      "t"
+     ],
+     [
+      "7",
+      "2",
+      "6.4",
+      "f"
+     ],
+     [
+      "7",
+      "3",
+      "8.1",
+      "f"
+     ],
+     [
+      "8",
+      "1",
+      "6.7",
+      "f"
+     ],
+     [
+      "8",
+      "2",
+      "7.0",
+      "f"
+     ]
+    ],
+    "total": 17
+   },
+   "con_where": true,
+   "filas_afectadas": 1,
+   "estado": "UPDATE 1",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "alumno_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "asignatura_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nota",
+      "tipo": "numeric(3,1)"
+     },
+     {
+      "nombre": "__nueva",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "1",
+      "8.5",
+      "f"
+     ],
+     [
+      "1",
+      "2",
+      "7.9",
+      "f"
+     ],
+     [
+      "2",
+      "1",
+      "6.0",
+      "f"
+     ],
+     [
+      "2",
+      "3",
+      "5.2",
+      "f"
+     ],
+     [
+      "3",
+      "1",
+      "9.2",
+      "f"
+     ],
+     [
+      "3",
+      "2",
+      "8.8",
+      "f"
+     ],
+     [
+      "3",
+      "3",
+      "9.5",
+      "f"
+     ],
+     [
+      "4",
+      "1",
+      "4.8",
+      "f"
+     ],
+     [
+      "4",
+      "2",
+      "5.6",
+      "f"
+     ],
+     [
+      "5",
+      "1",
+      "7.1",
+      "f"
+     ],
+     [
+      "5",
+      "3",
+      "6.8",
+      "f"
+     ],
+     [
+      "6",
+      "1",
+      "5.5",
+      "f"
+     ],
+     [
+      "6",
+      "2",
+      "5.0",
+      "t"
+     ],
+     [
+      "7",
+      "2",
+      "6.4",
+      "f"
+     ],
+     [
+      "7",
+      "3",
+      "8.1",
+      "f"
+     ],
+     [
+      "8",
+      "1",
+      "6.7",
+      "f"
+     ],
+     [
+      "8",
+      "2",
+      "7.0",
+      "f"
+     ]
+    ],
+    "total": 17
+   }
+  },
+  {
+   "inicio": 330,
+   "fin": 477,
+   "salida": " nombre | en_la_tabla | en_la_vista \n--------+-------------+-------------\n Hugo   |         4.5 |         5.0\n(1 row)\n\n",
+   "vistas": [
+    "fisica_vista"
+   ],
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     330,
+     391
+    ],
+    "FROM": [
+     392,
+     411
+    ],
+    "JOIN·1": [
+     412,
+     431
+    ],
+    "ON·1": [
+     432,
+     454
+    ],
+    "WHERE": [
+     455,
+     477
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM fisica_tabla AS t",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "fisica_tabla"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)",
+       "origen": "fisica_tabla"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "7.9"
+      ],
+      [
+       "Aisha",
+       "8.8"
+      ],
+      [
+       "Pau",
+       "5.6"
+      ],
+      [
+       "Hugo",
+       "4.5"
+      ],
+      [
+       "Nora",
+       "6.4"
+      ],
+      [
+       "Iker",
+       "7.0"
+      ]
+     ],
+     "total": 6
+    },
+    {
+     "etapa": "JOIN",
+     "consulta": "SELECT *, v.nombre = t.nombre AS \"__on\" FROM fisica_tabla AS t CROSS JOIN fisica_vista AS v",
+     "join": 1,
+     "tabla": "fisica_vista AS v",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "fisica_tabla"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)",
+       "origen": "fisica_tabla"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "fisica_vista"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)",
+       "origen": "fisica_vista"
+      },
+      {
+       "nombre": "__on",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "7.9",
+       "Lucía",
+       "7.9",
+       "t"
+      ],
+      [
+       "Lucía",
+       "7.9",
+       "Aisha",
+       "8.8",
+       "f"
+      ],
+      [
+       "Lucía",
+       "7.9",
+       "Pau",
+       "5.6",
+       "f"
+      ],
+      [
+       "Lucía",
+       "7.9",
+       "Hugo",
+       "5.0",
+       "f"
+      ],
+      [
+       "Lucía",
+       "7.9",
+       "Nora",
+       "6.4",
+       "f"
+      ],
+      [
+       "Lucía",
+       "7.9",
+       "Iker",
+       "7.0",
+       "f"
+      ],
+      [
+       "Aisha",
+       "8.8",
+       "Lucía",
+       "7.9",
+       "f"
+      ],
+      [
+       "Aisha",
+       "8.8",
+       "Aisha",
+       "8.8",
+       "t"
+      ],
+      [
+       "Aisha",
+       "8.8",
+       "Pau",
+       "5.6",
+       "f"
+      ],
+      [
+       "Aisha",
+       "8.8",
+       "Hugo",
+       "5.0",
+       "f"
+      ],
+      [
+       "Aisha",
+       "8.8",
+       "Nora",
+       "6.4",
+       "f"
+      ],
+      [
+       "Aisha",
+       "8.8",
+       "Iker",
+       "7.0",
+       "f"
+      ],
+      [
+       "Pau",
+       "5.6",
+       "Lucía",
+       "7.9",
+       "f"
+      ],
+      [
+       "Pau",
+       "5.6",
+       "Aisha",
+       "8.8",
+       "f"
+      ],
+      [
+       "Pau",
+       "5.6",
+       "Pau",
+       "5.6",
+       "t"
+      ],
+      [
+       "Pau",
+       "5.6",
+       "Hugo",
+       "5.0",
+       "f"
+      ],
+      [
+       "Pau",
+       "5.6",
+       "Nora",
+       "6.4",
+       "f"
+      ],
+      [
+       "Pau",
+       "5.6",
+       "Iker",
+       "7.0",
+       "f"
+      ],
+      [
+       "Hugo",
+       "4.5",
+       "Lucía",
+       "7.9",
+       "f"
+      ],
+      [
+       "Hugo",
+       "4.5",
+       "Aisha",
+       "8.8",
+       "f"
+      ],
+      [
+       "Hugo",
+       "4.5",
+       "Pau",
+       "5.6",
+       "f"
+      ],
+      [
+       "Hugo",
+       "4.5",
+       "Hugo",
+       "5.0",
+       "t"
+      ],
+      [
+       "Hugo",
+       "4.5",
+       "Nora",
+       "6.4",
+       "f"
+      ],
+      [
+       "Hugo",
+       "4.5",
+       "Iker",
+       "7.0",
+       "f"
+      ],
+      [
+       "Nora",
+       "6.4",
+       "Lucía",
+       "7.9",
+       "f"
+      ],
+      [
+       "Nora",
+       "6.4",
+       "Aisha",
+       "8.8",
+       "f"
+      ],
+      [
+       "Nora",
+       "6.4",
+       "Pau",
+       "5.6",
+       "f"
+      ],
+      [
+       "Nora",
+       "6.4",
+       "Hugo",
+       "5.0",
+       "f"
+      ],
+      [
+       "Nora",
+       "6.4",
+       "Nora",
+       "6.4",
+       "t"
+      ],
+      [
+       "Nora",
+       "6.4",
+       "Iker",
+       "7.0",
+       "f"
+      ],
+      [
+       "Iker",
+       "7.0",
+       "Lucía",
+       "7.9",
+       "f"
+      ],
+      [
+       "Iker",
+       "7.0",
+       "Aisha",
+       "8.8",
+       "f"
+      ],
+      [
+       "Iker",
+       "7.0",
+       "Pau",
+       "5.6",
+       "f"
+      ],
+      [
+       "Iker",
+       "7.0",
+       "Hugo",
+       "5.0",
+       "f"
+      ],
+      [
+       "Iker",
+       "7.0",
+       "Nora",
+       "6.4",
+       "f"
+      ],
+      [
+       "Iker",
+       "7.0",
+       "Iker",
+       "7.0",
+       "t"
+      ]
+     ],
+     "total": 36
+    },
+    {
+     "etapa": "ON",
+     "consulta": "SELECT *, t.nota <> v.nota AS \"__where\" FROM fisica_tabla AS t JOIN fisica_vista AS v ON v.nombre = t.nombre",
+     "join": 1,
+     "tabla": "fisica_vista AS v",
+     "cruzado": false,
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "fisica_tabla"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)",
+       "origen": "fisica_tabla"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "fisica_vista"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)",
+       "origen": "fisica_vista"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "7.9",
+       "Lucía",
+       "7.9",
+       "f"
+      ],
+      [
+       "Aisha",
+       "8.8",
+       "Aisha",
+       "8.8",
+       "f"
+      ],
+      [
+       "Pau",
+       "5.6",
+       "Pau",
+       "5.6",
+       "f"
+      ],
+      [
+       "Hugo",
+       "4.5",
+       "Hugo",
+       "5.0",
+       "t"
+      ],
+      [
+       "Nora",
+       "6.4",
+       "Nora",
+       "6.4",
+       "f"
+      ],
+      [
+       "Iker",
+       "7.0",
+       "Iker",
+       "7.0",
+       "f"
+      ]
+     ],
+     "total": 6
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM fisica_tabla AS t JOIN fisica_vista AS v ON v.nombre = t.nombre WHERE t.nota <> v.nota",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "fisica_tabla"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)",
+       "origen": "fisica_tabla"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "fisica_vista"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)",
+       "origen": "fisica_vista"
+      }
+     ],
+     "filas": [
+      [
+       "Hugo",
+       "4.5",
+       "Hugo",
+       "5.0"
+      ]
+     ],
+     "total": 1
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT t.nombre, t.nota AS en_la_tabla, v.nota AS en_la_vista FROM fisica_tabla AS t JOIN fisica_vista AS v ON v.nombre = t.nombre WHERE t.nota <> v.nota",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "fisica_tabla"
+      },
+      {
+       "nombre": "en_la_tabla",
+       "tipo": "numeric(3,1)",
+       "origen": "fisica_tabla"
+      },
+      {
+       "nombre": "en_la_vista",
+       "tipo": "numeric(3,1)",
+       "origen": "fisica_vista"
+      }
+     ],
+     "filas": [
+      [
+       "Hugo",
+       "4.5",
+       "5.0"
+      ]
+     ],
+     "total": 1
+    }
+   ]
+  }
+ ]
+}

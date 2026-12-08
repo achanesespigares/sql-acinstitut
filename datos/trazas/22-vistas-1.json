@@ -1,0 +1,462 @@
+{
+ "codigo": "ALTER TABLE alumnos DROP COLUMN nota;\nCREATE VIEW alumnos_nota AS\nSELECT a.id, a.nombre, a.grupo, n.nota\nFROM alumnos a\nLEFT JOIN notas n ON n.alumno_id = a.id AND n.asignatura_id = 1;\nSELECT nombre, nota FROM alumnos_nota WHERE grupo = '2A'\nORDER BY id;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 36,
+   "salida": "ALTER TABLE\n",
+   "tipo": "alter",
+   "tramos": {},
+   "tabla": "alumnos",
+   "filas_afectadas": -1,
+   "estado": "ALTER TABLE",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "edad",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "ciudad",
+      "tipo": "text"
+     },
+     {
+      "nombre": "grupo",
+      "tipo": "text"
+     },
+     {
+      "nombre": "nacimiento",
+      "tipo": "date"
+     },
+     {
+      "nombre": "correo",
+      "tipo": "text"
+     },
+     {
+      "nombre": "telefono",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Lucía",
+      "17",
+      "Barcelona",
+      "2A",
+      "2009-03-12",
+      "lucia.martin@gmail.com",
+      "612345678"
+     ],
+     [
+      "2",
+      "Marc",
+      "18",
+      "Badalona",
+      "2A",
+      "2008-05-30",
+      "marc.puig@outlook.es",
+      "622 345 678"
+     ],
+     [
+      "3",
+      "Aisha",
+      "17",
+      "Barcelona",
+      "2B",
+      "2009-01-05",
+      "aisha.benali@gmail.com",
+      "+34 699 112 233"
+     ],
+     [
+      "4",
+      "Pau",
+      "19",
+      "Sabadell",
+      "2B",
+      "2007-02-14",
+      "pau.serra@gmail",
+      "934567890"
+     ],
+     [
+      "5",
+      "Elena",
+      "18",
+      null,
+      "2A",
+      "2008-02-29",
+      "elena.ruiz@xtec.cat",
+      "61234567"
+     ],
+     [
+      "6",
+      "Hugo",
+      "17",
+      "Terrassa",
+      "2B",
+      "2008-12-20",
+      "hugo.lopez@gmail.com",
+      "655-443-322"
+     ],
+     [
+      "7",
+      "Nora",
+      "18",
+      "Barcelona",
+      "2A",
+      "2008-04-03",
+      null,
+      "677889900"
+     ],
+     [
+      "8",
+      "Iker",
+      "20",
+      "Badalona",
+      "2B",
+      "2006-06-18",
+      "iker.sanz@@outlook.es",
+      null
+     ]
+    ],
+    "total": 8
+   }
+  },
+  {
+   "inicio": 38,
+   "fin": 183,
+   "salida": "CREATE VIEW\n",
+   "tipo": "create",
+   "tramos": {
+    "SELECT": [
+     66,
+     104
+    ],
+    "FROM": [
+     105,
+     119
+    ],
+    "JOIN·1": [
+     120,
+     137
+    ],
+    "ON·1": [
+     138,
+     183
+    ]
+   },
+   "crea_vista": true,
+   "tabla": "alumnos_nota",
+   "filas_afectadas": -1,
+   "estado": "CREATE VIEW",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "grupo",
+      "tipo": "text"
+     },
+     {
+      "nombre": "nota",
+      "tipo": "numeric(3,1)"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Lucía",
+      "2A",
+      "8.5"
+     ],
+     [
+      "2",
+      "Marc",
+      "2A",
+      "6.0"
+     ],
+     [
+      "3",
+      "Aisha",
+      "2B",
+      "9.2"
+     ],
+     [
+      "4",
+      "Pau",
+      "2B",
+      "4.8"
+     ],
+     [
+      "5",
+      "Elena",
+      "2A",
+      "7.1"
+     ],
+     [
+      "6",
+      "Hugo",
+      "2B",
+      "5.5"
+     ],
+     [
+      "7",
+      "Nora",
+      "2A",
+      null
+     ],
+     [
+      "8",
+      "Iker",
+      "2B",
+      "6.7"
+     ]
+    ],
+    "total": 8
+   }
+  },
+  {
+   "inicio": 185,
+   "fin": 253,
+   "salida": " nombre | nota \n--------+------\n Lucía  |  8.5\n Marc   |  6.0\n Elena  |  7.1\n Nora   |     \n(4 rows)\n\n",
+   "vistas": [
+    "alumnos_nota"
+   ],
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     185,
+     204
+    ],
+    "FROM": [
+     205,
+     222
+    ],
+    "WHERE": [
+     223,
+     241
+    ],
+    "ORDER BY": [
+     242,
+     253
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, grupo = '2A' AS \"__where\" FROM alumnos_nota",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "2A",
+       "8.5",
+       "t"
+      ],
+      [
+       "2",
+       "Marc",
+       "2A",
+       "6.0",
+       "t"
+      ],
+      [
+       "3",
+       "Aisha",
+       "2B",
+       "9.2",
+       "f"
+      ],
+      [
+       "4",
+       "Pau",
+       "2B",
+       "4.8",
+       "f"
+      ],
+      [
+       "5",
+       "Elena",
+       "2A",
+       "7.1",
+       "t"
+      ],
+      [
+       "6",
+       "Hugo",
+       "2B",
+       "5.5",
+       "f"
+      ],
+      [
+       "7",
+       "Nora",
+       "2A",
+       null,
+       "t"
+      ],
+      [
+       "8",
+       "Iker",
+       "2B",
+       "6.7",
+       "f"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM alumnos_nota WHERE grupo = '2A'",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "2A",
+       "8.5"
+      ],
+      [
+       "2",
+       "Marc",
+       "2A",
+       "6.0"
+      ],
+      [
+       "5",
+       "Elena",
+       "2A",
+       "7.1"
+      ],
+      [
+       "7",
+       "Nora",
+       "2A",
+       null
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT nombre, nota FROM alumnos_nota WHERE grupo = '2A'",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "8.5"
+      ],
+      [
+       "Marc",
+       "6.0"
+      ],
+      [
+       "Elena",
+       "7.1"
+      ],
+      [
+       "Nora",
+       null
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT nombre, nota FROM alumnos_nota WHERE grupo = '2A' ORDER BY id",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "8.5"
+      ],
+      [
+       "Marc",
+       "6.0"
+      ],
+      [
+       "Elena",
+       "7.1"
+      ],
+      [
+       "Nora",
+       null
+      ]
+     ],
+     "total": 4
+    }
+   ]
+  }
+ ]
+}

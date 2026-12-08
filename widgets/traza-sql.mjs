@@ -103,7 +103,10 @@ const PALABRAS = new Set(("select from where group by having order limit offset 
   "join left right full inner outer cross on using union intersect except all case when then else end asc desc nulls first last " +
   "insert into values update set delete create table primary key references unique check default drop alter add column " +
   "with recursive over partition window filter true false exists any some cast integer text numeric boolean date varchar " +
-  "begin commit rollback index explain analyze view function returns language").split(" "));
+  "begin commit rollback index explain analyze view function returns language " +
+  "replace option rename to return atomic immutable stable volatile strict materialized refresh cascade").split(" "));
+// palabras que también son nombres de funciones (replace(…)): solo son palabras clave si no van seguidas de un paréntesis
+const SI_NO_FUNCION = new Set(["replace"]);
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -115,7 +118,7 @@ function clases(texto) {
   while ((m = re.exec(texto))) {
     let c = "";
     if (m[1]) c = "com"; else if (m[2]) c = "str"; else if (m[3]) c = "num";
-    else if (PALABRAS.has(m[4].toLowerCase())) c = "kw";
+    else if (PALABRAS.has(m[4].toLowerCase()) && !(SI_NO_FUNCION.has(m[4].toLowerCase()) && /^\s*\(/.test(texto.slice(m.index + m[0].length)))) c = "kw";
     if (c) for (let i = m.index; i < m.index + m[0].length; i++) out[i] = c;
   }
   return out;
@@ -322,7 +325,8 @@ function dibuja(el, C, D) {
     env.scrollLeft = td ? Math.max(0, td.offsetLeft + td.offsetWidth - env.clientWidth + 12) : 0;
     const nombre = e.etapa === "JOIN" ? "JOIN " + nombreTabla(e.tabla) + (e.cruzado ? "" : " (todas las parejas)") : (NOMBRES[e.etapa] || e.etapa);
     q(".tq-tabla-tit").textContent = cambio
-      ? "Tabla " + modo.tabla + (modo.fase === "antes" ? " antes del " : modo.fase === "error" ? ", sin cambios" : " después del ") + (modo.fase === "error" ? "" : (modo.tipo === "create" ? "CREATE TABLE" : modo.tipo.toUpperCase()))
+      ? (modo.creaVista ? "Vista " + modo.tabla + ": lo que da ahora" :
+        (modo.vista ? "Vista " : "Tabla ") + modo.tabla + (modo.fase === "antes" ? " antes del " : modo.fase === "error" ? ", sin cambios" : " después del ") + (modo.fase === "error" ? "" : (modo.tipo === "create" ? "CREATE TABLE" : modo.tipo.toUpperCase())))
       : e.etapa === "SUBCONSULTA" ? "Resultado de la subconsulta" : e.etapa === "CONSULTA" ? "Resultado de la consulta " + e.rama :
         e.etapa === "CONJUNTO" ? "Las " + e.ramas + " consultas, una debajo de otra" : e.etapa === "RESULTADO" ? "Resultado de " + e.op :
         e.etapa === "VENTANA" ? "Las filas, cada una con su ventana" + (e.ventanas > 1 ? " (" + e.ventana + " de " + e.ventanas + ")" : "") :
@@ -454,8 +458,13 @@ function dibuja(el, C, D) {
       case "FROM": {
         // una función en el FROM (generate_series…) no lee nada: fabrica sus filas
         const funcion = (textoDe(p, "FROM").match(/^FROM\s+(\w+)\s*\(/i) || [])[1];
-        t = codigo(textoDe(p, "FROM")) + ": PostgreSQL empieza por aquí, no por el SELECT. " + (funcion ? "No lee ninguna tabla: la función " + codigo(funcion) + " fabrica " : (multi ? "Lee la primera tabla" : "Lee la tabla entera") + ": ") + filas(e.total) + " y " + cols(vis) + ".";
+        const propia = funcion && (p.funciones || []).includes(funcion);
+        const esVista = (p.vistas || []).includes((textoDe(p, "FROM").match(/^FROM\s+(\w+)/i) || [])[1]);
+        t = codigo(textoDe(p, "FROM")) + ": PostgreSQL empieza por aquí, no por el SELECT. " +
+          (propia ? "No lee ninguna tabla directamente: " + codigo(funcion) + " es una función creada con " + codigo("CREATE FUNCTION") + ". PostgreSQL ejecuta su consulta con los valores que van entre paréntesis, y lo que devuelve es la tabla que lee el resto: " :
+           funcion ? "No lee ninguna tabla: la función " + codigo(funcion) + " fabrica " : (multi ? (esVista ? "Lee la primera vista" : "Lee la primera tabla") : (esVista ? "Lee la vista entera" : "Lee la tabla entera")) + ": ") + filas(e.total) + " y " + cols(vis) + ".";
         const leida = (textoDe(p, "FROM").match(/^FROM\s+(\w+)/i) || [])[1];
+        if (leida && (p.vistas || []).includes(leida)) t += " " + codigo(leida) + " no es una tabla guardada: es una <b>vista</b>. PostgreSQL pone en su lugar la consulta de la vista y la ejecuta ahora, con los datos de este momento.";
         if (leida && (p.ctes || []).includes(leida)) t += " " + codigo(leida) + " no es una tabla guardada: es el resultado del WITH.";
         if (subs.some(s => s.tipo === "tabla")) t += " Lo que hay en el FROM es una subconsulta: PostgreSQL la calcula primero, y su resultado es la tabla que lee el resto de la consulta.";
         t += recuento("__where", "la condición del WHERE");
@@ -468,6 +477,7 @@ function dibuja(el, C, D) {
           ? codigo(textoDe(p, "JOIN·" + e.join)) + ": " + codigo(nombreTabla(e.tabla)) + " tiene una sola fila, y se pega a cada una de las " + filas(izq) + " que hay: " + izq + " × 1 = " + e.total + " parejas."
           : codigo(textoDe(p, "JOIN·" + e.join)) + ": junta cada una de las " + filas(izq) + " que hay con cada una de las " + der + " de " + codigo(nombreTabla(e.tabla)) +
           ": " + izq + " × " + der + " = " + e.total + " parejas, todas las combinaciones.";
+        if ((p.vistas || []).includes(e.tabla)) t += " " + codigo(e.tabla) + " es una vista: sus filas salen de ejecutar ahora su consulta.";
         if (e.cruzado) t += " Sin ON, se quedan todas." + recuento("__where", "la condición del WHERE");
         else t += recuento("__on", "el ON");
         break;
@@ -502,6 +512,8 @@ function dibuja(el, C, D) {
         t = e.total === 0
           ? codigo(textoDe(p, "GROUP BY")) + ": no queda ninguna fila que repartir. Sin filas no hay grupos, y sin grupos no habrá ninguna fila."
           : codigo(textoDe(p, "GROUP BY")) + ": reparte las " + filas(e.total) + " en " + (g === 1 ? "un solo grupo" : g + " grupos") + ", uno por cada valor distinto. A partir de aquí, cada grupo será una sola fila.";
+        const enGB = (p.funciones || []).filter(f => new RegExp("\\b" + f + "\\s*\\(").test(textoDe(p, "GROUP BY")));
+        if (enGB.length && e.total) t += " Para saber de qué grupo es cada fila, PostgreSQL ejecuta " + enGB.map(codigo).join(" y ") + " con los valores de la fila: los grupos son los resultados distintos.";
         // un NULL en la clave: todos los NULL van juntos, en un grupo propio
         const iK = (e.claves || []).map(k => e.columnas.findIndex(c => c.nombre === k)).filter(i => i >= 0);
         if (iK.some(i => e.filas.some(f => f[i] === null)))
@@ -527,6 +539,8 @@ function dibuja(el, C, D) {
         // una función del SELECT que devuelve varias filas (regexp_matches con 'g', unnest…): las filas se multiplican
         if (p.tramos && p.tramos.FROM && !p.tramos["GROUP BY"] && !p.agrega && previa && e.total > previa.total)
           t += " Pero ahora hay más filas que antes: de " + previa.total + " salen " + e.total + ". Una función del SELECT devuelve varios valores para una misma fila, y cada valor sale en una fila propia, con el resto de la fila repetido.";
+        const enSel = (p.funciones || []).filter(f => new RegExp("\\b" + f + "\\s*\\(").test(sel));
+        if (enSel.length && !p.tramos["GROUP BY"]) t += " " + enSel.map(codigo).join(" y ") + (enSel.length === 1 ? " es una función propia" : " son funciones propias") + ": para cada fila, PostgreSQL ejecuta su cuerpo con los valores de esa fila.";
         if (correlDentro("SELECT")) t += notaCorrel;
         break;
       }
@@ -558,9 +572,28 @@ function dibuja(el, C, D) {
     const de = (k, s, pl) => k + " " + (k === 1 ? s : pl);
     if (p.error && paso.fase !== "antes") return "PostgreSQL rechaza la instrucción: " + esc(p.error.mensaje) + ". No cambia nada" + (tabla ? " en " + tabla : "") + ", y psql escribe el error." +
       (/is violated by some row/.test(p.error.mensaje) ? " Una regla no se puede añadir si alguna fila de la tabla ya la incumple: PostgreSQL las mira todas antes de aceptarla." :
-       /generation expression is not immutable/.test(p.error.mensaje) ? " Una columna calculada tiene que dar siempre lo mismo para la misma fila, y esta expresión depende de algo que cambia, como el día de hoy." : "");
+       /generation expression is not immutable/.test(p.error.mensaje) ? " Una columna calculada tiene que dar siempre lo mismo para la misma fila, y esta expresión depende de algo que cambia, como el día de hoy." :
+       /violates check option for view/.test(p.error.mensaje) ? " La vista se creó con " + codigo("WITH CHECK OPTION") + ": no deja guardar a través de ella una fila que ella misma no vería, porque no cumple su WHERE." :
+       /because other objects depend on it/.test(p.error.mensaje) ? " Otros objetos dependen de ella, como una vista que lee de ella o una clave foránea que la señala, y PostgreSQL no deja borrar algo que otros usan. Con " + codigo("CASCADE") + " los borraría también: por eso hay que pensárselo antes." : "");
     switch (p.tipo) {
       case "create": {
+        // CREATE VIEW: se guarda la consulta, no sus filas (capítulo 22)
+        const ins = T.slice(p.inicio, p.fin).replace(/\s+/g, " ");
+        if (p.crea_vista)
+          return codigo(/OR REPLACE/i.test(ins) ? "CREATE OR REPLACE VIEW" : "CREATE VIEW") + " guarda la consulta con el nombre " + tabla + ": es una <b>vista</b>. No guarda ninguna fila: cada vez que se use " + tabla +
+            ", PostgreSQL ejecutará la consulta con los datos de ese momento. Debajo, lo que da ahora: " + filas(p.despues ? p.despues.total : 0) + " y " + cols(p.despues ? p.despues.columnas.length : 0) + "." +
+            (/OR REPLACE/i.test(ins) ? " Con " + codigo("OR REPLACE") + ", cambia la vista que ya había con ese nombre." : "") +
+            (/WITH CHECK OPTION/i.test(ins) ? " Con " + codigo("WITH CHECK OPTION") + ", además, no dejará guardar a través de ella una fila que no cumpla su WHERE." : "") +
+            " psql escribe " + codigo(p.estado) + ".";
+        const fn = ins.match(/CREATE (?:OR REPLACE )?FUNCTION (\w+)\s*\(([^)]*)\)/i);
+        if (p.estado === "CREATE FUNCTION" && fn) {
+          const params = fn[2].split(",").map(x => x.trim().split(/\s+/)[0]).filter(Boolean);
+          return codigo("CREATE FUNCTION") + " guarda la función " + codigo(fn[1]) + (params.length ? ", con " + (params.length === 1 ? "el parámetro " : "los parámetros ") + params.map(codigo).join(" y ") : "") +
+            ": un cálculo con nombre. No ejecuta nada todavía: se ejecutará cada vez que una consulta la use, con los valores que se le den." +
+            (/RETURNS TABLE/i.test(ins) ? " Devuelve una tabla, así que se usará en el FROM, como una tabla con parámetros." : "") +
+            (/\bIMMUTABLE\b/.test(ins) ? " " + codigo("IMMUTABLE") + " promete que con los mismos valores da siempre lo mismo." : /\bSTABLE\b/.test(ins) ? " " + codigo("STABLE") + " dice que lee datos: dentro de una consulta da siempre lo mismo, pero puede cambiar si cambian las tablas." : "") +
+            " psql escribe " + codigo(p.estado) + ".";
+        }
         // CREATE TABLE … AS SELECT …: la tabla nace con el resultado de la consulta
         if (/^SELECT \d+$/.test(p.estado || "") && p.despues)
           return codigo("CREATE TABLE … AS") + " guarda el resultado de la consulta como una tabla nueva, " + tabla + ": " + filas(p.despues.total) + " y " + cols(p.despues.columnas.length) +
@@ -577,7 +610,11 @@ function dibuja(el, C, D) {
           " y ninguna fila. Cada columna tiene un tipo, y PostgreSQL no dejará guardar en ella un valor de otro tipo.";
       case "insert": {
         const nuevas = p.despues ? p.despues.filas.filter(f => f[f.length - 1] === "t") : [];
+        if (p.vista_de && !nuevas.length)
+          return codigo("INSERT") + " guarda " + de(n, "fila", "filas") + " a través de la vista " + tabla + ": " + (n === 1 ? "la guarda" : "las guarda") + " en " + p.vista_de.map(codigo).join(" y ") +
+            ", la tabla de la que sale. Pero la vista sigue con " + filas(p.despues ? p.despues.total : 0) + ": la fila nueva no cumple el WHERE de la vista, y desde ella no se ve. psql escribe " + codigo(p.estado) + ".";
         let s = "<code>INSERT</code> añade " + de(n, "fila", "filas") + " a " + tabla + ", en color. Ahora tiene " + filas(p.despues ? p.despues.total : 0) + ".";
+        if (p.vista_de) s += " " + tabla + " es una vista: la fila se guarda en " + p.vista_de.map(codigo).join(" y ") + ", la tabla de la que sale.";
         const instr = T.slice(p.inicio, p.fin);
         // INSERT … SELECT … ON CONFLICT DO NOTHING: las filas que chocan con una clave se saltan, sin error
         if (/\bON\s+CONFLICT\b[\s\S]*\bDO\s+NOTHING\b/i.test(instr))
@@ -609,6 +646,7 @@ function dibuja(el, C, D) {
           }
           return codigo(set) + ": cambia " + (n === 1 ? "esa fila" : "esas " + filas(n)) + ". En color, lo que ha cambiado; las demás filas siguen igual." +
             (solas.size ? " Y cambia también " + [...solas].map(codigo).join(" y ") + ", que el " + codigo("SET") + " no nombra: " + (solas.size === 1 ? "es una columna calculada, y" : "son columnas calculadas, y") + " PostgreSQL la vuelve a calcular con la fila nueva." : "") +
+            (p.vista_de ? " " + tabla + " es una vista: el cambio se hace en " + p.vista_de.map(codigo).join(" y ") + ", la tabla de la que sale, y la vista lo ve porque lee de ella." : "") +
             " psql escribe " + codigo(p.estado) + ".";
         }
         const quedan = p.despues ? p.despues.total : 0;
@@ -622,7 +660,8 @@ function dibuja(el, C, D) {
         if (/^\s*EXPLAIN\s*\([^)]*\bANALYZE\b/i.test(T.slice(p.inicio, p.fin)))
           return "Con " + codigo("ANALYZE") + ", " + codigo("EXPLAIN") + " sí ejecuta la consulta, y en cada paso del plan escribe lo que pasó de verdad: " + codigo("actual rows") +
             " son las filas que salieron de ese paso, y " + codigo("loops") + " cuántas veces se hizo. psql lo escribe debajo, y se lee de las líneas más metidas hacia fuera.";
-        return "<code>EXPLAIN</code> no ejecuta la consulta: enseña su <b>plan</b>, el camino que va a seguir PostgreSQL para encontrar las filas. psql lo escribe debajo, y se lee de las líneas más metidas hacia fuera.";
+        return "<code>EXPLAIN</code> no ejecuta la consulta: enseña su <b>plan</b>, el camino que va a seguir PostgreSQL para encontrar las filas. psql lo escribe debajo, y se lee de las líneas más metidas hacia fuera." +
+          (p.vistas ? " En el plan no sale " + p.vistas.map(codigo).join(" ni ") + ": es una vista, y PostgreSQL la cambia por su consulta antes de planear. Por eso salen las tablas de las que lee." : "");
       case "alter": {
         const ins = T.slice(p.inicio, p.fin).replace(/\s+/g, " ");
         const en = tabla ? " a " + tabla : "";
@@ -642,6 +681,9 @@ function dibuja(el, C, D) {
           return codigo("ALTER TABLE") + " le añade" + en + " la columna " + codigo(m[1]) + ", <b>calculada</b>: PostgreSQL la saca de las otras columnas de la misma fila, y nadie puede escribirla a mano. " +
             (/\bSTORED\b/i.test(ins) ? "Con " + codigo("STORED") + ", la calcula al guardar cada fila y la guarda." : "Sin " + codigo("STORED") + ", es virtual: no se guarda, se calcula cada vez que se lee.") +
             " psql escribe " + codigo(p.estado || "ALTER TABLE") + ".";
+        if ((m = ins.match(/^\s*ALTER TABLE (\w+) RENAME TO (\w+)/i)))
+          return codigo("ALTER TABLE") + " le cambia el nombre a la tabla " + codigo(m[1]) + ": desde ahora se llama " + codigo(m[2]) + ". Las filas, las columnas, las reglas y las claves foráneas que la señalan siguen con ella. El nombre " +
+            codigo(m[1]) + " queda libre. psql escribe " + codigo(p.estado || "ALTER TABLE") + ".";
         if ((m = ins.match(/\bDROP COLUMN (\w+)/i)))
           return codigo("ALTER TABLE") + " le quita" + en + " la columna " + codigo(m[1]) + ", con todos sus valores. Las filas siguen ahí, con una columna menos. psql escribe " + codigo(p.estado || "ALTER TABLE") + ".";
         if ((m = ins.match(/\bDROP CONSTRAINT (\w+)/i)))
@@ -673,7 +715,8 @@ function dibuja(el, C, D) {
     pasos.slice(0, n + 1).forEach(x => {
       if (!(x.ultima || x.error)) return;
       const s = x.p.salida.replace(/\n+$/, "");
-      html += (html ? "\n\n" : "") + esc(s).replace(/^(ERROR:.*|LINE \d+:.*|HINT:.*|DETAIL:.*)$/gm, '<span class="err">$1</span>');
+      html += (html ? "\n\n" : "") + (/^ERROR:/.test(s) ? '<span class="err">' + esc(s) + "</span>" :
+        esc(s).replace(/^(ERROR:.*|LINE \d+:.*|HINT:.*|DETAIL:.*)$/gm, '<span class="err">$1</span>'));
     });
     q(".tq-psql").innerHTML = html || '<span class="prompt">(psql aún no ha escrito nada)</span>';
   }
@@ -713,7 +756,7 @@ function dibuja(el, C, D) {
       else {
         const fase = p.error && paso.fase !== "antes" ? "error" : paso.fase;
         const tab = fase === "antes" || fase === "error" ? p.antes : p.despues;
-        pintaTabla(tab || null, tab ? { tipo: p.tipo, fase, tabla: p.tabla, antes: p.antes } : null);
+        pintaTabla(tab || null, tab ? { tipo: p.tipo, fase, tabla: p.tabla, antes: p.antes, vista: !!p.vista_de, creaVista: !!p.crea_vista } : null);
       }
       q(".tq-narr").innerHTML = narra(paso);
       q(".tq-narr").classList.toggle("error", !!paso.error);

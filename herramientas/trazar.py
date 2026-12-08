@@ -82,12 +82,26 @@ def conecta():
 def instrucciones(texto):
     """Las instrucciones del programa: [(inicio, fin)] en caracteres, sin el punto y coma."""
     out, inicio = [], None
-    for t in Postgres().tokenize(texto):
-        if t.token_type.name == "SEMICOLON":
+    # dentro de BEGIN ATOMIC … END (el cuerpo de una función, capítulo 22) los ; no cierran la instrucción;
+    # cada END cierra un CASE abierto o, si no hay ninguno, el BEGIN ATOMIC
+    toks = Postgres().tokenize(texto)
+    atomico = casos = 0
+    for k, t in enumerate(toks):
+        nombre = t.token_type.name
+        if nombre == "BEGIN" and k + 1 < len(toks) and toks[k + 1].text.upper() == "ATOMIC":
+            atomico += 1
+        elif nombre == "CASE":
+            casos += 1
+        elif nombre == "END":
+            if casos:
+                casos -= 1
+            elif atomico:
+                atomico -= 1
+        if nombre == "SEMICOLON" and not atomico:
             if inicio is not None:
                 out.append((inicio, t.start))
             inicio = None
-        elif inicio is None:
+        elif inicio is None and nombre != "SEMICOLON":
             inicio = t.start
     if inicio is not None:
         out.append((inicio, len(texto.rstrip())))
@@ -647,6 +661,20 @@ def existe(c, nombre):
     return c.execute("SELECT to_regclass(%s) IS NOT NULL", (nombre,)).fetchone()[0] == "t"
 
 
+def objetos(c, sql):
+    """Las vistas y las funciones propias (las que ha creado el programa) que usa una instrucción (capítulo 22)."""
+    out = {}
+    vistas = {r[0] for r in c.execute("SELECT relname FROM pg_class WHERE relkind IN ('v', 'm') AND relnamespace = 'public'::regnamespace")}
+    usadas = [n for n in dict.fromkeys(m.group(2) for m in re.finditer(r"\b(FROM|JOIN|INTO|UPDATE)\s+(\w+)", sql, re.I)) if n in vistas]
+    if usadas:
+        out["vistas"] = usadas
+    funciones = {r[0] for r in c.execute("SELECT proname FROM pg_proc WHERE pronamespace = 'public'::regnamespace")}
+    propias = [n for n in dict.fromkeys(m.group(1) for m in re.finditer(r"\b(\w+)\s*\(", sql)) if n in funciones]
+    if propias:
+        out["funciones"] = propias
+    return out
+
+
 def foto(c, nombre, condicion=None):
     """La tabla entera, ordenada por su primera columna; con condicion, lo que vale en cada fila (__where)."""
     extra = f", ({condicion}) AS \"__where\"" if condicion is not None else ""
@@ -717,6 +745,7 @@ def traza(ruta):
         for i, (a, b) in enumerate(trozos):
             sql = texto[a:b]
             paso = {"inicio": a, "fin": b, "salida": consola[i]}
+            paso.update(objetos(c, sql))
             try:
                 arbol = sqlglot.parse_one(sql, read="postgres")
             except sqlglot.errors.ParseError:
@@ -830,9 +859,24 @@ def traza(ruta):
                 m = re.match(r"\s*ALTER\s+TABLE\s+(?:ONLY\s+)?(\w+)", sql, re.I) if isinstance(arbol, exp.Command) else None
                 if m:
                     paso["tipo"], destino = "alter", m.group(1)
+                # CREATE VIEW … WITH CHECK OPTION: sqlglot también lo lee como Command
+                m = re.match(r"\s*CREATE\s+(?:OR\s+REPLACE\s+)?VIEW\s+(\w+)", sql, re.I) if isinstance(arbol, exp.Command) else None
+                if m:
+                    paso["tipo"], destino = "create", m.group(1)
+                if re.match(r"\s*CREATE\s+(?:OR\s+REPLACE\s+)?FUNCTION\b", sql, re.I):
+                    paso["tipo"] = "create"
+                if re.match(r"\s*CREATE\s+(?:OR\s+REPLACE\s+)?VIEW\b", sql, re.I):
+                    paso["crea_vista"] = True
+                # ALTER TABLE … RENAME TO: después, la tabla tiene otro nombre
+                renombra = re.search(r"\bRENAME\s+TO\s+(\w+)", sql, re.I) if paso["tipo"] == "alter" else None
                 previa = foto(c, destino) if paso["tipo"] == "alter" and destino and existe(c, destino) else None
                 if destino:
                     paso["tabla"] = destino
+                    if existe(c, destino) and c.execute("SELECT relkind FROM pg_class WHERE oid = to_regclass(%s)", (destino,)).fetchone()[0] == "v" \
+                            and isinstance(arbol, (exp.Insert, exp.Update, exp.Delete)):
+                        # cambiar a través de una vista: lo que cambia es la tabla de la que sale
+                        paso["vista_de"] = [r[0] for r in c.execute(
+                            "SELECT DISTINCT table_name FROM information_schema.view_table_usage WHERE view_name = %s ORDER BY 1", (destino,))]
                     if isinstance(arbol, (exp.Update, exp.Delete)) and existe(c, destino):
                         w = arbol.args.get("where")
                         paso["antes"] = foto(c, destino, w.this.sql(dialect="postgres") if w is not None else "true")
@@ -850,6 +894,8 @@ def traza(ruta):
                         filas = cur.fetchall()
                         paso["devuelve"] = {"columnas": [{"nombre": d.name, "tipo": t} for d, t in zip(cur.description, tipos)],
                                             "filas": [list(f) for f in filas[:MAX_FILAS]], "total": len(filas)}
+                    if renombra and not existe(c, destino) and existe(c, renombra.group(1)):
+                        paso["tabla"] = destino = renombra.group(1)
                     if destino and existe(c, destino):
                         paso["despues"] = foto(c, destino)
                         if "antes" in paso and isinstance(arbol, (exp.Insert, exp.Update)):

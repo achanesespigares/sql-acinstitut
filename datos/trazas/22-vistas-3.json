@@ -1,0 +1,930 @@
+{
+ "codigo": "CREATE VIEW alumnos_2a AS\nSELECT id, nombre, ciudad, grupo FROM alumnos\nWHERE grupo = '2A';\nUPDATE alumnos_2a SET ciudad = 'Badalona'\nWHERE nombre = 'Elena';\nINSERT INTO alumnos_2a VALUES (9, 'Sara', 'Terrassa', '2B');\nSELECT * FROM alumnos_2a ORDER BY id;\nSELECT id, nombre, ciudad, grupo FROM alumnos WHERE id IN (5, 9);\nCREATE OR REPLACE VIEW alumnos_2a AS\nSELECT id, nombre, ciudad, grupo FROM alumnos\nWHERE grupo = '2A'\nWITH CHECK OPTION;\nINSERT INTO alumnos_2a VALUES (10, 'Bruno', 'Badalona', '2B');\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 90,
+   "salida": "CREATE VIEW\n",
+   "tipo": "create",
+   "tramos": {
+    "SELECT": [
+     26,
+     58
+    ],
+    "FROM": [
+     59,
+     71
+    ],
+    "WHERE": [
+     72,
+     90
+    ]
+   },
+   "crea_vista": true,
+   "tabla": "alumnos_2a",
+   "filas_afectadas": -1,
+   "estado": "CREATE VIEW",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "ciudad",
+      "tipo": "text"
+     },
+     {
+      "nombre": "grupo",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Lucía",
+      "Barcelona",
+      "2A"
+     ],
+     [
+      "2",
+      "Marc",
+      "Badalona",
+      "2A"
+     ],
+     [
+      "5",
+      "Elena",
+      null,
+      "2A"
+     ],
+     [
+      "7",
+      "Nora",
+      "Barcelona",
+      "2A"
+     ]
+    ],
+    "total": 4
+   }
+  },
+  {
+   "inicio": 92,
+   "fin": 156,
+   "salida": "UPDATE 1\n",
+   "vistas": [
+    "alumnos_2a"
+   ],
+   "tipo": "update",
+   "tramos": {
+    "SET": [
+     110,
+     133
+    ],
+    "WHERE": [
+     134,
+     156
+    ]
+   },
+   "tabla": "alumnos_2a",
+   "vista_de": [
+    "alumnos"
+   ],
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "ciudad",
+      "tipo": "text"
+     },
+     {
+      "nombre": "grupo",
+      "tipo": "text"
+     },
+     {
+      "nombre": "__where",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Lucía",
+      "Barcelona",
+      "2A",
+      "f"
+     ],
+     [
+      "2",
+      "Marc",
+      "Badalona",
+      "2A",
+      "f"
+     ],
+     [
+      "5",
+      "Elena",
+      null,
+      "2A",
+      "t"
+     ],
+     [
+      "7",
+      "Nora",
+      "Barcelona",
+      "2A",
+      "f"
+     ]
+    ],
+    "total": 4
+   },
+   "con_where": true,
+   "filas_afectadas": 1,
+   "estado": "UPDATE 1",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "ciudad",
+      "tipo": "text"
+     },
+     {
+      "nombre": "grupo",
+      "tipo": "text"
+     },
+     {
+      "nombre": "__nueva",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Lucía",
+      "Barcelona",
+      "2A",
+      "f"
+     ],
+     [
+      "2",
+      "Marc",
+      "Badalona",
+      "2A",
+      "f"
+     ],
+     [
+      "5",
+      "Elena",
+      "Badalona",
+      "2A",
+      "t"
+     ],
+     [
+      "7",
+      "Nora",
+      "Barcelona",
+      "2A",
+      "f"
+     ]
+    ],
+    "total": 4
+   }
+  },
+  {
+   "inicio": 158,
+   "fin": 217,
+   "salida": "INSERT 0 1\n",
+   "vistas": [
+    "alumnos_2a"
+   ],
+   "tipo": "insert",
+   "tramos": {
+    "VALUES": [
+     181,
+     217
+    ]
+   },
+   "tabla": "alumnos_2a",
+   "vista_de": [
+    "alumnos"
+   ],
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "ciudad",
+      "tipo": "text"
+     },
+     {
+      "nombre": "grupo",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Lucía",
+      "Barcelona",
+      "2A"
+     ],
+     [
+      "2",
+      "Marc",
+      "Badalona",
+      "2A"
+     ],
+     [
+      "5",
+      "Elena",
+      "Badalona",
+      "2A"
+     ],
+     [
+      "7",
+      "Nora",
+      "Barcelona",
+      "2A"
+     ]
+    ],
+    "total": 4
+   },
+   "filas_afectadas": 1,
+   "estado": "INSERT 0 1",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "ciudad",
+      "tipo": "text"
+     },
+     {
+      "nombre": "grupo",
+      "tipo": "text"
+     },
+     {
+      "nombre": "__nueva",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Lucía",
+      "Barcelona",
+      "2A",
+      "f"
+     ],
+     [
+      "2",
+      "Marc",
+      "Badalona",
+      "2A",
+      "f"
+     ],
+     [
+      "5",
+      "Elena",
+      "Badalona",
+      "2A",
+      "f"
+     ],
+     [
+      "7",
+      "Nora",
+      "Barcelona",
+      "2A",
+      "f"
+     ]
+    ],
+    "total": 4
+   }
+  },
+  {
+   "inicio": 219,
+   "fin": 255,
+   "salida": " id | nombre |  ciudad   | grupo \n----+--------+-----------+-------\n  1 | Lucía  | Barcelona | 2A\n  2 | Marc   | Badalona  | 2A\n  5 | Elena  | Badalona  | 2A\n  7 | Nora   | Barcelona | 2A\n(4 rows)\n\n",
+   "vistas": [
+    "alumnos_2a"
+   ],
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     219,
+     227
+    ],
+    "FROM": [
+     228,
+     243
+    ],
+    "ORDER BY": [
+     244,
+     255
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM alumnos_2a",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "Barcelona",
+       "2A"
+      ],
+      [
+       "2",
+       "Marc",
+       "Badalona",
+       "2A"
+      ],
+      [
+       "7",
+       "Nora",
+       "Barcelona",
+       "2A"
+      ],
+      [
+       "5",
+       "Elena",
+       "Badalona",
+       "2A"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT * FROM alumnos_2a",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "Barcelona",
+       "2A"
+      ],
+      [
+       "2",
+       "Marc",
+       "Badalona",
+       "2A"
+      ],
+      [
+       "7",
+       "Nora",
+       "Barcelona",
+       "2A"
+      ],
+      [
+       "5",
+       "Elena",
+       "Badalona",
+       "2A"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT * FROM alumnos_2a ORDER BY id",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "Barcelona",
+       "2A"
+      ],
+      [
+       "2",
+       "Marc",
+       "Badalona",
+       "2A"
+      ],
+      [
+       "5",
+       "Elena",
+       "Badalona",
+       "2A"
+      ],
+      [
+       "7",
+       "Nora",
+       "Barcelona",
+       "2A"
+      ]
+     ],
+     "total": 4
+    }
+   ]
+  },
+  {
+   "inicio": 257,
+   "fin": 321,
+   "salida": " id | nombre |  ciudad  | grupo \n----+--------+----------+-------\n  5 | Elena  | Badalona | 2A\n  9 | Sara   | Terrassa | 2B\n(2 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     257,
+     289
+    ],
+    "FROM": [
+     290,
+     302
+    ],
+    "WHERE": [
+     303,
+     321
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, id IN (5, 9) AS \"__where\" FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "nacimiento",
+       "tipo": "date"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "telefono",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@gmail.com",
+       "612345678",
+       "f"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@outlook.es",
+       "622 345 678",
+       "f"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@gmail.com",
+       "+34 699 112 233",
+       "f"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@gmail",
+       "934567890",
+       "f"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@gmail.com",
+       "655-443-322",
+       "f"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900",
+       "f"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@outlook.es",
+       null,
+       "f"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       "Badalona",
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@xtec.cat",
+       "61234567",
+       "t"
+      ],
+      [
+       "9",
+       "Sara",
+       null,
+       "Terrassa",
+       "2B",
+       null,
+       null,
+       null,
+       null,
+       "t"
+      ]
+     ],
+     "total": 9
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM alumnos WHERE id IN (5, 9)",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "nacimiento",
+       "tipo": "date"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "telefono",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "5",
+       "Elena",
+       "18",
+       "Badalona",
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@xtec.cat",
+       "61234567"
+      ],
+      [
+       "9",
+       "Sara",
+       null,
+       "Terrassa",
+       "2B",
+       null,
+       null,
+       null,
+       null
+      ]
+     ],
+     "total": 2
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT id, nombre, ciudad, grupo FROM alumnos WHERE id IN (5, 9)",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "5",
+       "Elena",
+       "Badalona",
+       "2A"
+      ],
+      [
+       "9",
+       "Sara",
+       "Terrassa",
+       "2B"
+      ]
+     ],
+     "total": 2
+    }
+   ]
+  },
+  {
+   "inicio": 323,
+   "fin": 442,
+   "salida": "CREATE VIEW\n",
+   "tipo": "create",
+   "tramos": {
+    "SELECT": [
+     360,
+     392
+    ],
+    "FROM": [
+     393,
+     405
+    ],
+    "WHERE": [
+     406,
+     442
+    ]
+   },
+   "crea_vista": true,
+   "tabla": "alumnos_2a",
+   "filas_afectadas": -1,
+   "estado": "CREATE VIEW",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "ciudad",
+      "tipo": "text"
+     },
+     {
+      "nombre": "grupo",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Lucía",
+      "Barcelona",
+      "2A"
+     ],
+     [
+      "2",
+      "Marc",
+      "Badalona",
+      "2A"
+     ],
+     [
+      "5",
+      "Elena",
+      "Badalona",
+      "2A"
+     ],
+     [
+      "7",
+      "Nora",
+      "Barcelona",
+      "2A"
+     ]
+    ],
+    "total": 4
+   }
+  },
+  {
+   "inicio": 444,
+   "fin": 505,
+   "salida": "ERROR:  new row violates check option for view \"alumnos_2a\"\nDETAIL:  Failing row contains (10, Bruno, null, Badalona, 2B, null, null, null, null).\n",
+   "vistas": [
+    "alumnos_2a"
+   ],
+   "tipo": "insert",
+   "tramos": {
+    "VALUES": [
+     467,
+     505
+    ]
+   },
+   "tabla": "alumnos_2a",
+   "vista_de": [
+    "alumnos"
+   ],
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "ciudad",
+      "tipo": "text"
+     },
+     {
+      "nombre": "grupo",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Lucía",
+      "Barcelona",
+      "2A"
+     ],
+     [
+      "2",
+      "Marc",
+      "Badalona",
+      "2A"
+     ],
+     [
+      "5",
+      "Elena",
+      "Badalona",
+      "2A"
+     ],
+     [
+      "7",
+      "Nora",
+      "Barcelona",
+      "2A"
+     ]
+    ],
+    "total": 4
+   },
+   "error": {
+    "mensaje": "new row violates check option for view \"alumnos_2a\""
+   }
+  }
+ ]
+}
