@@ -558,7 +558,15 @@ function dibuja(el, C, D) {
     const de = (k, s, pl) => k + " " + (k === 1 ? s : pl);
     if (p.error && paso.fase !== "antes") return "PostgreSQL rechaza la instrucción: " + esc(p.error.mensaje) + ". No cambia nada" + (tabla ? " en " + tabla : "") + ", y psql escribe el error.";
     switch (p.tipo) {
-      case "create":
+      case "create": {
+        // CREATE INDEX nombre ON tabla (columnas): no hay tabla que enseñar
+        const ix = T.slice(p.inicio, p.fin).match(/CREATE\s+(UNIQUE\s+)?INDEX\s+(\w+)\s+ON\s+(\w+)\s*\(([\s\S]*)\)/i);
+        if (p.estado === "CREATE INDEX" && ix)
+          return codigo("CREATE INDEX") + " crea el índice " + codigo(ix[2]) + " sobre " + codigo(ix[3]) + ": una estructura aparte, ordenada por " + codigo(ix[4].trim()) +
+            ", que guarda para cada valor dónde están sus filas. No cambia ninguna fila de la tabla, pero ocupa sitio, y desde ahora cada cambio en la tabla tiene que cambiar también el índice. psql escribe " + codigo("CREATE INDEX") + ".";
+      }
+      // falls through
+      case "create_tabla":
         return "<code>CREATE TABLE</code> crea la tabla " + tabla + ", con " + cols(p.despues ? p.despues.columnas.length : 0) +
           " y ninguna fila. Cada columna tiene un tipo, y PostgreSQL no dejará guardar en ella un valor de otro tipo.";
       case "insert": {
@@ -586,7 +594,11 @@ function dibuja(el, C, D) {
         const quedan = p.despues ? p.despues.total : 0;
         return (n === 1 ? "Se borra esa fila" : "Se borran esas " + filas(n)) + ": " + tabla + (quedan ? " se queda con " + filas(quedan) : " se queda vacía, sin ninguna fila") + ". psql escribe " + codigo(p.estado) + ".";
       }
-      case "explain": return "<code>EXPLAIN</code> no ejecuta la consulta: enseña su <b>plan</b>, el camino que va a seguir PostgreSQL para encontrar las filas. psql lo escribe debajo, y se lee de las líneas más metidas hacia fuera.";
+      case "explain":
+        if (/^\s*EXPLAIN\s*\([^)]*\bANALYZE\b/i.test(T.slice(p.inicio, p.fin)))
+          return "Con " + codigo("ANALYZE") + ", " + codigo("EXPLAIN") + " sí ejecuta la consulta, y en cada paso del plan escribe lo que pasó de verdad: " + codigo("actual rows") +
+            " son las filas que salieron de ese paso, y " + codigo("loops") + " cuántas veces se hizo. psql lo escribe debajo, y se lee de las líneas más metidas hacia fuera.";
+        return "<code>EXPLAIN</code> no ejecuta la consulta: enseña su <b>plan</b>, el camino que va a seguir PostgreSQL para encontrar las filas. psql lo escribe debajo, y se lee de las líneas más metidas hacia fuera.";
       case "alter": return "<code>ALTER TABLE</code> cambia cómo es la tabla" + (tabla ? " " + tabla : "") + ": sus columnas o sus reglas. No toca ninguna fila. psql escribe " + codigo(p.estado || "ALTER TABLE") + ".";
       case "transaction": return "<code>BEGIN</code> abre una transacción: desde aquí, los cambios son provisionales hasta un <code>COMMIT</code>, que los guarda, o un <code>ROLLBACK</code>, que los deshace.";
       case "rollback": return "<code>ROLLBACK</code> deshace todo lo hecho desde el <code>BEGIN</code>, como si no hubiera pasado nada.";

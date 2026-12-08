@@ -51,7 +51,7 @@ function render({ el }) {
   let db = null, tipos = new Map();
 
   // la base de datos entera del libro: academia.sql y lo que añade cada capítulo (academia-NN.sql)
-  const ARCHIVOS = ["academia.sql", "academia-06.sql", "academia-08.sql", "academia-11.sql", "academia-13.sql", "academia-14.sql", "academia-15.sql"];
+  const ARCHIVOS = ["academia.sql", "academia-06.sql", "academia-08.sql", "academia-11.sql", "academia-13.sql", "academia-14.sql", "academia-15.sql", "academia-18.sql"];
   const datos = () => Promise.all(ARCHIVOS.map(a => fetch(new URL("../datos/" + a, import.meta.url)).then(r => r.text())))
     .then(ts => ts.join("\n"));
   async function nueva() {

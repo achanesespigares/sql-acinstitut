@@ -1,0 +1,128 @@
+{
+ "codigo": "CREATE INDEX historico_alumno_idx ON historico (alumno);\nEXPLAIN (COSTS OFF)\nSELECT h.alumno, h.nota, s.nombre\nFROM historico h\nJOIN asignaturas s ON s.id = h.asignatura_id\nWHERE h.alumno = 'Alumno 2468';\nEXPLAIN (COSTS OFF)\nSELECT h.alumno, h.nota, s.nombre\nFROM historico h\nJOIN asignaturas s ON s.id = h.asignatura_id;\nEXPLAIN (COSTS OFF)\nSELECT s.nombre\nFROM asignaturas s\nWHERE NOT EXISTS (SELECT 1 FROM historico h WHERE h.asignatura_id = s.id);\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 55,
+   "salida": "CREATE INDEX\n",
+   "tipo": "create",
+   "tramos": {},
+   "filas_afectadas": -1,
+   "estado": "CREATE INDEX"
+  },
+  {
+   "inicio": 57,
+   "fin": 203,
+   "salida": "                           QUERY PLAN                           \n----------------------------------------------------------------\n Nested Loop\n   ->  Index Scan using historico_alumno_idx on historico h\n         Index Cond: (alumno = 'Alumno 2468'::text)\n   ->  Memoize\n         Cache Key: h.asignatura_id\n         Cache Mode: logical\n         ->  Index Scan using asignaturas_pkey on asignaturas s\n               Index Cond: (id = h.asignatura_id)\n(8 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 8,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Nested Loop"
+     ],
+     [
+      "  ->  Index Scan using historico_alumno_idx on historico h"
+     ],
+     [
+      "        Index Cond: (alumno = 'Alumno 2468'::text)"
+     ],
+     [
+      "  ->  Memoize"
+     ],
+     [
+      "        Cache Key: h.asignatura_id"
+     ],
+     [
+      "        Cache Mode: logical"
+     ],
+     [
+      "        ->  Index Scan using asignaturas_pkey on asignaturas s"
+     ],
+     [
+      "              Index Cond: (id = h.asignatura_id)"
+     ]
+    ],
+    "total": 8
+   }
+  },
+  {
+   "inicio": 205,
+   "fin": 320,
+   "salida": "              QUERY PLAN               \n---------------------------------------\n Hash Join\n   Hash Cond: (h.asignatura_id = s.id)\n   ->  Seq Scan on historico h\n   ->  Hash\n         ->  Seq Scan on asignaturas s\n(5 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 5,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Hash Join"
+     ],
+     [
+      "  Hash Cond: (h.asignatura_id = s.id)"
+     ],
+     [
+      "  ->  Seq Scan on historico h"
+     ],
+     [
+      "  ->  Hash"
+     ],
+     [
+      "        ->  Seq Scan on asignaturas s"
+     ]
+    ],
+    "total": 5
+   }
+  },
+  {
+   "inicio": 322,
+   "fin": 450,
+   "salida": "              QUERY PLAN               \n---------------------------------------\n Hash Right Anti Join\n   Hash Cond: (h.asignatura_id = s.id)\n   ->  Seq Scan on historico h\n   ->  Hash\n         ->  Seq Scan on asignaturas s\n(5 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 5,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Hash Right Anti Join"
+     ],
+     [
+      "  Hash Cond: (h.asignatura_id = s.id)"
+     ],
+     [
+      "  ->  Seq Scan on historico h"
+     ],
+     [
+      "  ->  Hash"
+     ],
+     [
+      "        ->  Seq Scan on asignaturas s"
+     ]
+    ],
+    "total": 5
+   }
+  }
+ ]
+}

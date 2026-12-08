@@ -1,0 +1,81 @@
+{
+ "codigo": "CREATE INDEX historico_alumno_idx ON historico (alumno);\nEXPLAIN (COSTS OFF)\nSELECT * FROM historico WHERE lower(alumno) = 'alumno 2468';\nCREATE INDEX historico_lower_idx ON historico (lower(alumno));\nEXPLAIN (COSTS OFF)\nSELECT * FROM historico WHERE lower(alumno) = 'alumno 2468';\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 55,
+   "salida": "CREATE INDEX\n",
+   "tipo": "create",
+   "tramos": {},
+   "filas_afectadas": -1,
+   "estado": "CREATE INDEX"
+  },
+  {
+   "inicio": 57,
+   "fin": 136,
+   "salida": "                   QUERY PLAN                    \n-------------------------------------------------\n Seq Scan on historico\n   Filter: (lower(alumno) = 'alumno 2468'::text)\n(2 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 2,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Seq Scan on historico"
+     ],
+     [
+      "  Filter: (lower(alumno) = 'alumno 2468'::text)"
+     ]
+    ],
+    "total": 2
+   }
+  },
+  {
+   "inicio": 138,
+   "fin": 199,
+   "salida": "CREATE INDEX\n",
+   "tipo": "create",
+   "tramos": {},
+   "filas_afectadas": -1,
+   "estado": "CREATE INDEX"
+  },
+  {
+   "inicio": 201,
+   "fin": 280,
+   "salida": "                        QUERY PLAN                         \n-----------------------------------------------------------\n Bitmap Heap Scan on historico\n   Recheck Cond: (lower(alumno) = 'alumno 2468'::text)\n   ->  Bitmap Index Scan on historico_lower_idx\n         Index Cond: (lower(alumno) = 'alumno 2468'::text)\n(4 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 4,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Bitmap Heap Scan on historico"
+     ],
+     [
+      "  Recheck Cond: (lower(alumno) = 'alumno 2468'::text)"
+     ],
+     [
+      "  ->  Bitmap Index Scan on historico_lower_idx"
+     ],
+     [
+      "        Index Cond: (lower(alumno) = 'alumno 2468'::text)"
+     ]
+    ],
+    "total": 4
+   }
+  }
+ ]
+}

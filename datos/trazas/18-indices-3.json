@@ -1,0 +1,98 @@
+{
+ "codigo": "CREATE INDEX historico_nota_idx ON historico (nota);\nEXPLAIN (COSTS OFF)\nSELECT * FROM historico WHERE nota = 10;\nEXPLAIN (COSTS OFF)\nSELECT * FROM historico WHERE nota >= 5;\nEXPLAIN (COSTS OFF)\nSELECT * FROM historico ORDER BY nota DESC LIMIT 3;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 51,
+   "salida": "CREATE INDEX\n",
+   "tipo": "create",
+   "tramos": {},
+   "filas_afectadas": -1,
+   "estado": "CREATE INDEX"
+  },
+  {
+   "inicio": 53,
+   "fin": 112,
+   "salida": "                  QUERY PLAN                   \n-----------------------------------------------\n Bitmap Heap Scan on historico\n   Recheck Cond: (nota = '10'::numeric)\n   ->  Bitmap Index Scan on historico_nota_idx\n         Index Cond: (nota = '10'::numeric)\n(4 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 4,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Bitmap Heap Scan on historico"
+     ],
+     [
+      "  Recheck Cond: (nota = '10'::numeric)"
+     ],
+     [
+      "  ->  Bitmap Index Scan on historico_nota_idx"
+     ],
+     [
+      "        Index Cond: (nota = '10'::numeric)"
+     ]
+    ],
+    "total": 4
+   }
+  },
+  {
+   "inicio": 114,
+   "fin": 173,
+   "salida": "            QUERY PLAN            \n----------------------------------\n Seq Scan on historico\n   Filter: (nota >= '5'::numeric)\n(2 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 2,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Seq Scan on historico"
+     ],
+     [
+      "  Filter: (nota >= '5'::numeric)"
+     ]
+    ],
+    "total": 2
+   }
+  },
+  {
+   "inicio": 175,
+   "fin": 245,
+   "salida": "                           QUERY PLAN                            \n-----------------------------------------------------------------\n Limit\n   ->  Index Scan Backward using historico_nota_idx on historico\n(2 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 2,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Limit"
+     ],
+     [
+      "  ->  Index Scan Backward using historico_nota_idx on historico"
+     ]
+    ],
+    "total": 2
+   }
+  }
+ ]
+}
