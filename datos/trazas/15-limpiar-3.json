@@ -1,0 +1,426 @@
+{
+ "codigo": "SELECT fila, nota::numeric AS nota\nFROM preinscripciones;\nWITH t AS (\n    SELECT fila, nota, replace(trim(nota), ',', '.') AS texto\n    FROM preinscripciones\n)\nSELECT fila, nota, texto,\n       pg_input_is_valid(texto, 'numeric') AS es_numero,\n       CASE WHEN pg_input_is_valid(texto, 'numeric') THEN texto::numeric END AS nota_limpia\nFROM t\nORDER BY fila;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 56,
+   "salida": "ERROR:  invalid input syntax for type numeric: \"7,5\"\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     34
+    ],
+    "FROM": [
+     35,
+     56
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM preinscripciones",
+     "columnas": [
+      {
+       "nombre": "fila",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "fecha",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "text"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "  Sara Gil",
+       "barcelona",
+       "17",
+       "2026-11-30",
+       "7,5",
+       "sara.gil@gmail.com"
+      ],
+      [
+       "2",
+       "Bruno Vidal",
+       "Badalona ",
+       "18",
+       "30/11/2026",
+       "6.8",
+       "BRUNO.VIDAL@gmail.com"
+      ],
+      [
+       "3",
+       "Laia Font",
+       "BARCELONA",
+       "dieciséis",
+       "01/12/2026",
+       "",
+       "laia.font@xtec.cat"
+      ],
+      [
+       "4",
+       "Omar  Haddad",
+       "Sabadell",
+       "19",
+       "01.12.2026",
+       "NS",
+       "omar.haddad@gmail.com"
+      ],
+      [
+       "5",
+       "sara gil",
+       "Barcelona",
+       "17",
+       "2026-12-02",
+       "7.5",
+       " Sara.Gil@gmail.com"
+      ],
+      [
+       "6",
+       "Júlia Roca",
+       "",
+       " 18",
+       "2026-12-03",
+       "9",
+       "julia.roca@outlook.es"
+      ],
+      [
+       "7",
+       "Bruno Vidal",
+       "Badalona",
+       "18",
+       "04/12/2026",
+       "6,8",
+       "bruno.vidal@gmail.com"
+      ]
+     ],
+     "total": 7
+    }
+   ],
+   "error": {
+    "etapa": "SELECT",
+    "mensaje": "invalid input syntax for type numeric: \"7,5\""
+   }
+  },
+  {
+   "inicio": 58,
+   "fin": 355,
+   "salida": " fila | nota | texto | es_numero | nota_limpia \n------+------+-------+-----------+-------------\n    1 | 7,5  | 7.5   | t         |         7.5\n    2 | 6.8  | 6.8   | t         |         6.8\n    3 |      |       | f         |            \n    4 | NS   | NS    | f         |            \n    5 | 7.5  | 7.5   | t         |         7.5\n    6 | 9    | 9     | t         |           9\n    7 | 6,8  | 6.8   | t         |         6.8\n(7 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     160,
+     334
+    ],
+    "FROM": [
+     335,
+     341
+    ],
+    "ORDER BY": [
+     342,
+     355
+    ],
+    "WITH·1": [
+     63,
+     159
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "WITH",
+     "cte": 1,
+     "nombre": "t",
+     "consulta": "WITH t AS (SELECT fila, nota, REPLACE(TRIM(nota), ',', '.') AS texto FROM preinscripciones) SELECT * FROM t",
+     "columnas": [
+      {
+       "nombre": "fila",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "text"
+      },
+      {
+       "nombre": "texto",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "7,5",
+       "7.5"
+      ],
+      [
+       "2",
+       "6.8",
+       "6.8"
+      ],
+      [
+       "3",
+       "",
+       ""
+      ],
+      [
+       "4",
+       "NS",
+       "NS"
+      ],
+      [
+       "5",
+       "7.5",
+       "7.5"
+      ],
+      [
+       "6",
+       "9",
+       "9"
+      ],
+      [
+       "7",
+       "6,8",
+       "6.8"
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "FROM",
+     "consulta": "WITH t AS (SELECT fila, nota, REPLACE(TRIM(nota), ',', '.') AS texto FROM preinscripciones) SELECT * FROM t",
+     "columnas": [
+      {
+       "nombre": "fila",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "text"
+      },
+      {
+       "nombre": "texto",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "7,5",
+       "7.5"
+      ],
+      [
+       "2",
+       "6.8",
+       "6.8"
+      ],
+      [
+       "3",
+       "",
+       ""
+      ],
+      [
+       "4",
+       "NS",
+       "NS"
+      ],
+      [
+       "5",
+       "7.5",
+       "7.5"
+      ],
+      [
+       "6",
+       "9",
+       "9"
+      ],
+      [
+       "7",
+       "6,8",
+       "6.8"
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "WITH t AS (SELECT fila, nota, REPLACE(TRIM(nota), ',', '.') AS texto FROM preinscripciones) SELECT fila, nota, texto, PG_INPUT_IS_VALID(texto, 'numeric') AS es_numero, CASE WHEN PG_INPUT_IS_VALID(texto, 'numeric') THEN CAST(texto AS DECIMAL) END AS nota_limpia FROM t",
+     "columnas": [
+      {
+       "nombre": "fila",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "text"
+      },
+      {
+       "nombre": "texto",
+       "tipo": "text"
+      },
+      {
+       "nombre": "es_numero",
+       "tipo": "boolean"
+      },
+      {
+       "nombre": "nota_limpia",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "7,5",
+       "7.5",
+       "t",
+       "7.5"
+      ],
+      [
+       "2",
+       "6.8",
+       "6.8",
+       "t",
+       "6.8"
+      ],
+      [
+       "3",
+       "",
+       "",
+       "f",
+       null
+      ],
+      [
+       "4",
+       "NS",
+       "NS",
+       "f",
+       null
+      ],
+      [
+       "5",
+       "7.5",
+       "7.5",
+       "t",
+       "7.5"
+      ],
+      [
+       "6",
+       "9",
+       "9",
+       "t",
+       "9"
+      ],
+      [
+       "7",
+       "6,8",
+       "6.8",
+       "t",
+       "6.8"
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "WITH t AS (SELECT fila, nota, REPLACE(TRIM(nota), ',', '.') AS texto FROM preinscripciones) SELECT fila, nota, texto, PG_INPUT_IS_VALID(texto, 'numeric') AS es_numero, CASE WHEN PG_INPUT_IS_VALID(texto, 'numeric') THEN CAST(texto AS DECIMAL) END AS nota_limpia FROM t ORDER BY fila",
+     "columnas": [
+      {
+       "nombre": "fila",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "text"
+      },
+      {
+       "nombre": "texto",
+       "tipo": "text"
+      },
+      {
+       "nombre": "es_numero",
+       "tipo": "boolean"
+      },
+      {
+       "nombre": "nota_limpia",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "7,5",
+       "7.5",
+       "t",
+       "7.5"
+      ],
+      [
+       "2",
+       "6.8",
+       "6.8",
+       "t",
+       "6.8"
+      ],
+      [
+       "3",
+       "",
+       "",
+       "f",
+       null
+      ],
+      [
+       "4",
+       "NS",
+       "NS",
+       "f",
+       null
+      ],
+      [
+       "5",
+       "7.5",
+       "7.5",
+       "t",
+       "7.5"
+      ],
+      [
+       "6",
+       "9",
+       "9",
+       "t",
+       "9"
+      ],
+      [
+       "7",
+       "6,8",
+       "6.8",
+       "t",
+       "6.8"
+      ]
+     ],
+     "total": 7
+    }
+   ],
+   "ctes": [
+    "t"
+   ]
+  }
+ ]
+}

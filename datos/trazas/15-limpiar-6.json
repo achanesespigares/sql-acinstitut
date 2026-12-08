@@ -1,0 +1,287 @@
+{
+ "codigo": "CREATE TABLE inscritos (\n    correo  text PRIMARY KEY,\n    nombre  text NOT NULL,\n    nota    numeric(3, 1)\n);\nINSERT INTO inscritos (correo, nombre, nota)\nSELECT lower(trim(correo)),\n       initcap(regexp_replace(trim(nombre), '\\s+', ' ', 'g')),\n       CASE WHEN pg_input_is_valid(replace(trim(nota), ',', '.'), 'numeric')\n            THEN replace(trim(nota), ',', '.')::numeric END\nFROM preinscripciones\nORDER BY fila DESC\nON CONFLICT (correo) DO NOTHING;\nSELECT * FROM inscritos ORDER BY nombre;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 109,
+   "salida": "CREATE TABLE\n",
+   "tipo": "create",
+   "tramos": {},
+   "tabla": "inscritos",
+   "filas_afectadas": -1,
+   "estado": "CREATE TABLE",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "correo",
+      "tipo": "text"
+     },
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "nota",
+      "tipo": "numeric(3,1)"
+     }
+    ],
+    "filas": [],
+    "total": 0
+   }
+  },
+  {
+   "inicio": 111,
+   "fin": 456,
+   "salida": "INSERT 0 5\n",
+   "tipo": "insert",
+   "tramos": {
+    "SELECT": [
+     156,
+     383
+    ],
+    "FROM": [
+     384,
+     405
+    ],
+    "ORDER BY": [
+     406,
+     456
+    ]
+   },
+   "tabla": "inscritos",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "correo",
+      "tipo": "text"
+     },
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "nota",
+      "tipo": "numeric(3,1)"
+     }
+    ],
+    "filas": [],
+    "total": 0
+   },
+   "filas_afectadas": 5,
+   "estado": "INSERT 0 5",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "correo",
+      "tipo": "text"
+     },
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "nota",
+      "tipo": "numeric(3,1)"
+     },
+     {
+      "nombre": "__nueva",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "bruno.vidal@gmail.com",
+      "Bruno Vidal",
+      "6.8",
+      "t"
+     ],
+     [
+      "julia.roca@outlook.es",
+      "Júlia Roca",
+      "9.0",
+      "t"
+     ],
+     [
+      "laia.font@xtec.cat",
+      "Laia Font",
+      null,
+      "t"
+     ],
+     [
+      "omar.haddad@gmail.com",
+      "Omar Haddad",
+      null,
+      "t"
+     ],
+     [
+      "sara.gil@gmail.com",
+      "Sara Gil",
+      "7.5",
+      "t"
+     ]
+    ],
+    "total": 5
+   }
+  },
+  {
+   "inicio": 458,
+   "fin": 497,
+   "salida": "        correo         |   nombre    | nota \n-----------------------+-------------+------\n bruno.vidal@gmail.com | Bruno Vidal |  6.8\n julia.roca@outlook.es | Júlia Roca  |  9.0\n laia.font@xtec.cat    | Laia Font   |     \n omar.haddad@gmail.com | Omar Haddad |     \n sara.gil@gmail.com    | Sara Gil    |  7.5\n(5 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     458,
+     466
+    ],
+    "FROM": [
+     467,
+     481
+    ],
+    "ORDER BY": [
+     482,
+     497
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM inscritos",
+     "columnas": [
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "bruno.vidal@gmail.com",
+       "Bruno Vidal",
+       "6.8"
+      ],
+      [
+       "julia.roca@outlook.es",
+       "Júlia Roca",
+       "9.0"
+      ],
+      [
+       "sara.gil@gmail.com",
+       "Sara Gil",
+       "7.5"
+      ],
+      [
+       "omar.haddad@gmail.com",
+       "Omar Haddad",
+       null
+      ],
+      [
+       "laia.font@xtec.cat",
+       "Laia Font",
+       null
+      ]
+     ],
+     "total": 5
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT * FROM inscritos",
+     "columnas": [
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "bruno.vidal@gmail.com",
+       "Bruno Vidal",
+       "6.8"
+      ],
+      [
+       "julia.roca@outlook.es",
+       "Júlia Roca",
+       "9.0"
+      ],
+      [
+       "sara.gil@gmail.com",
+       "Sara Gil",
+       "7.5"
+      ],
+      [
+       "omar.haddad@gmail.com",
+       "Omar Haddad",
+       null
+      ],
+      [
+       "laia.font@xtec.cat",
+       "Laia Font",
+       null
+      ]
+     ],
+     "total": 5
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT * FROM inscritos ORDER BY nombre",
+     "columnas": [
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "bruno.vidal@gmail.com",
+       "Bruno Vidal",
+       "6.8"
+      ],
+      [
+       "julia.roca@outlook.es",
+       "Júlia Roca",
+       "9.0"
+      ],
+      [
+       "laia.font@xtec.cat",
+       "Laia Font",
+       null
+      ],
+      [
+       "omar.haddad@gmail.com",
+       "Omar Haddad",
+       null
+      ],
+      [
+       "sara.gil@gmail.com",
+       "Sara Gil",
+       "7.5"
+      ]
+     ],
+     "total": 5
+    }
+   ]
+  }
+ ]
+}

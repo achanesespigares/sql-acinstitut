@@ -1,0 +1,66 @@
+ DateStyle 
+-----------
+ ISO, MDY
+(1 row)
+
+ vacio_a_null | con_null 
+--------------+----------
+ t            | t
+(1 row)
+
+psql:7: ERROR:  SELECT DISTINCT ON expressions must match initial ORDER BY expressions
+LINE 1: SELECT DISTINCT ON (correo) correo FROM preinscripciones ORD...
+                            ^
+ antes | despues 
+-------+---------
+     6 |       5
+(1 row)
+
+ vacias | nulas 
+--------+-------
+      1 |     0
+(1 row)
+
+ fila |   edad    | edad_limpia | con_espacio 
+------+-----------+-------------+-------------
+    1 | 17        |          17 |          18
+    2 | 18        |          18 |          18
+    3 | dieciséis |             |          18
+    4 | 19        |          19 |          18
+    5 | 17        |          17 |          18
+    6 |  18       |          18 |          18
+    7 | 18        |          18 |          18
+(7 rows)
+
+        correo         | veces 
+-----------------------+-------
+ bruno.vidal@gmail.com |     2
+ sara.gil@gmail.com    |     2
+(2 rows)
+
+        correo         | fila 
+-----------------------+------
+ bruno.vidal@gmail.com |    2
+ julia.roca@outlook.es |    6
+ laia.font@xtec.cat    |    3
+ omar.haddad@gmail.com |    4
+ sara.gil@gmail.com    |    1
+(5 rows)
+
+ media 
+-------
+  7.52
+(1 row)
+
+ media_personas | con_nota 
+----------------+----------
+           7.77 |        3
+(1 row)
+
+    uno     |  treinta   |    iso     
+------------+------------+------------
+ 2026-12-01 | 2026-11-30 | 2026-11-30
+(1 row)
+
+psql:21: ERROR:  duplicate key value violates unique constraint "inscritos_pkey"
+DETAIL:  Key (correo)=(bruno.vidal@gmail.com) already exists.

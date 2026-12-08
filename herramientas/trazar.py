@@ -595,10 +595,22 @@ def etapas(e):
             fuera.append(("HAVING", h))
     sel = sin(e, "order", "limit", "offset", "distinct")
     fuera.append(("SELECT", sel))
-    if hay("distinct"):
-        fuera.append(("DISTINCT", sin(e, "order", "limit", "offset")))
-    if hay("order"):
-        fuera.append(("ORDER BY", sin(e, "limit", "offset")))
+    distinto_en = e.args["distinct"].args.get("on") if hay("distinct") else None
+    if distinto_en is not None and hay("order"):
+        # DISTINCT ON: primero se ordena, y de cada grupo con las mismas claves se queda la primera fila.
+        # Etapa ORDER BY con todas las filas y __primera (¿es la primera de su grupo?), y después DISTINCT ON.
+        o = sin(e, "limit", "offset", "distinct")
+        claves = [x.copy() for x in distinto_en.expressions]
+        primera = exp.EQ(this=exp.Window(this=exp.Anonymous(this="row_number"), partition_by=claves,
+                                         order=e.args["order"].copy()), expression=exp.Literal.number(1))
+        o.set("expressions", [x.copy() for x in e.expressions] + [exp.alias_(primera, "__primera", quoted=True)])
+        fuera.append(("ORDER BY", o, {"distinto_en": [x.sql(dialect="postgres") for x in claves]}))
+        fuera.append(("DISTINCT", sin(e, "limit", "offset"), {"en": [x.sql(dialect="postgres") for x in claves]}))
+    else:
+        if hay("distinct"):
+            fuera.append(("DISTINCT", sin(e, "order", "limit", "offset")))
+        if hay("order"):
+            fuera.append(("ORDER BY", sin(e, "limit", "offset")))
     if hay("limit") or hay("offset"):
         fuera.append(("LIMIT", e.copy()))
     return fuera

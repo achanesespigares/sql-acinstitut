@@ -1,0 +1,323 @@
+{
+ "codigo": "WITH limpias AS (\n    SELECT fila,\n           initcap(regexp_replace(trim(nombre), '\\s+', ' ', 'g')) AS nombre,\n           lower(trim(correo)) AS correo\n    FROM preinscripciones\n)\nSELECT DISTINCT ON (correo) correo, nombre, fila\nFROM limpias\nORDER BY correo, fila DESC;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 269,
+   "salida": "        correo         |   nombre    | fila \n-----------------------+-------------+------\n bruno.vidal@gmail.com | Bruno Vidal |    7\n julia.roca@outlook.es | Júlia Roca  |    6\n laia.font@xtec.cat    | Laia Font   |    3\n omar.haddad@gmail.com | Omar Haddad |    4\n sara.gil@gmail.com    | Sara Gil    |    5\n(5 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     181,
+     229
+    ],
+    "FROM": [
+     230,
+     242
+    ],
+    "ORDER BY": [
+     243,
+     269
+    ],
+    "WITH·1": [
+     5,
+     180
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "WITH",
+     "cte": 1,
+     "nombre": "limpias",
+     "consulta": "WITH limpias AS (SELECT fila, INITCAP(REGEXP_REPLACE(TRIM(nombre), '\\s+', ' ', 'g')) AS nombre, LOWER(TRIM(correo)) AS correo FROM preinscripciones) SELECT * FROM limpias",
+     "columnas": [
+      {
+       "nombre": "fila",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Sara Gil",
+       "sara.gil@gmail.com"
+      ],
+      [
+       "2",
+       "Bruno Vidal",
+       "bruno.vidal@gmail.com"
+      ],
+      [
+       "3",
+       "Laia Font",
+       "laia.font@xtec.cat"
+      ],
+      [
+       "4",
+       "Omar Haddad",
+       "omar.haddad@gmail.com"
+      ],
+      [
+       "5",
+       "Sara Gil",
+       "sara.gil@gmail.com"
+      ],
+      [
+       "6",
+       "Júlia Roca",
+       "julia.roca@outlook.es"
+      ],
+      [
+       "7",
+       "Bruno Vidal",
+       "bruno.vidal@gmail.com"
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "FROM",
+     "consulta": "WITH limpias AS (SELECT fila, INITCAP(REGEXP_REPLACE(TRIM(nombre), '\\s+', ' ', 'g')) AS nombre, LOWER(TRIM(correo)) AS correo FROM preinscripciones) SELECT * FROM limpias",
+     "columnas": [
+      {
+       "nombre": "fila",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Sara Gil",
+       "sara.gil@gmail.com"
+      ],
+      [
+       "2",
+       "Bruno Vidal",
+       "bruno.vidal@gmail.com"
+      ],
+      [
+       "3",
+       "Laia Font",
+       "laia.font@xtec.cat"
+      ],
+      [
+       "4",
+       "Omar Haddad",
+       "omar.haddad@gmail.com"
+      ],
+      [
+       "5",
+       "Sara Gil",
+       "sara.gil@gmail.com"
+      ],
+      [
+       "6",
+       "Júlia Roca",
+       "julia.roca@outlook.es"
+      ],
+      [
+       "7",
+       "Bruno Vidal",
+       "bruno.vidal@gmail.com"
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "WITH limpias AS (SELECT fila, INITCAP(REGEXP_REPLACE(TRIM(nombre), '\\s+', ' ', 'g')) AS nombre, LOWER(TRIM(correo)) AS correo FROM preinscripciones) SELECT correo, nombre, fila FROM limpias",
+     "columnas": [
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "fila",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [
+      [
+       "sara.gil@gmail.com",
+       "Sara Gil",
+       "1"
+      ],
+      [
+       "bruno.vidal@gmail.com",
+       "Bruno Vidal",
+       "2"
+      ],
+      [
+       "laia.font@xtec.cat",
+       "Laia Font",
+       "3"
+      ],
+      [
+       "omar.haddad@gmail.com",
+       "Omar Haddad",
+       "4"
+      ],
+      [
+       "sara.gil@gmail.com",
+       "Sara Gil",
+       "5"
+      ],
+      [
+       "julia.roca@outlook.es",
+       "Júlia Roca",
+       "6"
+      ],
+      [
+       "bruno.vidal@gmail.com",
+       "Bruno Vidal",
+       "7"
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "WITH limpias AS (SELECT fila, INITCAP(REGEXP_REPLACE(TRIM(nombre), '\\s+', ' ', 'g')) AS nombre, LOWER(TRIM(correo)) AS correo FROM preinscripciones) SELECT correo, nombre, fila, ROW_NUMBER() OVER (PARTITION BY correo ORDER BY correo, fila DESC) = 1 AS \"__primera\" FROM limpias ORDER BY correo, fila DESC",
+     "distinto_en": [
+      "correo"
+     ],
+     "columnas": [
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "fila",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__primera",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "bruno.vidal@gmail.com",
+       "Bruno Vidal",
+       "7",
+       "t"
+      ],
+      [
+       "bruno.vidal@gmail.com",
+       "Bruno Vidal",
+       "2",
+       "f"
+      ],
+      [
+       "julia.roca@outlook.es",
+       "Júlia Roca",
+       "6",
+       "t"
+      ],
+      [
+       "laia.font@xtec.cat",
+       "Laia Font",
+       "3",
+       "t"
+      ],
+      [
+       "omar.haddad@gmail.com",
+       "Omar Haddad",
+       "4",
+       "t"
+      ],
+      [
+       "sara.gil@gmail.com",
+       "Sara Gil",
+       "5",
+       "t"
+      ],
+      [
+       "sara.gil@gmail.com",
+       "Sara Gil",
+       "1",
+       "f"
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "DISTINCT",
+     "consulta": "WITH limpias AS (SELECT fila, INITCAP(REGEXP_REPLACE(TRIM(nombre), '\\s+', ' ', 'g')) AS nombre, LOWER(TRIM(correo)) AS correo FROM preinscripciones) SELECT DISTINCT ON (correo) correo, nombre, fila FROM limpias ORDER BY correo, fila DESC",
+     "en": [
+      "correo"
+     ],
+     "columnas": [
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "fila",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [
+      [
+       "bruno.vidal@gmail.com",
+       "Bruno Vidal",
+       "7"
+      ],
+      [
+       "julia.roca@outlook.es",
+       "Júlia Roca",
+       "6"
+      ],
+      [
+       "laia.font@xtec.cat",
+       "Laia Font",
+       "3"
+      ],
+      [
+       "omar.haddad@gmail.com",
+       "Omar Haddad",
+       "4"
+      ],
+      [
+       "sara.gil@gmail.com",
+       "Sara Gil",
+       "5"
+      ]
+     ],
+     "total": 5
+    }
+   ],
+   "ctes": [
+    "limpias"
+   ]
+  }
+ ]
+}

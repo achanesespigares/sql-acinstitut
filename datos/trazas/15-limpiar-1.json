@@ -1,0 +1,283 @@
+{
+ "codigo": "SELECT fila, '[' || nombre || ']' AS nombre, length(nombre) AS largo,\n       '[' || ciudad || ']' AS ciudad, '[' || correo || ']' AS correo\nFROM preinscripciones\nORDER BY fila;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 175,
+   "salida": " fila |     nombre     | largo |   ciudad    |         correo          \n------+----------------+-------+-------------+-------------------------\n    1 | [  Sara Gil]   |    10 | [barcelona] | [sara.gil@gmail.com]\n    2 | [Bruno Vidal]  |    11 | [Badalona ] | [BRUNO.VIDAL@gmail.com]\n    3 | [Laia Font]    |     9 | [BARCELONA] | [laia.font@xtec.cat]\n    4 | [Omar  Haddad] |    12 | [Sabadell]  | [omar.haddad@gmail.com]\n    5 | [sara gil]     |     8 | [Barcelona] | [ Sara.Gil@gmail.com]\n    6 | [Júlia Roca]   |    10 | []          | [julia.roca@outlook.es]\n    7 | [Bruno Vidal]  |    11 | [Badalona]  | [bruno.vidal@gmail.com]\n(7 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     139
+    ],
+    "FROM": [
+     140,
+     161
+    ],
+    "ORDER BY": [
+     162,
+     175
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM preinscripciones",
+     "columnas": [
+      {
+       "nombre": "fila",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "fecha",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "text"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "  Sara Gil",
+       "barcelona",
+       "17",
+       "2026-11-30",
+       "7,5",
+       "sara.gil@gmail.com"
+      ],
+      [
+       "2",
+       "Bruno Vidal",
+       "Badalona ",
+       "18",
+       "30/11/2026",
+       "6.8",
+       "BRUNO.VIDAL@gmail.com"
+      ],
+      [
+       "3",
+       "Laia Font",
+       "BARCELONA",
+       "dieciséis",
+       "01/12/2026",
+       "",
+       "laia.font@xtec.cat"
+      ],
+      [
+       "4",
+       "Omar  Haddad",
+       "Sabadell",
+       "19",
+       "01.12.2026",
+       "NS",
+       "omar.haddad@gmail.com"
+      ],
+      [
+       "5",
+       "sara gil",
+       "Barcelona",
+       "17",
+       "2026-12-02",
+       "7.5",
+       " Sara.Gil@gmail.com"
+      ],
+      [
+       "6",
+       "Júlia Roca",
+       "",
+       " 18",
+       "2026-12-03",
+       "9",
+       "julia.roca@outlook.es"
+      ],
+      [
+       "7",
+       "Bruno Vidal",
+       "Badalona",
+       "18",
+       "04/12/2026",
+       "6,8",
+       "bruno.vidal@gmail.com"
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT fila, '[' || nombre || ']' AS nombre, LENGTH(nombre) AS largo, '[' || ciudad || ']' AS ciudad, '[' || correo || ']' AS correo FROM preinscripciones",
+     "columnas": [
+      {
+       "nombre": "fila",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "largo",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "[  Sara Gil]",
+       "10",
+       "[barcelona]",
+       "[sara.gil@gmail.com]"
+      ],
+      [
+       "2",
+       "[Bruno Vidal]",
+       "11",
+       "[Badalona ]",
+       "[BRUNO.VIDAL@gmail.com]"
+      ],
+      [
+       "3",
+       "[Laia Font]",
+       "9",
+       "[BARCELONA]",
+       "[laia.font@xtec.cat]"
+      ],
+      [
+       "4",
+       "[Omar  Haddad]",
+       "12",
+       "[Sabadell]",
+       "[omar.haddad@gmail.com]"
+      ],
+      [
+       "5",
+       "[sara gil]",
+       "8",
+       "[Barcelona]",
+       "[ Sara.Gil@gmail.com]"
+      ],
+      [
+       "6",
+       "[Júlia Roca]",
+       "10",
+       "[]",
+       "[julia.roca@outlook.es]"
+      ],
+      [
+       "7",
+       "[Bruno Vidal]",
+       "11",
+       "[Badalona]",
+       "[bruno.vidal@gmail.com]"
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT fila, '[' || nombre || ']' AS nombre, LENGTH(nombre) AS largo, '[' || ciudad || ']' AS ciudad, '[' || correo || ']' AS correo FROM preinscripciones ORDER BY fila",
+     "columnas": [
+      {
+       "nombre": "fila",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "largo",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "[  Sara Gil]",
+       "10",
+       "[barcelona]",
+       "[sara.gil@gmail.com]"
+      ],
+      [
+       "2",
+       "[Bruno Vidal]",
+       "11",
+       "[Badalona ]",
+       "[BRUNO.VIDAL@gmail.com]"
+      ],
+      [
+       "3",
+       "[Laia Font]",
+       "9",
+       "[BARCELONA]",
+       "[laia.font@xtec.cat]"
+      ],
+      [
+       "4",
+       "[Omar  Haddad]",
+       "12",
+       "[Sabadell]",
+       "[omar.haddad@gmail.com]"
+      ],
+      [
+       "5",
+       "[sara gil]",
+       "8",
+       "[Barcelona]",
+       "[ Sara.Gil@gmail.com]"
+      ],
+      [
+       "6",
+       "[Júlia Roca]",
+       "10",
+       "[]",
+       "[julia.roca@outlook.es]"
+      ],
+      [
+       "7",
+       "[Bruno Vidal]",
+       "11",
+       "[Badalona]",
+       "[bruno.vidal@gmail.com]"
+      ]
+     ],
+     "total": 7
+    }
+   ]
+  }
+ ]
+}

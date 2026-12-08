@@ -1,0 +1,580 @@
+{
+ "codigo": "SELECT fila, fecha, fecha::date AS directa\nFROM preinscripciones\nWHERE fila IN (1, 3);\nSELECT fila, fecha, fecha::date AS directa\nFROM preinscripciones;\nSELECT fila, fecha,\n       CASE WHEN fecha ~ '^\\d{4}-\\d{2}-\\d{2}$' THEN to_date(fecha, 'YYYY-MM-DD')\n            WHEN fecha ~ '^\\d{2}/\\d{2}/\\d{4}$' THEN to_date(fecha, 'DD/MM/YYYY')\n            WHEN fecha ~ '^\\d{2}\\.\\d{2}\\.\\d{4}$' THEN to_date(fecha, 'DD.MM.YYYY')\n       END AS dia\nFROM preinscripciones\nORDER BY fila;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 85,
+   "salida": " fila |   fecha    |  directa   \n------+------------+------------\n    1 | 2026-11-30 | 2026-11-30\n    3 | 01/12/2026 | 2026-01-12\n(2 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     42
+    ],
+    "FROM": [
+     43,
+     64
+    ],
+    "WHERE": [
+     65,
+     85
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, fila IN (1, 3) AS \"__where\" FROM preinscripciones",
+     "columnas": [
+      {
+       "nombre": "fila",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "fecha",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "text"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "  Sara Gil",
+       "barcelona",
+       "17",
+       "2026-11-30",
+       "7,5",
+       "sara.gil@gmail.com",
+       "t"
+      ],
+      [
+       "2",
+       "Bruno Vidal",
+       "Badalona ",
+       "18",
+       "30/11/2026",
+       "6.8",
+       "BRUNO.VIDAL@gmail.com",
+       "f"
+      ],
+      [
+       "3",
+       "Laia Font",
+       "BARCELONA",
+       "dieciséis",
+       "01/12/2026",
+       "",
+       "laia.font@xtec.cat",
+       "t"
+      ],
+      [
+       "4",
+       "Omar  Haddad",
+       "Sabadell",
+       "19",
+       "01.12.2026",
+       "NS",
+       "omar.haddad@gmail.com",
+       "f"
+      ],
+      [
+       "5",
+       "sara gil",
+       "Barcelona",
+       "17",
+       "2026-12-02",
+       "7.5",
+       " Sara.Gil@gmail.com",
+       "f"
+      ],
+      [
+       "6",
+       "Júlia Roca",
+       "",
+       " 18",
+       "2026-12-03",
+       "9",
+       "julia.roca@outlook.es",
+       "f"
+      ],
+      [
+       "7",
+       "Bruno Vidal",
+       "Badalona",
+       "18",
+       "04/12/2026",
+       "6,8",
+       "bruno.vidal@gmail.com",
+       "f"
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM preinscripciones WHERE fila IN (1, 3)",
+     "columnas": [
+      {
+       "nombre": "fila",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "fecha",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "text"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "  Sara Gil",
+       "barcelona",
+       "17",
+       "2026-11-30",
+       "7,5",
+       "sara.gil@gmail.com"
+      ],
+      [
+       "3",
+       "Laia Font",
+       "BARCELONA",
+       "dieciséis",
+       "01/12/2026",
+       "",
+       "laia.font@xtec.cat"
+      ]
+     ],
+     "total": 2
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT fila, fecha, CAST(fecha AS DATE) AS directa FROM preinscripciones WHERE fila IN (1, 3)",
+     "columnas": [
+      {
+       "nombre": "fila",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "fecha",
+       "tipo": "text"
+      },
+      {
+       "nombre": "directa",
+       "tipo": "date"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "2026-11-30",
+       "2026-11-30"
+      ],
+      [
+       "3",
+       "01/12/2026",
+       "2026-01-12"
+      ]
+     ],
+     "total": 2
+    }
+   ]
+  },
+  {
+   "inicio": 87,
+   "fin": 151,
+   "salida": "ERROR:  date/time field value out of range: \"30/11/2026\"\nHINT:  Perhaps you need a different \"DateStyle\" setting.\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     87,
+     129
+    ],
+    "FROM": [
+     130,
+     151
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM preinscripciones",
+     "columnas": [
+      {
+       "nombre": "fila",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "fecha",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "text"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "  Sara Gil",
+       "barcelona",
+       "17",
+       "2026-11-30",
+       "7,5",
+       "sara.gil@gmail.com"
+      ],
+      [
+       "2",
+       "Bruno Vidal",
+       "Badalona ",
+       "18",
+       "30/11/2026",
+       "6.8",
+       "BRUNO.VIDAL@gmail.com"
+      ],
+      [
+       "3",
+       "Laia Font",
+       "BARCELONA",
+       "dieciséis",
+       "01/12/2026",
+       "",
+       "laia.font@xtec.cat"
+      ],
+      [
+       "4",
+       "Omar  Haddad",
+       "Sabadell",
+       "19",
+       "01.12.2026",
+       "NS",
+       "omar.haddad@gmail.com"
+      ],
+      [
+       "5",
+       "sara gil",
+       "Barcelona",
+       "17",
+       "2026-12-02",
+       "7.5",
+       " Sara.Gil@gmail.com"
+      ],
+      [
+       "6",
+       "Júlia Roca",
+       "",
+       " 18",
+       "2026-12-03",
+       "9",
+       "julia.roca@outlook.es"
+      ],
+      [
+       "7",
+       "Bruno Vidal",
+       "Badalona",
+       "18",
+       "04/12/2026",
+       "6,8",
+       "bruno.vidal@gmail.com"
+      ]
+     ],
+     "total": 7
+    }
+   ],
+   "error": {
+    "etapa": "SELECT",
+    "mensaje": "date/time field value out of range: \"30/11/2026\""
+   }
+  },
+  {
+   "inicio": 153,
+   "fin": 471,
+   "salida": " fila |   fecha    |    dia     \n------+------------+------------\n    1 | 2026-11-30 | 2026-11-30\n    2 | 30/11/2026 | 2026-11-30\n    3 | 01/12/2026 | 2026-12-01\n    4 | 01.12.2026 | 2026-12-01\n    5 | 2026-12-02 | 2026-12-02\n    6 | 2026-12-03 | 2026-12-03\n    7 | 04/12/2026 | 2026-12-04\n(7 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     153,
+     435
+    ],
+    "FROM": [
+     436,
+     457
+    ],
+    "ORDER BY": [
+     458,
+     471
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM preinscripciones",
+     "columnas": [
+      {
+       "nombre": "fila",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "fecha",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "text"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "  Sara Gil",
+       "barcelona",
+       "17",
+       "2026-11-30",
+       "7,5",
+       "sara.gil@gmail.com"
+      ],
+      [
+       "2",
+       "Bruno Vidal",
+       "Badalona ",
+       "18",
+       "30/11/2026",
+       "6.8",
+       "BRUNO.VIDAL@gmail.com"
+      ],
+      [
+       "3",
+       "Laia Font",
+       "BARCELONA",
+       "dieciséis",
+       "01/12/2026",
+       "",
+       "laia.font@xtec.cat"
+      ],
+      [
+       "4",
+       "Omar  Haddad",
+       "Sabadell",
+       "19",
+       "01.12.2026",
+       "NS",
+       "omar.haddad@gmail.com"
+      ],
+      [
+       "5",
+       "sara gil",
+       "Barcelona",
+       "17",
+       "2026-12-02",
+       "7.5",
+       " Sara.Gil@gmail.com"
+      ],
+      [
+       "6",
+       "Júlia Roca",
+       "",
+       " 18",
+       "2026-12-03",
+       "9",
+       "julia.roca@outlook.es"
+      ],
+      [
+       "7",
+       "Bruno Vidal",
+       "Badalona",
+       "18",
+       "04/12/2026",
+       "6,8",
+       "bruno.vidal@gmail.com"
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT fila, fecha, CASE WHEN fecha ~ '^\\d{4}-\\d{2}-\\d{2}$' THEN TO_DATE(fecha, 'YYYY-MM-DD') WHEN fecha ~ '^\\d{2}/\\d{2}/\\d{4}$' THEN TO_DATE(fecha, 'DD/MM/YYYY') WHEN fecha ~ '^\\d{2}\\.\\d{2}\\.\\d{4}$' THEN TO_DATE(fecha, 'DD.MM.YYYY') END AS dia FROM preinscripciones",
+     "columnas": [
+      {
+       "nombre": "fila",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "fecha",
+       "tipo": "text"
+      },
+      {
+       "nombre": "dia",
+       "tipo": "date"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "2026-11-30",
+       "2026-11-30"
+      ],
+      [
+       "2",
+       "30/11/2026",
+       "2026-11-30"
+      ],
+      [
+       "3",
+       "01/12/2026",
+       "2026-12-01"
+      ],
+      [
+       "4",
+       "01.12.2026",
+       "2026-12-01"
+      ],
+      [
+       "5",
+       "2026-12-02",
+       "2026-12-02"
+      ],
+      [
+       "6",
+       "2026-12-03",
+       "2026-12-03"
+      ],
+      [
+       "7",
+       "04/12/2026",
+       "2026-12-04"
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT fila, fecha, CASE WHEN fecha ~ '^\\d{4}-\\d{2}-\\d{2}$' THEN TO_DATE(fecha, 'YYYY-MM-DD') WHEN fecha ~ '^\\d{2}/\\d{2}/\\d{4}$' THEN TO_DATE(fecha, 'DD/MM/YYYY') WHEN fecha ~ '^\\d{2}\\.\\d{2}\\.\\d{4}$' THEN TO_DATE(fecha, 'DD.MM.YYYY') END AS dia FROM preinscripciones ORDER BY fila",
+     "columnas": [
+      {
+       "nombre": "fila",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "fecha",
+       "tipo": "text"
+      },
+      {
+       "nombre": "dia",
+       "tipo": "date"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "2026-11-30",
+       "2026-11-30"
+      ],
+      [
+       "2",
+       "30/11/2026",
+       "2026-11-30"
+      ],
+      [
+       "3",
+       "01/12/2026",
+       "2026-12-01"
+      ],
+      [
+       "4",
+       "01.12.2026",
+       "2026-12-01"
+      ],
+      [
+       "5",
+       "2026-12-02",
+       "2026-12-02"
+      ],
+      [
+       "6",
+       "2026-12-03",
+       "2026-12-03"
+      ],
+      [
+       "7",
+       "04/12/2026",
+       "2026-12-04"
+      ]
+     ],
+     "total": 7
+    }
+   ]
+  }
+ ]
+}

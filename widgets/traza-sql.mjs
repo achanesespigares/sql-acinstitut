@@ -129,7 +129,7 @@ const TRAMO = { "FROM": ["FROM"], "WHERE": ["WHERE"], "GROUP BY": ["GROUP BY"], 
 // el nombre de una etapa en el tubo: las de UNION, INTERSECT y EXCEPT llevan su número o su operación
 const nombreEtapa = e => e.etapa === "JOIN" ? "JOIN " + nombreTabla(e.tabla) : e.etapa === "CONSULTA" ? "consulta " + e.rama :
   e.etapa === "CONJUNTO" ? e.op : e.etapa === "RESULTADO" ? "resultado" : e.etapa === "WITH" ? "WITH " + e.nombre :
-  e.etapa === "VUELTA" ? "vuelta " + e.vuelta : e.etapa === "VENTANA" ? (e.ventanas > 1 ? "ventana " + e.ventana : "ventana") : (NOMBRES[e.etapa] || e.etapa);
+  e.etapa === "VUELTA" ? "vuelta " + e.vuelta : e.etapa === "VENTANA" ? (e.ventanas > 1 ? "ventana " + e.ventana : "ventana") : e.etapa === "DISTINCT" && e.en ? "DISTINCT ON" : (NOMBRES[e.etapa] || e.etapa);
 const nombreTabla = s => s.startsWith("(") ? ((s.match(/\)\s+AS\s+(\w+)/i) || [])[1] || "subconsulta") : s.split(" ")[0];
 const NUMERICOS = /^(integer|bigint|smallint|numeric|real|double precision)/;
 
@@ -246,7 +246,7 @@ function dibuja(el, C, D) {
     const env = q(".tq-tabla-env"), pie = q(".tq-pie");
     if (!e) { q(".tq-bloque-tabla").style.display = "none"; return; }
     q(".tq-bloque-tabla").style.display = "";
-    const especial = new Set(["__where", "__on", "__grupo", "__having", "__nueva", "__sin_pareja", "__de", "__queda", "__vuelta", "__particion", "__rn", "__pares", "__desde", "__hasta"]);
+    const especial = new Set(["__where", "__on", "__grupo", "__having", "__nueva", "__sin_pareja", "__de", "__queda", "__vuelta", "__particion", "__rn", "__pares", "__desde", "__hasta", "__primera"]);
     const iS = e.columnas.findIndex(c => c.nombre === "__sin_pareja");
     const iN = e.columnas.findIndex(c => c.nombre === "__nueva");
     const cambio = modo && modo.fase;   // la tabla de un INSERT, UPDATE o DELETE
@@ -260,12 +260,14 @@ function dibuja(el, C, D) {
     const iH = e.columnas.findIndex(c => c.nombre === "__having");
     const iV = e.columnas.findIndex(c => c.nombre === "__vuelta");
     const iD = e.columnas.findIndex(c => c.nombre === "__de"), iQ = e.columnas.findIndex(c => c.nombre === "__queda");
+    const iP1 = e.columnas.findIndex(c => c.nombre === "__primera");
     const pregunta = cambio ? (modo.tipo === "delete" ? "¿se borra?" : "¿se cambia?") : "¿pasa?";
     const extra = e.etapa === "VENTANA" ? (e.particion.length ? "<th><span class='nc'>partición</span><span class='tc'>" + esc(e.particion.join(", ")) + "</span></th>" : "") : iV >= 0 ? "<th><span class='nc'>vuelta</span><span class='tc'>&nbsp;</span></th>" : iQ >= 0 ? "<th><span class='nc'>" + esc(e.op) + "</span><span class='tc'>¿queda?</span></th><th><span class='nc'>de</span><span class='tc'>&nbsp;</span></th>" :
       iO >= 0 ? "<th><span class='nc'>ON</span><span class='tc'>¿encaja?</span></th>" :
       iW >= 0 ? "<th><span class='nc'>WHERE</span><span class='tc'>" + pregunta + "</span></th>" :
       iH >= 0 ? "<th><span class='nc'>HAVING</span><span class='tc'>¿pasa?</span></th>" :
-      iG >= 0 ? "<th><span class='nc'>grupo</span><span class='tc'>&nbsp;</span></th>" : "";
+      iG >= 0 ? "<th><span class='nc'>grupo</span><span class='tc'>&nbsp;</span></th>" :
+      iP1 >= 0 ? "<th><span class='nc'>DISTINCT ON</span><span class='tc'>¿queda?</span></th>" : "";
     let previo = null;
     const cuerpo = e.filas.map(f => {
       let cl = "", ex = "";
@@ -293,6 +295,8 @@ function dibuja(el, C, D) {
         if (ant) return '<tr class="nueva">' + vis.map(c => celda(f[c.i], c.tipo, ant[c.i] !== f[c.i])).join("") + "</tr>";
       }
       if (iH >= 0) { if (f[iH] !== "t") cl = "fuera"; ex = '<td class="vd">' + veredicto(f[iH]) + "</td>"; }
+      // DISTINCT ON: de cada grupo con las mismas claves, solo queda la primera según el ORDER BY
+      if (iP1 >= 0) { if (f[iP1] !== "t") cl = "fuera"; ex = '<td class="vd">' + (f[iP1] === "t" ? '<span class="ver t">sí</span>' : '<span class="ver f">no</span>') + "</td>"; }
       if (iQ >= 0) {
         const d = f[iD];
         cl = (Number(d) % 2 ? "g1" : "g2") + (previo !== null && d !== previo ? " ini" : "") + (f[iQ] === "t" ? "" : " fuera");
@@ -507,11 +511,15 @@ function dibuja(el, C, D) {
         if (correlDentro("SELECT")) t += notaCorrel;
         break;
       }
-      case "DISTINCT": t = codigo("DISTINCT") + ": quita las filas repetidas. De " + (previa ? previa.total : "?") + " quedan " + e.total + "."; break;
+      case "DISTINCT": t = e.en ? codigo("DISTINCT ON (" + e.en.join(", ") + ")") + ": de cada grupo de filas con " + (e.en.length === 1 ? "el mismo " + e.en[0] : "las mismas " + e.en.join(", ")) +
+          ", se queda solo con la primera, la que el ORDER BY ha puesto delante. Las demás no tienen por qué ser iguales: se pierden igual. De " + (previa ? previa.total : "?") + " quedan " + e.total + "." :
+          codigo("DISTINCT") + ": quita las filas repetidas. De " + (previa ? previa.total : "?") + " quedan " + e.total + "."; break;
       case "ORDER BY": {
         const ob = textoDe(p, "ORDER BY");
         t = codigo(ob) + ": ordena las filas. Hasta ahora, su orden no estaba garantizado.";
         if (p.conjunto) t += " Va al final y ordena el resultado entero, no solo la última consulta.";
+        if (e.distinto_en) t += " Con " + codigo("DISTINCT ON") + ", el ORDER BY va antes de quitar filas: decide cuál es la primera de cada grupo con " +
+          (e.distinto_en.length === 1 ? "el mismo " + e.distinto_en[0] : "las mismas " + e.distinto_en.join(", ")) + ". Al lado, la que se queda.";
         // un NULL en una columna por la que se ordena (por su nombre o por su número)
         const porNulo = e.columnas.some((c, i) => e.filas.some(f => f[i] === null) &&
           (new RegExp("\\b" + c.nombre.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(ob.replace(/^ORDER BY/i, "")) || new RegExp("(^|[\\s,])" + (i + 1) + "(\\s|,|$)").test(ob.replace(/^ORDER BY/i, ""))));
@@ -537,7 +545,11 @@ function dibuja(el, C, D) {
       case "insert": {
         const nuevas = p.despues ? p.despues.filas.filter(f => f[f.length - 1] === "t") : [];
         let s = "<code>INSERT</code> añade " + de(n, "fila", "filas") + " a " + tabla + ", en color. Ahora tiene " + filas(p.despues ? p.despues.total : 0) + ".";
-        if (nuevas.some(f => f.slice(0, -1).includes(null))) s += " Las columnas que no se dan quedan en NULL.";
+        const instr = T.slice(p.inicio, p.fin);
+        // INSERT … SELECT … ON CONFLICT DO NOTHING: las filas que chocan con una clave se saltan, sin error
+        if (/\bON\s+CONFLICT\b[\s\S]*\bDO\s+NOTHING\b/i.test(instr))
+          s += " Con " + codigo("ON CONFLICT … DO NOTHING") + ", cada fila que chocaría con la clave (una que ya está, o una que acaba de entrar en esta misma instrucción) se salta, sin error.";
+        else if (nuevas.some(f => f.slice(0, -1).includes(null))) s += " Las columnas que no se dan quedan en NULL.";
         return s + " psql escribe " + codigo(p.estado) + ": el último número son las filas añadidas (el 0 de en medio es de versiones antiguas y ya no significa nada).";
       }
       case "update":

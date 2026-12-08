@@ -1,0 +1,643 @@
+{
+ "codigo": "SELECT ciudad, count(*) AS personas\nFROM preinscripciones\nGROUP BY ciudad\nORDER BY ciudad;\nSELECT initcap(nullif(trim(ciudad), '')) AS ciudad, count(*) AS personas\nFROM preinscripciones\nGROUP BY initcap(nullif(trim(ciudad), ''))\nORDER BY ciudad;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 89,
+   "salida": "  ciudad   | personas \n-----------+----------\n           |        1\n BARCELONA |        1\n Badalona  |        1\n Badalona  |        1\n Barcelona |        1\n Sabadell  |        1\n barcelona |        1\n(7 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     35
+    ],
+    "FROM": [
+     36,
+     57
+    ],
+    "GROUP BY": [
+     58,
+     73
+    ],
+    "ORDER BY": [
+     74,
+     89
+    ]
+   },
+   "agrega": true,
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM preinscripciones",
+     "columnas": [
+      {
+       "nombre": "fila",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "fecha",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "text"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "  Sara Gil",
+       "barcelona",
+       "17",
+       "2026-11-30",
+       "7,5",
+       "sara.gil@gmail.com"
+      ],
+      [
+       "2",
+       "Bruno Vidal",
+       "Badalona ",
+       "18",
+       "30/11/2026",
+       "6.8",
+       "BRUNO.VIDAL@gmail.com"
+      ],
+      [
+       "3",
+       "Laia Font",
+       "BARCELONA",
+       "dieciséis",
+       "01/12/2026",
+       "",
+       "laia.font@xtec.cat"
+      ],
+      [
+       "4",
+       "Omar  Haddad",
+       "Sabadell",
+       "19",
+       "01.12.2026",
+       "NS",
+       "omar.haddad@gmail.com"
+      ],
+      [
+       "5",
+       "sara gil",
+       "Barcelona",
+       "17",
+       "2026-12-02",
+       "7.5",
+       " Sara.Gil@gmail.com"
+      ],
+      [
+       "6",
+       "Júlia Roca",
+       "",
+       " 18",
+       "2026-12-03",
+       "9",
+       "julia.roca@outlook.es"
+      ],
+      [
+       "7",
+       "Bruno Vidal",
+       "Badalona",
+       "18",
+       "04/12/2026",
+       "6,8",
+       "bruno.vidal@gmail.com"
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "GROUP BY",
+     "consulta": "SELECT *, DENSE_RANK() OVER (ORDER BY ciudad) AS \"__grupo\" FROM preinscripciones ORDER BY ciudad",
+     "columnas": [
+      {
+       "nombre": "fila",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "fecha",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "text"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__grupo",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "6",
+       "Júlia Roca",
+       "",
+       " 18",
+       "2026-12-03",
+       "9",
+       "julia.roca@outlook.es",
+       "1"
+      ],
+      [
+       "3",
+       "Laia Font",
+       "BARCELONA",
+       "dieciséis",
+       "01/12/2026",
+       "",
+       "laia.font@xtec.cat",
+       "2"
+      ],
+      [
+       "7",
+       "Bruno Vidal",
+       "Badalona",
+       "18",
+       "04/12/2026",
+       "6,8",
+       "bruno.vidal@gmail.com",
+       "3"
+      ],
+      [
+       "2",
+       "Bruno Vidal",
+       "Badalona ",
+       "18",
+       "30/11/2026",
+       "6.8",
+       "BRUNO.VIDAL@gmail.com",
+       "4"
+      ],
+      [
+       "5",
+       "sara gil",
+       "Barcelona",
+       "17",
+       "2026-12-02",
+       "7.5",
+       " Sara.Gil@gmail.com",
+       "5"
+      ],
+      [
+       "4",
+       "Omar  Haddad",
+       "Sabadell",
+       "19",
+       "01.12.2026",
+       "NS",
+       "omar.haddad@gmail.com",
+       "6"
+      ],
+      [
+       "1",
+       "  Sara Gil",
+       "barcelona",
+       "17",
+       "2026-11-30",
+       "7,5",
+       "sara.gil@gmail.com",
+       "7"
+      ]
+     ],
+     "total": 7,
+     "claves": [
+      "ciudad"
+     ]
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT ciudad, COUNT(*) AS personas FROM preinscripciones GROUP BY ciudad",
+     "columnas": [
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "personas",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "BARCELONA",
+       "1"
+      ],
+      [
+       "Badalona",
+       "1"
+      ],
+      [
+       "",
+       "1"
+      ],
+      [
+       "barcelona",
+       "1"
+      ],
+      [
+       "Badalona ",
+       "1"
+      ],
+      [
+       "Barcelona",
+       "1"
+      ],
+      [
+       "Sabadell",
+       "1"
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT ciudad, COUNT(*) AS personas FROM preinscripciones GROUP BY ciudad ORDER BY ciudad",
+     "columnas": [
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "personas",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "",
+       "1"
+      ],
+      [
+       "BARCELONA",
+       "1"
+      ],
+      [
+       "Badalona",
+       "1"
+      ],
+      [
+       "Badalona ",
+       "1"
+      ],
+      [
+       "Barcelona",
+       "1"
+      ],
+      [
+       "Sabadell",
+       "1"
+      ],
+      [
+       "barcelona",
+       "1"
+      ]
+     ],
+     "total": 7
+    }
+   ]
+  },
+  {
+   "inicio": 91,
+   "fin": 244,
+   "salida": "  ciudad   | personas \n-----------+----------\n Badalona  |        2\n Barcelona |        3\n Sabadell  |        1\n           |        1\n(4 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     91,
+     163
+    ],
+    "FROM": [
+     164,
+     185
+    ],
+    "GROUP BY": [
+     186,
+     228
+    ],
+    "ORDER BY": [
+     229,
+     244
+    ]
+   },
+   "agrega": true,
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM preinscripciones",
+     "columnas": [
+      {
+       "nombre": "fila",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "fecha",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "text"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "  Sara Gil",
+       "barcelona",
+       "17",
+       "2026-11-30",
+       "7,5",
+       "sara.gil@gmail.com"
+      ],
+      [
+       "2",
+       "Bruno Vidal",
+       "Badalona ",
+       "18",
+       "30/11/2026",
+       "6.8",
+       "BRUNO.VIDAL@gmail.com"
+      ],
+      [
+       "3",
+       "Laia Font",
+       "BARCELONA",
+       "dieciséis",
+       "01/12/2026",
+       "",
+       "laia.font@xtec.cat"
+      ],
+      [
+       "4",
+       "Omar  Haddad",
+       "Sabadell",
+       "19",
+       "01.12.2026",
+       "NS",
+       "omar.haddad@gmail.com"
+      ],
+      [
+       "5",
+       "sara gil",
+       "Barcelona",
+       "17",
+       "2026-12-02",
+       "7.5",
+       " Sara.Gil@gmail.com"
+      ],
+      [
+       "6",
+       "Júlia Roca",
+       "",
+       " 18",
+       "2026-12-03",
+       "9",
+       "julia.roca@outlook.es"
+      ],
+      [
+       "7",
+       "Bruno Vidal",
+       "Badalona",
+       "18",
+       "04/12/2026",
+       "6,8",
+       "bruno.vidal@gmail.com"
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "GROUP BY",
+     "consulta": "SELECT *, DENSE_RANK() OVER (ORDER BY INITCAP(NULLIF(TRIM(ciudad), ''))) AS \"__grupo\" FROM preinscripciones ORDER BY INITCAP(NULLIF(TRIM(ciudad), ''))",
+     "columnas": [
+      {
+       "nombre": "fila",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "fecha",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "text"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__grupo",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "7",
+       "Bruno Vidal",
+       "Badalona",
+       "18",
+       "04/12/2026",
+       "6,8",
+       "bruno.vidal@gmail.com",
+       "1"
+      ],
+      [
+       "2",
+       "Bruno Vidal",
+       "Badalona ",
+       "18",
+       "30/11/2026",
+       "6.8",
+       "BRUNO.VIDAL@gmail.com",
+       "1"
+      ],
+      [
+       "3",
+       "Laia Font",
+       "BARCELONA",
+       "dieciséis",
+       "01/12/2026",
+       "",
+       "laia.font@xtec.cat",
+       "2"
+      ],
+      [
+       "1",
+       "  Sara Gil",
+       "barcelona",
+       "17",
+       "2026-11-30",
+       "7,5",
+       "sara.gil@gmail.com",
+       "2"
+      ],
+      [
+       "5",
+       "sara gil",
+       "Barcelona",
+       "17",
+       "2026-12-02",
+       "7.5",
+       " Sara.Gil@gmail.com",
+       "2"
+      ],
+      [
+       "4",
+       "Omar  Haddad",
+       "Sabadell",
+       "19",
+       "01.12.2026",
+       "NS",
+       "omar.haddad@gmail.com",
+       "3"
+      ],
+      [
+       "6",
+       "Júlia Roca",
+       "",
+       " 18",
+       "2026-12-03",
+       "9",
+       "julia.roca@outlook.es",
+       "4"
+      ]
+     ],
+     "total": 7,
+     "claves": [
+      "INITCAP(NULLIF(TRIM(ciudad), ''))"
+     ]
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT INITCAP(NULLIF(TRIM(ciudad), '')) AS ciudad, COUNT(*) AS personas FROM preinscripciones GROUP BY INITCAP(NULLIF(TRIM(ciudad), ''))",
+     "columnas": [
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "personas",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "Sabadell",
+       "1"
+      ],
+      [
+       null,
+       "1"
+      ],
+      [
+       "Badalona",
+       "2"
+      ],
+      [
+       "Barcelona",
+       "3"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT INITCAP(NULLIF(TRIM(ciudad), '')) AS ciudad, COUNT(*) AS personas FROM preinscripciones GROUP BY INITCAP(NULLIF(TRIM(ciudad), '')) ORDER BY ciudad",
+     "columnas": [
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "personas",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "Badalona",
+       "2"
+      ],
+      [
+       "Barcelona",
+       "3"
+      ],
+      [
+       "Sabadell",
+       "1"
+      ],
+      [
+       null,
+       "1"
+      ]
+     ],
+     "total": 4
+    }
+   ]
+  }
+ ]
+}
