@@ -38,6 +38,7 @@ pre.tq-codigo{ margin:0; font:400 14px/1.85 var(--mono); overflow-x:auto; backgr
 .tq-tubo .et{ font:600 12px/1 var(--mono); padding:7px 9px; border:1.5px solid var(--fila); border-radius:6px; color:var(--banda); background:#fff; }
 .tq-tubo .et.hecha{ border-color:var(--acento); color:var(--acento); }
 .tq-tubo .et.ahora{ background:var(--acento); border-color:var(--acento); color:#fff; }
+.tq-tubo .et.falla{ background:#F3E3E6; border-color:var(--acento); color:var(--acento); text-decoration:line-through; }
 .tq-tubo .fle{ color:var(--filete); font-size:12px; }
 .tq-tabla-env{ overflow-x:auto; max-height:420px; overflow-y:auto; }
 .tq table{ border-collapse:collapse; font:500 13.5px/1.3 var(--mono); width:max-content; min-width:100%; }
@@ -228,7 +229,11 @@ function dibuja(el, C, D) {
     tubo.style.display = "";
     const ets = paso.p.etapas.map(nombreEtapa);
     const ahora = paso.error ? -1 : paso.j;
+    // la etapa en la que PostgreSQL se para, si no tiene tabla: al final, tachada
+    const ult = paso.p.etapas.length ? paso.p.etapas[paso.p.etapas.length - 1].etapa : null;
+    const falla = paso.error && paso.p.error && paso.p.error.etapa && paso.p.error.etapa !== ult ? paso.p.error.etapa : null;
     tubo.innerHTML = ets.map((e, j) => '<span class="et' + (j < ahora || paso.error ? " hecha" : "") + (j === ahora ? " ahora" : "") + '">' + esc(e) + "</span>")
+      .concat(falla ? ['<span class="et falla">' + esc(falla) + "</span>"] : [])
       .join('<span class="fle" aria-hidden="true">→</span>');
   }
 
@@ -336,7 +341,15 @@ function dibuja(el, C, D) {
     const p = paso.p;
     if (paso.error && p.tipo === "select") {
       const en = p.error.etapa ? " en la etapa " + codigo(p.error.etapa) : "";
-      return "PostgreSQL se para" + en + ": " + esc(p.error.mensaje) + ". No hay resultado, y psql escribe el error.";
+      let t = "PostgreSQL se para" + en + ": " + esc(p.error.mensaje) + ".";
+      // un nombre del SELECT usado antes de que exista (WHERE, HAVING), y el ORDER BY después de DISTINCT
+      const falta = (p.error.mensaje.match(/^column "([^"]+)" does not exist$/) || [])[1];
+      const sel = textoDe(p, "SELECT");
+      if (falta && /^(WHERE|HAVING)$/.test(p.error.etapa) && new RegExp("\\bAS\\s+" + falta + "\\b", "i").test(sel))
+        t += " " + codigo(falta) + " es el nombre de una columna del SELECT, y el SELECT va después del " + p.error.etapa + ": en esta etapa ese nombre todavía no existe.";
+      if (/^for SELECT DISTINCT, ORDER BY expressions must appear in select list/.test(p.error.mensaje))
+        t += " El ORDER BY va después del DISTINCT, y el DISTINCT ya ha juntado las filas repetidas: de cada una solo quedan las columnas del SELECT, y no hay un solo valor de lo demás para ordenarla.";
+      return t + " No hay resultado, y psql escribe el error.";
     }
     if (p.tipo !== "select") return narraCambio(paso);
     const e = paso.e, previa = paso.j > 0 ? p.etapas[paso.j - 1] : null;

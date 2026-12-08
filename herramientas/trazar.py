@@ -780,6 +780,16 @@ def traza(ruta):
                     except psycopg.Error as err:
                         # la etapa en la que PostgreSQL se para: el error es el de la consulta entera
                         paso["error"] = {"etapa": nombre, "mensaje": err.diag.message_primary}
+                        if any(x.alias == "__where" for x in e.expressions):
+                            # lo que falla es la condición del WHERE: la tabla de esta etapa sí existe, sin __where
+                            sin_where = e.copy()
+                            sin_where.set("expressions", [x for x in sin_where.expressions if x.alias != "__where"])
+                            consulta = sin_where.sql(dialect="postgres")
+                            try:
+                                paso["etapas"].append({"etapa": nombre, "consulta": consulta, **datos, **tabla(c, consulta, origen=varias)})
+                                paso["error"]["etapa"] = "WHERE"
+                            except psycopg.Error:
+                                pass
                         break
             elif isinstance(arbol, exp.SetOperation):
                 paso["tipo"] = "select"

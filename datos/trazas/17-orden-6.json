@@ -1,0 +1,90 @@
+{
+ "codigo": "EXPLAIN (COSTS OFF)\nSELECT grupo, count(*) AS alumnos\nFROM alumnos\nWHERE nota >= 5\nGROUP BY grupo\nHAVING count(*) > 2\nORDER BY alumnos DESC\nLIMIT 1;\nEXPLAIN (COSTS OFF)\nSELECT a.nombre, n.nota\nFROM alumnos a\nJOIN notas n ON n.alumno_id = a.id\nWHERE a.grupo = '2A';\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 147,
+   "salida": "                     QUERY PLAN                     \n----------------------------------------------------\n Limit\n   ->  Sort\n         Sort Key: (count(*)) DESC\n         ->  HashAggregate\n               Group Key: grupo\n               Filter: (count(*) > 2)\n               ->  Seq Scan on alumnos\n                     Filter: (nota >= '5'::numeric)\n(8 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 8,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Limit"
+     ],
+     [
+      "  ->  Sort"
+     ],
+     [
+      "        Sort Key: (count(*)) DESC"
+     ],
+     [
+      "        ->  HashAggregate"
+     ],
+     [
+      "              Group Key: grupo"
+     ],
+     [
+      "              Filter: (count(*) > 2)"
+     ],
+     [
+      "              ->  Seq Scan on alumnos"
+     ],
+     [
+      "                    Filter: (nota >= '5'::numeric)"
+     ]
+    ],
+    "total": 8
+   }
+  },
+  {
+   "inicio": 149,
+   "fin": 263,
+   "salida": "                  QUERY PLAN                  \n----------------------------------------------\n Nested Loop\n   ->  Seq Scan on alumnos a\n         Filter: (grupo = '2A'::text)\n   ->  Bitmap Heap Scan on notas n\n         Recheck Cond: (a.id = alumno_id)\n         ->  Bitmap Index Scan on notas_pkey\n               Index Cond: (alumno_id = a.id)\n(7 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 7,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Nested Loop"
+     ],
+     [
+      "  ->  Seq Scan on alumnos a"
+     ],
+     [
+      "        Filter: (grupo = '2A'::text)"
+     ],
+     [
+      "  ->  Bitmap Heap Scan on notas n"
+     ],
+     [
+      "        Recheck Cond: (a.id = alumno_id)"
+     ],
+     [
+      "        ->  Bitmap Index Scan on notas_pkey"
+     ],
+     [
+      "              Index Cond: (alumno_id = a.id)"
+     ]
+    ],
+    "total": 7
+   }
+  }
+ ]
+}

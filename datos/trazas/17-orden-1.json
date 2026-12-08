@@ -1,0 +1,436 @@
+{
+ "codigo": "SELECT width_bucket(nota, 0, 10, 5) AS tramo, nota\nFROM notas\nWHERE tramo = 4;\nSELECT width_bucket(nota, 0, 10, 5) AS tramo, nota\nFROM notas\nWHERE width_bucket(nota, 0, 10, 5) = 4\nORDER BY nota;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 77,
+   "salida": "ERROR:  column \"tramo\" does not exist\nLINE 3: WHERE tramo = 4;\n              ^\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     50
+    ],
+    "FROM": [
+     51,
+     61
+    ],
+    "WHERE": [
+     62,
+     77
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM notas",
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "asignatura_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "1",
+       "8.5"
+      ],
+      [
+       "2",
+       "1",
+       "6.0"
+      ],
+      [
+       "3",
+       "1",
+       "9.2"
+      ],
+      [
+       "4",
+       "1",
+       "4.8"
+      ],
+      [
+       "5",
+       "1",
+       "7.1"
+      ],
+      [
+       "6",
+       "1",
+       "5.5"
+      ],
+      [
+       "8",
+       "1",
+       "6.7"
+      ],
+      [
+       "1",
+       "2",
+       "7.9"
+      ],
+      [
+       "3",
+       "2",
+       "8.8"
+      ],
+      [
+       "4",
+       "2",
+       "5.6"
+      ],
+      [
+       "6",
+       "2",
+       "4.5"
+      ],
+      [
+       "7",
+       "2",
+       "6.4"
+      ],
+      [
+       "8",
+       "2",
+       "7.0"
+      ],
+      [
+       "2",
+       "3",
+       "5.2"
+      ],
+      [
+       "3",
+       "3",
+       "9.5"
+      ],
+      [
+       "5",
+       "3",
+       "6.8"
+      ],
+      [
+       "7",
+       "3",
+       "8.1"
+      ]
+     ],
+     "total": 17
+    }
+   ],
+   "error": {
+    "etapa": "WHERE",
+    "mensaje": "column \"tramo\" does not exist"
+   }
+  },
+  {
+   "inicio": 79,
+   "fin": 193,
+   "salida": " tramo | nota \n-------+------\n     4 |  6.0\n     4 |  6.4\n     4 |  6.7\n     4 |  6.8\n     4 |  7.0\n     4 |  7.1\n     4 |  7.9\n(7 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     79,
+     129
+    ],
+    "FROM": [
+     130,
+     140
+    ],
+    "WHERE": [
+     141,
+     179
+    ],
+    "ORDER BY": [
+     180,
+     193
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, WIDTH_BUCKET(nota, 0, 10, 5) = 4 AS \"__where\" FROM notas",
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "asignatura_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "1",
+       "8.5",
+       "f"
+      ],
+      [
+       "2",
+       "1",
+       "6.0",
+       "t"
+      ],
+      [
+       "3",
+       "1",
+       "9.2",
+       "f"
+      ],
+      [
+       "4",
+       "1",
+       "4.8",
+       "f"
+      ],
+      [
+       "5",
+       "1",
+       "7.1",
+       "t"
+      ],
+      [
+       "6",
+       "1",
+       "5.5",
+       "f"
+      ],
+      [
+       "8",
+       "1",
+       "6.7",
+       "t"
+      ],
+      [
+       "1",
+       "2",
+       "7.9",
+       "t"
+      ],
+      [
+       "3",
+       "2",
+       "8.8",
+       "f"
+      ],
+      [
+       "4",
+       "2",
+       "5.6",
+       "f"
+      ],
+      [
+       "6",
+       "2",
+       "4.5",
+       "f"
+      ],
+      [
+       "7",
+       "2",
+       "6.4",
+       "t"
+      ],
+      [
+       "8",
+       "2",
+       "7.0",
+       "t"
+      ],
+      [
+       "2",
+       "3",
+       "5.2",
+       "f"
+      ],
+      [
+       "3",
+       "3",
+       "9.5",
+       "f"
+      ],
+      [
+       "5",
+       "3",
+       "6.8",
+       "t"
+      ],
+      [
+       "7",
+       "3",
+       "8.1",
+       "f"
+      ]
+     ],
+     "total": 17
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM notas WHERE WIDTH_BUCKET(nota, 0, 10, 5) = 4",
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "asignatura_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "2",
+       "1",
+       "6.0"
+      ],
+      [
+       "5",
+       "1",
+       "7.1"
+      ],
+      [
+       "8",
+       "1",
+       "6.7"
+      ],
+      [
+       "1",
+       "2",
+       "7.9"
+      ],
+      [
+       "7",
+       "2",
+       "6.4"
+      ],
+      [
+       "8",
+       "2",
+       "7.0"
+      ],
+      [
+       "5",
+       "3",
+       "6.8"
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT WIDTH_BUCKET(nota, 0, 10, 5) AS tramo, nota FROM notas WHERE WIDTH_BUCKET(nota, 0, 10, 5) = 4",
+     "columnas": [
+      {
+       "nombre": "tramo",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "4",
+       "6.0"
+      ],
+      [
+       "4",
+       "7.1"
+      ],
+      [
+       "4",
+       "6.7"
+      ],
+      [
+       "4",
+       "7.9"
+      ],
+      [
+       "4",
+       "6.4"
+      ],
+      [
+       "4",
+       "7.0"
+      ],
+      [
+       "4",
+       "6.8"
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT WIDTH_BUCKET(nota, 0, 10, 5) AS tramo, nota FROM notas WHERE WIDTH_BUCKET(nota, 0, 10, 5) = 4 ORDER BY nota",
+     "columnas": [
+      {
+       "nombre": "tramo",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "4",
+       "6.0"
+      ],
+      [
+       "4",
+       "6.4"
+      ],
+      [
+       "4",
+       "6.7"
+      ],
+      [
+       "4",
+       "6.8"
+      ],
+      [
+       "4",
+       "7.0"
+      ],
+      [
+       "4",
+       "7.1"
+      ],
+      [
+       "4",
+       "7.9"
+      ]
+     ],
+     "total": 7
+    }
+   ]
+  }
+ ]
+}

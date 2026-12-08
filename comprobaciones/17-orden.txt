@@ -1,0 +1,153 @@
+  ciudad   
+-----------
+ Barcelona
+ Barcelona
+ Terrassa
+ Badalona
+ Barcelona
+ 
+ Sabadell
+ Badalona
+(8 rows)
+
+ tramo | notas 
+-------+-------
+     3 |     5
+     4 |     7
+     5 |     5
+(3 rows)
+
+ nota | alumnos 
+------+---------
+ 48.0 |       1
+ 55.0 |       1
+ 60.0 |       1
+ 67.0 |       1
+ 71.0 |       1
+ 85.0 |       1
+ 92.0 |       1
+      |       1
+(8 rows)
+
+                  QUERY PLAN                  
+----------------------------------------------
+ Nested Loop
+   ->  Seq Scan on alumnos a
+         Filter: (grupo = '2A'::text)
+   ->  Bitmap Heap Scan on notas n
+         Recheck Cond: (a.id = alumno_id)
+         ->  Bitmap Index Scan on notas_pkey
+               Index Cond: (alumno_id = a.id)
+(7 rows)
+
+psql:10: ERROR:  column "edad_que_viene" does not exist
+LINE 1: ...re, edad + 1 AS edad_que_viene FROM alumnos WHERE edad_que_v...
+                                                             ^
+ nombre | edad_que_viene 
+--------+----------------
+ Elena  |             19
+ Iker   |             21
+ Marc   |             19
+ Nora   |             19
+ Pau    |             20
+(5 rows)
+
+psql:12: ERROR:  column "media" does not exist
+LINE 1: ...LECT grupo, avg(nota) AS media FROM alumnos WHERE media > 6 ...
+                                                             ^
+psql:13: ERROR:  aggregate functions are not allowed in WHERE
+LINE 1: ...LECT grupo, avg(nota) AS media FROM alumnos WHERE avg(nota) ...
+                                                             ^
+ grupo | media 
+-------+-------
+ 2A    |  7.20
+ 2B    |  6.55
+(2 rows)
+
+ nombre 
+--------
+ Aisha
+ Lucía
+ Elena
+(3 rows)
+
+psql:16: ERROR:  column "tramo" does not exist
+LINE 1: ... tramo, count(*) FROM notas GROUP BY tramo HAVING tramo >= 4...
+                                                             ^
+ tramo | notas 
+-------+-------
+     4 |     7
+     5 |     5
+(2 rows)
+
+ nombre | nota | puesto 
+--------+------+--------
+ Aisha  |  9.2 |      1
+ Iker   |  6.7 |      4
+ Hugo   |  5.5 |      6
+ Pau    |  4.8 |      7
+(4 rows)
+
+ menores_de_20 
+---------------
+             7
+(1 row)
+
+  ciudad   | n 
+-----------+---
+ Barcelona | 3
+ Badalona  | 1
+ Sabadell  | 1
+ Terrassa  | 1
+           | 1
+(5 rows)
+
+  ciudad   | n 
+-----------+---
+ Barcelona | 3
+ Badalona  | 1
+(2 rows)
+
+ nombre | nota 
+--------+------
+ Aisha  | -9.2
+ Lucía  | -8.5
+ Elena  | -7.1
+ Iker   | -6.7
+ Marc   | -6.0
+ Hugo   | -5.5
+ Pau    | -4.8
+ Nora   |     
+(8 rows)
+
+ nombre | nota 
+--------+------
+ Pau    | -4.8
+ Hugo   | -5.5
+ Marc   | -6.0
+ Iker   | -6.7
+ Elena  | -7.1
+ Lucía  | -8.5
+ Aisha  | -9.2
+ Nora   |     
+(8 rows)
+
+ fila | nota 
+------+------
+    5 | 7.5
+    6 | 9
+(2 rows)
+
+ fila | nota 
+------+------
+    5 | 7.5
+    6 | 9
+(2 rows)
+
+ fila | nota 
+------+------
+    5 | 7.5
+    6 | 9
+(2 rows)
+
+psql:27: ERROR:  invalid input syntax for type numeric: "7,5"

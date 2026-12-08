@@ -1,0 +1,602 @@
+{
+ "codigo": "SELECT nombre, nota,\n       count(*) OVER () AS total,\n       rank() OVER (ORDER BY nota DESC NULLS LAST) AS puesto\nFROM alumnos\nWHERE grupo = '2B'\nORDER BY nota DESC\nLIMIT 2;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 174,
+   "salida": " nombre | nota | total | puesto \n--------+------+-------+--------\n Aisha  |  9.2 |     4 |      1\n Iker   |  6.7 |     4 |      2\n(2 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     115
+    ],
+    "FROM": [
+     116,
+     128
+    ],
+    "WHERE": [
+     129,
+     147
+    ],
+    "ORDER BY": [
+     148,
+     166
+    ],
+    "LIMIT": [
+     167,
+     174
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, grupo = '2B' AS \"__where\" FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "nacimiento",
+       "tipo": "date"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "telefono",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@gmail.com",
+       "612345678",
+       "f"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@outlook.es",
+       "622 345 678",
+       "f"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@gmail.com",
+       "+34 699 112 233",
+       "t"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@gmail",
+       "934567890",
+       "t"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@xtec.cat",
+       "61234567",
+       "f"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@gmail.com",
+       "655-443-322",
+       "t"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900",
+       "f"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@outlook.es",
+       null,
+       "t"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM alumnos WHERE grupo = '2B'",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "nacimiento",
+       "tipo": "date"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "telefono",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@gmail.com",
+       "+34 699 112 233"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@gmail",
+       "934567890"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@gmail.com",
+       "655-443-322"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@outlook.es",
+       null
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "VENTANA",
+     "ventana": 1,
+     "ventanas": 2,
+     "consulta": "SELECT t.*, min(t.\"__rn\") OVER (PARTITION BY t.\"__particion\") AS \"__desde\", max(t.\"__rn\") OVER (PARTITION BY t.\"__particion\") AS \"__hasta\" FROM (SELECT nombre AS nombre, nota AS nota, COUNT(*) OVER () AS \"total\", 1 AS \"__particion\", ROW_NUMBER() OVER () AS \"__rn\", 1 AS \"__pares\" FROM alumnos WHERE grupo = '2B') AS t ORDER BY t.\"__particion\", t.\"__rn\"",
+     "trozos": [
+      [
+       28,
+       44
+      ]
+     ],
+     "particion": [],
+     "orden": null,
+     "marco": null,
+     "tipo": "particion",
+     "funciones": [
+      "total"
+     ],
+     "texto": [
+      "COUNT(*) OVER () AS total"
+     ],
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "total",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__particion",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__rn",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__pares",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__desde",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__hasta",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "9.2",
+       "4",
+       "1",
+       "1",
+       "1",
+       "1",
+       "4"
+      ],
+      [
+       "Pau",
+       "4.8",
+       "4",
+       "1",
+       "2",
+       "1",
+       "1",
+       "4"
+      ],
+      [
+       "Hugo",
+       "5.5",
+       "4",
+       "1",
+       "3",
+       "1",
+       "1",
+       "4"
+      ],
+      [
+       "Iker",
+       "6.7",
+       "4",
+       "1",
+       "4",
+       "1",
+       "1",
+       "4"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "VENTANA",
+     "ventana": 2,
+     "ventanas": 2,
+     "consulta": "SELECT t.*, min(t.\"__rn\") OVER (PARTITION BY t.\"__particion\") AS \"__desde\", max(t.\"__rn\") OVER (PARTITION BY t.\"__particion\") AS \"__hasta\" FROM (SELECT nombre AS nombre, nota AS nota, RANK() OVER (ORDER BY nota DESC NULLS LAST) AS \"puesto\", 1 AS \"__particion\", ROW_NUMBER() OVER (ORDER BY nota DESC NULLS LAST) AS \"__rn\", DENSE_RANK() OVER (ORDER BY nota DESC NULLS LAST) AS \"__pares\" FROM alumnos WHERE grupo = '2B') AS t ORDER BY t.\"__particion\", t.\"__rn\"",
+     "trozos": [
+      [
+       62,
+       105
+      ]
+     ],
+     "particion": [],
+     "orden": "ORDER BY nota DESC NULLS LAST",
+     "marco": null,
+     "tipo": "orden",
+     "funciones": [
+      "puesto"
+     ],
+     "texto": [
+      "RANK() OVER (ORDER BY nota DESC NULLS LAST) AS puesto"
+     ],
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "puesto",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__particion",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__rn",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__pares",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__desde",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__hasta",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "9.2",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "4"
+      ],
+      [
+       "Iker",
+       "6.7",
+       "2",
+       "1",
+       "2",
+       "2",
+       "1",
+       "4"
+      ],
+      [
+       "Hugo",
+       "5.5",
+       "3",
+       "1",
+       "3",
+       "3",
+       "1",
+       "4"
+      ],
+      [
+       "Pau",
+       "4.8",
+       "4",
+       "1",
+       "4",
+       "4",
+       "1",
+       "4"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT nombre, nota, COUNT(*) OVER () AS total, RANK() OVER (ORDER BY nota DESC NULLS LAST) AS puesto FROM alumnos WHERE grupo = '2B'",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "total",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "puesto",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "9.2",
+       "4",
+       "1"
+      ],
+      [
+       "Iker",
+       "6.7",
+       "4",
+       "2"
+      ],
+      [
+       "Hugo",
+       "5.5",
+       "4",
+       "3"
+      ],
+      [
+       "Pau",
+       "4.8",
+       "4",
+       "4"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT nombre, nota, COUNT(*) OVER () AS total, RANK() OVER (ORDER BY nota DESC NULLS LAST) AS puesto FROM alumnos WHERE grupo = '2B' ORDER BY nota DESC",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "total",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "puesto",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "9.2",
+       "4",
+       "1"
+      ],
+      [
+       "Iker",
+       "6.7",
+       "4",
+       "2"
+      ],
+      [
+       "Hugo",
+       "5.5",
+       "4",
+       "3"
+      ],
+      [
+       "Pau",
+       "4.8",
+       "4",
+       "4"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "LIMIT",
+     "consulta": "SELECT nombre, nota, COUNT(*) OVER () AS total, RANK() OVER (ORDER BY nota DESC NULLS LAST) AS puesto FROM alumnos WHERE grupo = '2B' ORDER BY nota DESC LIMIT 2",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "total",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "puesto",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "9.2",
+       "4",
+       "1"
+      ],
+      [
+       "Iker",
+       "6.7",
+       "4",
+       "2"
+      ]
+     ],
+     "total": 2
+    }
+   ]
+  }
+ ]
+}
