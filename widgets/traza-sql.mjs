@@ -253,7 +253,13 @@ function dibuja(el, C, D) {
       case "GROUP BY": {
         const iG = e.columnas.findIndex(c => c.nombre === "__grupo");
         const g = new Set(e.filas.map(f => f[iG])).size;
-        t = codigo(textoDe(p, "GROUP BY")) + ": reparte las " + filas(e.total) + " en " + g + " grupos, uno por cada valor distinto. A partir de aquí, cada grupo será una sola fila.";
+        t = e.total === 0
+          ? codigo(textoDe(p, "GROUP BY")) + ": no queda ninguna fila que repartir. Sin filas no hay grupos, y sin grupos no habrá ninguna fila."
+          : codigo(textoDe(p, "GROUP BY")) + ": reparte las " + filas(e.total) + " en " + (g === 1 ? "un solo grupo" : g + " grupos") + ", uno por cada valor distinto. A partir de aquí, cada grupo será una sola fila.";
+        // un NULL en la clave: todos los NULL van juntos, en un grupo propio
+        const iK = (e.claves || []).map(k => e.columnas.findIndex(c => c.nombre === k)).filter(i => i >= 0);
+        if (iK.some(i => e.filas.some(f => f[i] === null)))
+          t += " Las filas con NULL en la clave van todas juntas, en un grupo propio: para agrupar, como en DISTINCT, todos los NULL cuentan como iguales.";
         break;
       }
       case "HAVING": {
@@ -265,7 +271,10 @@ function dibuja(el, C, D) {
       case "SELECT": {
         const sel = textoDe(p, "SELECT");
         if (!p.tramos || !p.tramos.FROM) t = codigo(sel) + ": sin FROM no hay tabla que leer. PostgreSQL calcula una sola fila con lo que le pides.";
-        else t = codigo(sel) + ": ahora, y no antes, se calculan las columnas pedidas, " + (previa && previa.etapa === "GROUP BY" || p.tramos["GROUP BY"] ? "una fila por grupo" : "fila a fila") + ". Quedan " + cols(vis) + ".";
+        else if (p.tramos["GROUP BY"]) t = codigo(sel) + ": ahora, y no antes, se calculan las columnas pedidas, una fila por grupo: las funciones como count o avg resumen las filas de cada grupo. Quedan " + filas(e.total) + " y " + cols(vis) + ".";
+        else if (p.agrega) t = codigo(sel) + ": las funciones de agregado (count, sum, avg…) resumen todas las filas en una. Sin GROUP BY, la tabla entera es un solo grupo, y sale una sola fila" +
+          (previa && previa.total === 0 ? ", aunque no quede ninguna: count da 0, y las demás, NULL." : ".");
+        else t = codigo(sel) + ": ahora, y no antes, se calculan las columnas pedidas, fila a fila. Quedan " + cols(vis) + ".";
         break;
       }
       case "DISTINCT": t = codigo("DISTINCT") + ": quita las filas repetidas. De " + (previa ? previa.total : "?") + " quedan " + e.total + "."; break;

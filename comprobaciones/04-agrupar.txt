@@ -1,0 +1,79 @@
+ media | con_cero 
+-------+----------
+  6.83 |    5.975
+(1 row)
+
+ grupo | alumnos | con_nota | suma 
+-------+---------+----------+------
+ 2A    |       4 |        3 | 21.6
+ 2B    |       4 |        4 | 26.2
+(2 rows)
+
+  ciudad   | alumnos 
+-----------+---------
+ Badalona  |       2
+ Barcelona |       3
+(2 rows)
+
+  ciudad   | aprobados 
+-----------+-----------
+ Badalona  |         2
+ Barcelona |         2
+ Terrassa  |         1
+           |         1
+(4 rows)
+
+ filas | suma 
+-------+------
+     0 |    0
+(1 row)
+
+ alumnos | con_ciudad 
+---------+------------
+       8 |          7
+(1 row)
+
+ max | min 
+-----+-----
+ 9.2 | 4.8
+(1 row)
+
+ grupo | edad_media 
+-------+------------
+ 2A    |      17.75
+ 2B    |      18.25
+(2 rows)
+
+ edad | alumnos 
+------+---------
+   17 |       3
+   18 |       3
+   19 |       1
+   20 |       1
+(4 rows)
+
+ grupo | media 
+-------+-------
+ 2A    |  7.20
+(1 row)
+
+psql:17: ERROR:  aggregate functions are not allowed in WHERE
+LINE 1: SELECT grupo FROM alumnos WHERE avg(nota) > 7 GROUP BY grupo...
+                                        ^
+ grupo | count 
+-------+-------
+ 2A    |     3
+ 2B    |     4
+(2 rows)
+
+ grupo | aprobados | suspensos 
+-------+-----------+-----------
+ 2A    |         3 |         0
+ 2B    |         3 |         1
+(2 rows)
+
+      dividir       |       media        
+--------------------+--------------------
+ 5.9750000000000000 | 6.8285714285714286
+(1 row)
+

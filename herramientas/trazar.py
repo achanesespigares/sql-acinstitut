@@ -199,11 +199,18 @@ def traza(ruta):
             if isinstance(arbol, exp.Select):
                 paso["tipo"] = "select"
                 paso["tramos"] = tramos(sql, a)
+                # funciones de agregado (count, sum, avg…) fuera de una ventana: juntan filas en una
+                if any(f.find_ancestor(exp.Window) is None for f in arbol.find_all(exp.AggFunc)):
+                    paso["agrega"] = True
                 paso["etapas"] = []
                 for nombre, e in etapas(arbol):
                     consulta = e.sql(dialect="postgres")
                     try:
-                        paso["etapas"].append({"etapa": nombre, "consulta": consulta, **tabla(c, consulta)})
+                        etapa = {"etapa": nombre, "consulta": consulta, **tabla(c, consulta)}
+                        if nombre == "GROUP BY":
+                            # las claves del GROUP BY, para que el visualizador encuentre sus columnas
+                            etapa["claves"] = [k.sql(dialect="postgres") for k in arbol.args["group"].expressions]
+                        paso["etapas"].append(etapa)
                     except psycopg.Error as err:
                         # la etapa en la que PostgreSQL se para: el error es el de la consulta entera
                         paso["error"] = {"etapa": nombre, "mensaje": err.diag.message_primary}

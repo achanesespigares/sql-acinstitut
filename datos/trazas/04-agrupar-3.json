@@ -1,0 +1,315 @@
+{
+ "codigo": "SELECT ciudad, count(*) AS alumnos\nFROM alumnos\nGROUP BY ciudad\nORDER BY alumnos DESC, ciudad;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 93,
+   "salida": "  ciudad   | alumnos \n-----------+---------\n Barcelona |       3\n Badalona  |       2\n Sabadell  |       1\n Terrassa  |       1\n           |       1\n(5 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     34
+    ],
+    "FROM": [
+     35,
+     47
+    ],
+    "GROUP BY": [
+     48,
+     63
+    ],
+    "ORDER BY": [
+     64,
+     93
+    ]
+   },
+   "agrega": true,
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "GROUP BY",
+     "consulta": "SELECT *, DENSE_RANK() OVER (ORDER BY ciudad) AS \"__grupo\" FROM alumnos ORDER BY ciudad",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "__grupo",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "1"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "1"
+      ],
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "3"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "4"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "5"
+      ]
+     ],
+     "total": 8,
+     "claves": [
+      "ciudad"
+     ]
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT ciudad, COUNT(*) AS alumnos FROM alumnos GROUP BY ciudad",
+     "columnas": [
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "alumnos",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "Sabadell",
+       "1"
+      ],
+      [
+       null,
+       "1"
+      ],
+      [
+       "Terrassa",
+       "1"
+      ],
+      [
+       "Badalona",
+       "2"
+      ],
+      [
+       "Barcelona",
+       "3"
+      ]
+     ],
+     "total": 5
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT ciudad, COUNT(*) AS alumnos FROM alumnos GROUP BY ciudad ORDER BY alumnos DESC, ciudad",
+     "columnas": [
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "alumnos",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "Barcelona",
+       "3"
+      ],
+      [
+       "Badalona",
+       "2"
+      ],
+      [
+       "Sabadell",
+       "1"
+      ],
+      [
+       "Terrassa",
+       "1"
+      ],
+      [
+       null,
+       "1"
+      ]
+     ],
+     "total": 5
+    }
+   ]
+  }
+ ]
+}
