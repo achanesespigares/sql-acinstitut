@@ -1,0 +1,590 @@
+{
+ "codigo": "SELECT nombre, edad,\n       row_number() OVER (ORDER BY edad, nombre) AS fila,\n       rank() OVER (ORDER BY edad) AS puesto,\n       dense_rank() OVER (ORDER BY edad) AS puesto_denso\nFROM alumnos\nORDER BY edad, nombre;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 216,
+   "salida": " nombre | edad | fila | puesto | puesto_denso \n--------+------+------+--------+--------------\n Aisha  |   17 |    1 |      1 |            1\n Hugo   |   17 |    2 |      1 |            1\n Lucía  |   17 |    3 |      1 |            1\n Elena  |   18 |    4 |      4 |            2\n Marc   |   18 |    5 |      4 |            2\n Nora   |   18 |    6 |      4 |            2\n Pau    |   19 |    7 |      7 |            3\n Iker   |   20 |    8 |      8 |            4\n(8 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     181
+    ],
+    "FROM": [
+     182,
+     194
+    ],
+    "ORDER BY": [
+     195,
+     216
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "VENTANA",
+     "ventana": 1,
+     "ventanas": 2,
+     "consulta": "SELECT t.*, min(t.\"__rn\") OVER (PARTITION BY t.\"__particion\") AS \"__desde\", max(t.\"__rn\") OVER (PARTITION BY t.\"__particion\") AS \"__hasta\" FROM (SELECT nombre AS nombre, edad AS edad, ROW_NUMBER() OVER (ORDER BY edad, nombre) AS \"fila\", 1 AS \"__particion\", ROW_NUMBER() OVER (ORDER BY edad, nombre) AS \"__rn\", DENSE_RANK() OVER (ORDER BY edad, nombre) AS \"__pares\" FROM alumnos) AS t ORDER BY t.\"__particion\", t.\"__rn\"",
+     "trozos": [
+      [
+       28,
+       69
+      ]
+     ],
+     "particion": [],
+     "orden": "ORDER BY edad, nombre",
+     "marco": null,
+     "tipo": "orden",
+     "funciones": [
+      "fila"
+     ],
+     "texto": [
+      "ROW_NUMBER() OVER (ORDER BY edad, nombre) AS fila"
+     ],
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "fila",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__particion",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__rn",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__pares",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__desde",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__hasta",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "17",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "8"
+      ],
+      [
+       "Hugo",
+       "17",
+       "2",
+       "1",
+       "2",
+       "2",
+       "1",
+       "8"
+      ],
+      [
+       "Lucía",
+       "17",
+       "3",
+       "1",
+       "3",
+       "3",
+       "1",
+       "8"
+      ],
+      [
+       "Elena",
+       "18",
+       "4",
+       "1",
+       "4",
+       "4",
+       "1",
+       "8"
+      ],
+      [
+       "Marc",
+       "18",
+       "5",
+       "1",
+       "5",
+       "5",
+       "1",
+       "8"
+      ],
+      [
+       "Nora",
+       "18",
+       "6",
+       "1",
+       "6",
+       "6",
+       "1",
+       "8"
+      ],
+      [
+       "Pau",
+       "19",
+       "7",
+       "1",
+       "7",
+       "7",
+       "1",
+       "8"
+      ],
+      [
+       "Iker",
+       "20",
+       "8",
+       "1",
+       "8",
+       "8",
+       "1",
+       "8"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "VENTANA",
+     "ventana": 2,
+     "ventanas": 2,
+     "consulta": "SELECT t.*, min(t.\"__rn\") OVER (PARTITION BY t.\"__particion\") AS \"__desde\", max(t.\"__rn\") OVER (PARTITION BY t.\"__particion\") AS \"__hasta\" FROM (SELECT nombre AS nombre, edad AS edad, RANK() OVER (ORDER BY edad) AS \"puesto\", DENSE_RANK() OVER (ORDER BY edad) AS \"puesto_denso\", 1 AS \"__particion\", ROW_NUMBER() OVER (ORDER BY edad) AS \"__rn\", DENSE_RANK() OVER (ORDER BY edad) AS \"__pares\" FROM alumnos) AS t ORDER BY t.\"__particion\", t.\"__rn\"",
+     "trozos": [
+      [
+       86,
+       113
+      ],
+      [
+       132,
+       165
+      ]
+     ],
+     "particion": [],
+     "orden": "ORDER BY edad",
+     "marco": null,
+     "tipo": "orden",
+     "funciones": [
+      "puesto",
+      "puesto_denso"
+     ],
+     "texto": [
+      "RANK() OVER (ORDER BY edad) AS puesto",
+      "DENSE_RANK() OVER (ORDER BY edad) AS puesto_denso"
+     ],
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "puesto",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "puesto_denso",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__particion",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__rn",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__pares",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__desde",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__hasta",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "Hugo",
+       "17",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "8"
+      ],
+      [
+       "Lucía",
+       "17",
+       "1",
+       "1",
+       "1",
+       "2",
+       "1",
+       "1",
+       "8"
+      ],
+      [
+       "Aisha",
+       "17",
+       "1",
+       "1",
+       "1",
+       "3",
+       "1",
+       "1",
+       "8"
+      ],
+      [
+       "Elena",
+       "18",
+       "4",
+       "2",
+       "1",
+       "4",
+       "2",
+       "1",
+       "8"
+      ],
+      [
+       "Marc",
+       "18",
+       "4",
+       "2",
+       "1",
+       "5",
+       "2",
+       "1",
+       "8"
+      ],
+      [
+       "Nora",
+       "18",
+       "4",
+       "2",
+       "1",
+       "6",
+       "2",
+       "1",
+       "8"
+      ],
+      [
+       "Pau",
+       "19",
+       "7",
+       "3",
+       "1",
+       "7",
+       "3",
+       "1",
+       "8"
+      ],
+      [
+       "Iker",
+       "20",
+       "8",
+       "4",
+       "1",
+       "8",
+       "4",
+       "1",
+       "8"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT nombre, edad, ROW_NUMBER() OVER (ORDER BY edad, nombre) AS fila, RANK() OVER (ORDER BY edad) AS puesto, DENSE_RANK() OVER (ORDER BY edad) AS puesto_denso FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "fila",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "puesto",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "puesto_denso",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "17",
+       "1",
+       "1",
+       "1"
+      ],
+      [
+       "Hugo",
+       "17",
+       "2",
+       "1",
+       "1"
+      ],
+      [
+       "Lucía",
+       "17",
+       "3",
+       "1",
+       "1"
+      ],
+      [
+       "Elena",
+       "18",
+       "4",
+       "4",
+       "2"
+      ],
+      [
+       "Marc",
+       "18",
+       "5",
+       "4",
+       "2"
+      ],
+      [
+       "Nora",
+       "18",
+       "6",
+       "4",
+       "2"
+      ],
+      [
+       "Pau",
+       "19",
+       "7",
+       "7",
+       "3"
+      ],
+      [
+       "Iker",
+       "20",
+       "8",
+       "8",
+       "4"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT nombre, edad, ROW_NUMBER() OVER (ORDER BY edad, nombre) AS fila, RANK() OVER (ORDER BY edad) AS puesto, DENSE_RANK() OVER (ORDER BY edad) AS puesto_denso FROM alumnos ORDER BY edad, nombre",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "fila",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "puesto",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "puesto_denso",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "17",
+       "1",
+       "1",
+       "1"
+      ],
+      [
+       "Hugo",
+       "17",
+       "2",
+       "1",
+       "1"
+      ],
+      [
+       "Lucía",
+       "17",
+       "3",
+       "1",
+       "1"
+      ],
+      [
+       "Elena",
+       "18",
+       "4",
+       "4",
+       "2"
+      ],
+      [
+       "Marc",
+       "18",
+       "5",
+       "4",
+       "2"
+      ],
+      [
+       "Nora",
+       "18",
+       "6",
+       "4",
+       "2"
+      ],
+      [
+       "Pau",
+       "19",
+       "7",
+       "7",
+       "3"
+      ],
+      [
+       "Iker",
+       "20",
+       "8",
+       "8",
+       "4"
+      ]
+     ],
+     "total": 8
+    }
+   ]
+  }
+ ]
+}

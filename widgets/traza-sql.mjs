@@ -62,6 +62,11 @@ pre.tq-codigo{ margin:0; font:400 14px/1.85 var(--mono); overflow-x:auto; backgr
 .tq tr.sola td:first-child{ box-shadow:inset 4px 0 0 #B8862B; }
 .tq tr.nueva td{ background:var(--sisuave); }
 .tq td.cambia{ background:#CFE3D8 !important; font-weight:700; color:var(--si); }
+.tq tbody tr.clic{ cursor:pointer; }
+.tq tr.marco td{ background:#F2DDE2; }
+.tq tr.elegida td{ background:#E6BCC7; font-weight:700; }
+.tq tr.elegida td:first-child{ box-shadow:inset 4px 0 0 var(--acento); }
+.tq td.fv{ color:var(--oscuro); font-weight:700; }
 .tq td.gr{ font:700 11px/1 var(--titulo); color:var(--acento); white-space:nowrap; }
 .tq-pie{ font:500 12px/1.3 var(--texto); color:var(--banda); padding:6px 12px 8px; }
 .tq-narr{ min-height:4.4em; padding:10px 12px; background:var(--suave); border-left:4px solid var(--acento); }
@@ -123,7 +128,7 @@ const TRAMO = { "FROM": ["FROM"], "WHERE": ["WHERE"], "GROUP BY": ["GROUP BY"], 
 // el nombre de una etapa en el tubo: las de UNION, INTERSECT y EXCEPT llevan su número o su operación
 const nombreEtapa = e => e.etapa === "JOIN" ? "JOIN " + nombreTabla(e.tabla) : e.etapa === "CONSULTA" ? "consulta " + e.rama :
   e.etapa === "CONJUNTO" ? e.op : e.etapa === "RESULTADO" ? "resultado" : e.etapa === "WITH" ? "WITH " + e.nombre :
-  e.etapa === "VUELTA" ? "vuelta " + e.vuelta : (NOMBRES[e.etapa] || e.etapa);
+  e.etapa === "VUELTA" ? "vuelta " + e.vuelta : e.etapa === "VENTANA" ? (e.ventanas > 1 ? "ventana " + e.ventana : "ventana") : (NOMBRES[e.etapa] || e.etapa);
 const nombreTabla = s => s.startsWith("(") ? ((s.match(/\)\s+AS\s+(\w+)/i) || [])[1] || "subconsulta") : s.split(" ")[0];
 const NUMERICOS = /^(integer|bigint|smallint|numeric|real|double precision)/;
 
@@ -166,6 +171,37 @@ function dibuja(el, C, D) {
   q(".tq-idea").textContent = C.idea || "";
   if (!C.idea) q(".tq-idea").style.display = "none";
   let k = -1, timer = null;
+  let elegida = null, etapaVentana = null;     // la fila de la ventana que se está mirando
+  const colDe = (e, n) => e.columnas.findIndex(c => c.nombre === n);
+  // la fila que se elige al llegar a una ventana: una cuya ventana enseñe algo
+  function primeraElegida(e) {
+    const iR = colDe(e, "__rn"), iH = colDe(e, "__hasta");
+    if (e.tipo === "desplaza") return Math.min(1, e.filas.length - 1);
+    if (e.tipo === "marco") {
+      const i = e.filas.findIndex(f => Number(f[iH]) > Number(f[iR]));
+      return i >= 0 && !e.marco ? i : Math.min(2, e.filas.length - 1);
+    }
+    return 0;
+  }
+  // qué filas forman la ventana de la fila elegida, contado en palabras
+  function cuentaVentana(e, i) {
+    const f = e.filas[i]; if (!f) return "";
+    const iP = colDe(e, "__particion"), iR = colDe(e, "__rn"), iD = colDe(e, "__desde"), iH = colDe(e, "__hasta");
+    const vis = e.columnas.map((c, j) => ({ ...c, j })).filter(c => !c.nombre.startsWith("__"));
+    const cq = vis.find(c => c.nombre === "nombre") || vis[0];
+    const valor = g => g[cq.j] === null ? "NULL" : g[cq.j];
+    const quien = cq.nombre === "nombre" ? valor(f) : cq.nombre + " = " + valor(f);
+    const tam = e.filas.filter(g => g[iP] === f[iP]).length;
+    const d = Number(f[iD]), h = Number(f[iH]), r = Number(f[iR]);
+    let t = (cq.nombre === "nombre" ? "La fila de " : "La fila con ") + quien + " (la " + r + ".ª de su partición): ";
+    if (e.tipo === "desplaza") {
+      const otra = e.filas.find(g => g[iP] === f[iP] && Number(g[iR]) === d);
+      t += otra ? "mira la fila " + d + ", " + (cq.nombre === "nombre" ? "la de " + valor(otra) : "la que tiene " + cq.nombre + " = " + valor(otra)) + "." : "no hay fila " + d + " en su partición, y por eso da NULL.";
+    } else if (e.tipo === "orden") t += "su puesto se cuenta con el orden de las " + tam + " filas de su partición.";
+    else if (d === 1 && h === tam) t += "su ventana es la partición entera, " + filas(tam) + ".";
+    else t += "su ventana son las filas " + (d === h ? d : d + " a " + h) + " de su partición (" + filas(h - d + 1) + ").";
+    return t + " Toca otra fila para ver la suya.";
+  }
 
   function pintaCodigo(marca, activa, error) {
     // marca = [ini, fin] del trozo que se resalta (o una lista de trozos); activa = [ini, fin] de la instrucción
@@ -195,8 +231,8 @@ function dibuja(el, C, D) {
       .join('<span class="fle" aria-hidden="true">→</span>');
   }
 
-  function celda(v, tipo, cambia) {
-    const cl = [NUMERICOS.test(tipo) ? "n" : "", cambia ? "cambia" : ""].filter(Boolean).join(" ");
+  function celda(v, tipo, cambia, fv) {
+    const cl = [NUMERICOS.test(tipo) ? "n" : "", cambia ? "cambia" : "", fv ? "fv" : ""].filter(Boolean).join(" ");
     if (v === null) return "<td" + (cambia ? ' class="cambia"' : "") + '><span class="nulo">NULL</span></td>';
     return "<td" + (cl ? ' class="' + cl + '"' : "") + ">" + esc(v) + "</td>";
   }
@@ -207,7 +243,7 @@ function dibuja(el, C, D) {
     const env = q(".tq-tabla-env"), pie = q(".tq-pie");
     if (!e) { q(".tq-bloque-tabla").style.display = "none"; return; }
     q(".tq-bloque-tabla").style.display = "";
-    const especial = new Set(["__where", "__on", "__grupo", "__having", "__nueva", "__sin_pareja", "__de", "__queda", "__vuelta"]);
+    const especial = new Set(["__where", "__on", "__grupo", "__having", "__nueva", "__sin_pareja", "__de", "__queda", "__vuelta", "__particion", "__rn", "__pares", "__desde", "__hasta"]);
     const iS = e.columnas.findIndex(c => c.nombre === "__sin_pareja");
     const iN = e.columnas.findIndex(c => c.nombre === "__nueva");
     const cambio = modo && modo.fase;   // la tabla de un INSERT, UPDATE o DELETE
@@ -222,7 +258,7 @@ function dibuja(el, C, D) {
     const iV = e.columnas.findIndex(c => c.nombre === "__vuelta");
     const iD = e.columnas.findIndex(c => c.nombre === "__de"), iQ = e.columnas.findIndex(c => c.nombre === "__queda");
     const pregunta = cambio ? (modo.tipo === "delete" ? "¿se borra?" : "¿se cambia?") : "¿pasa?";
-    const extra = iV >= 0 ? "<th><span class='nc'>vuelta</span><span class='tc'>&nbsp;</span></th>" : iQ >= 0 ? "<th><span class='nc'>" + esc(e.op) + "</span><span class='tc'>¿queda?</span></th><th><span class='nc'>de</span><span class='tc'>&nbsp;</span></th>" :
+    const extra = e.etapa === "VENTANA" ? (e.particion.length ? "<th><span class='nc'>partición</span><span class='tc'>" + esc(e.particion.join(", ")) + "</span></th>" : "") : iV >= 0 ? "<th><span class='nc'>vuelta</span><span class='tc'>&nbsp;</span></th>" : iQ >= 0 ? "<th><span class='nc'>" + esc(e.op) + "</span><span class='tc'>¿queda?</span></th><th><span class='nc'>de</span><span class='tc'>&nbsp;</span></th>" :
       iO >= 0 ? "<th><span class='nc'>ON</span><span class='tc'>¿encaja?</span></th>" :
       iW >= 0 ? "<th><span class='nc'>WHERE</span><span class='tc'>" + pregunta + "</span></th>" :
       iH >= 0 ? "<th><span class='nc'>HAVING</span><span class='tc'>¿pasa?</span></th>" :
@@ -232,6 +268,15 @@ function dibuja(el, C, D) {
       let cl = "", ex = "";
       if (iW >= 0) { if (cambio) { if (f[iW] === "t") cl = "toca"; } else if (f[iW] !== "t") cl = "fuera"; ex = '<td class="vd">' + veredicto(f[iW]) + "</td>"; }
       if (iS >= 0 && f[iS] === "t") cl = (cl ? cl + " " : "") + "sola";
+      if (e.etapa === "VENTANA") {
+        const iP = colDe(e, "__particion"), iR = colDe(e, "__rn"), iDe = colDe(e, "__desde"), iHa = colDe(e, "__hasta");
+        const s = e.filas[elegida], p = f[iP];
+        const dentro = s && p === s[iP] && Number(f[iR]) >= Number(s[iDe]) && Number(f[iR]) <= Number(s[iHa]);
+        cl = "clic" + (f === s ? " elegida" : dentro ? " marco" : e.particion.length ? (Number(p) % 2 ? " g1" : " g2") : "") + (e.particion.length && previo !== null && p !== previo ? " ini" : "");
+        ex = e.particion.length ? '<td class="gr">' + (p !== previo ? "partición " + esc(p) : "") + "</td>" : "";
+        previo = p;
+        return '<tr class="' + cl + '" data-i="' + e.filas.indexOf(f) + '">' + ex + vis.map(c => celda(f[c.i], c.tipo, false, e.funciones.includes(c.nombre))).join("") + "</tr>";
+      }
       if (iV >= 0) {
         const v = f[iV];
         cl = f[iN] === "t" ? "nueva" : (Number(v) % 2 ? "g2" : "g1") + (previo !== null && v !== previo ? " ini" : "");
@@ -268,10 +313,12 @@ function dibuja(el, C, D) {
       ? "Tabla " + modo.tabla + (modo.fase === "antes" ? " antes del " : modo.fase === "error" ? ", sin cambios" : " después del ") + (modo.fase === "error" ? "" : (modo.tipo === "create" ? "CREATE TABLE" : modo.tipo.toUpperCase()))
       : e.etapa === "SUBCONSULTA" ? "Resultado de la subconsulta" : e.etapa === "CONSULTA" ? "Resultado de la consulta " + e.rama :
         e.etapa === "CONJUNTO" ? "Las " + e.ramas + " consultas, una debajo de otra" : e.etapa === "RESULTADO" ? "Resultado de " + e.op :
+        e.etapa === "VENTANA" ? "Las filas, cada una con su ventana" + (e.ventanas > 1 ? " (" + e.ventana + " de " + e.ventanas + ")" : "") :
         e.etapa === "WITH" ? "Resultado de WITH " + e.nombre : e.etapa === "VUELTA" ? e.nombre + (e.vuelta ? " después de la vuelta " + e.vuelta : ": la vuelta 0") :
         "Tabla después de " + nombre;
     q(".tq-tabla-tam").textContent = iH >= 0 ? e.total + " grupos" : filas(e.total) + " × " + cols(vis.length);
     pie.textContent = e.total > e.filas.length ? "Se ven las " + e.filas.length + " primeras de " + e.total + " filas." : "";
+    if (e.etapa === "VENTANA") { etapaVentana = e; pie.textContent = cuentaVentana(e, elegida); } else etapaVentana = null;
     pie.style.display = pie.textContent ? "" : "none";
   }
 
@@ -347,6 +394,23 @@ function dibuja(el, C, D) {
         const clave = f => JSON.stringify(f.slice(0, iD));
         const importa = base === "UNION" ? !todo && conNulo.some(f => conNulo.filter(g => clave(g) === clave(f)).length > 1) : conNulo.some(f => f[iD] === "1");
         if (importa) t += " Para comparar filas, " + codigo("NULL") + " cuenta como un valor más: es igual a otro " + codigo("NULL") + " y distinto de todo lo demás, como en DISTINCT. No es como " + codigo("=") + ", que daría NULL.";
+        break;
+      }
+      case "VENTANA": {
+        const iP = colDe(e, "__particion");
+        const np = new Set(e.filas.map(f => f[iP])).size;
+        const nombres = e.texto.map(x => (x.match(/\b(\w+)\s*\(/g) || []).map(y => y.replace(/\s*\($/, "").toLowerCase())).flat().filter(y => /^(avg|sum|count|min|max|rank|dense_rank|row_number|lag|lead|ntile|percent_rank|cume_dist|first_value|last_value|nth_value)$/.test(y));
+        const fn = [...new Set(nombres)].map(codigo).join(" y ");
+        t = (e.ventanas > 1 ? "Ventana " + e.ventana + " de " + e.ventanas + ". " : "") + "Las funciones de ventana (" + fn + ") se calculan ahora, después del FROM" + (p.tramos && p.tramos.WHERE ? " y el WHERE" : "") + " y antes del SELECT.";
+        t += e.particion.length ? " " + codigo("PARTITION BY " + e.particion.join(", ")) + " reparte las filas en " + np + " particiones, pero <b>no las junta</b>: siguen siendo " + filas(e.total) + "." :
+          " Sin PARTITION BY, todas las filas forman una sola partición, y <b>no se juntan</b>: siguen siendo " + filas(e.total) + ".";
+        if (e.orden) t += (e.particion.length ? " Dentro de cada partición, se ordenan: " : " Se ordenan: ") + codigo(e.orden) + ".";
+        if (e.tipo === "particion") t += " Sin ORDER BY, la ventana de cada fila es <b>su partición entera</b>: todas las filas de una partición reciben el mismo valor.";
+        else if (e.tipo === "orden") t += " Estas funciones no resumen valores: dan a cada fila su <b>puesto</b> en ese orden.";
+        else if (e.tipo === "desplaza") t += " No resumen nada: copian el valor de <b>otra fila</b> de la partición, en ese orden. Si esa fila no existe, dan NULL.";
+        else if (e.marco) t += " Con " + codigo(e.marco) + ", la ventana de cada fila son esas filas de su partición, contadas una a una.";
+        else t += " Con ORDER BY, la ventana de cada fila va <b>del principio de su partición hasta ella</b>, y también las que empatan con ella en el orden.";
+        t += " En color, las columnas de las funciones.";
         break;
       }
       case "WITH": {
@@ -440,7 +504,10 @@ function dibuja(el, C, D) {
         const ob = textoDe(p, "ORDER BY");
         t = codigo(ob) + ": ordena las filas. Hasta ahora, su orden no estaba garantizado.";
         if (p.conjunto) t += " Va al final y ordena el resultado entero, no solo la última consulta.";
-        if (!/NULLS/i.test(ob) && e.filas.some(f => f.includes(null)))
+        // un NULL en una columna por la que se ordena (por su nombre o por su número)
+        const porNulo = e.columnas.some((c, i) => e.filas.some(f => f[i] === null) &&
+          (new RegExp("\\b" + c.nombre.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(ob.replace(/^ORDER BY/i, "")) || new RegExp("(^|[\\s,])" + (i + 1) + "(\\s|,|$)").test(ob.replace(/^ORDER BY/i, ""))));
+        if (!/NULLS/i.test(ob) && porNulo)
           t += " Para ordenar, un NULL cuenta como mayor que cualquier valor: va al final de menor a mayor y al principio con DESC.";
         break;
       }
@@ -502,6 +569,7 @@ function dibuja(el, C, D) {
 
   function ve(n) {
     k = n;
+    elegida = pasos[n] && pasos[n].e && pasos[n].e.etapa === "VENTANA" ? primeraElegida(pasos[n].e) : null;
     const paso = pasos[n];
     if (!paso) {
       pintaCodigo(null, null, false); pintaTubo(null); pintaTabla(null);
@@ -517,6 +585,7 @@ function dibuja(el, C, D) {
         const e = paso.e;
         if (e.etapa === "CONSULTA") marca = p.tramos["CONSULTA·" + e.rama];
         if (e.etapa === "WITH") marca = p.tramos["WITH·" + e.cte];
+        if (e.etapa === "VENTANA" && e.trozos && e.trozos.length) marca = e.trozos;
         if (e.etapa === "VUELTA") marca = p.tramos[(e.vuelta === 0 ? "ANCLA·" : "RECURSIVA·") + e.cte];
         if (e.etapa === "CONJUNTO") marca = Object.keys(p.tramos).filter(x => x.startsWith("OP·")).map(x => p.tramos[x]);
         const nombres = paso.e.join ? [(paso.e.etapa === "ON" ? "ON·" : "JOIN·") + paso.e.join] : (TRAMO[paso.e.etapa] || []);
@@ -546,6 +615,15 @@ function dibuja(el, C, D) {
     q(".paso").disabled = n >= pasos.length - 1;
   }
 
+  // tocar una fila de una ventana: se ve su ventana
+  q(".tq-tabla-env").addEventListener("click", ev => {
+    const tr = ev.target.closest("tr[data-i]");
+    if (!tr || !etapaVentana) return;
+    elegida = Number(tr.dataset.i);
+    const izq = q(".tq-tabla-env").scrollLeft;
+    pintaTabla(etapaVentana);
+    q(".tq-tabla-env").scrollLeft = izq;
+  });
   const para = () => { if (timer) { clearInterval(timer); timer = null; q(".repro").textContent = "Reproducir"; } };
   q(".paso").addEventListener("click", () => { para(); if (k < pasos.length - 1) ve(k + 1); });
   q(".atras").addEventListener("click", () => { para(); if (k >= 0) ve(k - 1); });

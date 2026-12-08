@@ -1,0 +1,569 @@
+{
+ "codigo": "SELECT alumno_id, nota,\n       round(avg(nota) OVER (ORDER BY alumno_id), 2) AS media_hasta_aqui,\n       round(avg(nota) OVER (ORDER BY alumno_id\n                             ROWS BETWEEN 1 PRECEDING AND CURRENT ROW), 2) AS media_ultimas_dos\nFROM notas\nWHERE asignatura_id = 2\nORDER BY alumno_id;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 295,
+   "salida": " alumno_id | nota | media_hasta_aqui | media_ultimas_dos \n-----------+------+------------------+-------------------\n         1 |  7.9 |             7.90 |              7.90\n         3 |  8.8 |             8.35 |              8.35\n         4 |  5.6 |             7.43 |              7.20\n         6 |  4.5 |             6.70 |              5.05\n         7 |  6.4 |             6.64 |              5.45\n         8 |  7.0 |             6.70 |              6.70\n(6 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     241
+    ],
+    "FROM": [
+     242,
+     252
+    ],
+    "WHERE": [
+     253,
+     276
+    ],
+    "ORDER BY": [
+     277,
+     295
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, asignatura_id = 2 AS \"__where\" FROM notas",
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "asignatura_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "1",
+       "8.5",
+       "f"
+      ],
+      [
+       "2",
+       "1",
+       "6.0",
+       "f"
+      ],
+      [
+       "3",
+       "1",
+       "9.2",
+       "f"
+      ],
+      [
+       "4",
+       "1",
+       "4.8",
+       "f"
+      ],
+      [
+       "5",
+       "1",
+       "7.1",
+       "f"
+      ],
+      [
+       "6",
+       "1",
+       "5.5",
+       "f"
+      ],
+      [
+       "8",
+       "1",
+       "6.7",
+       "f"
+      ],
+      [
+       "1",
+       "2",
+       "7.9",
+       "t"
+      ],
+      [
+       "3",
+       "2",
+       "8.8",
+       "t"
+      ],
+      [
+       "4",
+       "2",
+       "5.6",
+       "t"
+      ],
+      [
+       "6",
+       "2",
+       "4.5",
+       "t"
+      ],
+      [
+       "7",
+       "2",
+       "6.4",
+       "t"
+      ],
+      [
+       "8",
+       "2",
+       "7.0",
+       "t"
+      ],
+      [
+       "2",
+       "3",
+       "5.2",
+       "f"
+      ],
+      [
+       "3",
+       "3",
+       "9.5",
+       "f"
+      ],
+      [
+       "5",
+       "3",
+       "6.8",
+       "f"
+      ],
+      [
+       "7",
+       "3",
+       "8.1",
+       "f"
+      ]
+     ],
+     "total": 17
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM notas WHERE asignatura_id = 2",
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "asignatura_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "2",
+       "7.9"
+      ],
+      [
+       "3",
+       "2",
+       "8.8"
+      ],
+      [
+       "4",
+       "2",
+       "5.6"
+      ],
+      [
+       "6",
+       "2",
+       "4.5"
+      ],
+      [
+       "7",
+       "2",
+       "6.4"
+      ],
+      [
+       "8",
+       "2",
+       "7.0"
+      ]
+     ],
+     "total": 6
+    },
+    {
+     "etapa": "VENTANA",
+     "ventana": 1,
+     "ventanas": 2,
+     "consulta": "SELECT t.*, min(t.\"__rn\") OVER (PARTITION BY t.\"__particion\" ORDER BY t.\"__pares\" RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS \"__desde\", max(t.\"__rn\") OVER (PARTITION BY t.\"__particion\" ORDER BY t.\"__pares\" RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS \"__hasta\" FROM (SELECT alumno_id AS alumno_id, nota AS nota, ROUND(CAST(AVG(nota) OVER (ORDER BY alumno_id) AS DECIMAL), 2) AS \"media_hasta_aqui\", 1 AS \"__particion\", ROW_NUMBER() OVER (ORDER BY alumno_id) AS \"__rn\", DENSE_RANK() OVER (ORDER BY alumno_id) AS \"__pares\" FROM notas WHERE asignatura_id = 2) AS t ORDER BY t.\"__particion\", t.\"__rn\"",
+     "trozos": [
+      [
+       37,
+       72
+      ]
+     ],
+     "particion": [],
+     "orden": "ORDER BY alumno_id",
+     "marco": null,
+     "tipo": "marco",
+     "funciones": [
+      "media_hasta_aqui"
+     ],
+     "texto": [
+      "ROUND(CAST(AVG(nota) OVER (ORDER BY alumno_id) AS DECIMAL), 2) AS media_hasta_aqui"
+     ],
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "media_hasta_aqui",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "__particion",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__rn",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__pares",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__desde",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__hasta",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "7.9",
+       "7.90",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1"
+      ],
+      [
+       "3",
+       "8.8",
+       "8.35",
+       "1",
+       "2",
+       "2",
+       "1",
+       "2"
+      ],
+      [
+       "4",
+       "5.6",
+       "7.43",
+       "1",
+       "3",
+       "3",
+       "1",
+       "3"
+      ],
+      [
+       "6",
+       "4.5",
+       "6.70",
+       "1",
+       "4",
+       "4",
+       "1",
+       "4"
+      ],
+      [
+       "7",
+       "6.4",
+       "6.64",
+       "1",
+       "5",
+       "5",
+       "1",
+       "5"
+      ],
+      [
+       "8",
+       "7.0",
+       "6.70",
+       "1",
+       "6",
+       "6",
+       "1",
+       "6"
+      ]
+     ],
+     "total": 6
+    },
+    {
+     "etapa": "VENTANA",
+     "ventana": 2,
+     "ventanas": 2,
+     "consulta": "SELECT t.*, min(t.\"__rn\") OVER (PARTITION BY t.\"__particion\" ORDER BY t.\"__rn\" ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) AS \"__desde\", max(t.\"__rn\") OVER (PARTITION BY t.\"__particion\" ORDER BY t.\"__rn\" ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) AS \"__hasta\" FROM (SELECT alumno_id AS alumno_id, nota AS nota, ROUND(CAST(AVG(nota) OVER (ORDER BY alumno_id ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) AS DECIMAL), 2) AS \"media_ultimas_dos\", 1 AS \"__particion\", ROW_NUMBER() OVER (ORDER BY alumno_id) AS \"__rn\", DENSE_RANK() OVER (ORDER BY alumno_id) AS \"__pares\" FROM notas WHERE asignatura_id = 2) AS t ORDER BY t.\"__particion\", t.\"__rn\"",
+     "trozos": [
+      [
+       111,
+       216
+      ]
+     ],
+     "particion": [],
+     "orden": "ORDER BY alumno_id",
+     "marco": "ROWS BETWEEN 1 PRECEDING AND CURRENT ROW",
+     "tipo": "marco",
+     "funciones": [
+      "media_ultimas_dos"
+     ],
+     "texto": [
+      "ROUND(CAST(AVG(nota) OVER (ORDER BY alumno_id ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) AS DECIMAL), 2) AS media_ultimas_dos"
+     ],
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "media_ultimas_dos",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "__particion",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__rn",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__pares",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__desde",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__hasta",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "7.9",
+       "7.90",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1"
+      ],
+      [
+       "3",
+       "8.8",
+       "8.35",
+       "1",
+       "2",
+       "2",
+       "1",
+       "2"
+      ],
+      [
+       "4",
+       "5.6",
+       "7.20",
+       "1",
+       "3",
+       "3",
+       "2",
+       "3"
+      ],
+      [
+       "6",
+       "4.5",
+       "5.05",
+       "1",
+       "4",
+       "4",
+       "3",
+       "4"
+      ],
+      [
+       "7",
+       "6.4",
+       "5.45",
+       "1",
+       "5",
+       "5",
+       "4",
+       "5"
+      ],
+      [
+       "8",
+       "7.0",
+       "6.70",
+       "1",
+       "6",
+       "6",
+       "5",
+       "6"
+      ]
+     ],
+     "total": 6
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT alumno_id, nota, ROUND(CAST(AVG(nota) OVER (ORDER BY alumno_id) AS DECIMAL), 2) AS media_hasta_aqui, ROUND(CAST(AVG(nota) OVER (ORDER BY alumno_id ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) AS DECIMAL), 2) AS media_ultimas_dos FROM notas WHERE asignatura_id = 2",
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "media_hasta_aqui",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "media_ultimas_dos",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "7.9",
+       "7.90",
+       "7.90"
+      ],
+      [
+       "3",
+       "8.8",
+       "8.35",
+       "8.35"
+      ],
+      [
+       "4",
+       "5.6",
+       "7.43",
+       "7.20"
+      ],
+      [
+       "6",
+       "4.5",
+       "6.70",
+       "5.05"
+      ],
+      [
+       "7",
+       "6.4",
+       "6.64",
+       "5.45"
+      ],
+      [
+       "8",
+       "7.0",
+       "6.70",
+       "6.70"
+      ]
+     ],
+     "total": 6
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT alumno_id, nota, ROUND(CAST(AVG(nota) OVER (ORDER BY alumno_id) AS DECIMAL), 2) AS media_hasta_aqui, ROUND(CAST(AVG(nota) OVER (ORDER BY alumno_id ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) AS DECIMAL), 2) AS media_ultimas_dos FROM notas WHERE asignatura_id = 2 ORDER BY alumno_id",
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "media_hasta_aqui",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "media_ultimas_dos",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "7.9",
+       "7.90",
+       "7.90"
+      ],
+      [
+       "3",
+       "8.8",
+       "8.35",
+       "8.35"
+      ],
+      [
+       "4",
+       "5.6",
+       "7.43",
+       "7.20"
+      ],
+      [
+       "6",
+       "4.5",
+       "6.70",
+       "5.05"
+      ],
+      [
+       "7",
+       "6.4",
+       "6.64",
+       "5.45"
+      ],
+      [
+       "8",
+       "7.0",
+       "6.70",
+       "6.70"
+      ]
+     ],
+     "total": 6
+    }
+   ]
+  }
+ ]
+}

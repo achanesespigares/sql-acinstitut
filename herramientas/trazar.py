@@ -370,6 +370,123 @@ def etapas_with(c, arbol):
     return fuera
 
 
+# ── las funciones de ventana: cada fila con su ventana ──────────────────────────────────────────
+SIN_MARCO = {"row_number", "rank", "dense_rank", "percent_rank", "cume_dist", "ntile"}   # miran el orden, no el marco
+DESPLAZA = {"lag": -1, "lead": 1}                                                         # miran otra fila
+
+
+def tramos_over(texto, base, select):
+    """Dónde está, en el texto del SELECT, cada función de ventana (de su nombre al paréntesis del OVER), en orden."""
+    toks = [t for t in Postgres().tokenize(texto)]
+    out = []
+    for i, t in enumerate(toks):
+        if t.token_type.name != "OVER" or not (select[0] <= base + t.start < select[1]) or i < 2:
+            continue
+        j = i - 1                       # el paréntesis que cierra la función: se busca el que lo abre
+        nivel = 0
+        while j >= 0:
+            n = toks[j].token_type.name
+            nivel += n == "R_PAREN"
+            nivel -= n == "L_PAREN"
+            if nivel == 0:
+                break
+            j -= 1
+        ini = toks[j - 1].start if j > 0 else toks[j].start
+        fin = toks[cierre(toks, i + 1)].end + 1 if i + 1 < len(toks) and toks[i + 1].token_type.name == "L_PAREN" else toks[i + 1].end + 1
+        out.append([base + ini, base + fin])
+    return out
+
+
+def etapas_ventana(c, arbol, tramos_w=None):
+    """Una etapa VENTANA por cada ventana distinta del SELECT (sin GROUP BY): las columnas que usa la consulta,
+    lo que vale cada función de ventana en cada fila, la partición de cada fila (__particion), su posición en
+    ella (__rn) y qué filas de la partición forman su ventana (__desde, __hasta)."""
+    if arbol.args.get("group") is not None:
+        return []
+    ventanas = {}                    # clave de la ventana → (la ventana, [expresiones del SELECT que la usan])
+    # cada ventana del SELECT, en el orden del texto, con su trozo de texto
+    todas = [w for x in arbol.expressions for w in x.walk(bfs=False) if isinstance(w, exp.Window) and w.find_ancestor(exp.Select) is arbol]
+    trozo = {id(w): r for w, r in zip(todas, tramos_w or [])} if tramos_w and len(tramos_w) == len(todas) else {}
+    for x in arbol.expressions:
+        ws = [w for w in x.find_all(exp.Window) if w.find_ancestor(exp.Select) is arbol]
+        if not ws:
+            continue
+        w = ws[-1]
+        clave = sin(w, "this").sql(dialect="postgres")
+        ventanas.setdefault(clave, (w, []))[1].append(x)
+    if not ventanas:
+        return []
+    # las columnas que usa el SELECT (sin repetir), con su nombre; si dos se llaman igual, con su tabla
+    cols, vistas = [], {}
+    for x in arbol.expressions:
+        if isinstance(x, exp.Star) or (isinstance(x, exp.Column) and isinstance(x.this, exp.Star)):
+            cols = [exp.Star()]
+            break
+        for col in x.find_all(exp.Column):
+            if col.find_ancestor(exp.Select) is arbol and col.sql(dialect="postgres") not in vistas:
+                vistas[col.sql(dialect="postgres")] = col
+    if cols == []:
+        nombres = [v.name for v in vistas.values()]
+        for texto, col in vistas.items():
+            alias = col.name if nombres.count(col.name) == 1 else texto
+            cols.append(exp.alias_(col.copy(), alias, quoted=alias != col.name))
+    fuera = []
+    for k, (clave, (w, exprs)) in enumerate(ventanas.items(), 1):
+        part = [x.copy() for x in (w.args.get("partition_by") or [])]
+        orden = w.args.get("order")
+        spec = w.args.get("spec")
+        nombres_f = {(y.this.sql(dialect="postgres").split("(")[0].lower()) for x in exprs for y in x.find_all(exp.Window)}
+        funcs = []
+        for x in exprs:
+            nombre = x.alias_or_name or x.find(exp.Window).this.sql(dialect="postgres").split("(")[0].lower()
+            funcs.append(exp.alias_((x.this if isinstance(x, exp.Alias) else x).copy(), nombre, quoted=True))
+        por = f"PARTITION BY {', '.join(p.sql(dialect='postgres') for p in part)} " if part else ""
+        ordena = orden.sql(dialect="postgres") if orden is not None else ""
+        extras = [
+            sqlglot.parse_one(f"dense_rank() OVER (ORDER BY {', '.join(p.sql(dialect='postgres') for p in part)})" if part else "1", read="postgres"),
+            sqlglot.parse_one(f"row_number() OVER ({por}{ordena})", read="postgres"),
+            sqlglot.parse_one(f"dense_rank() OVER ({por}{ordena})" if ordena else "1", read="postgres"),
+        ]
+        dentro = sin(arbol, "order", "limit", "offset", "distinct", "qualify")
+        dentro.set("expressions", [x.copy() for x in cols] + funcs + [exp.alias_(e, n, quoted=True) for e, n in zip(extras, ("__particion", "__rn", "__pares"))])
+        # qué filas forman la ventana de cada fila: se calcula con una ventana igual sobre el número de fila
+        tipo = "marco"
+        desplaza = [DESPLAZA[n] for n in nombres_f if n in DESPLAZA]
+        if desplaza and nombres_f <= set(DESPLAZA):
+            tipo = "desplaza"
+            lag = next(y for x in exprs for y in x.find_all(exp.Window)).this
+            paso_k = lag.expressions[0] if lag.expressions else None
+            d = desplaza[0] * (int(paso_k.this) if isinstance(paso_k, exp.Literal) else 1)
+            limites = f't."__rn" + ({d}) AS "__desde", t."__rn" + ({d}) AS "__hasta"'
+        else:
+            if nombres_f <= SIN_MARCO or orden is None:
+                tipo = "orden" if nombres_f <= SIN_MARCO else "particion"
+                fw = 'PARTITION BY t."__particion"'
+            elif spec is None:
+                fw = 'PARTITION BY t."__particion" ORDER BY t."__pares" RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW'
+            else:
+                texto_spec = spec.sql(dialect="postgres")
+                tipo_spec = (spec.args.get("kind") or "").upper()
+                offset = any(isinstance(spec.args.get(b), exp.Expression) and not isinstance(spec.args.get(b), exp.Var) for b in ("start", "end"))
+                if tipo_spec == "ROWS":
+                    fw = f'PARTITION BY t."__particion" ORDER BY t."__rn" {texto_spec}'
+                elif tipo_spec == "GROUPS" or (tipo_spec == "RANGE" and not offset):
+                    fw = f'PARTITION BY t."__particion" ORDER BY t."__pares" {texto_spec}'
+                else:
+                    tipo, fw = "particion", 'PARTITION BY t."__particion"'
+            limites = f'min(t."__rn") OVER ({fw}) AS "__desde", max(t."__rn") OVER ({fw}) AS "__hasta"'
+        consulta = f'SELECT t.*, {limites} FROM ({dentro.sql(dialect="postgres")}) AS t ORDER BY t."__particion", t."__rn"'
+        mias = [trozo[id(y)] for x in exprs for y in x.walk(bfs=False) if isinstance(y, exp.Window) and id(y) in trozo
+                and sin(y, "this").sql(dialect="postgres") == clave]
+        etapa = {"etapa": "VENTANA", "ventana": k, "ventanas": len(ventanas), "consulta": consulta, "trozos": mias,
+                 "particion": [p.sql(dialect="postgres") for p in part], "orden": ordena or None,
+                 "marco": spec.sql(dialect="postgres") if spec is not None else None, "tipo": tipo,
+                 "funciones": [f.alias for f in funcs], "texto": [x.sql(dialect="postgres") for x in exprs],
+                 **tabla(c, consulta, origen=bool(arbol.args.get("joins")))}
+        fuera.append(etapa)
+    return fuera
+
+
 # ── las etapas de un SELECT ─────────────────────────────────────────────────────────────────────
 def subconsultas(texto, base):
     """Las subconsultas de primer nivel de una instrucción: [{inicio, fin, tipo}] (con los paréntesis), en
@@ -410,6 +527,8 @@ def etapas(e):
     hay = lambda k: e.args.get(k) is not None and e.args.get(k) != []
     estrella = [exp.Star()]
     joins = e.args.get("joins") or []
+    # una función de ventana en el WHERE no se puede calcular fila a fila: PostgreSQL la rechaza
+    ventana_en_where = hay("where") and e.args["where"].find(exp.Window) is not None
     if hay("from_") and joins:
         resto = ("where", "group", "having", "order", "limit", "offset", "distinct", "qualify")
         primera = sin(e, "joins", *resto)
@@ -433,7 +552,7 @@ def etapas(e):
             hasta = sin(e, "joins", *resto)
             hasta.set("joins", antes + [j.copy()])
             hasta.set("expressions", list(estrella))
-            if k == len(joins) and hay("where"):
+            if k == len(joins) and hay("where") and not ventana_en_where:
                 hasta.set("expressions", list(estrella) + [exp.alias_(e.args["where"].this.copy(), "__where", quoted=True)])
             extra = {**info, "cruzado": on is None}
             if lado in ("LEFT", "RIGHT", "FULL"):
@@ -451,7 +570,7 @@ def etapas(e):
     elif hay("from_"):
         base = sin(e, "where", "group", "having", "order", "limit", "offset", "distinct", "qualify")
         base.set("expressions", list(estrella))
-        if hay("where"):
+        if hay("where") and not ventana_en_where:
             # cada fila, con lo que vale la condición del WHERE para ella (verdadero, falso o NULL)
             base.set("expressions", list(estrella) + [exp.alias_(e.args["where"].this.copy(), "__where", quoted=True)])
         fuera.append(("FROM", base))
@@ -624,7 +743,17 @@ def traza(ruta):
                         sub["correlacionada"] = True
                 if subs:
                     paso["subconsultas"] = subs
-                for nombre, e, *extra in ([] if paso.get("error") else etapas(arbol)):
+                lista = [] if paso.get("error") else etapas(arbol)
+                try:
+                    sel = paso["tramos"].get("SELECT")
+                    ventanas = [] if paso.get("error") else etapas_ventana(c, arbol, tramos_over(sql, a, sel) if sel else None)
+                except psycopg.Error as err:
+                    ventanas = []          # si la ventana no se puede enseñar así, la consulta sigue sin esa etapa
+                    print("  (sin etapa de ventana:", err.diag.message_primary + ")", file=sys.stderr)
+                for nombre, e, *extra in lista:
+                    if nombre == "SELECT" and ventanas:
+                        paso["etapas"] += ventanas
+                        ventanas = []
                     consulta = e.sql(dialect="postgres")
                     datos = dict(extra[0]) if extra else {}
                     interior = datos.pop("interior", None)

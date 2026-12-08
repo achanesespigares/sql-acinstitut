@@ -1,0 +1,465 @@
+{
+ "codigo": "SELECT nombre, grupo, nota,\n       round(avg(nota) OVER (PARTITION BY grupo), 2) AS media_grupo,\n       round(nota - avg(nota) OVER (PARTITION BY grupo), 2) AS diferencia\nFROM alumnos\nORDER BY grupo, nota DESC;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 209,
+   "salida": " nombre | grupo | nota | media_grupo | diferencia \n--------+-------+------+-------------+------------\n Nora   | 2A    |      |        7.20 |           \n Lucía  | 2A    |  8.5 |        7.20 |       1.30\n Elena  | 2A    |  7.1 |        7.20 |      -0.10\n Marc   | 2A    |  6.0 |        7.20 |      -1.20\n Aisha  | 2B    |  9.2 |        6.55 |       2.65\n Iker   | 2B    |  6.7 |        6.55 |       0.15\n Hugo   | 2B    |  5.5 |        6.55 |      -1.05\n Pau    | 2B    |  4.8 |        6.55 |      -1.75\n(8 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     170
+    ],
+    "FROM": [
+     171,
+     183
+    ],
+    "ORDER BY": [
+     184,
+     209
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "VENTANA",
+     "ventana": 1,
+     "ventanas": 1,
+     "consulta": "SELECT t.*, min(t.\"__rn\") OVER (PARTITION BY t.\"__particion\") AS \"__desde\", max(t.\"__rn\") OVER (PARTITION BY t.\"__particion\") AS \"__hasta\" FROM (SELECT nombre AS nombre, grupo AS grupo, nota AS nota, ROUND(CAST(AVG(nota) OVER (PARTITION BY grupo) AS DECIMAL), 2) AS \"media_grupo\", ROUND(nota - AVG(nota) OVER (PARTITION BY grupo), 2) AS \"diferencia\", DENSE_RANK() OVER (ORDER BY grupo) AS \"__particion\", ROW_NUMBER() OVER (PARTITION BY grupo) AS \"__rn\", 1 AS \"__pares\" FROM alumnos) AS t ORDER BY t.\"__particion\", t.\"__rn\"",
+     "trozos": [
+      [
+       41,
+       76
+      ],
+      [
+       117,
+       152
+      ]
+     ],
+     "particion": [
+      "grupo"
+     ],
+     "orden": null,
+     "marco": null,
+     "tipo": "particion",
+     "funciones": [
+      "media_grupo",
+      "diferencia"
+     ],
+     "texto": [
+      "ROUND(CAST(AVG(nota) OVER (PARTITION BY grupo) AS DECIMAL), 2) AS media_grupo",
+      "ROUND(nota - AVG(nota) OVER (PARTITION BY grupo), 2) AS diferencia"
+     ],
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "media_grupo",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "diferencia",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "__particion",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__rn",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__pares",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__desde",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__hasta",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "2A",
+       "8.5",
+       "7.20",
+       "1.30",
+       "1",
+       "1",
+       "1",
+       "1",
+       "4"
+      ],
+      [
+       "Marc",
+       "2A",
+       "6.0",
+       "7.20",
+       "-1.20",
+       "1",
+       "2",
+       "1",
+       "1",
+       "4"
+      ],
+      [
+       "Elena",
+       "2A",
+       "7.1",
+       "7.20",
+       "-0.10",
+       "1",
+       "3",
+       "1",
+       "1",
+       "4"
+      ],
+      [
+       "Nora",
+       "2A",
+       null,
+       "7.20",
+       null,
+       "1",
+       "4",
+       "1",
+       "1",
+       "4"
+      ],
+      [
+       "Iker",
+       "2B",
+       "6.7",
+       "6.55",
+       "0.15",
+       "2",
+       "1",
+       "1",
+       "1",
+       "4"
+      ],
+      [
+       "Hugo",
+       "2B",
+       "5.5",
+       "6.55",
+       "-1.05",
+       "2",
+       "2",
+       "1",
+       "1",
+       "4"
+      ],
+      [
+       "Aisha",
+       "2B",
+       "9.2",
+       "6.55",
+       "2.65",
+       "2",
+       "3",
+       "1",
+       "1",
+       "4"
+      ],
+      [
+       "Pau",
+       "2B",
+       "4.8",
+       "6.55",
+       "-1.75",
+       "2",
+       "4",
+       "1",
+       "1",
+       "4"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT nombre, grupo, nota, ROUND(CAST(AVG(nota) OVER (PARTITION BY grupo) AS DECIMAL), 2) AS media_grupo, ROUND(nota - AVG(nota) OVER (PARTITION BY grupo), 2) AS diferencia FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "media_grupo",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "diferencia",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "2A",
+       "8.5",
+       "7.20",
+       "1.30"
+      ],
+      [
+       "Marc",
+       "2A",
+       "6.0",
+       "7.20",
+       "-1.20"
+      ],
+      [
+       "Elena",
+       "2A",
+       "7.1",
+       "7.20",
+       "-0.10"
+      ],
+      [
+       "Nora",
+       "2A",
+       null,
+       "7.20",
+       null
+      ],
+      [
+       "Iker",
+       "2B",
+       "6.7",
+       "6.55",
+       "0.15"
+      ],
+      [
+       "Hugo",
+       "2B",
+       "5.5",
+       "6.55",
+       "-1.05"
+      ],
+      [
+       "Aisha",
+       "2B",
+       "9.2",
+       "6.55",
+       "2.65"
+      ],
+      [
+       "Pau",
+       "2B",
+       "4.8",
+       "6.55",
+       "-1.75"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT nombre, grupo, nota, ROUND(CAST(AVG(nota) OVER (PARTITION BY grupo) AS DECIMAL), 2) AS media_grupo, ROUND(nota - AVG(nota) OVER (PARTITION BY grupo), 2) AS diferencia FROM alumnos ORDER BY grupo, nota DESC",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "media_grupo",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "diferencia",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "Nora",
+       "2A",
+       null,
+       "7.20",
+       null
+      ],
+      [
+       "Lucía",
+       "2A",
+       "8.5",
+       "7.20",
+       "1.30"
+      ],
+      [
+       "Elena",
+       "2A",
+       "7.1",
+       "7.20",
+       "-0.10"
+      ],
+      [
+       "Marc",
+       "2A",
+       "6.0",
+       "7.20",
+       "-1.20"
+      ],
+      [
+       "Aisha",
+       "2B",
+       "9.2",
+       "6.55",
+       "2.65"
+      ],
+      [
+       "Iker",
+       "2B",
+       "6.7",
+       "6.55",
+       "0.15"
+      ],
+      [
+       "Hugo",
+       "2B",
+       "5.5",
+       "6.55",
+       "-1.05"
+      ],
+      [
+       "Pau",
+       "2B",
+       "4.8",
+       "6.55",
+       "-1.75"
+      ]
+     ],
+     "total": 8
+    }
+   ]
+  }
+ ]
+}

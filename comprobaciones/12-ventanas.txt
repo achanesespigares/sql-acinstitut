@@ -1,0 +1,136 @@
+ grupo | round 
+-------+-------
+ 2A    |  7.20
+ 2B    |  6.55
+(2 rows)
+
+ nombre | edad | hasta_aqui | por_defecto 
+--------+------+------------+-------------
+ Aisha  |   17 |          3 |           3
+ Hugo   |   17 |          3 |           3
+ Lucía  |   17 |          3 |           3
+ Elena  |   18 |          6 |           6
+ Marc   |   18 |          6 |           6
+ Nora   |   18 |          6 |           6
+ Pau    |   19 |          7 |           7
+ Iker   |   20 |          8 |           8
+(8 rows)
+
+ nombre | grupo | nota | puesto 
+--------+-------+------+--------
+ Nora   | 2A    |      |      1
+ Lucía  | 2A    |  8.5 |      2
+ Elena  | 2A    |  7.1 |      3
+ Marc   | 2A    |  6.0 |      4
+ Aisha  | 2B    |  9.2 |      1
+ Iker   | 2B    |  6.7 |      2
+ Hugo   | 2B    |  5.5 |      3
+ Pau    | 2B    |  4.8 |      4
+(8 rows)
+
+ nota | lag 
+------+-----
+  8.8 |    
+  7.9 |    
+  7.0 | 8.8
+  6.4 | 7.9
+  5.6 | 7.0
+  4.5 | 6.4
+(6 rows)
+
+                 QUERY PLAN                 
+--------------------------------------------
+ Incremental Sort
+   Sort Key: grupo, nota DESC
+   Presorted Key: grupo
+   ->  WindowAgg
+         Window: w1 AS (PARTITION BY grupo)
+         ->  Sort
+               Sort Key: grupo
+               ->  Seq Scan on alumnos
+(8 rows)
+
+ nombre | grupo | nota | maxima 
+--------+-------+------+--------
+ Elena  | 2A    |  7.1 |    8.5
+ Lucía  | 2A    |  8.5 |    8.5
+ Marc   | 2A    |  6.0 |    8.5
+ Nora   | 2A    |      |    8.5
+ Aisha  | 2B    |  9.2 |    9.2
+ Hugo   | 2B    |  5.5 |    9.2
+ Iker   | 2B    |  6.7 |    9.2
+ Pau    | 2B    |  4.8 |    9.2
+(8 rows)
+
+ nombre | nota | puesto 
+--------+------+--------
+ Aisha  |  9.2 |      1
+ Lucía  |  8.5 |      2
+ Elena  |  7.1 |      3
+ Iker   |  6.7 |      4
+ Marc   |  6.0 |      5
+ Hugo   |  5.5 |      6
+ Pau    |  4.8 |      7
+ Nora   |      |      8
+(8 rows)
+
+ alumno_id | asignatura_id | nota | notas_asignatura 
+-----------+---------------+------+------------------
+         1 |             1 |  8.5 |                7
+         2 |             1 |  6.0 |                7
+         3 |             1 |  9.2 |                7
+         4 |             1 |  4.8 |                7
+         5 |             1 |  7.1 |                7
+         6 |             1 |  5.5 |                7
+         8 |             1 |  6.7 |                7
+         1 |             2 |  7.9 |                6
+         3 |             2 |  8.8 |                6
+         4 |             2 |  5.6 |                6
+         6 |             2 |  4.5 |                6
+         7 |             2 |  6.4 |                6
+         8 |             2 |  7.0 |                6
+         2 |             3 |  5.2 |                4
+         3 |             3 |  9.5 |                4
+         5 |             3 |  6.8 |                4
+         7 |             3 |  8.1 |                4
+(17 rows)
+
+ grupo | nombre | nota 
+-------+--------+------
+ 2A    | Lucía  |  8.5
+ 2A    | Elena  |  7.1
+ 2B    | Aisha  |  9.2
+ 2B    | Iker   |  6.7
+(4 rows)
+
+ nota | siguiente 
+------+-----------
+  8.8 |       7.9
+  7.9 |       7.0
+  7.0 |       6.4
+  6.4 |       5.6
+  5.6 |       4.5
+  4.5 |          
+(6 rows)
+
+ grupo | media 
+-------+-------
+ 2A    |  7.20
+ 2B    |  6.55
+(2 rows)
+
+ count 
+-------
+     8
+(1 row)
+
+ alumno_id | nota | centrada 
+-----------+------+----------
+         1 |  7.9 |     8.35
+         3 |  8.8 |     7.43
+         4 |  5.6 |     6.30
+         6 |  4.5 |     5.50
+         7 |  6.4 |     5.97
+         8 |  7.0 |     6.70
+(6 rows)
+

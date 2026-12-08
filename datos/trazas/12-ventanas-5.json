@@ -1,0 +1,548 @@
+{
+ "codigo": "SELECT nombre, edad,\n       count(*) OVER (ORDER BY edad) AS hasta_aqui,\n       count(*) OVER (ORDER BY edad ROWS UNBOUNDED PRECEDING) AS filas\nFROM alumnos\nORDER BY edad, nombre;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 178,
+   "salida": " nombre | edad | hasta_aqui | filas \n--------+------+------------+-------\n Aisha  |   17 |          3 |     3\n Hugo   |   17 |          3 |     1\n Lucía  |   17 |          3 |     2\n Elena  |   18 |          6 |     4\n Marc   |   18 |          6 |     5\n Nora   |   18 |          6 |     6\n Pau    |   19 |          7 |     7\n Iker   |   20 |          8 |     8\n(8 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     143
+    ],
+    "FROM": [
+     144,
+     156
+    ],
+    "ORDER BY": [
+     157,
+     178
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "VENTANA",
+     "ventana": 1,
+     "ventanas": 2,
+     "consulta": "SELECT t.*, min(t.\"__rn\") OVER (PARTITION BY t.\"__particion\" ORDER BY t.\"__pares\" RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS \"__desde\", max(t.\"__rn\") OVER (PARTITION BY t.\"__particion\" ORDER BY t.\"__pares\" RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS \"__hasta\" FROM (SELECT nombre AS nombre, edad AS edad, COUNT(*) OVER (ORDER BY edad) AS \"hasta_aqui\", 1 AS \"__particion\", ROW_NUMBER() OVER (ORDER BY edad) AS \"__rn\", DENSE_RANK() OVER (ORDER BY edad) AS \"__pares\" FROM alumnos) AS t ORDER BY t.\"__particion\", t.\"__rn\"",
+     "trozos": [
+      [
+       28,
+       57
+      ]
+     ],
+     "particion": [],
+     "orden": "ORDER BY edad",
+     "marco": null,
+     "tipo": "marco",
+     "funciones": [
+      "hasta_aqui"
+     ],
+     "texto": [
+      "COUNT(*) OVER (ORDER BY edad) AS hasta_aqui"
+     ],
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "hasta_aqui",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__particion",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__rn",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__pares",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__desde",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__hasta",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "Hugo",
+       "17",
+       "3",
+       "1",
+       "1",
+       "1",
+       "1",
+       "3"
+      ],
+      [
+       "Lucía",
+       "17",
+       "3",
+       "1",
+       "2",
+       "1",
+       "1",
+       "3"
+      ],
+      [
+       "Aisha",
+       "17",
+       "3",
+       "1",
+       "3",
+       "1",
+       "1",
+       "3"
+      ],
+      [
+       "Elena",
+       "18",
+       "6",
+       "1",
+       "4",
+       "2",
+       "1",
+       "6"
+      ],
+      [
+       "Marc",
+       "18",
+       "6",
+       "1",
+       "5",
+       "2",
+       "1",
+       "6"
+      ],
+      [
+       "Nora",
+       "18",
+       "6",
+       "1",
+       "6",
+       "2",
+       "1",
+       "6"
+      ],
+      [
+       "Pau",
+       "19",
+       "7",
+       "1",
+       "7",
+       "3",
+       "1",
+       "7"
+      ],
+      [
+       "Iker",
+       "20",
+       "8",
+       "1",
+       "8",
+       "4",
+       "1",
+       "8"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "VENTANA",
+     "ventana": 2,
+     "ventanas": 2,
+     "consulta": "SELECT t.*, min(t.\"__rn\") OVER (PARTITION BY t.\"__particion\" ORDER BY t.\"__rn\" ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS \"__desde\", max(t.\"__rn\") OVER (PARTITION BY t.\"__particion\" ORDER BY t.\"__rn\" ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS \"__hasta\" FROM (SELECT nombre AS nombre, edad AS edad, COUNT(*) OVER (ORDER BY edad ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS \"filas\", 1 AS \"__particion\", ROW_NUMBER() OVER (ORDER BY edad) AS \"__rn\", DENSE_RANK() OVER (ORDER BY edad) AS \"__pares\" FROM alumnos) AS t ORDER BY t.\"__particion\", t.\"__rn\"",
+     "trozos": [
+      [
+       80,
+       134
+      ]
+     ],
+     "particion": [],
+     "orden": "ORDER BY edad",
+     "marco": "ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW",
+     "tipo": "marco",
+     "funciones": [
+      "filas"
+     ],
+     "texto": [
+      "COUNT(*) OVER (ORDER BY edad ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS filas"
+     ],
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "filas",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__particion",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__rn",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__pares",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__desde",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__hasta",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "Hugo",
+       "17",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1"
+      ],
+      [
+       "Lucía",
+       "17",
+       "2",
+       "1",
+       "2",
+       "1",
+       "1",
+       "2"
+      ],
+      [
+       "Aisha",
+       "17",
+       "3",
+       "1",
+       "3",
+       "1",
+       "1",
+       "3"
+      ],
+      [
+       "Elena",
+       "18",
+       "4",
+       "1",
+       "4",
+       "2",
+       "1",
+       "4"
+      ],
+      [
+       "Marc",
+       "18",
+       "5",
+       "1",
+       "5",
+       "2",
+       "1",
+       "5"
+      ],
+      [
+       "Nora",
+       "18",
+       "6",
+       "1",
+       "6",
+       "2",
+       "1",
+       "6"
+      ],
+      [
+       "Pau",
+       "19",
+       "7",
+       "1",
+       "7",
+       "3",
+       "1",
+       "7"
+      ],
+      [
+       "Iker",
+       "20",
+       "8",
+       "1",
+       "8",
+       "4",
+       "1",
+       "8"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT nombre, edad, COUNT(*) OVER (ORDER BY edad) AS hasta_aqui, COUNT(*) OVER (ORDER BY edad ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS filas FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "hasta_aqui",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "filas",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "Hugo",
+       "17",
+       "3",
+       "1"
+      ],
+      [
+       "Lucía",
+       "17",
+       "3",
+       "2"
+      ],
+      [
+       "Aisha",
+       "17",
+       "3",
+       "3"
+      ],
+      [
+       "Elena",
+       "18",
+       "6",
+       "4"
+      ],
+      [
+       "Marc",
+       "18",
+       "6",
+       "5"
+      ],
+      [
+       "Nora",
+       "18",
+       "6",
+       "6"
+      ],
+      [
+       "Pau",
+       "19",
+       "7",
+       "7"
+      ],
+      [
+       "Iker",
+       "20",
+       "8",
+       "8"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT nombre, edad, COUNT(*) OVER (ORDER BY edad) AS hasta_aqui, COUNT(*) OVER (ORDER BY edad ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS filas FROM alumnos ORDER BY edad, nombre",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "hasta_aqui",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "filas",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "17",
+       "3",
+       "3"
+      ],
+      [
+       "Hugo",
+       "17",
+       "3",
+       "1"
+      ],
+      [
+       "Lucía",
+       "17",
+       "3",
+       "2"
+      ],
+      [
+       "Elena",
+       "18",
+       "6",
+       "4"
+      ],
+      [
+       "Marc",
+       "18",
+       "6",
+       "5"
+      ],
+      [
+       "Nora",
+       "18",
+       "6",
+       "6"
+      ],
+      [
+       "Pau",
+       "19",
+       "7",
+       "7"
+      ],
+      [
+       "Iker",
+       "20",
+       "8",
+       "8"
+      ]
+     ],
+     "total": 8
+    }
+   ]
+  }
+ ]
+}
