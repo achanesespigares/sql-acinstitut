@@ -1,0 +1,217 @@
+{
+ "codigo": "SELECT DISTINCT ciudad\nFROM alumnos\nORDER BY ciudad;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 51,
+   "salida": "  ciudad   \n-----------\n Badalona\n Barcelona\n Sabadell\n Terrassa\n \n(5 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     22
+    ],
+    "FROM": [
+     23,
+     35
+    ],
+    "ORDER BY": [
+     36,
+     51
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT ciudad FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Barcelona"
+      ],
+      [
+       "Badalona"
+      ],
+      [
+       "Barcelona"
+      ],
+      [
+       "Sabadell"
+      ],
+      [
+       null
+      ],
+      [
+       "Terrassa"
+      ],
+      [
+       "Barcelona"
+      ],
+      [
+       "Badalona"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "DISTINCT",
+     "consulta": "SELECT DISTINCT ciudad FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Sabadell"
+      ],
+      [
+       null
+      ],
+      [
+       "Terrassa"
+      ],
+      [
+       "Badalona"
+      ],
+      [
+       "Barcelona"
+      ]
+     ],
+     "total": 5
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT DISTINCT ciudad FROM alumnos ORDER BY ciudad",
+     "columnas": [
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Badalona"
+      ],
+      [
+       "Barcelona"
+      ],
+      [
+       "Sabadell"
+      ],
+      [
+       "Terrassa"
+      ],
+      [
+       null
+      ]
+     ],
+     "total": 5
+    }
+   ]
+  }
+ ]
+}

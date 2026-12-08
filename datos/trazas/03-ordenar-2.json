@@ -1,0 +1,246 @@
+{
+ "codigo": "SELECT nombre, grupo, nota\nFROM alumnos\nORDER BY grupo, nota DESC NULLS LAST;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 76,
+   "salida": " nombre | grupo | nota \n--------+-------+------\n Lucía  | 2A    |  8.5\n Elena  | 2A    |  7.1\n Marc   | 2A    |  6.0\n Nora   | 2A    |     \n Aisha  | 2B    |  9.2\n Iker   | 2B    |  6.7\n Hugo   | 2B    |  5.5\n Pau    | 2B    |  4.8\n(8 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     26
+    ],
+    "FROM": [
+     27,
+     39
+    ],
+    "ORDER BY": [
+     40,
+     76
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT nombre, grupo, nota FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "2A",
+       "8.5"
+      ],
+      [
+       "Marc",
+       "2A",
+       "6.0"
+      ],
+      [
+       "Aisha",
+       "2B",
+       "9.2"
+      ],
+      [
+       "Pau",
+       "2B",
+       "4.8"
+      ],
+      [
+       "Elena",
+       "2A",
+       "7.1"
+      ],
+      [
+       "Hugo",
+       "2B",
+       "5.5"
+      ],
+      [
+       "Nora",
+       "2A",
+       null
+      ],
+      [
+       "Iker",
+       "2B",
+       "6.7"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT nombre, grupo, nota FROM alumnos ORDER BY grupo, nota DESC NULLS LAST",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "2A",
+       "8.5"
+      ],
+      [
+       "Elena",
+       "2A",
+       "7.1"
+      ],
+      [
+       "Marc",
+       "2A",
+       "6.0"
+      ],
+      [
+       "Nora",
+       "2A",
+       null
+      ],
+      [
+       "Aisha",
+       "2B",
+       "9.2"
+      ],
+      [
+       "Iker",
+       "2B",
+       "6.7"
+      ],
+      [
+       "Hugo",
+       "2B",
+       "5.5"
+      ],
+      [
+       "Pau",
+       "2B",
+       "4.8"
+      ]
+     ],
+     "total": 8
+    }
+   ]
+  }
+ ]
+}

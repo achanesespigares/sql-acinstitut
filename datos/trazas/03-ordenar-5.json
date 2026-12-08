@@ -1,0 +1,246 @@
+{
+ "codigo": "SELECT nombre, nota,\n       CASE WHEN nota >= 9 THEN 'sobresaliente'\n            WHEN nota >= 7 THEN 'notable'\n            WHEN nota >= 6 THEN 'bien'\n            WHEN nota >= 5 THEN 'suficiente'\n            WHEN nota < 5 THEN 'insuficiente'\n            ELSE 'sin nota'\n       END AS calificacion\nFROM alumnos\nORDER BY nota DESC NULLS LAST;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 338,
+   "salida": " nombre | nota | calificacion  \n--------+------+---------------\n Aisha  |  9.2 | sobresaliente\n Lucía  |  8.5 | notable\n Elena  |  7.1 | notable\n Iker   |  6.7 | bien\n Marc   |  6.0 | bien\n Hugo   |  5.5 | suficiente\n Pau    |  4.8 | insuficiente\n Nora   |      | sin nota\n(8 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     295
+    ],
+    "FROM": [
+     296,
+     308
+    ],
+    "ORDER BY": [
+     309,
+     338
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT nombre, nota, CASE WHEN nota >= 9 THEN 'sobresaliente' WHEN nota >= 7 THEN 'notable' WHEN nota >= 6 THEN 'bien' WHEN nota >= 5 THEN 'suficiente' WHEN nota < 5 THEN 'insuficiente' ELSE 'sin nota' END AS calificacion FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "calificacion",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "8.5",
+       "notable"
+      ],
+      [
+       "Marc",
+       "6.0",
+       "bien"
+      ],
+      [
+       "Aisha",
+       "9.2",
+       "sobresaliente"
+      ],
+      [
+       "Pau",
+       "4.8",
+       "insuficiente"
+      ],
+      [
+       "Elena",
+       "7.1",
+       "notable"
+      ],
+      [
+       "Hugo",
+       "5.5",
+       "suficiente"
+      ],
+      [
+       "Nora",
+       null,
+       "sin nota"
+      ],
+      [
+       "Iker",
+       "6.7",
+       "bien"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT nombre, nota, CASE WHEN nota >= 9 THEN 'sobresaliente' WHEN nota >= 7 THEN 'notable' WHEN nota >= 6 THEN 'bien' WHEN nota >= 5 THEN 'suficiente' WHEN nota < 5 THEN 'insuficiente' ELSE 'sin nota' END AS calificacion FROM alumnos ORDER BY nota DESC NULLS LAST",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "calificacion",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "9.2",
+       "sobresaliente"
+      ],
+      [
+       "Lucía",
+       "8.5",
+       "notable"
+      ],
+      [
+       "Elena",
+       "7.1",
+       "notable"
+      ],
+      [
+       "Iker",
+       "6.7",
+       "bien"
+      ],
+      [
+       "Marc",
+       "6.0",
+       "bien"
+      ],
+      [
+       "Hugo",
+       "5.5",
+       "suficiente"
+      ],
+      [
+       "Pau",
+       "4.8",
+       "insuficiente"
+      ],
+      [
+       "Nora",
+       null,
+       "sin nota"
+      ]
+     ],
+     "total": 8
+    }
+   ]
+  }
+ ]
+}

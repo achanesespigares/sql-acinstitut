@@ -269,7 +269,13 @@ function dibuja(el, C, D) {
         break;
       }
       case "DISTINCT": t = codigo("DISTINCT") + ": quita las filas repetidas. De " + (previa ? previa.total : "?") + " quedan " + e.total + "."; break;
-      case "ORDER BY": t = codigo(textoDe(p, "ORDER BY")) + ": ordena las filas. Hasta ahora, su orden no estaba garantizado."; break;
+      case "ORDER BY": {
+        const ob = textoDe(p, "ORDER BY");
+        t = codigo(ob) + ": ordena las filas. Hasta ahora, su orden no estaba garantizado.";
+        if (!/NULLS/i.test(ob) && e.filas.some(f => f.includes(null)))
+          t += " Para ordenar, un NULL cuenta como mayor que cualquier valor: va al final de menor a mayor y al principio con DESC.";
+        break;
+      }
       case "LIMIT": t = codigo((textoDe(p, "LIMIT") + " " + textoDe(p, "OFFSET")).trim()) + ": se queda con " + filas(e.total) + " de " + (previa ? previa.total : "?") + "."; break;
     }
     if (paso.ultima) t += " Es el resultado: debajo, lo que escribe psql.";

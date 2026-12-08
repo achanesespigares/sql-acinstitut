@@ -1,0 +1,8 @@
+SELECT nombre, nota
+FROM alumnos
+ORDER BY nota DESC NULLS LAST
+LIMIT 3;
+SELECT nombre, nota
+FROM alumnos
+ORDER BY nota DESC NULLS LAST
+LIMIT 3 OFFSET 3;

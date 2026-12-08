@@ -1,0 +1,509 @@
+{
+ "codigo": "SELECT nombre, nota\nFROM alumnos\nORDER BY nota DESC NULLS LAST\nLIMIT 3;\nSELECT nombre, nota\nFROM alumnos\nORDER BY nota DESC NULLS LAST\nLIMIT 3 OFFSET 3;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 70,
+   "salida": " nombre | nota \n--------+------\n Aisha  |  9.2\n Lucía  |  8.5\n Elena  |  7.1\n(3 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     19
+    ],
+    "FROM": [
+     20,
+     32
+    ],
+    "ORDER BY": [
+     33,
+     62
+    ],
+    "LIMIT": [
+     63,
+     70
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT nombre, nota FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "8.5"
+      ],
+      [
+       "Marc",
+       "6.0"
+      ],
+      [
+       "Aisha",
+       "9.2"
+      ],
+      [
+       "Pau",
+       "4.8"
+      ],
+      [
+       "Elena",
+       "7.1"
+      ],
+      [
+       "Hugo",
+       "5.5"
+      ],
+      [
+       "Nora",
+       null
+      ],
+      [
+       "Iker",
+       "6.7"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT nombre, nota FROM alumnos ORDER BY nota DESC NULLS LAST",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "9.2"
+      ],
+      [
+       "Lucía",
+       "8.5"
+      ],
+      [
+       "Elena",
+       "7.1"
+      ],
+      [
+       "Iker",
+       "6.7"
+      ],
+      [
+       "Marc",
+       "6.0"
+      ],
+      [
+       "Hugo",
+       "5.5"
+      ],
+      [
+       "Pau",
+       "4.8"
+      ],
+      [
+       "Nora",
+       null
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "LIMIT",
+     "consulta": "SELECT nombre, nota FROM alumnos ORDER BY nota DESC NULLS LAST LIMIT 3",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "9.2"
+      ],
+      [
+       "Lucía",
+       "8.5"
+      ],
+      [
+       "Elena",
+       "7.1"
+      ]
+     ],
+     "total": 3
+    }
+   ]
+  },
+  {
+   "inicio": 72,
+   "fin": 151,
+   "salida": " nombre | nota \n--------+------\n Iker   |  6.7\n Marc   |  6.0\n Hugo   |  5.5\n(3 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     72,
+     91
+    ],
+    "FROM": [
+     92,
+     104
+    ],
+    "ORDER BY": [
+     105,
+     134
+    ],
+    "LIMIT": [
+     135,
+     142
+    ],
+    "OFFSET": [
+     143,
+     151
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT nombre, nota FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "8.5"
+      ],
+      [
+       "Marc",
+       "6.0"
+      ],
+      [
+       "Aisha",
+       "9.2"
+      ],
+      [
+       "Pau",
+       "4.8"
+      ],
+      [
+       "Elena",
+       "7.1"
+      ],
+      [
+       "Hugo",
+       "5.5"
+      ],
+      [
+       "Nora",
+       null
+      ],
+      [
+       "Iker",
+       "6.7"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT nombre, nota FROM alumnos ORDER BY nota DESC NULLS LAST",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "9.2"
+      ],
+      [
+       "Lucía",
+       "8.5"
+      ],
+      [
+       "Elena",
+       "7.1"
+      ],
+      [
+       "Iker",
+       "6.7"
+      ],
+      [
+       "Marc",
+       "6.0"
+      ],
+      [
+       "Hugo",
+       "5.5"
+      ],
+      [
+       "Pau",
+       "4.8"
+      ],
+      [
+       "Nora",
+       null
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "LIMIT",
+     "consulta": "SELECT nombre, nota FROM alumnos ORDER BY nota DESC NULLS LAST LIMIT 3 OFFSET 3",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "Iker",
+       "6.7"
+      ],
+      [
+       "Marc",
+       "6.0"
+      ],
+      [
+       "Hugo",
+       "5.5"
+      ]
+     ],
+     "total": 3
+    }
+   ]
+  }
+ ]
+}
