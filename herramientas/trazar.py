@@ -158,6 +158,9 @@ def etapas(e):
             antes = [x.copy() for x in joins[:k - 1]]
             on = j.args.get("on")
             info = {"join": k, "tabla": j.this.sql(dialect="postgres")}
+            lado = (j.args.get("side") or "").upper()
+            if lado in ("LEFT", "RIGHT", "FULL"):
+                info["lado"] = lado
             if on is not None:
                 # todas las parejas (como un CROSS JOIN), con lo que vale el ON en cada una
                 cruz = j.copy()
@@ -171,7 +174,15 @@ def etapas(e):
             hasta.set("expressions", list(estrella))
             if k == len(joins) and hay("where"):
                 hasta.set("expressions", list(estrella) + [exp.alias_(e.args["where"].this.copy(), "__where", quoted=True)])
-            fuera.append(("ON" if on is not None else "JOIN", hasta, {**info, "cruzado": on is None}))
+            extra = {**info, "cruzado": on is None}
+            if lado in ("LEFT", "RIGHT", "FULL"):
+                # el mismo JOIN, interior: las filas del exterior que no están en él son las que no tienen pareja
+                dentro = hasta.copy()
+                interior = j.copy()
+                interior.set("side", None); interior.set("kind", None)
+                dentro.set("joins", antes + [interior])
+                extra["interior"] = dentro.sql(dialect="postgres")
+            fuera.append(("ON" if on is not None else "JOIN", hasta, extra))
         if hay("where"):
             w = sin(e, "group", "having", "order", "limit", "offset", "distinct", "qualify")
             w.set("expressions", list(estrella))
@@ -261,6 +272,22 @@ def marca_nuevas(antes, despues):
             f.append("t")
 
 
+def sin_pareja(c, consulta, interior, etapa):
+    """En la etapa ON de un LEFT, RIGHT o FULL JOIN, marca (__sin_pareja) las filas que no tienen pareja:
+    las que salen en el JOIN exterior y no en el mismo JOIN interior."""
+    todas = [list(f) for f in c.execute(consulta).fetchall()]
+    quedan = [tuple(f) for f in c.execute(interior).fetchall()]
+    for f in todas:
+        if tuple(f) in quedan:
+            quedan.remove(tuple(f))
+            f.append("f")
+        else:
+            f.append("t")
+    etapa["columnas"].append({"nombre": "__sin_pareja", "tipo": "boolean"})
+    etapa["filas"] = todas[:MAX_FILAS]
+    etapa["sin_pareja"] = sum(1 for f in todas if f[-1] == "t")
+
+
 # ── psql: la ventana de psql de cada instrucción ────────────────────────────────────────────────
 def salida_psql(texto, trozos):
     """Ejecuta el programa entero en psql y reparte su salida entre las instrucciones."""
@@ -310,8 +337,12 @@ def traza(ruta):
                 varias = bool(arbol.args.get("joins"))
                 for nombre, e, *extra in etapas(arbol):
                     consulta = e.sql(dialect="postgres")
+                    datos = dict(extra[0]) if extra else {}
+                    interior = datos.pop("interior", None)
                     try:
-                        etapa = {"etapa": nombre, "consulta": consulta, **(extra[0] if extra else {}), **tabla(c, consulta, origen=varias)}
+                        etapa = {"etapa": nombre, "consulta": consulta, **datos, **tabla(c, consulta, origen=varias)}
+                        if interior:
+                            sin_pareja(c, consulta, interior, etapa)
                         if nombre == "GROUP BY":
                             # las claves del GROUP BY, para que el visualizador encuentre sus columnas
                             etapa["claves"] = [k.sql(dialect="postgres") for k in arbol.args["group"].expressions]

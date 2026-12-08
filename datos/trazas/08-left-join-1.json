@@ -1,0 +1,1187 @@
+{
+ "codigo": "SELECT a.nombre, n.nota\nFROM alumnos AS a\nLEFT JOIN notas AS n\n    ON n.alumno_id = a.id AND n.asignatura_id = 1\nORDER BY a.nombre;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 130,
+   "salida": " nombre | nota \n--------+------\n Aisha  |  9.2\n Elena  |  7.1\n Hugo   |  5.5\n Iker   |  6.7\n Lucía  |  8.5\n Marc   |  6.0\n Nora   |     \n Pau    |  4.8\n(8 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     23
+    ],
+    "FROM": [
+     24,
+     41
+    ],
+    "JOIN·1": [
+     42,
+     62
+    ],
+    "ON·1": [
+     67,
+     112
+    ],
+    "ORDER BY": [
+     113,
+     130
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM alumnos AS a",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)",
+       "origen": "alumnos"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "JOIN",
+     "consulta": "SELECT *, n.alumno_id = a.id AND n.asignatura_id = 1 AS \"__on\" FROM alumnos AS a CROSS JOIN notas AS n",
+     "join": 1,
+     "tabla": "notas AS n",
+     "lado": "LEFT",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer",
+       "origen": "notas"
+      },
+      {
+       "nombre": "asignatura_id",
+       "tipo": "integer",
+       "origen": "notas"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)",
+       "origen": "notas"
+      },
+      {
+       "nombre": "__on",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "1",
+       "1",
+       "8.5",
+       "t"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "1",
+       "1",
+       "8.5",
+       "f"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "1",
+       "1",
+       "8.5",
+       "f"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "1",
+       "1",
+       "8.5",
+       "f"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "1",
+       "1",
+       "8.5",
+       "f"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "1",
+       "1",
+       "8.5",
+       "f"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "1",
+       "1",
+       "8.5",
+       "f"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "1",
+       "1",
+       "8.5",
+       "f"
+      ],
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2",
+       "1",
+       "6.0",
+       "f"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2",
+       "1",
+       "6.0",
+       "t"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2",
+       "1",
+       "6.0",
+       "f"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2",
+       "1",
+       "6.0",
+       "f"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2",
+       "1",
+       "6.0",
+       "f"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2",
+       "1",
+       "6.0",
+       "f"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2",
+       "1",
+       "6.0",
+       "f"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2",
+       "1",
+       "6.0",
+       "f"
+      ],
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "3",
+       "1",
+       "9.2",
+       "f"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "3",
+       "1",
+       "9.2",
+       "f"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "3",
+       "1",
+       "9.2",
+       "t"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "3",
+       "1",
+       "9.2",
+       "f"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "3",
+       "1",
+       "9.2",
+       "f"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "3",
+       "1",
+       "9.2",
+       "f"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "3",
+       "1",
+       "9.2",
+       "f"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "3",
+       "1",
+       "9.2",
+       "f"
+      ],
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "4",
+       "1",
+       "4.8",
+       "f"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "4",
+       "1",
+       "4.8",
+       "f"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "4",
+       "1",
+       "4.8",
+       "f"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "4",
+       "1",
+       "4.8",
+       "t"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "4",
+       "1",
+       "4.8",
+       "f"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "4",
+       "1",
+       "4.8",
+       "f"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "4",
+       "1",
+       "4.8",
+       "f"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "4",
+       "1",
+       "4.8",
+       "f"
+      ],
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "5",
+       "1",
+       "7.1",
+       "f"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "5",
+       "1",
+       "7.1",
+       "f"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "5",
+       "1",
+       "7.1",
+       "f"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "5",
+       "1",
+       "7.1",
+       "f"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "5",
+       "1",
+       "7.1",
+       "t"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "5",
+       "1",
+       "7.1",
+       "f"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "5",
+       "1",
+       "7.1",
+       "f"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "5",
+       "1",
+       "7.1",
+       "f"
+      ],
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "6",
+       "1",
+       "5.5",
+       "f"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "6",
+       "1",
+       "5.5",
+       "f"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "6",
+       "1",
+       "5.5",
+       "f"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "6",
+       "1",
+       "5.5",
+       "f"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "6",
+       "1",
+       "5.5",
+       "f"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "6",
+       "1",
+       "5.5",
+       "t"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "6",
+       "1",
+       "5.5",
+       "f"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "6",
+       "1",
+       "5.5",
+       "f"
+      ],
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "8",
+       "1",
+       "6.7",
+       "f"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "8",
+       "1",
+       "6.7",
+       "f"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "8",
+       "1",
+       "6.7",
+       "f"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "8",
+       "1",
+       "6.7",
+       "f"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "8",
+       "1",
+       "6.7",
+       "f"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "8",
+       "1",
+       "6.7",
+       "f"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "8",
+       "1",
+       "6.7",
+       "f"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "8",
+       "1",
+       "6.7",
+       "t"
+      ],
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "1",
+       "2",
+       "7.9",
+       "f"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "1",
+       "2",
+       "7.9",
+       "f"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "1",
+       "2",
+       "7.9",
+       "f"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "1",
+       "2",
+       "7.9",
+       "f"
+      ]
+     ],
+     "total": 136,
+     "recuentos": {
+      "__on": {
+       "t": 7,
+       "f": 129,
+       "nulo": 0
+      }
+     }
+    },
+    {
+     "etapa": "ON",
+     "consulta": "SELECT * FROM alumnos AS a LEFT JOIN notas AS n ON n.alumno_id = a.id AND n.asignatura_id = 1",
+     "join": 1,
+     "tabla": "notas AS n",
+     "lado": "LEFT",
+     "cruzado": false,
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer",
+       "origen": "notas"
+      },
+      {
+       "nombre": "asignatura_id",
+       "tipo": "integer",
+       "origen": "notas"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)",
+       "origen": "notas"
+      },
+      {
+       "nombre": "__sin_pareja",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "1",
+       "1",
+       "8.5",
+       "f"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2",
+       "1",
+       "6.0",
+       "f"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "3",
+       "1",
+       "9.2",
+       "f"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "4",
+       "1",
+       "4.8",
+       "f"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "5",
+       "1",
+       "7.1",
+       "f"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "6",
+       "1",
+       "5.5",
+       "f"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       null,
+       null,
+       null,
+       "t"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "8",
+       "1",
+       "6.7",
+       "f"
+      ]
+     ],
+     "total": 8,
+     "sin_pareja": 1
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT a.nombre, n.nota FROM alumnos AS a LEFT JOIN notas AS n ON n.alumno_id = a.id AND n.asignatura_id = 1",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)",
+       "origen": "notas"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "8.5"
+      ],
+      [
+       "Marc",
+       "6.0"
+      ],
+      [
+       "Aisha",
+       "9.2"
+      ],
+      [
+       "Pau",
+       "4.8"
+      ],
+      [
+       "Elena",
+       "7.1"
+      ],
+      [
+       "Hugo",
+       "5.5"
+      ],
+      [
+       "Nora",
+       null
+      ],
+      [
+       "Iker",
+       "6.7"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT a.nombre, n.nota FROM alumnos AS a LEFT JOIN notas AS n ON n.alumno_id = a.id AND n.asignatura_id = 1 ORDER BY a.nombre",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)",
+       "origen": "notas"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "9.2"
+      ],
+      [
+       "Elena",
+       "7.1"
+      ],
+      [
+       "Hugo",
+       "5.5"
+      ],
+      [
+       "Iker",
+       "6.7"
+      ],
+      [
+       "Lucía",
+       "8.5"
+      ],
+      [
+       "Marc",
+       "6.0"
+      ],
+      [
+       "Nora",
+       null
+      ],
+      [
+       "Pau",
+       "4.8"
+      ]
+     ],
+     "total": 8
+    }
+   ]
+  }
+ ]
+}

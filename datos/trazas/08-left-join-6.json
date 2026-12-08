@@ -1,0 +1,313 @@
+{
+ "codigo": "SELECT g.nombre AS grupo, g.turno, t.tutor\nFROM grupos AS g\nFULL JOIN (VALUES ('2A', 'Marta'), ('2B', 'Jordi'), ('2D', 'Laia'))\n    AS t(grupo, tutor) ON t.grupo = g.nombre\nORDER BY coalesce(g.nombre, t.grupo);\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 209,
+   "salida": " grupo | turno  | tutor \n-------+--------+-------\n 2A    | mañana | Marta\n 2B    | mañana | Jordi\n 2C    | tarde  | \n       |        | Laia\n(4 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     42
+    ],
+    "FROM": [
+     43,
+     59
+    ],
+    "JOIN·1": [
+     60,
+     150
+    ],
+    "ON·1": [
+     151,
+     172
+    ],
+    "ORDER BY": [
+     173,
+     209
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM grupos AS g",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "grupos"
+      },
+      {
+       "nombre": "turno",
+       "tipo": "text",
+       "origen": "grupos"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "mañana"
+      ],
+      [
+       "2B",
+       "mañana"
+      ],
+      [
+       "2C",
+       "tarde"
+      ]
+     ],
+     "total": 3
+    },
+    {
+     "etapa": "JOIN",
+     "consulta": "SELECT *, t.grupo = g.nombre AS \"__on\" FROM grupos AS g CROSS JOIN (VALUES ('2A', 'Marta'), ('2B', 'Jordi'), ('2D', 'Laia')) AS t(grupo, tutor)",
+     "join": 1,
+     "tabla": "(VALUES ('2A', 'Marta'), ('2B', 'Jordi'), ('2D', 'Laia')) AS t(grupo, tutor)",
+     "lado": "FULL",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "grupos"
+      },
+      {
+       "nombre": "turno",
+       "tipo": "text",
+       "origen": "grupos"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "tutor",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__on",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "mañana",
+       "2A",
+       "Marta",
+       "t"
+      ],
+      [
+       "2A",
+       "mañana",
+       "2B",
+       "Jordi",
+       "f"
+      ],
+      [
+       "2A",
+       "mañana",
+       "2D",
+       "Laia",
+       "f"
+      ],
+      [
+       "2B",
+       "mañana",
+       "2A",
+       "Marta",
+       "f"
+      ],
+      [
+       "2B",
+       "mañana",
+       "2B",
+       "Jordi",
+       "t"
+      ],
+      [
+       "2B",
+       "mañana",
+       "2D",
+       "Laia",
+       "f"
+      ],
+      [
+       "2C",
+       "tarde",
+       "2A",
+       "Marta",
+       "f"
+      ],
+      [
+       "2C",
+       "tarde",
+       "2B",
+       "Jordi",
+       "f"
+      ],
+      [
+       "2C",
+       "tarde",
+       "2D",
+       "Laia",
+       "f"
+      ]
+     ],
+     "total": 9
+    },
+    {
+     "etapa": "ON",
+     "consulta": "SELECT * FROM grupos AS g FULL JOIN (VALUES ('2A', 'Marta'), ('2B', 'Jordi'), ('2D', 'Laia')) AS t(grupo, tutor) ON t.grupo = g.nombre",
+     "join": 1,
+     "tabla": "(VALUES ('2A', 'Marta'), ('2B', 'Jordi'), ('2D', 'Laia')) AS t(grupo, tutor)",
+     "lado": "FULL",
+     "cruzado": false,
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "grupos"
+      },
+      {
+       "nombre": "turno",
+       "tipo": "text",
+       "origen": "grupos"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "tutor",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__sin_pareja",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "mañana",
+       "2A",
+       "Marta",
+       "f"
+      ],
+      [
+       "2B",
+       "mañana",
+       "2B",
+       "Jordi",
+       "f"
+      ],
+      [
+       "2C",
+       "tarde",
+       null,
+       null,
+       "t"
+      ],
+      [
+       null,
+       null,
+       "2D",
+       "Laia",
+       "t"
+      ]
+     ],
+     "total": 4,
+     "sin_pareja": 2
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT g.nombre AS grupo, g.turno, t.tutor FROM grupos AS g FULL JOIN (VALUES ('2A', 'Marta'), ('2B', 'Jordi'), ('2D', 'Laia')) AS t(grupo, tutor) ON t.grupo = g.nombre",
+     "columnas": [
+      {
+       "nombre": "grupo",
+       "tipo": "text",
+       "origen": "grupos"
+      },
+      {
+       "nombre": "turno",
+       "tipo": "text",
+       "origen": "grupos"
+      },
+      {
+       "nombre": "tutor",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "mañana",
+       "Marta"
+      ],
+      [
+       "2B",
+       "mañana",
+       "Jordi"
+      ],
+      [
+       "2C",
+       "tarde",
+       null
+      ],
+      [
+       null,
+       null,
+       "Laia"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT g.nombre AS grupo, g.turno, t.tutor FROM grupos AS g FULL JOIN (VALUES ('2A', 'Marta'), ('2B', 'Jordi'), ('2D', 'Laia')) AS t(grupo, tutor) ON t.grupo = g.nombre ORDER BY COALESCE(g.nombre, t.grupo)",
+     "columnas": [
+      {
+       "nombre": "grupo",
+       "tipo": "text",
+       "origen": "grupos"
+      },
+      {
+       "nombre": "turno",
+       "tipo": "text",
+       "origen": "grupos"
+      },
+      {
+       "nombre": "tutor",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "mañana",
+       "Marta"
+      ],
+      [
+       "2B",
+       "mañana",
+       "Jordi"
+      ],
+      [
+       "2C",
+       "tarde",
+       null
+      ],
+      [
+       null,
+       null,
+       "Laia"
+      ]
+     ],
+     "total": 4
+    }
+   ]
+  }
+ ]
+}

@@ -57,6 +57,8 @@ pre.tq-codigo{ margin:0; font:400 14px/1.85 var(--mono); overflow-x:auto; backgr
 .tq tr.g1 td{ background:#fff; } .tq tr.g2 td{ background:#FAF6F4; }
 .tq tr.ini td{ border-top:2px solid var(--acento); }
 .tq tr.toca td{ background:#F2DDE2; }
+.tq tr.sola td{ background:#FBF0D5; }
+.tq tr.sola td:first-child{ box-shadow:inset 4px 0 0 #B8862B; }
 .tq tr.nueva td{ background:var(--sisuave); }
 .tq td.cambia{ background:#CFE3D8 !important; font-weight:700; color:var(--si); }
 .tq td.gr{ font:700 11px/1 var(--titulo); color:var(--acento); white-space:nowrap; }
@@ -116,6 +118,8 @@ const NOMBRES = { "FROM": "FROM", "JOIN": "JOIN", "ON": "ON", "WHERE": "WHERE", 
 // dónde está en el texto lo que hace cada etapa
 const TRAMO = { "FROM": ["FROM"], "WHERE": ["WHERE"], "GROUP BY": ["GROUP BY"], "HAVING": ["HAVING"], "SELECT": ["SELECT"],
   "DISTINCT": ["SELECT"], "ORDER BY": ["ORDER BY"], "LIMIT": ["LIMIT", "OFFSET"] };
+// el nombre corto de lo que se junta: la tabla sin su alias, o el alias de una lista VALUES o una subconsulta
+const nombreTabla = s => s.startsWith("(") ? ((s.match(/\)\s+AS\s+(\w+)/i) || [])[1] || "subconsulta") : s.split(" ")[0];
 const NUMERICOS = /^(integer|bigint|smallint|numeric|real|double precision)/;
 
 const filas = n => n + (n === 1 ? " fila" : " filas");
@@ -179,7 +183,7 @@ function dibuja(el, C, D) {
     const tubo = q(".tq-tubo");
     if (!paso || paso.p.tipo !== "select") { tubo.innerHTML = ""; tubo.style.display = "none"; return; }
     tubo.style.display = "";
-    const ets = paso.p.etapas.map(e => e.etapa === "JOIN" ? "JOIN " + e.tabla.split(" ")[0] : e.etapa);
+    const ets = paso.p.etapas.map(e => e.etapa === "JOIN" ? "JOIN " + nombreTabla(e.tabla) : e.etapa);
     const ahora = paso.error ? -1 : paso.j;
     tubo.innerHTML = ets.map((e, j) => '<span class="et' + (j < ahora || paso.error ? " hecha" : "") + (j === ahora ? " ahora" : "") + '">' + esc(NOMBRES[e] || e) + "</span>")
       .join('<span class="fle" aria-hidden="true">→</span>');
@@ -197,7 +201,8 @@ function dibuja(el, C, D) {
     const env = q(".tq-tabla-env"), pie = q(".tq-pie");
     if (!e) { q(".tq-bloque-tabla").style.display = "none"; return; }
     q(".tq-bloque-tabla").style.display = "";
-    const especial = new Set(["__where", "__on", "__grupo", "__having", "__nueva"]);
+    const especial = new Set(["__where", "__on", "__grupo", "__having", "__nueva", "__sin_pareja"]);
+    const iS = e.columnas.findIndex(c => c.nombre === "__sin_pareja");
     const iN = e.columnas.findIndex(c => c.nombre === "__nueva");
     const cambio = modo && modo.fase;   // la tabla de un INSERT, UPDATE o DELETE
     // en un UPDATE, la fila de antes con la misma primera columna, para ver qué celdas cambian
@@ -217,6 +222,7 @@ function dibuja(el, C, D) {
     const cuerpo = e.filas.map(f => {
       let cl = "", ex = "";
       if (iW >= 0) { if (cambio) { if (f[iW] === "t") cl = "toca"; } else if (f[iW] !== "t") cl = "fuera"; ex = '<td class="vd">' + veredicto(f[iW]) + "</td>"; }
+      if (iS >= 0 && f[iS] === "t") cl = (cl ? cl + " " : "") + "sola";
       if (iN >= 0 && f[iN] === "t") {
         cl = "nueva";
         const ant = previas[f[0]];
@@ -232,9 +238,10 @@ function dibuja(el, C, D) {
       : '<p class="tq-vacio">Una tabla sin columnas.</p>';
     if (!e.filas.length) env.insertAdjacentHTML("beforeend", '<p class="tq-vacio">Ninguna fila.</p>');
     // en una pantalla estrecha, que se vea la primera celda que ha cambiado
-    const td = env.querySelector("td.cambia");
+    const nulo = env.querySelector("tr.sola .nulo");
+    const td = env.querySelector("td.cambia") || (nulo && nulo.closest("td"));
     env.scrollLeft = td ? Math.max(0, td.offsetLeft + td.offsetWidth - env.clientWidth + 12) : 0;
-    const nombreEtapa = e.etapa === "JOIN" ? "JOIN " + e.tabla.split(" ")[0] + (e.cruzado ? "" : " (todas las parejas)") : (NOMBRES[e.etapa] || e.etapa);
+    const nombreEtapa = e.etapa === "JOIN" ? "JOIN " + nombreTabla(e.tabla) + (e.cruzado ? "" : " (todas las parejas)") : (NOMBRES[e.etapa] || e.etapa);
     q(".tq-tabla-tit").textContent = cambio
       ? "Tabla " + modo.tabla + (modo.fase === "antes" ? " antes del " : modo.fase === "error" ? ", sin cambios" : " después del ") + (modo.fase === "error" ? "" : (modo.tipo === "create" ? "CREATE TABLE" : modo.tipo.toUpperCase()))
       : "Tabla después de " + nombreEtapa;
@@ -276,7 +283,7 @@ function dibuja(el, C, D) {
       }
       case "JOIN": {
         const izq = previa ? previa.total : 0, der = izq ? Math.round(e.total / izq) : 0;
-        t = codigo(textoDe(p, "JOIN·" + e.join)) + ": junta cada una de las " + filas(izq) + " que hay con cada una de las " + der + " de " + codigo(e.tabla.split(" ")[0]) +
+        t = codigo(textoDe(p, "JOIN·" + e.join)) + ": junta cada una de las " + filas(izq) + " que hay con cada una de las " + der + " de " + codigo(nombreTabla(e.tabla)) +
           ": " + izq + " × " + der + " = " + e.total + " parejas, todas las combinaciones.";
         if (e.cruzado) t += " Sin ON, se quedan todas." + recuento("__where", "la condición del WHERE");
         else t += recuento("__on", "el ON");
@@ -284,7 +291,15 @@ function dibuja(el, C, D) {
       }
       case "ON": {
         const antes = previa ? previa.total : e.total;
-        t = codigo(textoDe(p, "ON·" + e.join)) + ": de las " + antes + " parejas, se queda con las " + e.total + " en las que el ON es <b>verdadero</b>. Las demás no llegan al resultado.";
+        const solas = e.sin_pareja || 0, encajan = e.total - solas;
+        t = codigo(textoDe(p, "ON·" + e.join)) + ": de las " + antes + " parejas, se queda con las " + encajan + " en las que el ON es <b>verdadero</b>.";
+        if (e.lado) {
+          const quien = { LEFT: "de la izquierda (lo que había antes del JOIN)", RIGHT: "de " + codigo(nombreTabla(e.tabla)) + ", la tabla de la derecha", FULL: "de los dos lados" }[e.lado];
+          const vacias = { LEFT: "las columnas de " + codigo(nombreTabla(e.tabla)), RIGHT: "las columnas de la izquierda", FULL: "las columnas del otro lado" }[e.lado];
+          t += " Por ser " + codigo(e.lado + " JOIN") + ", añade además " + (solas === 1 ? "la fila " : "las " + solas + " filas ") + quien + " que no " + (solas === 1 ? "tiene" : "tienen") +
+            " ninguna pareja, en color, con NULL en " + vacias + ". Quedan " + filas(e.total) + ".";
+          if (!solas) t = t.replace(/añade además .*? Quedan/, "no tiene que añadir nada: todas las filas tienen pareja. Quedan");
+        } else t += " Las demás no llegan al resultado.";
         t += recuento("__where", "la condición del WHERE");
         break;
       }

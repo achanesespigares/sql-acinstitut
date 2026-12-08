@@ -1,0 +1,107 @@
+ nombre | turno  
+--------+--------
+ 2A     | mañana
+ 2B     | mañana
+ 2C     | tarde
+(3 rows)
+
+ id |   nombre    | horas 
+----+-------------+-------
+  1 | Matemáticas |     4
+  2 | Física      |     3
+  3 | Química     |     3
+  4 | Inglés      |     2
+(4 rows)
+
+ left_join 
+-----------
+        17
+(1 row)
+
+ join_ 
+-------
+    17
+(1 row)
+
+ combinaciones 
+---------------
+            32
+(1 row)
+
+                     QUERY PLAN                      
+-----------------------------------------------------
+ Hash Anti Join
+   Hash Cond: (a.id = n.alumno_id)
+   ->  Seq Scan on alumnos a
+   ->  Hash
+         ->  Bitmap Heap Scan on notas n
+               Recheck Cond: (asignatura_id = 3)
+               ->  Bitmap Index Scan on notas_pkey
+                     Index Cond: (asignatura_id = 3)
+(8 rows)
+
+psql:13: ERROR:  insert or update on table "alumnos" violates foreign key constraint "alumnos_grupo_fkey"
+DETAIL:  Key (grupo)=(2D) is not present in table "grupos".
+ nombre | nota 
+--------+------
+ Aisha  |  8.8
+ Lucía  |  7.9
+ Iker   |  7.0
+ Nora   |  6.4
+ Pau    |  5.6
+ Hugo   |  4.5
+ Elena  |     
+ Marc   |     
+(8 rows)
+
+ nombre 
+--------
+ Inglés
+(1 row)
+
+   nombre    | notas | filas 
+-------------+-------+-------
+ Matemáticas |     7 |     7
+ Física      |     6 |     6
+ Química     |     4 |     4
+ Inglés      |     0 |     1
+(4 rows)
+
+ nombre 
+--------
+ Nora
+(1 row)
+
+ nombre | round 
+--------+-------
+ 2A     |  7.20
+ 2B     |  6.55
+ 2C     |      
+(3 rows)
+
+ nombre | nombre 
+--------+--------
+ 2A     | Elena
+ 2A     | Marc
+ 2A     | Nora
+ 2B     | Iker
+ 2B     | Pau
+(5 rows)
+
+ nombre | nombre 
+--------+--------
+ 2A     | Elena
+ 2A     | Marc
+ 2A     | Nora
+ 2B     | Iker
+ 2B     | Pau
+ 2C     | 
+(6 rows)
+
+ grupo | count 
+-------+-------
+ 2A    |     4
+ 2B    |     4
+ 2C    |     0
+(3 rows)
+

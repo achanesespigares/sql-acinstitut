@@ -1,0 +1,777 @@
+{
+ "codigo": "SELECT g.nombre AS grupo,\n       count(*) AS filas,\n       count(a.id) AS alumnos\nFROM grupos AS g\nLEFT JOIN alumnos AS a ON a.grupo = g.nombre\nGROUP BY g.nombre\nORDER BY g.nombre;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 179,
+   "salida": " grupo | filas | alumnos \n-------+-------+---------\n 2A    |     4 |       4\n 2B    |     4 |       4\n 2C    |     1 |       0\n(3 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     81
+    ],
+    "FROM": [
+     82,
+     98
+    ],
+    "JOIN·1": [
+     99,
+     121
+    ],
+    "ON·1": [
+     122,
+     143
+    ],
+    "GROUP BY": [
+     144,
+     161
+    ],
+    "ORDER BY": [
+     162,
+     179
+    ]
+   },
+   "agrega": true,
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM grupos AS g",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "grupos"
+      },
+      {
+       "nombre": "turno",
+       "tipo": "text",
+       "origen": "grupos"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "mañana"
+      ],
+      [
+       "2B",
+       "mañana"
+      ],
+      [
+       "2C",
+       "tarde"
+      ]
+     ],
+     "total": 3
+    },
+    {
+     "etapa": "JOIN",
+     "consulta": "SELECT *, a.grupo = g.nombre AS \"__on\" FROM grupos AS g CROSS JOIN alumnos AS a",
+     "join": 1,
+     "tabla": "alumnos AS a",
+     "lado": "LEFT",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "grupos"
+      },
+      {
+       "nombre": "turno",
+       "tipo": "text",
+       "origen": "grupos"
+      },
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "__on",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "mañana",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "t"
+      ],
+      [
+       "2A",
+       "mañana",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "t"
+      ],
+      [
+       "2A",
+       "mañana",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "f"
+      ],
+      [
+       "2A",
+       "mañana",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "f"
+      ],
+      [
+       "2A",
+       "mañana",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "t"
+      ],
+      [
+       "2A",
+       "mañana",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "f"
+      ],
+      [
+       "2A",
+       "mañana",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "t"
+      ],
+      [
+       "2A",
+       "mañana",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "f"
+      ],
+      [
+       "2B",
+       "mañana",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "f"
+      ],
+      [
+       "2B",
+       "mañana",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "f"
+      ],
+      [
+       "2B",
+       "mañana",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "t"
+      ],
+      [
+       "2B",
+       "mañana",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "t"
+      ],
+      [
+       "2B",
+       "mañana",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "f"
+      ],
+      [
+       "2B",
+       "mañana",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "t"
+      ],
+      [
+       "2B",
+       "mañana",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "f"
+      ],
+      [
+       "2B",
+       "mañana",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "t"
+      ],
+      [
+       "2C",
+       "tarde",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "f"
+      ],
+      [
+       "2C",
+       "tarde",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "f"
+      ],
+      [
+       "2C",
+       "tarde",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "f"
+      ],
+      [
+       "2C",
+       "tarde",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "f"
+      ],
+      [
+       "2C",
+       "tarde",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "f"
+      ],
+      [
+       "2C",
+       "tarde",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "f"
+      ],
+      [
+       "2C",
+       "tarde",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "f"
+      ],
+      [
+       "2C",
+       "tarde",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "f"
+      ]
+     ],
+     "total": 24
+    },
+    {
+     "etapa": "ON",
+     "consulta": "SELECT * FROM grupos AS g LEFT JOIN alumnos AS a ON a.grupo = g.nombre",
+     "join": 1,
+     "tabla": "alumnos AS a",
+     "lado": "LEFT",
+     "cruzado": false,
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "grupos"
+      },
+      {
+       "nombre": "turno",
+       "tipo": "text",
+       "origen": "grupos"
+      },
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "__sin_pareja",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "mañana",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "f"
+      ],
+      [
+       "2A",
+       "mañana",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "f"
+      ],
+      [
+       "2B",
+       "mañana",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "f"
+      ],
+      [
+       "2B",
+       "mañana",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "f"
+      ],
+      [
+       "2A",
+       "mañana",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "f"
+      ],
+      [
+       "2B",
+       "mañana",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "f"
+      ],
+      [
+       "2A",
+       "mañana",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "f"
+      ],
+      [
+       "2B",
+       "mañana",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "f"
+      ],
+      [
+       "2C",
+       "tarde",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "t"
+      ]
+     ],
+     "total": 9,
+     "sin_pareja": 1
+    },
+    {
+     "etapa": "GROUP BY",
+     "consulta": "SELECT *, DENSE_RANK() OVER (ORDER BY g.nombre) AS \"__grupo\" FROM grupos AS g LEFT JOIN alumnos AS a ON a.grupo = g.nombre ORDER BY g.nombre",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "grupos"
+      },
+      {
+       "nombre": "turno",
+       "tipo": "text",
+       "origen": "grupos"
+      },
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "__grupo",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "mañana",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "1"
+      ],
+      [
+       "2A",
+       "mañana",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "1"
+      ],
+      [
+       "2A",
+       "mañana",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "1"
+      ],
+      [
+       "2A",
+       "mañana",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "1"
+      ],
+      [
+       "2B",
+       "mañana",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2"
+      ],
+      [
+       "2B",
+       "mañana",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2"
+      ],
+      [
+       "2B",
+       "mañana",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2"
+      ],
+      [
+       "2B",
+       "mañana",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2"
+      ],
+      [
+       "2C",
+       "tarde",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "3"
+      ]
+     ],
+     "total": 9,
+     "claves": [
+      "g.nombre"
+     ]
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT g.nombre AS grupo, COUNT(*) AS filas, COUNT(a.id) AS alumnos FROM grupos AS g LEFT JOIN alumnos AS a ON a.grupo = g.nombre GROUP BY g.nombre",
+     "columnas": [
+      {
+       "nombre": "grupo",
+       "tipo": "text",
+       "origen": "grupos"
+      },
+      {
+       "nombre": "filas",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "alumnos",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "4",
+       "4"
+      ],
+      [
+       "2B",
+       "4",
+       "4"
+      ],
+      [
+       "2C",
+       "1",
+       "0"
+      ]
+     ],
+     "total": 3
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT g.nombre AS grupo, COUNT(*) AS filas, COUNT(a.id) AS alumnos FROM grupos AS g LEFT JOIN alumnos AS a ON a.grupo = g.nombre GROUP BY g.nombre ORDER BY g.nombre",
+     "columnas": [
+      {
+       "nombre": "grupo",
+       "tipo": "text",
+       "origen": "grupos"
+      },
+      {
+       "nombre": "filas",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "alumnos",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "4",
+       "4"
+      ],
+      [
+       "2B",
+       "4",
+       "4"
+      ],
+      [
+       "2C",
+       "1",
+       "0"
+      ]
+     ],
+     "total": 3
+    }
+   ]
+  }
+ ]
+}
