@@ -1,0 +1,314 @@
+{
+ "codigo": "-- Sesión B\nBEGIN;\nSELECT round(avg(nota), 2) AS media\nFROM notas WHERE asignatura_id = 2;\n-- Sesión A\nUPDATE notas SET nota = 5.0\nWHERE alumno_id = 6 AND asignatura_id = 2;\n-- Sesión B\nSELECT round(avg(nota), 2) AS media\nFROM notas WHERE asignatura_id = 2;\nCOMMIT;\nBEGIN ISOLATION LEVEL REPEATABLE READ;\nSELECT round(avg(nota), 2) AS media\nFROM notas WHERE asignatura_id = 2;\n-- Sesión A\nUPDATE notas SET nota = 5.5\nWHERE alumno_id = 6 AND asignatura_id = 2;\n-- Sesión B\nSELECT round(avg(nota), 2) AS media\nFROM notas WHERE asignatura_id = 2;\nCOMMIT;\nSELECT round(avg(nota), 2) AS media\nFROM notas WHERE asignatura_id = 2;\n",
+ "sesiones": true,
+ "pasos": [
+  {
+   "sesion": "B",
+   "inicio": 12,
+   "fin": 17,
+   "estado": "hecho",
+   "tag": "BEGIN",
+   "salida": "BEGIN\n",
+   "guardado": {
+    "tabla": "notas",
+    "columnas": [
+     "alumno_id",
+     "asignatura_id",
+     "nota"
+    ],
+    "filas": [
+     [
+      "6",
+      "2",
+      "4.5"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 19,
+   "fin": 89,
+   "estado": "hecho",
+   "tag": "SELECT 1",
+   "columnas": [
+    "media"
+   ],
+   "filas": [
+    [
+     "6.70"
+    ]
+   ],
+   "salida": " media \n-------\n  6.70\n(1 row)\n",
+   "guardado": {
+    "tabla": "notas",
+    "columnas": [
+     "alumno_id",
+     "asignatura_id",
+     "nota"
+    ],
+    "filas": [
+     [
+      "6",
+      "2",
+      "4.5"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "A",
+   "inicio": 103,
+   "fin": 172,
+   "estado": "hecho",
+   "tag": "UPDATE 1",
+   "salida": "UPDATE 1\n",
+   "guardado": {
+    "tabla": "notas",
+    "columnas": [
+     "alumno_id",
+     "asignatura_id",
+     "nota"
+    ],
+    "filas": [
+     [
+      "6",
+      "2",
+      "5.0"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 186,
+   "fin": 256,
+   "estado": "hecho",
+   "tag": "SELECT 1",
+   "columnas": [
+    "media"
+   ],
+   "filas": [
+    [
+     "6.78"
+    ]
+   ],
+   "salida": " media \n-------\n  6.78\n(1 row)\n",
+   "guardado": {
+    "tabla": "notas",
+    "columnas": [
+     "alumno_id",
+     "asignatura_id",
+     "nota"
+    ],
+    "filas": [
+     [
+      "6",
+      "2",
+      "5.0"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 258,
+   "fin": 264,
+   "estado": "hecho",
+   "tag": "COMMIT",
+   "salida": "COMMIT\n",
+   "guardado": {
+    "tabla": "notas",
+    "columnas": [
+     "alumno_id",
+     "asignatura_id",
+     "nota"
+    ],
+    "filas": [
+     [
+      "6",
+      "2",
+      "5.0"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 266,
+   "fin": 303,
+   "estado": "hecho",
+   "tag": "BEGIN",
+   "salida": "BEGIN\n",
+   "guardado": {
+    "tabla": "notas",
+    "columnas": [
+     "alumno_id",
+     "asignatura_id",
+     "nota"
+    ],
+    "filas": [
+     [
+      "6",
+      "2",
+      "5.0"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 305,
+   "fin": 375,
+   "estado": "hecho",
+   "tag": "SELECT 1",
+   "columnas": [
+    "media"
+   ],
+   "filas": [
+    [
+     "6.78"
+    ]
+   ],
+   "salida": " media \n-------\n  6.78\n(1 row)\n",
+   "guardado": {
+    "tabla": "notas",
+    "columnas": [
+     "alumno_id",
+     "asignatura_id",
+     "nota"
+    ],
+    "filas": [
+     [
+      "6",
+      "2",
+      "5.0"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "A",
+   "inicio": 389,
+   "fin": 458,
+   "estado": "hecho",
+   "tag": "UPDATE 1",
+   "salida": "UPDATE 1\n",
+   "guardado": {
+    "tabla": "notas",
+    "columnas": [
+     "alumno_id",
+     "asignatura_id",
+     "nota"
+    ],
+    "filas": [
+     [
+      "6",
+      "2",
+      "5.5"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 472,
+   "fin": 542,
+   "estado": "hecho",
+   "tag": "SELECT 1",
+   "columnas": [
+    "media"
+   ],
+   "filas": [
+    [
+     "6.78"
+    ]
+   ],
+   "salida": " media \n-------\n  6.78\n(1 row)\n",
+   "guardado": {
+    "tabla": "notas",
+    "columnas": [
+     "alumno_id",
+     "asignatura_id",
+     "nota"
+    ],
+    "filas": [
+     [
+      "6",
+      "2",
+      "5.5"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 544,
+   "fin": 550,
+   "estado": "hecho",
+   "tag": "COMMIT",
+   "salida": "COMMIT\n",
+   "guardado": {
+    "tabla": "notas",
+    "columnas": [
+     "alumno_id",
+     "asignatura_id",
+     "nota"
+    ],
+    "filas": [
+     [
+      "6",
+      "2",
+      "5.5"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 552,
+   "fin": 622,
+   "estado": "hecho",
+   "tag": "SELECT 1",
+   "columnas": [
+    "media"
+   ],
+   "filas": [
+    [
+     "6.87"
+    ]
+   ],
+   "salida": " media \n-------\n  6.87\n(1 row)\n",
+   "guardado": {
+    "tabla": "notas",
+    "columnas": [
+     "alumno_id",
+     "asignatura_id",
+     "nota"
+    ],
+    "filas": [
+     [
+      "6",
+      "2",
+      "5.5"
+     ]
+    ]
+   }
+  }
+ ],
+ "guardado_inicial": {
+  "tabla": "notas",
+  "columnas": [
+   "alumno_id",
+   "asignatura_id",
+   "nota"
+  ],
+  "filas": [
+   [
+    "6",
+    "2",
+    "4.5"
+   ]
+  ]
+ }
+}

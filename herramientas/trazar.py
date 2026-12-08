@@ -859,9 +859,10 @@ def traza(ruta):
 def main(archivos):
     destino = RAIZ / "datos" / "trazas"
     destino.mkdir(parents=True, exist_ok=True)
+    import sesiones   # los programas de dos sesiones (capítulo 19) tienen su propio trazador
     for ruta in archivos:
         ruta = pathlib.Path(ruta)
-        t = traza(ruta)
+        t = sesiones.traza(ruta) if sesiones.es_de_sesiones(ruta.read_text(encoding="utf-8")) else traza(ruta)
         (destino / f"{ruta.stem}.json").write_text(json.dumps(t, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print("Traza:", ruta.stem)
 

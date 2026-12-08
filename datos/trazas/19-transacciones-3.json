@@ -1,0 +1,318 @@
+{
+ "codigo": "-- Sesión A\nBEGIN;\nSELECT plazas FROM grupos WHERE nombre = '2C';\n-- Sesión B\nBEGIN;\nSELECT plazas FROM grupos WHERE nombre = '2C';\n-- Sesión A\nUPDATE grupos SET plazas = 0 WHERE nombre = '2C';\n-- Sesión B\nUPDATE grupos SET plazas = 0 WHERE nombre = '2C';\n-- Sesión A\nCOMMIT;\n-- Sesión B\nCOMMIT;\n",
+ "sesiones": true,
+ "pasos": [
+  {
+   "sesion": "A",
+   "inicio": 12,
+   "fin": 17,
+   "estado": "hecho",
+   "tag": "BEGIN",
+   "salida": "BEGIN\n",
+   "guardado": {
+    "tabla": "grupos",
+    "columnas": [
+     "nombre",
+     "turno",
+     "plazas"
+    ],
+    "filas": [
+     [
+      "2A",
+      "mañana",
+      "0"
+     ],
+     [
+      "2B",
+      "mañana",
+      "0"
+     ],
+     [
+      "2C",
+      "tarde",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "A",
+   "inicio": 19,
+   "fin": 64,
+   "estado": "hecho",
+   "tag": "SELECT 1",
+   "columnas": [
+    "plazas"
+   ],
+   "filas": [
+    [
+     "1"
+    ]
+   ],
+   "salida": " plazas \n--------\n      1\n(1 row)\n",
+   "guardado": {
+    "tabla": "grupos",
+    "columnas": [
+     "nombre",
+     "turno",
+     "plazas"
+    ],
+    "filas": [
+     [
+      "2A",
+      "mañana",
+      "0"
+     ],
+     [
+      "2B",
+      "mañana",
+      "0"
+     ],
+     [
+      "2C",
+      "tarde",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 78,
+   "fin": 83,
+   "estado": "hecho",
+   "tag": "BEGIN",
+   "salida": "BEGIN\n",
+   "guardado": {
+    "tabla": "grupos",
+    "columnas": [
+     "nombre",
+     "turno",
+     "plazas"
+    ],
+    "filas": [
+     [
+      "2A",
+      "mañana",
+      "0"
+     ],
+     [
+      "2B",
+      "mañana",
+      "0"
+     ],
+     [
+      "2C",
+      "tarde",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 85,
+   "fin": 130,
+   "estado": "hecho",
+   "tag": "SELECT 1",
+   "columnas": [
+    "plazas"
+   ],
+   "filas": [
+    [
+     "1"
+    ]
+   ],
+   "salida": " plazas \n--------\n      1\n(1 row)\n",
+   "guardado": {
+    "tabla": "grupos",
+    "columnas": [
+     "nombre",
+     "turno",
+     "plazas"
+    ],
+    "filas": [
+     [
+      "2A",
+      "mañana",
+      "0"
+     ],
+     [
+      "2B",
+      "mañana",
+      "0"
+     ],
+     [
+      "2C",
+      "tarde",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "A",
+   "inicio": 144,
+   "fin": 192,
+   "estado": "hecho",
+   "tag": "UPDATE 1",
+   "salida": "UPDATE 1\n",
+   "guardado": {
+    "tabla": "grupos",
+    "columnas": [
+     "nombre",
+     "turno",
+     "plazas"
+    ],
+    "filas": [
+     [
+      "2A",
+      "mañana",
+      "0"
+     ],
+     [
+      "2B",
+      "mañana",
+      "0"
+     ],
+     [
+      "2C",
+      "tarde",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 206,
+   "fin": 254,
+   "estado": "espera",
+   "guardado": {
+    "tabla": "grupos",
+    "columnas": [
+     "nombre",
+     "turno",
+     "plazas"
+    ],
+    "filas": [
+     [
+      "2A",
+      "mañana",
+      "0"
+     ],
+     [
+      "2B",
+      "mañana",
+      "0"
+     ],
+     [
+      "2C",
+      "tarde",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "A",
+   "inicio": 268,
+   "fin": 274,
+   "estado": "hecho",
+   "tag": "COMMIT",
+   "salida": "COMMIT\n",
+   "sueltas": [
+    {
+     "paso": 5,
+     "sesion": "B",
+     "estado": "hecho",
+     "tag": "UPDATE 1",
+     "salida": "UPDATE 1\n"
+    }
+   ],
+   "guardado": {
+    "tabla": "grupos",
+    "columnas": [
+     "nombre",
+     "turno",
+     "plazas"
+    ],
+    "filas": [
+     [
+      "2A",
+      "mañana",
+      "0"
+     ],
+     [
+      "2B",
+      "mañana",
+      "0"
+     ],
+     [
+      "2C",
+      "tarde",
+      "0"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 288,
+   "fin": 294,
+   "estado": "hecho",
+   "tag": "COMMIT",
+   "salida": "COMMIT\n",
+   "guardado": {
+    "tabla": "grupos",
+    "columnas": [
+     "nombre",
+     "turno",
+     "plazas"
+    ],
+    "filas": [
+     [
+      "2A",
+      "mañana",
+      "0"
+     ],
+     [
+      "2B",
+      "mañana",
+      "0"
+     ],
+     [
+      "2C",
+      "tarde",
+      "0"
+     ]
+    ]
+   }
+  }
+ ],
+ "guardado_inicial": {
+  "tabla": "grupos",
+  "columnas": [
+   "nombre",
+   "turno",
+   "plazas"
+  ],
+  "filas": [
+   [
+    "2A",
+    "mañana",
+    "0"
+   ],
+   [
+    "2B",
+    "mañana",
+    "0"
+   ],
+   [
+    "2C",
+    "tarde",
+    "1"
+   ]
+  ]
+ }
+}

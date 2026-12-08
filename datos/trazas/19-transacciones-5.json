@@ -1,0 +1,285 @@
+{
+ "codigo": "-- Sesión A\nBEGIN;\nSELECT plazas FROM grupos\nWHERE nombre = '2C' FOR UPDATE;\n-- Sesión B\nBEGIN;\nSELECT plazas FROM grupos\nWHERE nombre = '2C' FOR UPDATE;\n-- Sesión A\nUPDATE grupos SET plazas = 0 WHERE nombre = '2C';\nCOMMIT;\n-- Sesión B\nROLLBACK;\n",
+ "sesiones": true,
+ "pasos": [
+  {
+   "sesion": "A",
+   "inicio": 12,
+   "fin": 17,
+   "estado": "hecho",
+   "tag": "BEGIN",
+   "salida": "BEGIN\n",
+   "guardado": {
+    "tabla": "grupos",
+    "columnas": [
+     "nombre",
+     "turno",
+     "plazas"
+    ],
+    "filas": [
+     [
+      "2A",
+      "mañana",
+      "0"
+     ],
+     [
+      "2B",
+      "mañana",
+      "0"
+     ],
+     [
+      "2C",
+      "tarde",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "A",
+   "inicio": 19,
+   "fin": 75,
+   "estado": "hecho",
+   "tag": "SELECT 1",
+   "columnas": [
+    "plazas"
+   ],
+   "filas": [
+    [
+     "1"
+    ]
+   ],
+   "salida": " plazas \n--------\n      1\n(1 row)\n",
+   "guardado": {
+    "tabla": "grupos",
+    "columnas": [
+     "nombre",
+     "turno",
+     "plazas"
+    ],
+    "filas": [
+     [
+      "2A",
+      "mañana",
+      "0"
+     ],
+     [
+      "2B",
+      "mañana",
+      "0"
+     ],
+     [
+      "2C",
+      "tarde",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 89,
+   "fin": 94,
+   "estado": "hecho",
+   "tag": "BEGIN",
+   "salida": "BEGIN\n",
+   "guardado": {
+    "tabla": "grupos",
+    "columnas": [
+     "nombre",
+     "turno",
+     "plazas"
+    ],
+    "filas": [
+     [
+      "2A",
+      "mañana",
+      "0"
+     ],
+     [
+      "2B",
+      "mañana",
+      "0"
+     ],
+     [
+      "2C",
+      "tarde",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 96,
+   "fin": 152,
+   "estado": "espera",
+   "guardado": {
+    "tabla": "grupos",
+    "columnas": [
+     "nombre",
+     "turno",
+     "plazas"
+    ],
+    "filas": [
+     [
+      "2A",
+      "mañana",
+      "0"
+     ],
+     [
+      "2B",
+      "mañana",
+      "0"
+     ],
+     [
+      "2C",
+      "tarde",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "A",
+   "inicio": 166,
+   "fin": 214,
+   "estado": "hecho",
+   "tag": "UPDATE 1",
+   "salida": "UPDATE 1\n",
+   "guardado": {
+    "tabla": "grupos",
+    "columnas": [
+     "nombre",
+     "turno",
+     "plazas"
+    ],
+    "filas": [
+     [
+      "2A",
+      "mañana",
+      "0"
+     ],
+     [
+      "2B",
+      "mañana",
+      "0"
+     ],
+     [
+      "2C",
+      "tarde",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "A",
+   "inicio": 216,
+   "fin": 222,
+   "estado": "hecho",
+   "tag": "COMMIT",
+   "salida": "COMMIT\n",
+   "sueltas": [
+    {
+     "paso": 3,
+     "sesion": "B",
+     "estado": "hecho",
+     "tag": "SELECT 1",
+     "columnas": [
+      "plazas"
+     ],
+     "filas": [
+      [
+       "0"
+      ]
+     ],
+     "salida": " plazas \n--------\n      0\n(1 row)\n"
+    }
+   ],
+   "guardado": {
+    "tabla": "grupos",
+    "columnas": [
+     "nombre",
+     "turno",
+     "plazas"
+    ],
+    "filas": [
+     [
+      "2A",
+      "mañana",
+      "0"
+     ],
+     [
+      "2B",
+      "mañana",
+      "0"
+     ],
+     [
+      "2C",
+      "tarde",
+      "0"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 236,
+   "fin": 244,
+   "estado": "hecho",
+   "tag": "ROLLBACK",
+   "salida": "ROLLBACK\n",
+   "guardado": {
+    "tabla": "grupos",
+    "columnas": [
+     "nombre",
+     "turno",
+     "plazas"
+    ],
+    "filas": [
+     [
+      "2A",
+      "mañana",
+      "0"
+     ],
+     [
+      "2B",
+      "mañana",
+      "0"
+     ],
+     [
+      "2C",
+      "tarde",
+      "0"
+     ]
+    ]
+   }
+  }
+ ],
+ "guardado_inicial": {
+  "tabla": "grupos",
+  "columnas": [
+   "nombre",
+   "turno",
+   "plazas"
+  ],
+  "filas": [
+   [
+    "2A",
+    "mañana",
+    "0"
+   ],
+   [
+    "2B",
+    "mañana",
+    "0"
+   ],
+   [
+    "2C",
+    "tarde",
+    "1"
+   ]
+  ]
+ }
+}

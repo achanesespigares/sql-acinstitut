@@ -18,8 +18,13 @@ from trazar import BD, RAIZ, base_limpia, capitulo_de  # noqa: E402
 
 
 def main(archivos):
+    import sesiones   # las comprobaciones de dos sesiones (capítulo 19): un registro de las dos
     for ruta in archivos:
         ruta = pathlib.Path(ruta)
+        if sesiones.es_de_sesiones(ruta.read_text(encoding="utf-8")):
+            ruta.with_suffix(".txt").write_text(sesiones.salida_texto(ruta), encoding="utf-8")
+            print("Comprobación:", ruta.stem)
+            continue
         base_limpia(capitulo_de(ruta))
         r = subprocess.run(["psql", "-X", "-q", "-d", BD, "-f", str(ruta)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                            text=True, env={**os.environ, "PGCLIENTENCODING": "UTF8", "LC_ALL": "C.UTF-8"})

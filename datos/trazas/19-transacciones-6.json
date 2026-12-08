@@ -1,0 +1,237 @@
+{
+ "codigo": "-- Sesión B\nBEGIN ISOLATION LEVEL REPEATABLE READ;\nSELECT plazas FROM grupos WHERE nombre = '2C';\n-- Sesión A\nUPDATE grupos SET plazas = plazas - 1\nWHERE nombre = '2C' AND plazas > 0;\n-- Sesión B\nUPDATE grupos SET plazas = plazas - 1\nWHERE nombre = '2C' AND plazas > 0;\nSELECT plazas FROM grupos WHERE nombre = '2C';\nROLLBACK;\n",
+ "sesiones": true,
+ "pasos": [
+  {
+   "sesion": "B",
+   "inicio": 12,
+   "fin": 49,
+   "estado": "hecho",
+   "tag": "BEGIN",
+   "salida": "BEGIN\n",
+   "guardado": {
+    "tabla": "grupos",
+    "columnas": [
+     "nombre",
+     "turno",
+     "plazas"
+    ],
+    "filas": [
+     [
+      "2A",
+      "mañana",
+      "0"
+     ],
+     [
+      "2B",
+      "mañana",
+      "0"
+     ],
+     [
+      "2C",
+      "tarde",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 51,
+   "fin": 96,
+   "estado": "hecho",
+   "tag": "SELECT 1",
+   "columnas": [
+    "plazas"
+   ],
+   "filas": [
+    [
+     "1"
+    ]
+   ],
+   "salida": " plazas \n--------\n      1\n(1 row)\n",
+   "guardado": {
+    "tabla": "grupos",
+    "columnas": [
+     "nombre",
+     "turno",
+     "plazas"
+    ],
+    "filas": [
+     [
+      "2A",
+      "mañana",
+      "0"
+     ],
+     [
+      "2B",
+      "mañana",
+      "0"
+     ],
+     [
+      "2C",
+      "tarde",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "A",
+   "inicio": 110,
+   "fin": 182,
+   "estado": "hecho",
+   "tag": "UPDATE 1",
+   "salida": "UPDATE 1\n",
+   "guardado": {
+    "tabla": "grupos",
+    "columnas": [
+     "nombre",
+     "turno",
+     "plazas"
+    ],
+    "filas": [
+     [
+      "2A",
+      "mañana",
+      "0"
+     ],
+     [
+      "2B",
+      "mañana",
+      "0"
+     ],
+     [
+      "2C",
+      "tarde",
+      "0"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 196,
+   "fin": 268,
+   "estado": "error",
+   "mensaje": "could not serialize access due to concurrent update",
+   "salida": "ERROR:  could not serialize access due to concurrent update\n",
+   "guardado": {
+    "tabla": "grupos",
+    "columnas": [
+     "nombre",
+     "turno",
+     "plazas"
+    ],
+    "filas": [
+     [
+      "2A",
+      "mañana",
+      "0"
+     ],
+     [
+      "2B",
+      "mañana",
+      "0"
+     ],
+     [
+      "2C",
+      "tarde",
+      "0"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 270,
+   "fin": 315,
+   "estado": "error",
+   "mensaje": "current transaction is aborted, commands ignored until end of transaction block",
+   "salida": "ERROR:  current transaction is aborted, commands ignored until end of transaction block\n",
+   "guardado": {
+    "tabla": "grupos",
+    "columnas": [
+     "nombre",
+     "turno",
+     "plazas"
+    ],
+    "filas": [
+     [
+      "2A",
+      "mañana",
+      "0"
+     ],
+     [
+      "2B",
+      "mañana",
+      "0"
+     ],
+     [
+      "2C",
+      "tarde",
+      "0"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 317,
+   "fin": 325,
+   "estado": "hecho",
+   "tag": "ROLLBACK",
+   "salida": "ROLLBACK\n",
+   "guardado": {
+    "tabla": "grupos",
+    "columnas": [
+     "nombre",
+     "turno",
+     "plazas"
+    ],
+    "filas": [
+     [
+      "2A",
+      "mañana",
+      "0"
+     ],
+     [
+      "2B",
+      "mañana",
+      "0"
+     ],
+     [
+      "2C",
+      "tarde",
+      "0"
+     ]
+    ]
+   }
+  }
+ ],
+ "guardado_inicial": {
+  "tabla": "grupos",
+  "columnas": [
+   "nombre",
+   "turno",
+   "plazas"
+  ],
+  "filas": [
+   [
+    "2A",
+    "mañana",
+    "0"
+   ],
+   [
+    "2B",
+    "mañana",
+    "0"
+   ],
+   [
+    "2C",
+    "tarde",
+    "1"
+   ]
+  ]
+ }
+}

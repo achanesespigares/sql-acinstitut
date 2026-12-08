@@ -19,7 +19,7 @@ import re
 import sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-BLOQUE = re.compile(r"^(`{3,})\s*(sql|\{anywidget\}\s*\S*traza-sql\.mjs)\s*$")
+BLOQUE = re.compile(r"^(`{3,})\s*(sql|\{anywidget\}\s*\S*(?:traza|sesiones)-sql\.mjs)\s*$")
 
 
 def bloques(texto):

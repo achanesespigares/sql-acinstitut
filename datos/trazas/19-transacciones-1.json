@@ -1,0 +1,183 @@
+{
+ "codigo": "-- Sesión A\nBEGIN;\nUPDATE notas SET nota = 6.1\nWHERE alumno_id = 4 AND asignatura_id = 2;\nSELECT nota FROM notas\nWHERE alumno_id = 4 AND asignatura_id = 2;\n-- Sesión B\nSELECT nota FROM notas\nWHERE alumno_id = 4 AND asignatura_id = 2;\n-- Sesión A\nCOMMIT;\n-- Sesión B\nSELECT nota FROM notas\nWHERE alumno_id = 4 AND asignatura_id = 2;\n",
+ "sesiones": true,
+ "pasos": [
+  {
+   "sesion": "A",
+   "inicio": 12,
+   "fin": 17,
+   "estado": "hecho",
+   "tag": "BEGIN",
+   "salida": "BEGIN\n",
+   "guardado": {
+    "tabla": "notas",
+    "columnas": [
+     "alumno_id",
+     "asignatura_id",
+     "nota"
+    ],
+    "filas": [
+     [
+      "4",
+      "2",
+      "5.6"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "A",
+   "inicio": 19,
+   "fin": 88,
+   "estado": "hecho",
+   "tag": "UPDATE 1",
+   "salida": "UPDATE 1\n",
+   "guardado": {
+    "tabla": "notas",
+    "columnas": [
+     "alumno_id",
+     "asignatura_id",
+     "nota"
+    ],
+    "filas": [
+     [
+      "4",
+      "2",
+      "5.6"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "A",
+   "inicio": 90,
+   "fin": 154,
+   "estado": "hecho",
+   "tag": "SELECT 1",
+   "columnas": [
+    "nota"
+   ],
+   "filas": [
+    [
+     "6.1"
+    ]
+   ],
+   "salida": " nota \n------\n  6.1\n(1 row)\n",
+   "guardado": {
+    "tabla": "notas",
+    "columnas": [
+     "alumno_id",
+     "asignatura_id",
+     "nota"
+    ],
+    "filas": [
+     [
+      "4",
+      "2",
+      "5.6"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 168,
+   "fin": 232,
+   "estado": "hecho",
+   "tag": "SELECT 1",
+   "columnas": [
+    "nota"
+   ],
+   "filas": [
+    [
+     "5.6"
+    ]
+   ],
+   "salida": " nota \n------\n  5.6\n(1 row)\n",
+   "guardado": {
+    "tabla": "notas",
+    "columnas": [
+     "alumno_id",
+     "asignatura_id",
+     "nota"
+    ],
+    "filas": [
+     [
+      "4",
+      "2",
+      "5.6"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "A",
+   "inicio": 246,
+   "fin": 252,
+   "estado": "hecho",
+   "tag": "COMMIT",
+   "salida": "COMMIT\n",
+   "guardado": {
+    "tabla": "notas",
+    "columnas": [
+     "alumno_id",
+     "asignatura_id",
+     "nota"
+    ],
+    "filas": [
+     [
+      "4",
+      "2",
+      "6.1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 266,
+   "fin": 330,
+   "estado": "hecho",
+   "tag": "SELECT 1",
+   "columnas": [
+    "nota"
+   ],
+   "filas": [
+    [
+     "6.1"
+    ]
+   ],
+   "salida": " nota \n------\n  6.1\n(1 row)\n",
+   "guardado": {
+    "tabla": "notas",
+    "columnas": [
+     "alumno_id",
+     "asignatura_id",
+     "nota"
+    ],
+    "filas": [
+     [
+      "4",
+      "2",
+      "6.1"
+     ]
+    ]
+   }
+  }
+ ],
+ "guardado_inicial": {
+  "tabla": "notas",
+  "columnas": [
+   "alumno_id",
+   "asignatura_id",
+   "nota"
+  ],
+  "filas": [
+   [
+    "4",
+    "2",
+    "5.6"
+   ]
+  ]
+ }
+}
