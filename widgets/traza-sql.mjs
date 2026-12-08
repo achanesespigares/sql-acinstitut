@@ -104,7 +104,7 @@ const PALABRAS = new Set(("select from where group by having order limit offset 
   "insert into values update set delete create table primary key references unique check default drop alter add column " +
   "with recursive over partition window filter true false exists any some cast integer text numeric boolean date varchar " +
   "begin commit rollback index explain analyze view function returns language " +
-  "replace option rename to return atomic immutable stable volatile strict materialized refresh cascade").split(" "));
+  "replace option rename to return atomic immutable stable volatile strict materialized refresh cascade do assert raise exception declare constraint").split(" "));
 // palabras que también son nombres de funciones (replace(…)): solo son palabras clave si no van seguidas de un paréntesis
 const SI_NO_FUNCION = new Set(["replace"]);
 
@@ -570,6 +570,35 @@ function dibuja(el, C, D) {
     const p = paso.p, tabla = p.tabla ? codigo(p.tabla) : "";
     const n = p.filas_afectadas;
     const de = (k, s, pl) => k + " " + (k === 1 ? s : pl);
+    // DO: un bloque de PL/pgSQL que se ejecuta una vez, sin guardarse; las pruebas del capítulo 23
+    const bloque = T.slice(p.inicio, p.fin);
+    if (/^\s*DO\b/i.test(bloque)) {
+      const intro = codigo("DO") + " ejecuta un bloque de PL/pgSQL, el lenguaje de procedimientos de PostgreSQL, una sola vez y sin guardarlo. ";
+      const asserts = (bloque.match(/\bASSERT\b/gi) || []).length;
+      const captura = (bloque.match(/\bEXCEPTION\s+WHEN\s+(\w+)/i) || [])[1];
+      if (p.error) {
+        const ctx = (p.salida || "").match(/line (\d+) at (ASSERT|RAISE|EXECUTE|SQL statement)/);
+        const msg = esc(p.error.mensaje);
+        // PL/pgSQL cuenta las líneas desde el $$: la línea del programa es la del $$ más (n - 1)
+        const dolar = T.indexOf("$$", p.inicio);
+        const enPrograma = ctx && dolar >= 0 ? T.slice(0, dolar).split("\n").length + Number(ctx[1]) - 1 : 0;
+        if (ctx && ctx[2] === "ASSERT")
+          return intro + "Un " + codigo("ASSERT") + " no se cumple, el de la línea " + ctx[1] + " del bloque, contando desde el " + codigo("$$") + (enPrograma ? " (la " + enPrograma + " del programa)" : "") + ": su condición es falsa, o NULL. PL/pgSQL para el bloque ahí, sin mirar lo que viene detrás, y da un error con el mensaje del " + codigo("ASSERT") + ": <b>" + msg + "</b>." +
+            (msg === "assertion failed" ? " Es el mensaje de siempre, porque ese " + codigo("ASSERT") + " no tiene uno propio." : "") +
+            " psql escribe el error y un " + codigo("CONTEXT") + " que dice dónde ha saltado. <b>La prueba falla.</b>";
+        if (ctx && ctx[2] === "RAISE")
+          return intro + "La instrucción que debía fallar no ha fallado, así que el bloque ha seguido hasta " + codigo("RAISE EXCEPTION") + ", que da un error a propósito: <b>" + msg + "</b>." +
+            (captura ? " El " + codigo("EXCEPTION WHEN " + captura) + " no lo recoge, porque es otro error." : "") + " psql lo escribe con un " + codigo("CONTEXT") + " que dice la línea" + (enPrograma ? ": la " + ctx[1] + " del bloque, la " + enPrograma + " del programa" : "") + ". <b>La prueba falla.</b>";
+        return intro + "Dentro del bloque, PostgreSQL da un error: <b>" + msg + "</b>. El bloque se para ahí y no cambia nada. psql escribe el error.";
+      }
+      if (captura)
+        return intro + "Dentro, la instrucción que se prueba falla con " + codigo(captura) + ", como debía. El " + codigo("EXCEPTION WHEN " + captura) +
+          " recoge ese error: deshace lo que había hecho el bloque y termina sin error, así que el " + codigo("RAISE EXCEPTION") + " de después no llega a ejecutarse. psql escribe solo " + codigo("DO") + ": <b>la prueba pasa.</b>";
+      if (asserts)
+        return intro + (asserts === 1 ? "Su " + codigo("ASSERT") + " comprueba una condición" : "Cada uno de sus " + asserts + " " + codigo("ASSERT") + " comprueba una condición") +
+          ": si es falsa o NULL, el bloque se para con un error. " + (asserts === 1 ? "Se cumple" : "Se cumplen todas") + ", así que no pasa nada: psql escribe solo " + codigo("DO") + ". <b>La prueba pasa.</b>";
+      return intro + "Termina sin error, y psql escribe " + codigo("DO") + ".";
+    }
     if (p.error && paso.fase !== "antes") return "PostgreSQL rechaza la instrucción: " + esc(p.error.mensaje) + ". No cambia nada" + (tabla ? " en " + tabla : "") + ", y psql escribe el error." +
       (/is violated by some row/.test(p.error.mensaje) ? " Una regla no se puede añadir si alguna fila de la tabla ya la incumple: PostgreSQL las mira todas antes de aceptarla." :
        /generation expression is not immutable/.test(p.error.mensaje) ? " Una columna calculada tiene que dar siempre lo mismo para la misma fila, y esta expresión depende de algo que cambia, como el día de hoy." :
@@ -588,6 +617,9 @@ function dibuja(el, C, D) {
         const fn = ins.match(/CREATE (?:OR REPLACE )?FUNCTION (\w+)\s*\(([^)]*)\)/i);
         if (p.estado === "CREATE FUNCTION" && fn) {
           const params = fn[2].split(",").map(x => x.trim().split(/\s+/)[0]).filter(Boolean);
+          if (/OR REPLACE/i.test(ins))
+            return codigo("CREATE OR REPLACE FUNCTION") + " cambia la función " + codigo(fn[1]) + " que ya había por esta otra, con el mismo nombre y los mismos parámetros. Desde ahora, todas las consultas que la usan usan la nueva, sin tocarlas." +
+              " psql escribe " + codigo(p.estado) + ".";
           return codigo("CREATE FUNCTION") + " guarda la función " + codigo(fn[1]) + (params.length ? ", con " + (params.length === 1 ? "el parámetro " : "los parámetros ") + params.map(codigo).join(" y ") : "") +
             ": un cálculo con nombre. No ejecuta nada todavía: se ejecutará cada vez que una consulta la use, con los valores que se le den." +
             (/RETURNS TABLE/i.test(ins) ? " Devuelve una tabla, así que se usará en el FROM, como una tabla con parámetros." : "") +
@@ -619,7 +651,8 @@ function dibuja(el, C, D) {
         // INSERT … SELECT … ON CONFLICT DO NOTHING: las filas que chocan con una clave se saltan, sin error
         if (/\bON\s+CONFLICT\b[\s\S]*\bDO\s+NOTHING\b/i.test(instr))
           s += " Con " + codigo("ON CONFLICT … DO NOTHING") + ", cada fila que chocaría con la clave (una que ya está, o una que acaba de entrar en esta misma instrucción) se salta, sin error.";
-        else if (nuevas.some(f => f.slice(0, -1).includes(null))) s += " Las columnas que no se dan quedan en NULL.";
+        else if (nuevas.some(f => f.slice(0, -1).includes(null)))
+          s += /^\s*INSERT\s+INTO\s+\w+\s+VALUES\b/i.test(instr) && /\bNULL\b/i.test(instr) ? " Un " + codigo("NULL") + " escrito en los " + codigo("VALUES") + " es un valor más: deja esa casilla vacía." : " Las columnas que no se dan quedan en NULL.";
         return s + " psql escribe " + codigo(p.estado) + ": el último número son las filas añadidas (el 0 de en medio es de versiones antiguas y ya no significa nada).";
       }
       case "update":

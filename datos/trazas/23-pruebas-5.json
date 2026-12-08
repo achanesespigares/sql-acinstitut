@@ -1,0 +1,567 @@
+{
+ "codigo": "CREATE VIEW medias AS\nSELECT alumno_id, round(avg(nota), 2) AS media\nFROM notas GROUP BY alumno_id;\nBEGIN;\nUPDATE notas SET nota = 5.0\nWHERE alumno_id = 6 AND asignatura_id = 2;\nDO $$\nBEGIN\n  ASSERT (SELECT media FROM medias WHERE alumno_id = 6) = 5.25;\nEND $$;\nROLLBACK;\nSELECT nota FROM notas\nWHERE alumno_id = 6 AND asignatura_id = 2;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 98,
+   "salida": "CREATE VIEW\n",
+   "tipo": "create",
+   "tramos": {
+    "SELECT": [
+     22,
+     68
+    ],
+    "FROM": [
+     69,
+     79
+    ],
+    "GROUP BY": [
+     80,
+     98
+    ]
+   },
+   "crea_vista": true,
+   "tabla": "medias",
+   "filas_afectadas": -1,
+   "estado": "CREATE VIEW",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "alumno_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "media",
+      "tipo": "numeric"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "8.20"
+     ],
+     [
+      "2",
+      "5.60"
+     ],
+     [
+      "3",
+      "9.17"
+     ],
+     [
+      "4",
+      "5.20"
+     ],
+     [
+      "5",
+      "6.95"
+     ],
+     [
+      "6",
+      "5.00"
+     ],
+     [
+      "7",
+      "7.25"
+     ],
+     [
+      "8",
+      "6.85"
+     ]
+    ],
+    "total": 8
+   }
+  },
+  {
+   "inicio": 100,
+   "fin": 105,
+   "salida": "BEGIN\n",
+   "tipo": "transaction",
+   "tramos": {},
+   "filas_afectadas": -1,
+   "estado": "BEGIN"
+  },
+  {
+   "inicio": 107,
+   "fin": 176,
+   "salida": "UPDATE 1\n",
+   "tipo": "update",
+   "tramos": {
+    "SET": [
+     120,
+     134
+    ],
+    "WHERE": [
+     135,
+     176
+    ]
+   },
+   "tabla": "notas",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "alumno_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "asignatura_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nota",
+      "tipo": "numeric(3,1)"
+     },
+     {
+      "nombre": "__where",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "1",
+      "8.5",
+      "f"
+     ],
+     [
+      "1",
+      "2",
+      "7.9",
+      "f"
+     ],
+     [
+      "2",
+      "1",
+      "6.0",
+      "f"
+     ],
+     [
+      "2",
+      "3",
+      "5.2",
+      "f"
+     ],
+     [
+      "3",
+      "1",
+      "9.2",
+      "f"
+     ],
+     [
+      "3",
+      "2",
+      "8.8",
+      "f"
+     ],
+     [
+      "3",
+      "3",
+      "9.5",
+      "f"
+     ],
+     [
+      "4",
+      "1",
+      "4.8",
+      "f"
+     ],
+     [
+      "4",
+      "2",
+      "5.6",
+      "f"
+     ],
+     [
+      "5",
+      "1",
+      "7.1",
+      "f"
+     ],
+     [
+      "5",
+      "3",
+      "6.8",
+      "f"
+     ],
+     [
+      "6",
+      "1",
+      "5.5",
+      "f"
+     ],
+     [
+      "6",
+      "2",
+      "4.5",
+      "t"
+     ],
+     [
+      "7",
+      "2",
+      "6.4",
+      "f"
+     ],
+     [
+      "7",
+      "3",
+      "8.1",
+      "f"
+     ],
+     [
+      "8",
+      "1",
+      "6.7",
+      "f"
+     ],
+     [
+      "8",
+      "2",
+      "7.0",
+      "f"
+     ]
+    ],
+    "total": 17
+   },
+   "con_where": true,
+   "filas_afectadas": 1,
+   "estado": "UPDATE 1",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "alumno_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "asignatura_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nota",
+      "tipo": "numeric(3,1)"
+     },
+     {
+      "nombre": "__nueva",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "1",
+      "8.5",
+      "f"
+     ],
+     [
+      "1",
+      "2",
+      "7.9",
+      "f"
+     ],
+     [
+      "2",
+      "1",
+      "6.0",
+      "f"
+     ],
+     [
+      "2",
+      "3",
+      "5.2",
+      "f"
+     ],
+     [
+      "3",
+      "1",
+      "9.2",
+      "f"
+     ],
+     [
+      "3",
+      "2",
+      "8.8",
+      "f"
+     ],
+     [
+      "3",
+      "3",
+      "9.5",
+      "f"
+     ],
+     [
+      "4",
+      "1",
+      "4.8",
+      "f"
+     ],
+     [
+      "4",
+      "2",
+      "5.6",
+      "f"
+     ],
+     [
+      "5",
+      "1",
+      "7.1",
+      "f"
+     ],
+     [
+      "5",
+      "3",
+      "6.8",
+      "f"
+     ],
+     [
+      "6",
+      "1",
+      "5.5",
+      "f"
+     ],
+     [
+      "6",
+      "2",
+      "5.0",
+      "t"
+     ],
+     [
+      "7",
+      "2",
+      "6.4",
+      "f"
+     ],
+     [
+      "7",
+      "3",
+      "8.1",
+      "f"
+     ],
+     [
+      "8",
+      "1",
+      "6.7",
+      "f"
+     ],
+     [
+      "8",
+      "2",
+      "7.0",
+      "f"
+     ]
+    ],
+    "total": 17
+   }
+  },
+  {
+   "inicio": 178,
+   "fin": 260,
+   "salida": "DO\n",
+   "vistas": [
+    "medias"
+   ],
+   "tipo": "command",
+   "tramos": {},
+   "filas_afectadas": -1,
+   "estado": "DO"
+  },
+  {
+   "inicio": 262,
+   "fin": 270,
+   "salida": "ROLLBACK\n",
+   "tipo": "rollback",
+   "tramos": {},
+   "filas_afectadas": -1,
+   "estado": "ROLLBACK"
+  },
+  {
+   "inicio": 272,
+   "fin": 336,
+   "salida": " nota \n------\n  4.5\n(1 row)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     272,
+     283
+    ],
+    "FROM": [
+     284,
+     294
+    ],
+    "WHERE": [
+     295,
+     336
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, alumno_id = 6 AND asignatura_id = 2 AS \"__where\" FROM notas",
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "asignatura_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "1",
+       "8.5",
+       "f"
+      ],
+      [
+       "2",
+       "1",
+       "6.0",
+       "f"
+      ],
+      [
+       "3",
+       "1",
+       "9.2",
+       "f"
+      ],
+      [
+       "4",
+       "1",
+       "4.8",
+       "f"
+      ],
+      [
+       "5",
+       "1",
+       "7.1",
+       "f"
+      ],
+      [
+       "6",
+       "1",
+       "5.5",
+       "f"
+      ],
+      [
+       "8",
+       "1",
+       "6.7",
+       "f"
+      ],
+      [
+       "1",
+       "2",
+       "7.9",
+       "f"
+      ],
+      [
+       "3",
+       "2",
+       "8.8",
+       "f"
+      ],
+      [
+       "4",
+       "2",
+       "5.6",
+       "f"
+      ],
+      [
+       "6",
+       "2",
+       "4.5",
+       "t"
+      ],
+      [
+       "7",
+       "2",
+       "6.4",
+       "f"
+      ],
+      [
+       "8",
+       "2",
+       "7.0",
+       "f"
+      ],
+      [
+       "2",
+       "3",
+       "5.2",
+       "f"
+      ],
+      [
+       "3",
+       "3",
+       "9.5",
+       "f"
+      ],
+      [
+       "5",
+       "3",
+       "6.8",
+       "f"
+      ],
+      [
+       "7",
+       "3",
+       "8.1",
+       "f"
+      ]
+     ],
+     "total": 17
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM notas WHERE alumno_id = 6 AND asignatura_id = 2",
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "asignatura_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "6",
+       "2",
+       "4.5"
+      ]
+     ],
+     "total": 1
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT nota FROM notas WHERE alumno_id = 6 AND asignatura_id = 2",
+     "columnas": [
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "4.5"
+      ]
+     ],
+     "total": 1
+    }
+   ]
+  }
+ ]
+}

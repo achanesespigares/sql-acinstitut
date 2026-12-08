@@ -1,0 +1,136 @@
+ distintas_con_los_datos 
+-------------------------
+                       0
+(1 row)
+
+ distintas_con_los_casos 
+-------------------------
+                       1
+(1 row)
+
+ fallan_con_distinto | fallan_con_is_distinct 
+---------------------+------------------------
+                   0 |                      8
+(1 row)
+
+psql:19: ERROR:  assertion failed
+CONTEXT:  PL/pgSQL function inline_code_block line 1 at ASSERT
+psql:21: ERROR:  assertion failed
+CONTEXT:  PL/pgSQL function inline_code_block line 1 at ASSERT
+ check_violation | foreign_key_violation | with_check_option_violation 
+-----------------+-----------------------+-----------------------------
+ 23514           | 23503                 | 44000
+(1 row)
+
+ notas_tras_el_bloque 
+----------------------
+                   17
+(1 row)
+
+psql:32: ERROR:  la nota 11 ha entrado
+CONTEXT:  PL/pgSQL function inline_code_block line 1 at RAISE
+ notas_tras_el_fallo 
+---------------------
+                  17
+(1 row)
+
+ nota |    esperada    |      da       
+------+----------------+---------------
+   -1 | nota imposible | insuficiente
+ 10.5 | nota imposible | sobresaliente
+(2 rows)
+
+ fallan 
+--------
+      0
+(1 row)
+
+ id | id 
+----+----
+(0 rows)
+
+ id | id 
+----+----
+  5 | 11
+(1 row)
+
+psql:58: ERROR:  calificacion(9.0) da notable y debería dar sobresaliente
+CONTEXT:  PL/pgSQL function inline_code_block line 1 at ASSERT
+ asignaturas 
+-------------
+           4
+(1 row)
+
+psql:71: ERROR:  ha saltado examenes_asignatura_id_fkey
+CONTEXT:  PL/pgSQL function inline_code_block line 3 at ASSERT
+ alumnos 
+---------
+       8
+(1 row)
+
+ con_except 
+------------
+          0
+(1 row)
+
+ con_except_all 
+----------------
+              1
+(1 row)
+
+ plan 
+------
+ 1..3
+(1 row)
+
+                     is                     
+--------------------------------------------
+ not ok 1 - un 9.0 es sobresaliente        +
+ # Failed test 1: "un 9.0 es sobresaliente"+
+ #         have: notable                   +
+ #         want: sobresaliente
+(1 row)
+
+            is             
+---------------------------
+ ok 2 - sin nota, sin nota
+(1 row)
+
+         throws_ok          
+----------------------------
+ ok 3 - la nota 11 no entra
+(1 row)
+
+               finish                
+-------------------------------------
+ # Looks like you failed 1 test of 3
+(1 row)
+
+ plan 
+------
+ 1..1
+(1 row)
+
+               is               
+--------------------------------
+ ok 1 - un 9.0 es sobresaliente
+(1 row)
+
+ finish 
+--------
+(0 rows)
+
+          consulta_pegada          
+-----------------------------------
+ SELECT * FROM notas_de('O'Brien')
+(1 row)
+
+ asignatura | nota 
+------------+------
+(0 rows)
+
+psql:117: ERROR:  syntax error at or near "Brien"
+LINE 1: SELECT * FROM notas_de('O'Brien')
+                                  ^
+QUERY:  SELECT * FROM notas_de('O'Brien')
+CONTEXT:  PL/pgSQL function inline_code_block line 1 at EXECUTE

@@ -1,0 +1,393 @@
+{
+ "codigo": "CREATE FUNCTION calificacion(n numeric) RETURNS text\nLANGUAGE sql IMMUTABLE\nRETURN CASE WHEN n >= 9 THEN 'sobresaliente'\n            WHEN n >= 7 THEN 'notable'\n            WHEN n >= 6 THEN 'bien'\n            WHEN n >= 5 THEN 'suficiente'\n            WHEN n < 5 THEN 'insuficiente'\n            ELSE 'sin nota'\n       END;\nCREATE TABLE casos (nota numeric, esperada text);\nINSERT INTO casos VALUES\n  (4.9, 'insuficiente'), (5.0, 'suficiente'), (6.0, 'bien'),\n  (7.0, 'notable'), (8.9, 'notable'), (9.0, 'sobresaliente'),\n  (10.0, 'sobresaliente'), (NULL, 'sin nota');\nSELECT nota, esperada, calificacion(nota) AS da\nFROM casos\nWHERE calificacion(nota) IS DISTINCT FROM esperada;\nCREATE OR REPLACE FUNCTION calificacion(n numeric) RETURNS text\nLANGUAGE sql IMMUTABLE\nRETURN CASE WHEN n > 9 THEN 'sobresaliente'\n            WHEN n >= 7 THEN 'notable'\n            WHEN n >= 6 THEN 'bien'\n            WHEN n >= 5 THEN 'suficiente'\n            WHEN n < 5 THEN 'insuficiente'\n            ELSE 'sin nota'\n       END;\nSELECT nota, esperada, calificacion(nota) AS da\nFROM casos\nWHERE calificacion(nota) IS DISTINCT FROM esperada;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 319,
+   "salida": "CREATE FUNCTION\n",
+   "tipo": "create",
+   "tramos": {},
+   "filas_afectadas": -1,
+   "estado": "CREATE FUNCTION"
+  },
+  {
+   "inicio": 321,
+   "fin": 369,
+   "salida": "CREATE TABLE\n",
+   "tipo": "create",
+   "tramos": {},
+   "tabla": "casos",
+   "filas_afectadas": -1,
+   "estado": "CREATE TABLE",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "nota",
+      "tipo": "numeric"
+     },
+     {
+      "nombre": "esperada",
+      "tipo": "text"
+     }
+    ],
+    "filas": [],
+    "total": 0
+   }
+  },
+  {
+   "inicio": 371,
+   "fin": 564,
+   "salida": "INSERT 0 8\n",
+   "tipo": "insert",
+   "tramos": {
+    "VALUES": [
+     389,
+     564
+    ]
+   },
+   "tabla": "casos",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "nota",
+      "tipo": "numeric"
+     },
+     {
+      "nombre": "esperada",
+      "tipo": "text"
+     }
+    ],
+    "filas": [],
+    "total": 0
+   },
+   "filas_afectadas": 8,
+   "estado": "INSERT 0 8",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "nota",
+      "tipo": "numeric"
+     },
+     {
+      "nombre": "esperada",
+      "tipo": "text"
+     },
+     {
+      "nombre": "__nueva",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "4.9",
+      "insuficiente",
+      "t"
+     ],
+     [
+      "5.0",
+      "suficiente",
+      "t"
+     ],
+     [
+      "6.0",
+      "bien",
+      "t"
+     ],
+     [
+      "7.0",
+      "notable",
+      "t"
+     ],
+     [
+      "8.9",
+      "notable",
+      "t"
+     ],
+     [
+      "9.0",
+      "sobresaliente",
+      "t"
+     ],
+     [
+      "10.0",
+      "sobresaliente",
+      "t"
+     ],
+     [
+      null,
+      "sin nota",
+      "t"
+     ]
+    ],
+    "total": 8
+   }
+  },
+  {
+   "inicio": 566,
+   "fin": 675,
+   "salida": " nota | esperada | da \n------+----------+----\n(0 rows)\n\n",
+   "funciones": [
+    "calificacion"
+   ],
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     566,
+     613
+    ],
+    "FROM": [
+     614,
+     624
+    ],
+    "WHERE": [
+     625,
+     675
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, CALIFICACION(nota) IS DISTINCT FROM esperada AS \"__where\" FROM casos",
+     "columnas": [
+      {
+       "nombre": "nota",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "esperada",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "4.9",
+       "insuficiente",
+       "f"
+      ],
+      [
+       "5.0",
+       "suficiente",
+       "f"
+      ],
+      [
+       "6.0",
+       "bien",
+       "f"
+      ],
+      [
+       "7.0",
+       "notable",
+       "f"
+      ],
+      [
+       "8.9",
+       "notable",
+       "f"
+      ],
+      [
+       "9.0",
+       "sobresaliente",
+       "f"
+      ],
+      [
+       "10.0",
+       "sobresaliente",
+       "f"
+      ],
+      [
+       null,
+       "sin nota",
+       "f"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM casos WHERE CALIFICACION(nota) IS DISTINCT FROM esperada",
+     "columnas": [
+      {
+       "nombre": "nota",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "esperada",
+       "tipo": "text"
+      }
+     ],
+     "filas": [],
+     "total": 0
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT nota, esperada, CALIFICACION(nota) AS da FROM casos WHERE CALIFICACION(nota) IS DISTINCT FROM esperada",
+     "columnas": [
+      {
+       "nombre": "nota",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "esperada",
+       "tipo": "text"
+      },
+      {
+       "nombre": "da",
+       "tipo": "text"
+      }
+     ],
+     "filas": [],
+     "total": 0
+    }
+   ]
+  },
+  {
+   "inicio": 677,
+   "fin": 1006,
+   "salida": "CREATE FUNCTION\n",
+   "funciones": [
+    "calificacion"
+   ],
+   "tipo": "create",
+   "tramos": {},
+   "filas_afectadas": -1,
+   "estado": "CREATE FUNCTION"
+  },
+  {
+   "inicio": 1008,
+   "fin": 1117,
+   "salida": " nota |   esperada    |   da    \n------+---------------+---------\n  9.0 | sobresaliente | notable\n(1 row)\n\n",
+   "funciones": [
+    "calificacion"
+   ],
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     1008,
+     1055
+    ],
+    "FROM": [
+     1056,
+     1066
+    ],
+    "WHERE": [
+     1067,
+     1117
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, CALIFICACION(nota) IS DISTINCT FROM esperada AS \"__where\" FROM casos",
+     "columnas": [
+      {
+       "nombre": "nota",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "esperada",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "4.9",
+       "insuficiente",
+       "f"
+      ],
+      [
+       "5.0",
+       "suficiente",
+       "f"
+      ],
+      [
+       "6.0",
+       "bien",
+       "f"
+      ],
+      [
+       "7.0",
+       "notable",
+       "f"
+      ],
+      [
+       "8.9",
+       "notable",
+       "f"
+      ],
+      [
+       "9.0",
+       "sobresaliente",
+       "t"
+      ],
+      [
+       "10.0",
+       "sobresaliente",
+       "f"
+      ],
+      [
+       null,
+       "sin nota",
+       "f"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM casos WHERE CALIFICACION(nota) IS DISTINCT FROM esperada",
+     "columnas": [
+      {
+       "nombre": "nota",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "esperada",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "9.0",
+       "sobresaliente"
+      ]
+     ],
+     "total": 1
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT nota, esperada, CALIFICACION(nota) AS da FROM casos WHERE CALIFICACION(nota) IS DISTINCT FROM esperada",
+     "columnas": [
+      {
+       "nombre": "nota",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "esperada",
+       "tipo": "text"
+      },
+      {
+       "nombre": "da",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "9.0",
+       "sobresaliente",
+       "notable"
+      ]
+     ],
+     "total": 1
+    }
+   ]
+  }
+ ]
+}

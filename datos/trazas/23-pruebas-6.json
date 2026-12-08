@@ -1,0 +1,849 @@
+{
+ "codigo": "CREATE TABLE esperado AS\nSELECT nombre, nota FROM alumnos WHERE grupo = '2A';\nALTER TABLE alumnos DROP COLUMN nota;\nALTER TABLE alumnos RENAME TO fichas;\nCREATE VIEW alumnos AS\nSELECT f.*, n.nota\nFROM fichas f\nJOIN notas n ON n.alumno_id = f.id AND n.asignatura_id = 1;\n(SELECT * FROM esperado\n EXCEPT ALL\n SELECT nombre, nota FROM alumnos WHERE grupo = '2A')\nUNION ALL\n(SELECT nombre, nota FROM alumnos WHERE grupo = '2A'\n EXCEPT ALL\n SELECT * FROM esperado);\nCREATE OR REPLACE VIEW alumnos AS\nSELECT f.*, n.nota\nFROM fichas f\nLEFT JOIN notas n ON n.alumno_id = f.id AND n.asignatura_id = 1;\n(SELECT * FROM esperado\n EXCEPT ALL\n SELECT nombre, nota FROM alumnos WHERE grupo = '2A')\nUNION ALL\n(SELECT nombre, nota FROM alumnos WHERE grupo = '2A'\n EXCEPT ALL\n SELECT * FROM esperado);\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 76,
+   "salida": "SELECT 4\n",
+   "tipo": "create",
+   "tramos": {
+    "SELECT": [
+     25,
+     44
+    ],
+    "FROM": [
+     45,
+     57
+    ],
+    "WHERE": [
+     58,
+     76
+    ]
+   },
+   "tabla": "esperado",
+   "filas_afectadas": 4,
+   "estado": "SELECT 4",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "nota",
+      "tipo": "numeric(3,1)"
+     }
+    ],
+    "filas": [
+     [
+      "Elena",
+      "7.1"
+     ],
+     [
+      "Lucía",
+      "8.5"
+     ],
+     [
+      "Marc",
+      "6.0"
+     ],
+     [
+      "Nora",
+      null
+     ]
+    ],
+    "total": 4
+   }
+  },
+  {
+   "inicio": 78,
+   "fin": 114,
+   "salida": "ALTER TABLE\n",
+   "tipo": "alter",
+   "tramos": {},
+   "tabla": "alumnos",
+   "filas_afectadas": -1,
+   "estado": "ALTER TABLE",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "edad",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "ciudad",
+      "tipo": "text"
+     },
+     {
+      "nombre": "grupo",
+      "tipo": "text"
+     },
+     {
+      "nombre": "nacimiento",
+      "tipo": "date"
+     },
+     {
+      "nombre": "correo",
+      "tipo": "text"
+     },
+     {
+      "nombre": "telefono",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Lucía",
+      "17",
+      "Barcelona",
+      "2A",
+      "2009-03-12",
+      "lucia.martin@gmail.com",
+      "612345678"
+     ],
+     [
+      "2",
+      "Marc",
+      "18",
+      "Badalona",
+      "2A",
+      "2008-05-30",
+      "marc.puig@outlook.es",
+      "622 345 678"
+     ],
+     [
+      "3",
+      "Aisha",
+      "17",
+      "Barcelona",
+      "2B",
+      "2009-01-05",
+      "aisha.benali@gmail.com",
+      "+34 699 112 233"
+     ],
+     [
+      "4",
+      "Pau",
+      "19",
+      "Sabadell",
+      "2B",
+      "2007-02-14",
+      "pau.serra@gmail",
+      "934567890"
+     ],
+     [
+      "5",
+      "Elena",
+      "18",
+      null,
+      "2A",
+      "2008-02-29",
+      "elena.ruiz@xtec.cat",
+      "61234567"
+     ],
+     [
+      "6",
+      "Hugo",
+      "17",
+      "Terrassa",
+      "2B",
+      "2008-12-20",
+      "hugo.lopez@gmail.com",
+      "655-443-322"
+     ],
+     [
+      "7",
+      "Nora",
+      "18",
+      "Barcelona",
+      "2A",
+      "2008-04-03",
+      null,
+      "677889900"
+     ],
+     [
+      "8",
+      "Iker",
+      "20",
+      "Badalona",
+      "2B",
+      "2006-06-18",
+      "iker.sanz@@outlook.es",
+      null
+     ]
+    ],
+    "total": 8
+   }
+  },
+  {
+   "inicio": 116,
+   "fin": 152,
+   "salida": "ALTER TABLE\n",
+   "tipo": "alter",
+   "tramos": {},
+   "tabla": "fichas",
+   "filas_afectadas": -1,
+   "estado": "ALTER TABLE",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "edad",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "ciudad",
+      "tipo": "text"
+     },
+     {
+      "nombre": "grupo",
+      "tipo": "text"
+     },
+     {
+      "nombre": "nacimiento",
+      "tipo": "date"
+     },
+     {
+      "nombre": "correo",
+      "tipo": "text"
+     },
+     {
+      "nombre": "telefono",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Lucía",
+      "17",
+      "Barcelona",
+      "2A",
+      "2009-03-12",
+      "lucia.martin@gmail.com",
+      "612345678"
+     ],
+     [
+      "2",
+      "Marc",
+      "18",
+      "Badalona",
+      "2A",
+      "2008-05-30",
+      "marc.puig@outlook.es",
+      "622 345 678"
+     ],
+     [
+      "3",
+      "Aisha",
+      "17",
+      "Barcelona",
+      "2B",
+      "2009-01-05",
+      "aisha.benali@gmail.com",
+      "+34 699 112 233"
+     ],
+     [
+      "4",
+      "Pau",
+      "19",
+      "Sabadell",
+      "2B",
+      "2007-02-14",
+      "pau.serra@gmail",
+      "934567890"
+     ],
+     [
+      "5",
+      "Elena",
+      "18",
+      null,
+      "2A",
+      "2008-02-29",
+      "elena.ruiz@xtec.cat",
+      "61234567"
+     ],
+     [
+      "6",
+      "Hugo",
+      "17",
+      "Terrassa",
+      "2B",
+      "2008-12-20",
+      "hugo.lopez@gmail.com",
+      "655-443-322"
+     ],
+     [
+      "7",
+      "Nora",
+      "18",
+      "Barcelona",
+      "2A",
+      "2008-04-03",
+      null,
+      "677889900"
+     ],
+     [
+      "8",
+      "Iker",
+      "20",
+      "Badalona",
+      "2B",
+      "2006-06-18",
+      "iker.sanz@@outlook.es",
+      null
+     ]
+    ],
+    "total": 8
+   }
+  },
+  {
+   "inicio": 154,
+   "fin": 268,
+   "salida": "CREATE VIEW\n",
+   "tipo": "create",
+   "tramos": {
+    "SELECT": [
+     177,
+     195
+    ],
+    "FROM": [
+     196,
+     209
+    ],
+    "JOIN·1": [
+     210,
+     222
+    ],
+    "ON·1": [
+     223,
+     268
+    ]
+   },
+   "crea_vista": true,
+   "tabla": "alumnos",
+   "filas_afectadas": -1,
+   "estado": "CREATE VIEW",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "edad",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "ciudad",
+      "tipo": "text"
+     },
+     {
+      "nombre": "grupo",
+      "tipo": "text"
+     },
+     {
+      "nombre": "nacimiento",
+      "tipo": "date"
+     },
+     {
+      "nombre": "correo",
+      "tipo": "text"
+     },
+     {
+      "nombre": "telefono",
+      "tipo": "text"
+     },
+     {
+      "nombre": "nota",
+      "tipo": "numeric(3,1)"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Lucía",
+      "17",
+      "Barcelona",
+      "2A",
+      "2009-03-12",
+      "lucia.martin@gmail.com",
+      "612345678",
+      "8.5"
+     ],
+     [
+      "2",
+      "Marc",
+      "18",
+      "Badalona",
+      "2A",
+      "2008-05-30",
+      "marc.puig@outlook.es",
+      "622 345 678",
+      "6.0"
+     ],
+     [
+      "3",
+      "Aisha",
+      "17",
+      "Barcelona",
+      "2B",
+      "2009-01-05",
+      "aisha.benali@gmail.com",
+      "+34 699 112 233",
+      "9.2"
+     ],
+     [
+      "4",
+      "Pau",
+      "19",
+      "Sabadell",
+      "2B",
+      "2007-02-14",
+      "pau.serra@gmail",
+      "934567890",
+      "4.8"
+     ],
+     [
+      "5",
+      "Elena",
+      "18",
+      null,
+      "2A",
+      "2008-02-29",
+      "elena.ruiz@xtec.cat",
+      "61234567",
+      "7.1"
+     ],
+     [
+      "6",
+      "Hugo",
+      "17",
+      "Terrassa",
+      "2B",
+      "2008-12-20",
+      "hugo.lopez@gmail.com",
+      "655-443-322",
+      "5.5"
+     ],
+     [
+      "8",
+      "Iker",
+      "20",
+      "Badalona",
+      "2B",
+      "2006-06-18",
+      "iker.sanz@@outlook.es",
+      null,
+      "6.7"
+     ]
+    ],
+    "total": 7
+   }
+  },
+  {
+   "inicio": 270,
+   "fin": 459,
+   "salida": " nombre | nota \n--------+------\n Nora   |     \n(1 row)\n\n",
+   "vistas": [
+    "alumnos"
+   ],
+   "tipo": "select",
+   "conjunto": true,
+   "tramos": {
+    "CONSULTA·1": [
+     270,
+     359
+    ],
+    "OP·1": [
+     360,
+     369
+    ],
+    "CONSULTA·2": [
+     370,
+     459
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "CONSULTA",
+     "consulta": "(SELECT * FROM esperado EXCEPT ALL SELECT nombre, nota FROM alumnos WHERE grupo = '2A')",
+     "rama": 1,
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "Nora",
+       null
+      ]
+     ],
+     "total": 1
+    },
+    {
+     "etapa": "CONSULTA",
+     "consulta": "(SELECT nombre, nota FROM alumnos WHERE grupo = '2A' EXCEPT ALL SELECT * FROM esperado)",
+     "rama": 2,
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [],
+     "total": 0
+    },
+    {
+     "etapa": "CONJUNTO",
+     "consulta": "SELECT q.*, 1 AS \"__de\" FROM ((SELECT * FROM esperado EXCEPT ALL SELECT nombre, nota FROM alumnos WHERE grupo = '2A')) AS q UNION ALL SELECT q.*, 2 AS \"__de\" FROM ((SELECT nombre, nota FROM alumnos WHERE grupo = '2A' EXCEPT ALL SELECT * FROM esperado)) AS q",
+     "op": "UNION ALL",
+     "ramas": 2,
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "__de",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__queda",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "Nora",
+       null,
+       "1",
+       "t"
+      ]
+     ],
+     "total": 1,
+     "quedan": 1
+    },
+    {
+     "etapa": "RESULTADO",
+     "consulta": "(SELECT * FROM esperado EXCEPT ALL SELECT nombre, nota FROM alumnos WHERE grupo = '2A') UNION ALL (SELECT nombre, nota FROM alumnos WHERE grupo = '2A' EXCEPT ALL SELECT * FROM esperado)",
+     "op": "UNION ALL",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "Nora",
+       null
+      ]
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "inicio": 461,
+   "fin": 591,
+   "salida": "CREATE VIEW\n",
+   "tipo": "create",
+   "tramos": {
+    "SELECT": [
+     495,
+     513
+    ],
+    "FROM": [
+     514,
+     527
+    ],
+    "JOIN·1": [
+     528,
+     545
+    ],
+    "ON·1": [
+     546,
+     591
+    ]
+   },
+   "crea_vista": true,
+   "tabla": "alumnos",
+   "filas_afectadas": -1,
+   "estado": "CREATE VIEW",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "edad",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "ciudad",
+      "tipo": "text"
+     },
+     {
+      "nombre": "grupo",
+      "tipo": "text"
+     },
+     {
+      "nombre": "nacimiento",
+      "tipo": "date"
+     },
+     {
+      "nombre": "correo",
+      "tipo": "text"
+     },
+     {
+      "nombre": "telefono",
+      "tipo": "text"
+     },
+     {
+      "nombre": "nota",
+      "tipo": "numeric(3,1)"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Lucía",
+      "17",
+      "Barcelona",
+      "2A",
+      "2009-03-12",
+      "lucia.martin@gmail.com",
+      "612345678",
+      "8.5"
+     ],
+     [
+      "2",
+      "Marc",
+      "18",
+      "Badalona",
+      "2A",
+      "2008-05-30",
+      "marc.puig@outlook.es",
+      "622 345 678",
+      "6.0"
+     ],
+     [
+      "3",
+      "Aisha",
+      "17",
+      "Barcelona",
+      "2B",
+      "2009-01-05",
+      "aisha.benali@gmail.com",
+      "+34 699 112 233",
+      "9.2"
+     ],
+     [
+      "4",
+      "Pau",
+      "19",
+      "Sabadell",
+      "2B",
+      "2007-02-14",
+      "pau.serra@gmail",
+      "934567890",
+      "4.8"
+     ],
+     [
+      "5",
+      "Elena",
+      "18",
+      null,
+      "2A",
+      "2008-02-29",
+      "elena.ruiz@xtec.cat",
+      "61234567",
+      "7.1"
+     ],
+     [
+      "6",
+      "Hugo",
+      "17",
+      "Terrassa",
+      "2B",
+      "2008-12-20",
+      "hugo.lopez@gmail.com",
+      "655-443-322",
+      "5.5"
+     ],
+     [
+      "7",
+      "Nora",
+      "18",
+      "Barcelona",
+      "2A",
+      "2008-04-03",
+      null,
+      "677889900",
+      null
+     ],
+     [
+      "8",
+      "Iker",
+      "20",
+      "Badalona",
+      "2B",
+      "2006-06-18",
+      "iker.sanz@@outlook.es",
+      null,
+      "6.7"
+     ]
+    ],
+    "total": 8
+   }
+  },
+  {
+   "inicio": 593,
+   "fin": 782,
+   "salida": " nombre | nota \n--------+------\n(0 rows)\n\n",
+   "vistas": [
+    "alumnos"
+   ],
+   "tipo": "select",
+   "conjunto": true,
+   "tramos": {
+    "CONSULTA·1": [
+     593,
+     682
+    ],
+    "OP·1": [
+     683,
+     692
+    ],
+    "CONSULTA·2": [
+     693,
+     782
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "CONSULTA",
+     "consulta": "(SELECT * FROM esperado EXCEPT ALL SELECT nombre, nota FROM alumnos WHERE grupo = '2A')",
+     "rama": 1,
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [],
+     "total": 0
+    },
+    {
+     "etapa": "CONSULTA",
+     "consulta": "(SELECT nombre, nota FROM alumnos WHERE grupo = '2A' EXCEPT ALL SELECT * FROM esperado)",
+     "rama": 2,
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [],
+     "total": 0
+    },
+    {
+     "etapa": "CONJUNTO",
+     "consulta": "SELECT q.*, 1 AS \"__de\" FROM ((SELECT * FROM esperado EXCEPT ALL SELECT nombre, nota FROM alumnos WHERE grupo = '2A')) AS q UNION ALL SELECT q.*, 2 AS \"__de\" FROM ((SELECT nombre, nota FROM alumnos WHERE grupo = '2A' EXCEPT ALL SELECT * FROM esperado)) AS q",
+     "op": "UNION ALL",
+     "ramas": 2,
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "__de",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__queda",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [],
+     "total": 0,
+     "quedan": 0
+    },
+    {
+     "etapa": "RESULTADO",
+     "consulta": "(SELECT * FROM esperado EXCEPT ALL SELECT nombre, nota FROM alumnos WHERE grupo = '2A') UNION ALL (SELECT nombre, nota FROM alumnos WHERE grupo = '2A' EXCEPT ALL SELECT * FROM esperado)",
+     "op": "UNION ALL",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [],
+     "total": 0
+    }
+   ]
+  }
+ ]
+}

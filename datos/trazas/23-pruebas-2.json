@@ -1,0 +1,27 @@
+{
+ "codigo": "CREATE FUNCTION calificacion(n numeric) RETURNS text\nLANGUAGE sql IMMUTABLE\nRETURN CASE WHEN n > 9 THEN 'sobresaliente'\n            WHEN n >= 7 THEN 'notable'\n            WHEN n >= 6 THEN 'bien'\n            WHEN n >= 5 THEN 'suficiente'\n            WHEN n < 5 THEN 'insuficiente'\n            ELSE 'sin nota'\n       END;\nDO $$\nBEGIN\n  ASSERT calificacion(4.9) = 'insuficiente';\n  ASSERT calificacion(5.0) = 'suficiente';\n  ASSERT calificacion(9.0) = 'sobresaliente',\n         'calificacion(9.0) da ' || calificacion(9.0);\n  ASSERT calificacion(NULL) = 'sin nota';\nEND $$;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 318,
+   "salida": "CREATE FUNCTION\n",
+   "tipo": "create",
+   "tramos": {},
+   "filas_afectadas": -1,
+   "estado": "CREATE FUNCTION"
+  },
+  {
+   "inicio": 320,
+   "fin": 569,
+   "salida": "ERROR:  calificacion(9.0) da notable\nCONTEXT:  PL/pgSQL function inline_code_block line 5 at ASSERT\n",
+   "funciones": [
+    "calificacion"
+   ],
+   "tipo": "command",
+   "tramos": {},
+   "error": {
+    "mensaje": "calificacion(9.0) da notable"
+   }
+  }
+ ]
+}

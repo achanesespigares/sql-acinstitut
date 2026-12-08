@@ -129,6 +129,8 @@ def tramos(texto, base):
             nivel += 1
         elif tipo == "R_PAREN":
             nivel -= 1
+        elif nivel == 0 and tipo == "FROM" and i and toks[i - 1].token_type.name == "DISTINCT":
+            pass   # IS [NOT] DISTINCT FROM: es una comparación, no la cláusula FROM (capítulo 23)
         elif nivel == 0 and tipo in CLAUSULAS:
             abre.append((CLAUSULAS[tipo], t.start))
         elif nivel == 0 and tipo == "JOIN":
