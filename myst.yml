@@ -29,6 +29,7 @@ project:
     - title: Parte II · Varias tablas
       children:
         - file: capitulos/06-claves.md
+        - file: capitulos/07-join.md
 site:
   template: book-theme
   # Vuelta al hub (regla hub ↔ satélites de antonychanes.com), como en los otros libros de la colección.

@@ -1,0 +1,566 @@
+{
+ "codigo": "SELECT a.nombre AS alumno, s.nombre AS asignatura\nFROM alumnos AS a\nCROSS JOIN asignaturas AS s;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 95,
+   "salida": " alumno | asignatura  \n--------+-------------\n Lucía  | Matemáticas\n Marc   | Matemáticas\n Aisha  | Matemáticas\n Pau    | Matemáticas\n Elena  | Matemáticas\n Hugo   | Matemáticas\n Nora   | Matemáticas\n Iker   | Matemáticas\n Lucía  | Física\n Marc   | Física\n Aisha  | Física\n Pau    | Física\n Elena  | Física\n Hugo   | Física\n Nora   | Física\n Iker   | Física\n Lucía  | Química\n Marc   | Química\n Aisha  | Química\n Pau    | Química\n Elena  | Química\n Hugo   | Química\n Nora   | Química\n Iker   | Química\n(24 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     49
+    ],
+    "FROM": [
+     50,
+     67
+    ],
+    "JOIN·1": [
+     68,
+     95
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM alumnos AS a",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)",
+       "origen": "alumnos"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "JOIN",
+     "consulta": "SELECT * FROM alumnos AS a CROSS JOIN asignaturas AS s",
+     "join": 1,
+     "tabla": "asignaturas AS s",
+     "cruzado": true,
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "asignaturas"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "asignaturas"
+      },
+      {
+       "nombre": "horas",
+       "tipo": "integer",
+       "origen": "asignaturas"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "1",
+       "Matemáticas",
+       "4"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "1",
+       "Matemáticas",
+       "4"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "1",
+       "Matemáticas",
+       "4"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "1",
+       "Matemáticas",
+       "4"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "1",
+       "Matemáticas",
+       "4"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "1",
+       "Matemáticas",
+       "4"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "1",
+       "Matemáticas",
+       "4"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "1",
+       "Matemáticas",
+       "4"
+      ],
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2",
+       "Física",
+       "3"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2",
+       "Física",
+       "3"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2",
+       "Física",
+       "3"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2",
+       "Física",
+       "3"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2",
+       "Física",
+       "3"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2",
+       "Física",
+       "3"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2",
+       "Física",
+       "3"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2",
+       "Física",
+       "3"
+      ],
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "3",
+       "Química",
+       "3"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "3",
+       "Química",
+       "3"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "3",
+       "Química",
+       "3"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "3",
+       "Química",
+       "3"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "3",
+       "Química",
+       "3"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "3",
+       "Química",
+       "3"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "3",
+       "Química",
+       "3"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "3",
+       "Química",
+       "3"
+      ]
+     ],
+     "total": 24
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT a.nombre AS alumno, s.nombre AS asignatura FROM alumnos AS a CROSS JOIN asignaturas AS s",
+     "columnas": [
+      {
+       "nombre": "alumno",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "asignatura",
+       "tipo": "text",
+       "origen": "asignaturas"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "Matemáticas"
+      ],
+      [
+       "Marc",
+       "Matemáticas"
+      ],
+      [
+       "Aisha",
+       "Matemáticas"
+      ],
+      [
+       "Pau",
+       "Matemáticas"
+      ],
+      [
+       "Elena",
+       "Matemáticas"
+      ],
+      [
+       "Hugo",
+       "Matemáticas"
+      ],
+      [
+       "Nora",
+       "Matemáticas"
+      ],
+      [
+       "Iker",
+       "Matemáticas"
+      ],
+      [
+       "Lucía",
+       "Física"
+      ],
+      [
+       "Marc",
+       "Física"
+      ],
+      [
+       "Aisha",
+       "Física"
+      ],
+      [
+       "Pau",
+       "Física"
+      ],
+      [
+       "Elena",
+       "Física"
+      ],
+      [
+       "Hugo",
+       "Física"
+      ],
+      [
+       "Nora",
+       "Física"
+      ],
+      [
+       "Iker",
+       "Física"
+      ],
+      [
+       "Lucía",
+       "Química"
+      ],
+      [
+       "Marc",
+       "Química"
+      ],
+      [
+       "Aisha",
+       "Química"
+      ],
+      [
+       "Pau",
+       "Química"
+      ],
+      [
+       "Elena",
+       "Química"
+      ],
+      [
+       "Hugo",
+       "Química"
+      ],
+      [
+       "Nora",
+       "Química"
+      ],
+      [
+       "Iker",
+       "Química"
+      ]
+     ],
+     "total": 24
+    }
+   ]
+  }
+ ]
+}

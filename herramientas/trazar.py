@@ -29,12 +29,15 @@ import re
 import subprocess
 import sys
 
+import logging
+
 import psycopg
 import sqlglot
 from psycopg.types.string import TextLoader
 from sqlglot import exp
 from sqlglot.dialects.postgres import Postgres
 
+logging.getLogger("sqlglot").setLevel(logging.ERROR)   # EXPLAIN y otras órdenes que sqlglot no analiza: no es un error
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 BD = "libro"
 MAX_FILAS = 60          # más filas no caben en un visualizador: se guardan las primeras
@@ -98,11 +101,15 @@ CLAUSULAS = {"SELECT": "SELECT", "FROM": "FROM", "WHERE": "WHERE", "GROUP_BY": "
              "SET": "SET", "VALUES": "VALUES", "RETURNING": "RETURNING"}
 
 
+MODIFICADORES_JOIN = {"INNER", "CROSS", "LEFT", "RIGHT", "FULL", "OUTER", "NATURAL"}
+
+
 def tramos(texto, base):
     """Dónde está cada cláusula en el texto: {"WHERE": [ini, fin]} (fin no incluido), en caracteres del programa."""
     toks = [t for t in Postgres().tokenize(texto)]
     nivel, abre = 0, []
-    for t in toks:
+    n_join = 0
+    for i, t in enumerate(toks):
         tipo = t.token_type.name
         if tipo == "L_PAREN":
             nivel += 1
@@ -110,6 +117,15 @@ def tramos(texto, base):
             nivel -= 1
         elif nivel == 0 and tipo in CLAUSULAS:
             abre.append((CLAUSULAS[tipo], t.start))
+        elif nivel == 0 and tipo == "JOIN":
+            # cada JOIN, con las palabras que lleva delante (INNER, CROSS, LEFT, OUTER…): «JOIN·1», «JOIN·2»…
+            j = i
+            while j > 0 and toks[j - 1].token_type.name in MODIFICADORES_JOIN:
+                j -= 1
+            n_join += 1
+            abre.append((f"JOIN·{n_join}", toks[j].start))
+        elif nivel == 0 and tipo == "ON" and n_join:
+            abre.append((f"ON·{n_join}", t.start))
     out = {}
     for i, (nombre, ini) in enumerate(abre):
         fin = abre[i + 1][1] if i + 1 < len(abre) else len(texto)
@@ -128,11 +144,39 @@ def sin(e, *claves):
 
 
 def etapas(e):
-    """Las consultas que dan la tabla de cada etapa: [(etapa, consulta)]."""
+    """Las consultas que dan la tabla de cada etapa: [(etapa, consulta)] o [(etapa, consulta, datos)]."""
     fuera = []
     hay = lambda k: e.args.get(k) is not None and e.args.get(k) != []
     estrella = [exp.Star()]
-    if hay("from_"):
+    joins = e.args.get("joins") or []
+    if hay("from_") and joins:
+        resto = ("where", "group", "having", "order", "limit", "offset", "distinct", "qualify")
+        primera = sin(e, "joins", *resto)
+        primera.set("expressions", list(estrella))
+        fuera.append(("FROM", primera))
+        for k, j in enumerate(joins, 1):
+            antes = [x.copy() for x in joins[:k - 1]]
+            on = j.args.get("on")
+            info = {"join": k, "tabla": j.this.sql(dialect="postgres")}
+            if on is not None:
+                # todas las parejas (como un CROSS JOIN), con lo que vale el ON en cada una
+                cruz = j.copy()
+                cruz.set("on", None); cruz.set("side", None); cruz.set("kind", "CROSS")
+                q = sin(e, "joins", *resto)
+                q.set("joins", antes + [cruz])
+                q.set("expressions", list(estrella) + [exp.alias_(on.copy(), "__on", quoted=True)])
+                fuera.append(("JOIN", q, info))
+            hasta = sin(e, "joins", *resto)
+            hasta.set("joins", antes + [j.copy()])
+            hasta.set("expressions", list(estrella))
+            if k == len(joins) and hay("where"):
+                hasta.set("expressions", list(estrella) + [exp.alias_(e.args["where"].this.copy(), "__where", quoted=True)])
+            fuera.append(("ON" if on is not None else "JOIN", hasta, {**info, "cruzado": on is None}))
+        if hay("where"):
+            w = sin(e, "group", "having", "order", "limit", "offset", "distinct", "qualify")
+            w.set("expressions", list(estrella))
+            fuera.append(("WHERE", w))
+    elif hay("from_"):
         base = sin(e, "where", "group", "having", "order", "limit", "offset", "distinct", "qualify")
         base.set("expressions", list(estrella))
         if hay("where"):
@@ -143,21 +187,21 @@ def etapas(e):
             w = sin(e, "group", "having", "order", "limit", "offset", "distinct", "qualify")
             w.set("expressions", list(estrella))
             fuera.append(("WHERE", w))
-        if hay("group"):
-            g = sin(e, "having", "order", "limit", "offset", "distinct", "qualify")
-            claves = [x.copy() for x in e.args["group"].expressions]
-            orden = exp.Order(expressions=[exp.Ordered(this=x.copy()) for x in claves])
-            g.set("group", None)
-            # las filas, ordenadas por grupo, y el número de grupo de cada una
-            g.set("expressions", list(estrella) + [exp.alias_(
-                exp.Window(this=exp.Anonymous(this="dense_rank"), order=orden), "__grupo", quoted=True)])
-            g.set("order", orden.copy())
-            fuera.append(("GROUP BY", g))
-            if hay("having"):
-                h = sin(e, "having", "order", "limit", "offset", "distinct", "qualify")
-                h.set("expressions", [x.copy() for x in claves] + [exp.alias_(e.args["having"].this.copy(), "__having", quoted=True)])
-                h.set("order", orden.copy())
-                fuera.append(("HAVING", h))
+    if hay("from_") and hay("group"):
+        g = sin(e, "having", "order", "limit", "offset", "distinct", "qualify")
+        claves = [x.copy() for x in e.args["group"].expressions]
+        orden = exp.Order(expressions=[exp.Ordered(this=x.copy()) for x in claves])
+        g.set("group", None)
+        # las filas, ordenadas por grupo, y el número de grupo de cada una
+        g.set("expressions", list(estrella) + [exp.alias_(
+            exp.Window(this=exp.Anonymous(this="dense_rank"), order=orden), "__grupo", quoted=True)])
+        g.set("order", orden.copy())
+        fuera.append(("GROUP BY", g))
+        if hay("having"):
+            h = sin(e, "having", "order", "limit", "offset", "distinct", "qualify")
+            h.set("expressions", [x.copy() for x in claves] + [exp.alias_(e.args["having"].this.copy(), "__having", quoted=True)])
+            h.set("order", orden.copy())
+            fuera.append(("HAVING", h))
     sel = sin(e, "order", "limit", "offset", "distinct")
     fuera.append(("SELECT", sel))
     if hay("distinct"):
@@ -169,7 +213,7 @@ def etapas(e):
     return fuera
 
 
-def tabla(c, consulta):
+def tabla(c, consulta, origen=False):
     cur = c.execute(consulta)
     filas = cur.fetchall()
     res = cur.pgresult
@@ -177,7 +221,20 @@ def tabla(c, consulta):
     tipos = [c.execute("SELECT format_type(%s, %s)", (res.ftype(i), res.fmod(i) if res.fmod(i) >= 0 else None)).fetchone()[0]
              for i in range(res.nfields)]
     cols = [{"nombre": d.name, "tipo": t} for d, t in zip(cur.description, tipos)]
-    return {"columnas": cols, "filas": [list(f) for f in filas[:MAX_FILAS]], "total": len(filas)}
+    if origen:
+        # de qué tabla sale cada columna (cuando hay varias tablas, puede haber dos «nota» o dos «nombre»)
+        for i, col in enumerate(cols):
+            oid = res.ftable(i)
+            if oid:
+                col["origen"] = c.execute("SELECT relname FROM pg_class WHERE oid = %s", (oid,)).fetchone()[0]
+    out = {"columnas": cols, "filas": [list(f) for f in filas[:MAX_FILAS]], "total": len(filas)}
+    if len(filas) > MAX_FILAS:
+        # si no caben todas las filas, el recuento de cada columna de veredictos, con todas
+        for i, col in enumerate(cols):
+            if col["nombre"] in ("__where", "__on"):
+                v = [f[i] for f in filas]
+                out.setdefault("recuentos", {})[col["nombre"]] = {"t": v.count("t"), "f": v.count("f"), "nulo": v.count(None)}
+    return out
 
 
 # ── las instrucciones que cambian una tabla: la tabla antes y después ───────────────────────────
@@ -250,10 +307,11 @@ def traza(ruta):
                 if any(f.find_ancestor(exp.Window) is None for f in arbol.find_all(exp.AggFunc)):
                     paso["agrega"] = True
                 paso["etapas"] = []
-                for nombre, e in etapas(arbol):
+                varias = bool(arbol.args.get("joins"))
+                for nombre, e, *extra in etapas(arbol):
                     consulta = e.sql(dialect="postgres")
                     try:
-                        etapa = {"etapa": nombre, "consulta": consulta, **tabla(c, consulta)}
+                        etapa = {"etapa": nombre, "consulta": consulta, **(extra[0] if extra else {}), **tabla(c, consulta, origen=varias)}
                         if nombre == "GROUP BY":
                             # las claves del GROUP BY, para que el visualizador encuentre sus columnas
                             etapa["claves"] = [k.sql(dialect="postgres") for k in arbol.args["group"].expressions]
@@ -264,6 +322,8 @@ def traza(ruta):
                         break
             else:
                 paso["tipo"] = (arbol.key if arbol is not None else "otra")
+                if isinstance(arbol, exp.Command) and str(arbol.this).upper() == "EXPLAIN":
+                    paso["tipo"] = "explain"
                 paso["tramos"] = tramos(sql, a)
                 destino = None
                 if isinstance(arbol, (exp.Insert, exp.Update, exp.Delete, exp.Create, exp.Alter)) and arbol.this is not None:

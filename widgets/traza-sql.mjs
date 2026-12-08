@@ -22,6 +22,7 @@ const ESTILOS = `
 .tq-barra{ background:var(--acento); color:#fff; padding:6px 12px; font:600 10.5px/1.2 var(--titulo); letter-spacing:.12em;
   text-transform:uppercase; display:flex; justify-content:space-between; gap:2px 8px; flex-wrap:wrap; }
 .tq-barra > *{ white-space:nowrap; }
+.tq-barra .tq-tabla-tit{ white-space:normal; }
 .tq-barra.negro{ background:var(--tinta); }
 pre.tq-codigo{ margin:0; font:400 14px/1.85 var(--mono); overflow-x:auto; background:var(--fondo); padding:6px 0; border:0; }
 .tq .ln{ display:flex; align-items:center; white-space:pre; padding-right:12px; border-left:4px solid transparent; min-width:max-content; }
@@ -110,7 +111,7 @@ function clases(texto) {
   return out;
 }
 
-const NOMBRES = { "FROM": "FROM", "WHERE": "WHERE", "GROUP BY": "GROUP BY", "HAVING": "HAVING", "SELECT": "SELECT",
+const NOMBRES = { "FROM": "FROM", "JOIN": "JOIN", "ON": "ON", "WHERE": "WHERE", "GROUP BY": "GROUP BY", "HAVING": "HAVING", "SELECT": "SELECT",
   "DISTINCT": "DISTINCT", "ORDER BY": "ORDER BY", "LIMIT": "LIMIT" };
 // dónde está en el texto lo que hace cada etapa
 const TRAMO = { "FROM": ["FROM"], "WHERE": ["WHERE"], "GROUP BY": ["GROUP BY"], "HAVING": ["HAVING"], "SELECT": ["SELECT"],
@@ -178,7 +179,7 @@ function dibuja(el, C, D) {
     const tubo = q(".tq-tubo");
     if (!paso || paso.p.tipo !== "select") { tubo.innerHTML = ""; tubo.style.display = "none"; return; }
     tubo.style.display = "";
-    const ets = paso.p.etapas.map(e => e.etapa);
+    const ets = paso.p.etapas.map(e => e.etapa === "JOIN" ? "JOIN " + e.tabla.split(" ")[0] : e.etapa);
     const ahora = paso.error ? -1 : paso.j;
     tubo.innerHTML = ets.map((e, j) => '<span class="et' + (j < ahora || paso.error ? " hecha" : "") + (j === ahora ? " ahora" : "") + '">' + esc(NOMBRES[e] || e) + "</span>")
       .join('<span class="fle" aria-hidden="true">→</span>');
@@ -196,18 +197,20 @@ function dibuja(el, C, D) {
     const env = q(".tq-tabla-env"), pie = q(".tq-pie");
     if (!e) { q(".tq-bloque-tabla").style.display = "none"; return; }
     q(".tq-bloque-tabla").style.display = "";
-    const especial = new Set(["__where", "__grupo", "__having", "__nueva"]);
+    const especial = new Set(["__where", "__on", "__grupo", "__having", "__nueva"]);
     const iN = e.columnas.findIndex(c => c.nombre === "__nueva");
     const cambio = modo && modo.fase;   // la tabla de un INSERT, UPDATE o DELETE
     // en un UPDATE, la fila de antes con la misma primera columna, para ver qué celdas cambian
     const previas = {};
     if (modo && modo.tipo === "update" && modo.antes) modo.antes.filas.forEach(f => { previas[f[0]] = f; });
     const vis = e.columnas.map((c, i) => ({ ...c, i })).filter(c => !especial.has(c.nombre));
-    const iW = e.columnas.findIndex(c => c.nombre === "__where");
+    const iO = e.columnas.findIndex(c => c.nombre === "__on");
+    const iW = iO >= 0 ? iO : e.columnas.findIndex(c => c.nombre === "__where");
     const iG = e.columnas.findIndex(c => c.nombre === "__grupo");
     const iH = e.columnas.findIndex(c => c.nombre === "__having");
     const pregunta = cambio ? (modo.tipo === "delete" ? "¿se borra?" : "¿se cambia?") : "¿pasa?";
-    const extra = iW >= 0 ? "<th><span class='nc'>WHERE</span><span class='tc'>" + pregunta + "</span></th>" :
+    const extra = iO >= 0 ? "<th><span class='nc'>ON</span><span class='tc'>¿encaja?</span></th>" :
+      iW >= 0 ? "<th><span class='nc'>WHERE</span><span class='tc'>" + pregunta + "</span></th>" :
       iH >= 0 ? "<th><span class='nc'>HAVING</span><span class='tc'>¿pasa?</span></th>" :
       iG >= 0 ? "<th><span class='nc'>grupo</span><span class='tc'>&nbsp;</span></th>" : "";
     let previo = null;
@@ -224,16 +227,17 @@ function dibuja(el, C, D) {
       return '<tr class="' + cl + '">' + ex + vis.map(c => celda(f[c.i], c.tipo)).join("") + "</tr>";
     }).join("");
     env.innerHTML = vis.length || extra
-      ? "<table><thead><tr>" + extra + vis.map(c => "<th><span class='nc'>" + esc(c.nombre) + "</span><span class='tc'>" + esc(c.tipo) + "</span></th>").join("") +
+      ? "<table><thead><tr>" + extra + vis.map(c => "<th><span class='nc'>" + esc(c.nombre) + "</span><span class='tc'>" + (c.origen ? esc(c.origen) + " · " : "") + esc(c.tipo) + "</span></th>").join("") +
         "</tr></thead><tbody>" + cuerpo + "</tbody></table>"
       : '<p class="tq-vacio">Una tabla sin columnas.</p>';
     if (!e.filas.length) env.insertAdjacentHTML("beforeend", '<p class="tq-vacio">Ninguna fila.</p>');
     // en una pantalla estrecha, que se vea la primera celda que ha cambiado
     const td = env.querySelector("td.cambia");
     env.scrollLeft = td ? Math.max(0, td.offsetLeft + td.offsetWidth - env.clientWidth + 12) : 0;
+    const nombreEtapa = e.etapa === "JOIN" ? "JOIN " + e.tabla.split(" ")[0] + (e.cruzado ? "" : " (todas las parejas)") : (NOMBRES[e.etapa] || e.etapa);
     q(".tq-tabla-tit").textContent = cambio
       ? "Tabla " + modo.tabla + (modo.fase === "antes" ? " antes del " : modo.fase === "error" ? ", sin cambios" : " después del ") + (modo.fase === "error" ? "" : (modo.tipo === "create" ? "CREATE TABLE" : modo.tipo.toUpperCase()))
-      : "Tabla después de " + (NOMBRES[e.etapa] || e.etapa);
+      : "Tabla después de " + nombreEtapa;
     q(".tq-tabla-tam").textContent = iH >= 0 ? e.total + " grupos" : filas(e.total) + " × " + cols(vis.length);
     pie.textContent = e.total > e.filas.length ? "Se ven las " + e.filas.length + " primeras de " + e.total + " filas." : "";
     pie.style.display = pie.textContent ? "" : "none";
@@ -252,17 +256,36 @@ function dibuja(el, C, D) {
     const e = paso.e, previa = paso.j > 0 ? p.etapas[paso.j - 1] : null;
     const vis = e.columnas.filter(c => !c.nombre.startsWith("__")).length;
     let t = "";
+    // cuántas veces sale verdadero, falso y NULL en una columna de veredictos
+    const recuento = (nombre, quien) => {
+      const i = e.columnas.findIndex(c => c.nombre === nombre);
+      if (i < 0) return "";
+      const v = e.filas.map(f => f[i]);
+      const r = e.recuentos && e.recuentos[nombre];   // con todas las filas, aunque no se vean todas
+      const n = x => r ? r[x === null ? "nulo" : x] : v.filter(y => y === x).length;
+      const pl = (x, s, p) => x + " " + (x === 1 ? s : p);
+      return " Al lado de cada fila, lo que vale para ella " + quien + ": " + pl(n("t"), "verdadera", "verdaderas") + ", " + pl(n("f"), "falsa", "falsas") +
+        (n(null) ? " y " + n(null) + " NULL (no se sabe)" : "") + ".";
+    };
+    const multi = p.etapas.some(x => x.etapa === "JOIN" || x.etapa === "ON");
     switch (e.etapa) {
       case "FROM": {
-        t = codigo(textoDe(p, "FROM")) + ": PostgreSQL empieza por aquí, no por el SELECT. Lee la tabla entera: " + filas(e.total) + " y " + cols(vis) + ".";
-        const iW = e.columnas.findIndex(c => c.nombre === "__where");
-        if (iW >= 0) {
-          const v = e.filas.map(f => f[iW]);
-          const n = x => v.filter(y => y === x).length;
-          const pl = (x, s, p) => x + " " + (x === 1 ? s : p);
-          t += " Al lado de cada fila, lo que vale para ella la condición del WHERE: " + pl(n("t"), "verdadera", "verdaderas") + ", " + pl(n("f"), "falsa", "falsas") +
-            (n(null) ? " y " + n(null) + " NULL (no se sabe)" : "") + ".";
-        }
+        t = codigo(textoDe(p, "FROM")) + ": PostgreSQL empieza por aquí, no por el SELECT. " + (multi ? "Lee la primera tabla" : "Lee la tabla entera") + ": " + filas(e.total) + " y " + cols(vis) + ".";
+        t += recuento("__where", "la condición del WHERE");
+        break;
+      }
+      case "JOIN": {
+        const izq = previa ? previa.total : 0, der = izq ? Math.round(e.total / izq) : 0;
+        t = codigo(textoDe(p, "JOIN·" + e.join)) + ": junta cada una de las " + filas(izq) + " que hay con cada una de las " + der + " de " + codigo(e.tabla.split(" ")[0]) +
+          ": " + izq + " × " + der + " = " + e.total + " parejas, todas las combinaciones.";
+        if (e.cruzado) t += " Sin ON, se quedan todas." + recuento("__where", "la condición del WHERE");
+        else t += recuento("__on", "el ON");
+        break;
+      }
+      case "ON": {
+        const antes = previa ? previa.total : e.total;
+        t = codigo(textoDe(p, "ON·" + e.join)) + ": de las " + antes + " parejas, se queda con las " + e.total + " en las que el ON es <b>verdadero</b>. Las demás no llegan al resultado.";
+        t += recuento("__where", "la condición del WHERE");
         break;
       }
       case "WHERE": {
@@ -346,6 +369,7 @@ function dibuja(el, C, D) {
         const quedan = p.despues ? p.despues.total : 0;
         return (n === 1 ? "Se borra esa fila" : "Se borran esas " + filas(n)) + ": " + tabla + (quedan ? " se queda con " + filas(quedan) : " se queda vacía, sin ninguna fila") + ". psql escribe " + codigo(p.estado) + ".";
       }
+      case "explain": return "<code>EXPLAIN</code> no ejecuta la consulta: enseña su <b>plan</b>, el camino que va a seguir PostgreSQL para encontrar las filas. psql lo escribe debajo, y se lee de las líneas más metidas hacia fuera.";
       case "alter": return "<code>ALTER TABLE</code> cambia cómo es la tabla" + (tabla ? " " + tabla : "") + ": sus columnas o sus reglas. No toca ninguna fila. psql escribe " + codigo(p.estado || "ALTER TABLE") + ".";
       case "transaction": return "<code>BEGIN</code> abre una transacción: desde aquí, los cambios son provisionales hasta un <code>COMMIT</code>, que los guarda, o un <code>ROLLBACK</code>, que los deshace.";
       case "rollback": return "<code>ROLLBACK</code> deshace todo lo hecho desde el <code>BEGIN</code>, como si no hubiera pasado nada.";
@@ -378,7 +402,7 @@ function dibuja(el, C, D) {
       const p = paso.p;
       let marca = null;
       if (p.tipo === "select" && paso.e) {
-        const nombres = TRAMO[paso.e.etapa] || [];
+        const nombres = paso.e.join ? [(paso.e.etapa === "ON" ? "ON·" : "JOIN·") + paso.e.join] : (TRAMO[paso.e.etapa] || []);
         const rs = nombres.map(x => p.tramos[x]).filter(Boolean);
         if (rs.length) marca = [Math.min(...rs.map(r => r[0])), Math.max(...rs.map(r => r[1]))];
       }

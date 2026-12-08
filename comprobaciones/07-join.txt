@@ -1,0 +1,107 @@
+ parejas 
+---------
+     136
+(1 row)
+
+ encajan 
+---------
+      17
+(1 row)
+
+ parejas 
+---------
+      51
+(1 row)
+
+psql:7: ERROR:  table name "alumnos" specified more than once
+ nombre | nota 
+--------+------
+ Aisha  |  8.8
+ Lucía  |  7.9
+ Iker   |  7.0
+ Nora   |  6.4
+ Pau    |  5.6
+ Hugo   |  4.5
+(6 rows)
+
+ count 
+-------
+    64
+(1 row)
+
+ nombre | media 
+--------+-------
+ Aisha  |  9.17
+ Lucía  |  8.20
+ Nora   |  7.25
+ Elena  |  6.95
+ Iker   |  6.85
+ Marc   |  5.60
+ Pau    |  5.20
+ Hugo   |  5.00
+(8 rows)
+
+ nombre 
+--------
+ Aisha
+ Nora
+(2 rows)
+
+ count 
+-------
+   136
+(1 row)
+
+psql:15: ERROR:  column reference "nota" is ambiguous
+LINE 1: SELECT nombre, nota FROM notas JOIN alumnos ON id = alumno_i...
+                       ^
+ nombre | nota 
+--------+------
+ Aisha  |  8.8
+ Aisha  |  9.2
+ Aisha  |  9.5
+ Elena  |  6.8
+ Elena  |  7.1
+ Hugo   |  4.5
+ Hugo   |  5.5
+ Iker   |  6.7
+ Iker   |  7.0
+ Lucía  |  7.9
+ Lucía  |  8.5
+ Marc   |  5.2
+ Marc   |  6.0
+ Nora   |  6.4
+ Nora   |  8.1
+ Pau    |  4.8
+ Pau    |  5.6
+(17 rows)
+
+ nombre | horas 
+--------+-------
+ Aisha  |    10
+ Elena  |     7
+ Hugo   |     7
+ Iker   |     7
+ Lucía  |     7
+ Marc   |     7
+ Pau    |     7
+ Nora   |     6
+(8 rows)
+
+ nombre | alumno_id | asignatura_id | nota 
+--------+-----------+---------------+------
+ Lucía  |         1 |             1 |  8.5
+ Marc   |         2 |             1 |  6.0
+ Aisha  |         3 |             1 |  9.2
+ Pau    |         4 |             1 |  4.8
+ Elena  |         5 |             1 |  7.1
+ Hugo   |         6 |             1 |  5.5
+ Iker   |         8 |             1 |  6.7
+(7 rows)
+
+ nombre | alumno_id | asignatura_id | nota 
+--------+-----------+---------------+------
+ Lucía  |         1 |             1 |  8.5
+ Lucía  |         2 |             2 |  8.5
+(2 rows)
+
