@@ -1,0 +1,343 @@
+{
+ "codigo": "ALTER TABLE grupos\nADD CONSTRAINT plazas_no_negativas CHECK (plazas >= 0);\nUPDATE grupos SET plazas = plazas - 1\nWHERE nombre = '2C';\nUPDATE grupos SET plazas = plazas - 1\nWHERE nombre = '2C';\nSELECT * FROM grupos ORDER BY nombre;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 73,
+   "salida": "ALTER TABLE\n",
+   "tipo": "alter",
+   "tramos": {},
+   "tabla": "grupos",
+   "filas_afectadas": -1,
+   "estado": "ALTER TABLE",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "turno",
+      "tipo": "text"
+     },
+     {
+      "nombre": "plazas",
+      "tipo": "integer"
+     }
+    ],
+    "filas": [
+     [
+      "2A",
+      "mañana",
+      "0"
+     ],
+     [
+      "2B",
+      "mañana",
+      "0"
+     ],
+     [
+      "2C",
+      "tarde",
+      "1"
+     ]
+    ],
+    "total": 3
+   }
+  },
+  {
+   "inicio": 75,
+   "fin": 132,
+   "salida": "UPDATE 1\n",
+   "tipo": "update",
+   "tramos": {
+    "SET": [
+     89,
+     112
+    ],
+    "WHERE": [
+     113,
+     132
+    ]
+   },
+   "tabla": "grupos",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "turno",
+      "tipo": "text"
+     },
+     {
+      "nombre": "plazas",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "__where",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "2A",
+      "mañana",
+      "0",
+      "f"
+     ],
+     [
+      "2B",
+      "mañana",
+      "0",
+      "f"
+     ],
+     [
+      "2C",
+      "tarde",
+      "1",
+      "t"
+     ]
+    ],
+    "total": 3
+   },
+   "con_where": true,
+   "filas_afectadas": 1,
+   "estado": "UPDATE 1",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "turno",
+      "tipo": "text"
+     },
+     {
+      "nombre": "plazas",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "__nueva",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "2A",
+      "mañana",
+      "0",
+      "f"
+     ],
+     [
+      "2B",
+      "mañana",
+      "0",
+      "f"
+     ],
+     [
+      "2C",
+      "tarde",
+      "0",
+      "t"
+     ]
+    ],
+    "total": 3
+   }
+  },
+  {
+   "inicio": 134,
+   "fin": 191,
+   "salida": "ERROR:  new row for relation \"grupos\" violates check constraint \"plazas_no_negativas\"\nDETAIL:  Failing row contains (2C, tarde, -1).\n",
+   "tipo": "update",
+   "tramos": {
+    "SET": [
+     148,
+     171
+    ],
+    "WHERE": [
+     172,
+     191
+    ]
+   },
+   "tabla": "grupos",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "turno",
+      "tipo": "text"
+     },
+     {
+      "nombre": "plazas",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "__where",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "2A",
+      "mañana",
+      "0",
+      "f"
+     ],
+     [
+      "2B",
+      "mañana",
+      "0",
+      "f"
+     ],
+     [
+      "2C",
+      "tarde",
+      "0",
+      "t"
+     ]
+    ],
+    "total": 3
+   },
+   "con_where": true,
+   "error": {
+    "mensaje": "new row for relation \"grupos\" violates check constraint \"plazas_no_negativas\""
+   }
+  },
+  {
+   "inicio": 193,
+   "fin": 229,
+   "salida": " nombre | turno  | plazas \n--------+--------+--------\n 2A     | mañana |      0\n 2B     | mañana |      0\n 2C     | tarde  |      0\n(3 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     193,
+     201
+    ],
+    "FROM": [
+     202,
+     213
+    ],
+    "ORDER BY": [
+     214,
+     229
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM grupos",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "turno",
+       "tipo": "text"
+      },
+      {
+       "nombre": "plazas",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "mañana",
+       "0"
+      ],
+      [
+       "2B",
+       "mañana",
+       "0"
+      ],
+      [
+       "2C",
+       "tarde",
+       "0"
+      ]
+     ],
+     "total": 3
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT * FROM grupos",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "turno",
+       "tipo": "text"
+      },
+      {
+       "nombre": "plazas",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "mañana",
+       "0"
+      ],
+      [
+       "2B",
+       "mañana",
+       "0"
+      ],
+      [
+       "2C",
+       "tarde",
+       "0"
+      ]
+     ],
+     "total": 3
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT * FROM grupos ORDER BY nombre",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "turno",
+       "tipo": "text"
+      },
+      {
+       "nombre": "plazas",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "mañana",
+       "0"
+      ],
+      [
+       "2B",
+       "mañana",
+       "0"
+      ],
+      [
+       "2C",
+       "tarde",
+       "0"
+      ]
+     ],
+     "total": 3
+    }
+   ]
+  }
+ ]
+}

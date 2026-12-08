@@ -1,0 +1,586 @@
+{
+ "codigo": "DELETE FROM temas WHERE nombre = 'Probabilidad';\nALTER TABLE temas DROP CONSTRAINT temas_previo_fkey;\nALTER TABLE temas ADD CONSTRAINT temas_previo_fkey\nFOREIGN KEY (previo) REFERENCES temas (id)\nON DELETE SET NULL;\nDELETE FROM temas WHERE nombre = 'Probabilidad';\nSELECT * FROM temas ORDER BY id;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 47,
+   "salida": "ERROR:  update or delete on table \"temas\" violates foreign key constraint \"temas_previo_fkey\" on table \"temas\"\nDETAIL:  Key (id)=(7) is still referenced from table \"temas\".\n",
+   "tipo": "delete",
+   "tramos": {
+    "FROM": [
+     7,
+     17
+    ],
+    "WHERE": [
+     18,
+     47
+    ]
+   },
+   "tabla": "temas",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "previo",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "__where",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Números",
+      null,
+      "f"
+     ],
+     [
+      "2",
+      "Fracciones",
+      "1",
+      "f"
+     ],
+     [
+      "3",
+      "Ecuaciones",
+      "2",
+      "f"
+     ],
+     [
+      "4",
+      "Funciones",
+      "3",
+      "f"
+     ],
+     [
+      "5",
+      "Derivadas",
+      "4",
+      "f"
+     ],
+     [
+      "6",
+      "Integrales",
+      "5",
+      "f"
+     ],
+     [
+      "7",
+      "Probabilidad",
+      "2",
+      "t"
+     ],
+     [
+      "8",
+      "Estadística",
+      "7",
+      "f"
+     ]
+    ],
+    "total": 8
+   },
+   "con_where": true,
+   "error": {
+    "mensaje": "update or delete on table \"temas\" violates foreign key constraint \"temas_previo_fkey\" on table \"temas\""
+   }
+  },
+  {
+   "inicio": 49,
+   "fin": 100,
+   "salida": "ALTER TABLE\n",
+   "tipo": "alter",
+   "tramos": {},
+   "tabla": "temas",
+   "filas_afectadas": -1,
+   "estado": "ALTER TABLE",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "previo",
+      "tipo": "integer"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Números",
+      null
+     ],
+     [
+      "2",
+      "Fracciones",
+      "1"
+     ],
+     [
+      "3",
+      "Ecuaciones",
+      "2"
+     ],
+     [
+      "4",
+      "Funciones",
+      "3"
+     ],
+     [
+      "5",
+      "Derivadas",
+      "4"
+     ],
+     [
+      "6",
+      "Integrales",
+      "5"
+     ],
+     [
+      "7",
+      "Probabilidad",
+      "2"
+     ],
+     [
+      "8",
+      "Estadística",
+      "7"
+     ]
+    ],
+    "total": 8
+   }
+  },
+  {
+   "inicio": 102,
+   "fin": 214,
+   "salida": "ALTER TABLE\n",
+   "tipo": "alter",
+   "tramos": {
+    "SET": [
+     206,
+     214
+    ]
+   },
+   "tabla": "temas",
+   "filas_afectadas": -1,
+   "estado": "ALTER TABLE",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "previo",
+      "tipo": "integer"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Números",
+      null
+     ],
+     [
+      "2",
+      "Fracciones",
+      "1"
+     ],
+     [
+      "3",
+      "Ecuaciones",
+      "2"
+     ],
+     [
+      "4",
+      "Funciones",
+      "3"
+     ],
+     [
+      "5",
+      "Derivadas",
+      "4"
+     ],
+     [
+      "6",
+      "Integrales",
+      "5"
+     ],
+     [
+      "7",
+      "Probabilidad",
+      "2"
+     ],
+     [
+      "8",
+      "Estadística",
+      "7"
+     ]
+    ],
+    "total": 8
+   }
+  },
+  {
+   "inicio": 216,
+   "fin": 263,
+   "salida": "DELETE 1\n",
+   "tipo": "delete",
+   "tramos": {
+    "FROM": [
+     223,
+     233
+    ],
+    "WHERE": [
+     234,
+     263
+    ]
+   },
+   "tabla": "temas",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "previo",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "__where",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Números",
+      null,
+      "f"
+     ],
+     [
+      "2",
+      "Fracciones",
+      "1",
+      "f"
+     ],
+     [
+      "3",
+      "Ecuaciones",
+      "2",
+      "f"
+     ],
+     [
+      "4",
+      "Funciones",
+      "3",
+      "f"
+     ],
+     [
+      "5",
+      "Derivadas",
+      "4",
+      "f"
+     ],
+     [
+      "6",
+      "Integrales",
+      "5",
+      "f"
+     ],
+     [
+      "7",
+      "Probabilidad",
+      "2",
+      "t"
+     ],
+     [
+      "8",
+      "Estadística",
+      "7",
+      "f"
+     ]
+    ],
+    "total": 8
+   },
+   "con_where": true,
+   "filas_afectadas": 1,
+   "estado": "DELETE 1",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "previo",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "__nueva",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Números",
+      null,
+      "f"
+     ],
+     [
+      "2",
+      "Fracciones",
+      "1",
+      "f"
+     ],
+     [
+      "3",
+      "Ecuaciones",
+      "2",
+      "f"
+     ],
+     [
+      "4",
+      "Funciones",
+      "3",
+      "f"
+     ],
+     [
+      "5",
+      "Derivadas",
+      "4",
+      "f"
+     ],
+     [
+      "6",
+      "Integrales",
+      "5",
+      "f"
+     ],
+     [
+      "8",
+      "Estadística",
+      null,
+      "t"
+     ]
+    ],
+    "total": 7
+   }
+  },
+  {
+   "inicio": 265,
+   "fin": 296,
+   "salida": " id |   nombre    | previo \n----+-------------+--------\n  1 | Números     |       \n  2 | Fracciones  |      1\n  3 | Ecuaciones  |      2\n  4 | Funciones   |      3\n  5 | Derivadas   |      4\n  6 | Integrales  |      5\n  8 | Estadística |       \n(7 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     265,
+     273
+    ],
+    "FROM": [
+     274,
+     284
+    ],
+    "ORDER BY": [
+     285,
+     296
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM temas",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "previo",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Números",
+       null
+      ],
+      [
+       "2",
+       "Fracciones",
+       "1"
+      ],
+      [
+       "3",
+       "Ecuaciones",
+       "2"
+      ],
+      [
+       "4",
+       "Funciones",
+       "3"
+      ],
+      [
+       "5",
+       "Derivadas",
+       "4"
+      ],
+      [
+       "6",
+       "Integrales",
+       "5"
+      ],
+      [
+       "8",
+       "Estadística",
+       null
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT * FROM temas",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "previo",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Números",
+       null
+      ],
+      [
+       "2",
+       "Fracciones",
+       "1"
+      ],
+      [
+       "3",
+       "Ecuaciones",
+       "2"
+      ],
+      [
+       "4",
+       "Funciones",
+       "3"
+      ],
+      [
+       "5",
+       "Derivadas",
+       "4"
+      ],
+      [
+       "6",
+       "Integrales",
+       "5"
+      ],
+      [
+       "8",
+       "Estadística",
+       null
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT * FROM temas ORDER BY id",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "previo",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Números",
+       null
+      ],
+      [
+       "2",
+       "Fracciones",
+       "1"
+      ],
+      [
+       "3",
+       "Ecuaciones",
+       "2"
+      ],
+      [
+       "4",
+       "Funciones",
+       "3"
+      ],
+      [
+       "5",
+       "Derivadas",
+       "4"
+      ],
+      [
+       "6",
+       "Integrales",
+       "5"
+      ],
+      [
+       "8",
+       "Estadística",
+       null
+      ]
+     ],
+     "total": 7
+    }
+   ]
+  }
+ ]
+}

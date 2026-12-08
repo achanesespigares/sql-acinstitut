@@ -137,6 +137,8 @@ function dibuja(el, C, D) {
 
   function explicaFin(r) {
     const sql = sqlDe(D.pasos[r.paso]).toUpperCase();
+    if (r.estado === "error" && /check constraint/.test(r.mensaje))
+      return "Al seguir, hace la cuenta con la fila tal como ha quedado, y la fila nueva no cumple la regla " + codigo("CHECK") + " de la tabla. PostgreSQL la rechaza: " + esc(r.mensaje) + ".";
     if (r.estado === "error") return "Pero no puede: " + esc(r.mensaje) + ".";
     if (/^UPDATE|^DELETE/.test(sql) && / 0$/.test(r.tag || ""))
       return "Al seguir, vuelve a mirar el " + codigo("WHERE") + " en la fila tal como ha quedado, y ya no lo cumple: " + codigo(r.tag) + ", no cambia nada.";
@@ -183,6 +185,8 @@ function dibuja(el, C, D) {
       else if (ea.tx && ea.nivel !== "READ COMMITTED") t += "Con " + codigo(ea.nivel) + ", ve la base de datos como estaba en la primera consulta de su transacción, aunque después otra sesión haya guardado cambios.";
       else if (ea.tx) t += "Con " + codigo("READ COMMITTED") + ", el nivel de siempre, cada consulta ve lo guardado en ese momento, más los cambios propios sin guardar.";
       else t += "Ve lo guardado en este momento.";
+    } else if (/^ALTER TABLE/.test(sql)) {
+      t += "Cambia la tabla" + (/ADD CONSTRAINT|CHECK/.test(sql) ? ": le pone una regla que PostgreSQL mirará en cada fila que se guarde, venga de la sesión que venga" : "") + "." + (ea.tx ? "" : " Sin " + codigo("BEGIN") + ", se guarda en el acto.");
     } else t += "psql escribe " + codigo(p.tag || "") + ".";
     (p.sueltas || []).forEach(r => { t += " <b>Entonces, la sesión " + r.sesion + "</b>, que esperaba, sigue. " + explicaFin(r); });
     return t;

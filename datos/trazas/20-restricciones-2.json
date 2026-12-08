@@ -1,0 +1,203 @@
+{
+ "codigo": "-- Sesión A\nALTER TABLE grupos\nADD CONSTRAINT plazas_no_negativas CHECK (plazas >= 0);\nBEGIN;\nUPDATE grupos SET plazas = plazas - 1\nWHERE nombre = '2C';\n-- Sesión B\nUPDATE grupos SET plazas = plazas - 1\nWHERE nombre = '2C';\n-- Sesión A\nCOMMIT;\n",
+ "sesiones": true,
+ "pasos": [
+  {
+   "sesion": "A",
+   "inicio": 12,
+   "fin": 85,
+   "estado": "hecho",
+   "tag": "ALTER TABLE",
+   "salida": "ALTER TABLE\n",
+   "guardado": {
+    "tabla": "grupos",
+    "columnas": [
+     "nombre",
+     "turno",
+     "plazas"
+    ],
+    "filas": [
+     [
+      "2A",
+      "mañana",
+      "0"
+     ],
+     [
+      "2B",
+      "mañana",
+      "0"
+     ],
+     [
+      "2C",
+      "tarde",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "A",
+   "inicio": 87,
+   "fin": 92,
+   "estado": "hecho",
+   "tag": "BEGIN",
+   "salida": "BEGIN\n",
+   "guardado": {
+    "tabla": "grupos",
+    "columnas": [
+     "nombre",
+     "turno",
+     "plazas"
+    ],
+    "filas": [
+     [
+      "2A",
+      "mañana",
+      "0"
+     ],
+     [
+      "2B",
+      "mañana",
+      "0"
+     ],
+     [
+      "2C",
+      "tarde",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "A",
+   "inicio": 94,
+   "fin": 151,
+   "estado": "hecho",
+   "tag": "UPDATE 1",
+   "salida": "UPDATE 1\n",
+   "guardado": {
+    "tabla": "grupos",
+    "columnas": [
+     "nombre",
+     "turno",
+     "plazas"
+    ],
+    "filas": [
+     [
+      "2A",
+      "mañana",
+      "0"
+     ],
+     [
+      "2B",
+      "mañana",
+      "0"
+     ],
+     [
+      "2C",
+      "tarde",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 165,
+   "fin": 222,
+   "estado": "espera",
+   "guardado": {
+    "tabla": "grupos",
+    "columnas": [
+     "nombre",
+     "turno",
+     "plazas"
+    ],
+    "filas": [
+     [
+      "2A",
+      "mañana",
+      "0"
+     ],
+     [
+      "2B",
+      "mañana",
+      "0"
+     ],
+     [
+      "2C",
+      "tarde",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "A",
+   "inicio": 236,
+   "fin": 242,
+   "estado": "hecho",
+   "tag": "COMMIT",
+   "salida": "COMMIT\n",
+   "sueltas": [
+    {
+     "paso": 3,
+     "sesion": "B",
+     "estado": "error",
+     "mensaje": "new row for relation \"grupos\" violates check constraint \"plazas_no_negativas\"",
+     "salida": "ERROR:  new row for relation \"grupos\" violates check constraint \"plazas_no_negativas\"\n"
+    }
+   ],
+   "guardado": {
+    "tabla": "grupos",
+    "columnas": [
+     "nombre",
+     "turno",
+     "plazas"
+    ],
+    "filas": [
+     [
+      "2A",
+      "mañana",
+      "0"
+     ],
+     [
+      "2B",
+      "mañana",
+      "0"
+     ],
+     [
+      "2C",
+      "tarde",
+      "0"
+     ]
+    ]
+   }
+  }
+ ],
+ "guardado_inicial": {
+  "tabla": "grupos",
+  "columnas": [
+   "nombre",
+   "turno",
+   "plazas"
+  ],
+  "filas": [
+   [
+    "2A",
+    "mañana",
+    "0"
+   ],
+   [
+    "2B",
+    "mañana",
+    "0"
+   ],
+   [
+    "2C",
+    "tarde",
+    "1"
+   ]
+  ]
+ }
+}

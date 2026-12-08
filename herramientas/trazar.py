@@ -826,6 +826,11 @@ def traza(ruta):
                     t = arbol.this.this if isinstance(arbol.this, exp.Schema) else arbol.this
                     if isinstance(t, exp.Table):
                         destino = t.sql(dialect="postgres")
+                # ALTER TABLE … VALIDATE CONSTRAINT / ALTER CONSTRAINT: sqlglot los lee como Command
+                m = re.match(r"\s*ALTER\s+TABLE\s+(?:ONLY\s+)?(\w+)", sql, re.I) if isinstance(arbol, exp.Command) else None
+                if m:
+                    paso["tipo"], destino = "alter", m.group(1)
+                previa = foto(c, destino) if paso["tipo"] == "alter" and destino and existe(c, destino) else None
                 if destino:
                     paso["tabla"] = destino
                     if isinstance(arbol, (exp.Update, exp.Delete)) and existe(c, destino):
@@ -850,8 +855,15 @@ def traza(ruta):
                         if "antes" in paso and isinstance(arbol, (exp.Insert, exp.Update)):
                             antes_sin = {"filas": [f[:-1] for f in paso["antes"]["filas"]]} if isinstance(arbol, exp.Update) else paso["antes"]
                             marca_nuevas(antes_sin, paso["despues"])
+                        elif "antes" in paso and isinstance(arbol, exp.Delete):
+                            # ON DELETE SET NULL en la misma tabla (capítulo 20): además de borrar, cambian otras filas
+                            antes_sin = {"filas": [f[:-1] for f in paso["antes"]["filas"]]}
+                            if any(f not in antes_sin["filas"] for f in paso["despues"]["filas"]):
+                                marca_nuevas(antes_sin, paso["despues"])
                 except psycopg.Error as err:
                     paso["error"] = {"mensaje": err.diag.message_primary}
+                    if previa is not None:   # un ALTER TABLE que falla: la tabla, sin cambios
+                        paso["antes"] = previa
             pasos.append(paso)
     return {"codigo": texto, "pasos": pasos}
 

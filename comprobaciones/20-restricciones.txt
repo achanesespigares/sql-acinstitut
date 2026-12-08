@@ -1,0 +1,67 @@
+    tabla    |           conname            | contype 
+-------------+------------------------------+---------
+ alumnos     | alumnos_grupo_fkey           | f
+ asignaturas | asignaturas_nombre_key       | u
+ notas       | notas_alumno_id_fkey         | f
+ notas       | notas_asignatura_id_fkey     | f
+ temas       | temas_nombre_key             | u
+ temas       | temas_previo_fkey            | f
+ examenes    | examenes_asignatura_id_fkey  | f
+ examenes    | examenes_grupo_fkey          | f
+ historico   | historico_asignatura_id_fkey | f
+(9 rows)
+
+ nulo | once 
+------+------
+      | f
+(1 row)
+
+psql:10: ERROR:  new row for relation "asignaturas" violates check constraint "asignaturas_horas_check"
+DETAIL:  Failing row contains (5, Dibujo, 0).
+psql:15: ERROR:  new row for relation "temas" violates check constraint "previo_distinto"
+DETAIL:  Failing row contains (3, Ecuaciones, 3).
+ id | nombre |    telefono     
+----+--------+-----------------
+  2 | Marc   | 622 345 678
+  3 | Aisha  | +34 699 112 233
+  5 | Elena  | 61234567
+  6 | Hugo   | 655-443-322
+(4 rows)
+
+psql:20: ERROR:  check constraint "telefono_nueve" of relation "alumnos" is violated by some row
+ sin_correo 
+------------
+          3
+(1 row)
+
+psql:27: ERROR:  duplicate key value violates unique constraint "alumnos_correo_key"
+DETAIL:  Key (correo)=(lucia.martin@gmail.com) already exists.
+psql:31: ERROR:  duplicate key value violates unique constraint "correo_unico"
+DETAIL:  Key (correo)=(null) already exists.
+ id | nombre  | previo 
+----+---------+--------
+  1 | Números |       
+(1 row)
+
+psql:44: ERROR:  null value in column "grupo" of relation "examenes" violates not-null constraint
+DETAIL:  Failing row contains (10, 4, null, 2027-05-12 16:00:00+02, 45).
+CONTEXT:  SQL statement "UPDATE ONLY "public"."examenes" SET "grupo" = NULL WHERE $1 OPERATOR(pg_catalog.=) "grupo""
+ nombre | turno  | plazas 
+--------+--------+--------
+ 2A     | mañana |      0
+ 2B     | mañana |      0
+ 2C     | tarde  |      1
+(3 rows)
+
+psql:59: ERROR:  update or delete on table "grupos" violates RESTRICT setting of foreign key constraint "examenes_grupo_fkey" on table "examenes"
+DETAIL:  Key (nombre)=(2C) is referenced from table "examenes".
+psql:64: ERROR:  update or delete on table "grupos" violates foreign key constraint "examenes_grupo_fkey" on table "examenes"
+DETAIL:  Key (nombre)=(2C) is still referenced from table "examenes".
+psql:69: ERROR:  value for domain nota10 violates check constraint "nota10_check"
+ alumno_id | nota 
+-----------+------
+         4 |  5.5
+         6 |     
+(2 rows)
+
+psql:71: ERROR:  value for domain nota10 violates check constraint "nota10_check"

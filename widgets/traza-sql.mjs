@@ -257,7 +257,7 @@ function dibuja(el, C, D) {
     const cambio = modo && modo.fase;   // la tabla de un INSERT, UPDATE o DELETE
     // en un UPDATE, la fila de antes con la misma primera columna, para ver qué celdas cambian
     const previas = {};
-    if (modo && modo.tipo === "update" && modo.antes) modo.antes.filas.forEach(f => { previas[f[0]] = f; });
+    if (modo && (modo.tipo === "update" || modo.tipo === "delete") && modo.antes) modo.antes.filas.forEach(f => { previas[f[0]] = f; });
     const vis = e.columnas.map((c, i) => ({ ...c, i })).filter(c => !especial.has(c.nombre));
     const iO = e.columnas.findIndex(c => c.nombre === "__on");
     const iW = iO >= 0 ? iO : e.columnas.findIndex(c => c.nombre === "__where");
@@ -556,7 +556,8 @@ function dibuja(el, C, D) {
     const p = paso.p, tabla = p.tabla ? codigo(p.tabla) : "";
     const n = p.filas_afectadas;
     const de = (k, s, pl) => k + " " + (k === 1 ? s : pl);
-    if (p.error && paso.fase !== "antes") return "PostgreSQL rechaza la instrucción: " + esc(p.error.mensaje) + ". No cambia nada" + (tabla ? " en " + tabla : "") + ", y psql escribe el error.";
+    if (p.error && paso.fase !== "antes") return "PostgreSQL rechaza la instrucción: " + esc(p.error.mensaje) + ". No cambia nada" + (tabla ? " en " + tabla : "") + ", y psql escribe el error." +
+      (/is violated by some row/.test(p.error.mensaje) ? " Una regla no se puede añadir si alguna fila de la tabla ya la incumple: PostgreSQL las mira todas antes de aceptarla." : "");
     switch (p.tipo) {
       case "create": {
         // CREATE INDEX nombre ON tabla (columnas): no hay tabla que enseñar
@@ -592,17 +593,51 @@ function dibuja(el, C, D) {
         if (p.tipo === "update")
           return codigo(textoDe(p, "SET")) + ": cambia " + (n === 1 ? "esa fila" : "esas " + filas(n)) + ". En color, lo que ha cambiado; las demás filas siguen igual. psql escribe " + codigo(p.estado) + ".";
         const quedan = p.despues ? p.despues.total : 0;
-        return (n === 1 ? "Se borra esa fila" : "Se borran esas " + filas(n)) + ": " + tabla + (quedan ? " se queda con " + filas(quedan) : " se queda vacía, sin ninguna fila") + ". psql escribe " + codigo(p.estado) + ".";
+        const iNu = p.despues ? p.despues.columnas.findIndex(c => c.nombre === "__nueva") : -1;
+        const otras = iNu >= 0 ? p.despues.filas.filter(f => f[iNu] === "t").length : 0;
+        return (n === 1 ? "Se borra esa fila" : "Se borran esas " + filas(n)) + ": " + tabla + (quedan ? " se queda con " + filas(quedan) : " se queda vacía, sin ninguna fila") + "." +
+          (otras ? " Pero además " + (otras === 1 ? "cambia otra fila, en color: señalaba" : "cambian otras " + filas(otras) + ", en color: señalaban") + " a la que se ha borrado, y su clave foránea dice qué hacer entonces" +
+            (/ON\s+DELETE\s+SET\s+NULL/i.test(T) ? ": con " + codigo("ON DELETE SET NULL") + ", poner NULL" : "") + ". psql no lo cuenta: " : " psql escribe ") + codigo(p.estado) + ".";
       }
       case "explain":
         if (/^\s*EXPLAIN\s*\([^)]*\bANALYZE\b/i.test(T.slice(p.inicio, p.fin)))
           return "Con " + codigo("ANALYZE") + ", " + codigo("EXPLAIN") + " sí ejecuta la consulta, y en cada paso del plan escribe lo que pasó de verdad: " + codigo("actual rows") +
             " son las filas que salieron de ese paso, y " + codigo("loops") + " cuántas veces se hizo. psql lo escribe debajo, y se lee de las líneas más metidas hacia fuera.";
         return "<code>EXPLAIN</code> no ejecuta la consulta: enseña su <b>plan</b>, el camino que va a seguir PostgreSQL para encontrar las filas. psql lo escribe debajo, y se lee de las líneas más metidas hacia fuera.";
-      case "alter": return "<code>ALTER TABLE</code> cambia cómo es la tabla" + (tabla ? " " + tabla : "") + ": sus columnas o sus reglas. No toca ninguna fila. psql escribe " + codigo(p.estado || "ALTER TABLE") + ".";
+      case "alter": {
+        const ins = T.slice(p.inicio, p.fin).replace(/\s+/g, " ");
+        const en = tabla ? " a " + tabla : "";
+        let m;
+        if ((m = ins.match(/\bADD (?:CONSTRAINT (\w+) )?CHECK\b/i)))
+          return codigo("ALTER TABLE") + " le pone" + en + " una regla" + (m[1] ? ", " + codigo(m[1]) : "") + ": una condición que PostgreSQL mirará en cada fila que se guarde. " +
+            (/\bNOT VALID\b/i.test(ins) ? "Con " + codigo("NOT VALID") + ", no mira las filas que ya hay: solo las que se guarden a partir de ahora." :
+              "Antes de aceptarla, comprueba que la cumplen todas las filas que ya hay. No cambia ninguna.") + " psql escribe " + codigo(p.estado || "ALTER TABLE") + ".";
+        if ((m = ins.match(/\bADD (?:CONSTRAINT (\w+) )?FOREIGN KEY\b/i))) {
+          const acc = (ins.match(/\bON DELETE (SET NULL|SET DEFAULT|CASCADE|RESTRICT|NO ACTION)\b/i) || [])[1];
+          const que = { "SET NULL": "poner NULL en las filas que la señalan", "SET DEFAULT": "poner su valor por defecto en las filas que la señalan",
+            "CASCADE": "borrar también las filas que la señalan", "RESTRICT": "no dejarlo, sin esperar", "NO ACTION": "no dejarlo" }[acc ? acc.toUpperCase() : ""];
+          return codigo("ALTER TABLE") + " le pone" + en + " una clave foránea" + (m[1] ? ", " + codigo(m[1]) : "") + ". Comprueba que las filas que ya hay la cumplen; no cambia ninguna." +
+            (que ? " Con " + codigo("ON DELETE " + acc.toUpperCase()) + ", lo que hará al borrar una fila señalada es " + que + "." : "") + " psql escribe " + codigo(p.estado || "ALTER TABLE") + ".";
+        }
+        if ((m = ins.match(/\bDROP CONSTRAINT (\w+)/i)))
+          return codigo("ALTER TABLE") + " le quita" + en + " la regla " + codigo(m[1]) + ". No cambia ninguna fila: desde ahora, esa regla ya no se mira. psql escribe " + codigo(p.estado || "ALTER TABLE") + ".";
+        if ((m = ins.match(/\bVALIDATE CONSTRAINT (\w+)/i)))
+          return codigo("VALIDATE CONSTRAINT") + " comprueba ahora todas las filas de " + tabla + " con la regla " + codigo(m[1]) + ", que se añadió con " + codigo("NOT VALID") +
+            ". Todas la cumplen: desde ahora, la regla vale para la tabla entera. psql escribe " + codigo(p.estado || "ALTER TABLE") + ".";
+        if ((m = ins.match(/\bALTER CONSTRAINT (\w+) DEFERRABLE\b/i)))
+          return codigo("ALTER TABLE") + " dice que la regla " + codigo(m[1]) + " <b>se puede aplazar</b>: dentro de una transacción, se podrá pedir que no se mire hasta el " + codigo("COMMIT") +
+            ". Si nadie lo pide, se sigue mirando en cada instrucción. psql escribe " + codigo(p.estado || "ALTER TABLE") + ".";
+        return "<code>ALTER TABLE</code> cambia cómo es la tabla" + (tabla ? " " + tabla : "") + ": sus columnas o sus reglas. No toca ninguna fila. psql escribe " + codigo(p.estado || "ALTER TABLE") + ".";
+      }
+      case "command": {
+        const m = T.slice(p.inicio, p.fin).replace(/\s+/g, " ").match(/^\s*SET CONSTRAINTS (.+?) DEFERRED/i);
+        if (m) return codigo("SET CONSTRAINTS") + " aplaza la regla " + codigo(m[1]) + " en esta transacción: no se mirará en cada instrucción, sino al " + codigo("COMMIT") + ". psql escribe " + codigo(p.estado || "SET CONSTRAINTS") + ".";
+        break;
+      }
       case "transaction": return "<code>BEGIN</code> abre una transacción: desde aquí, los cambios son provisionales hasta un <code>COMMIT</code>, que los guarda, o un <code>ROLLBACK</code>, que los deshace.";
       case "rollback": return "<code>ROLLBACK</code> deshace todo lo hecho desde el <code>BEGIN</code>, como si no hubiera pasado nada.";
-      case "commit": return "<code>COMMIT</code> guarda para siempre todo lo hecho desde el <code>BEGIN</code>.";
+      case "commit": return "<code>COMMIT</code> guarda para siempre todo lo hecho desde el <code>BEGIN</code>." +
+        (/\bSET\s+CONSTRAINTS\b[^;]*\bDEFERRED\b/i.test(T) && !p.error ? " Antes, mira las reglas aplazadas con la base de datos tal como queda: ahora se cumplen." : "");
     }
     return "PostgreSQL ejecuta la instrucción. psql escribe " + codigo(p.estado || "") + ".";
   }
