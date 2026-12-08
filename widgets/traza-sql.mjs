@@ -49,6 +49,7 @@ pre.tq-codigo{ margin:0; font:400 14px/1.85 var(--mono); overflow-x:auto; backgr
 .tq td .nulo{ font:600 10.5px/1 var(--titulo); letter-spacing:.06em; color:var(--banda); border:1px dashed var(--filete); border-radius:3px; padding:2px 4px; }
 .tq tr.fuera td{ color:#AAA; text-decoration:line-through; text-decoration-color:#CCC; }
 .tq tr.fuera td .ver{ text-decoration:none; }
+.tq tr.fuera td.gr{ text-decoration:none; color:var(--acento); }
 .tq td.vd{ white-space:nowrap; }
 .tq .ver{ display:inline-block; font:700 11px/1 var(--titulo); padding:4px 6px; border-radius:4px; }
 .tq .ver.t{ background:var(--sisuave); color:var(--si); }
@@ -119,6 +120,9 @@ const NOMBRES = { "SUBCONSULTA": "subconsulta", "FROM": "FROM", "JOIN": "JOIN", 
 const TRAMO = { "FROM": ["FROM"], "WHERE": ["WHERE"], "GROUP BY": ["GROUP BY"], "HAVING": ["HAVING"], "SELECT": ["SELECT"],
   "DISTINCT": ["SELECT"], "ORDER BY": ["ORDER BY"], "LIMIT": ["LIMIT", "OFFSET"] };
 // el nombre corto de lo que se junta: la tabla sin su alias, o el alias de una lista VALUES o una subconsulta
+// el nombre de una etapa en el tubo: las de UNION, INTERSECT y EXCEPT llevan su número o su operación
+const nombreEtapa = e => e.etapa === "JOIN" ? "JOIN " + nombreTabla(e.tabla) : e.etapa === "CONSULTA" ? "consulta " + e.rama :
+  e.etapa === "CONJUNTO" ? e.op : e.etapa === "RESULTADO" ? "resultado" : (NOMBRES[e.etapa] || e.etapa);
 const nombreTabla = s => s.startsWith("(") ? ((s.match(/\)\s+AS\s+(\w+)/i) || [])[1] || "subconsulta") : s.split(" ")[0];
 const NUMERICOS = /^(integer|bigint|smallint|numeric|real|double precision)/;
 
@@ -163,14 +167,15 @@ function dibuja(el, C, D) {
   let k = -1, timer = null;
 
   function pintaCodigo(marca, activa, error) {
-    // marca = [ini, fin] del trozo que se resalta; activa = [ini, fin] de la instrucción
+    // marca = [ini, fin] del trozo que se resalta (o una lista de trozos); activa = [ini, fin] de la instrucción
+    const trozos = !marca ? [] : Array.isArray(marca[0]) ? marca : [marca];
     const lineas = T.split("\n");
     let pos = 0;
     q(".tq-codigo").innerHTML = lineas.map((l, n) => {
       const ini = pos; pos += l.length + 1;
       let html = "", abierta = null;
       for (let c = 0; c < l.length; c++) {
-        const g = ini + c, cl = colTexto[g], m = marca && g >= marca[0] && g < marca[1];
+        const g = ini + c, cl = colTexto[g], m = trozos.some(r => g >= r[0] && g < r[1]);
         html += (m ? '<span class="marca">' : "") + (cl ? '<span class="' + cl + '">' + esc(l[c]) + "</span>" : esc(l[c])) + (m ? "</span>" : "");
       }
       const dentro = activa && !(pos - 1 < activa[0] || ini > activa[1]);
@@ -183,9 +188,9 @@ function dibuja(el, C, D) {
     const tubo = q(".tq-tubo");
     if (!paso || paso.p.tipo !== "select") { tubo.innerHTML = ""; tubo.style.display = "none"; return; }
     tubo.style.display = "";
-    const ets = paso.p.etapas.map(e => e.etapa === "JOIN" ? "JOIN " + nombreTabla(e.tabla) : e.etapa);
+    const ets = paso.p.etapas.map(nombreEtapa);
     const ahora = paso.error ? -1 : paso.j;
-    tubo.innerHTML = ets.map((e, j) => '<span class="et' + (j < ahora || paso.error ? " hecha" : "") + (j === ahora ? " ahora" : "") + '">' + esc(NOMBRES[e] || e) + "</span>")
+    tubo.innerHTML = ets.map((e, j) => '<span class="et' + (j < ahora || paso.error ? " hecha" : "") + (j === ahora ? " ahora" : "") + '">' + esc(e) + "</span>")
       .join('<span class="fle" aria-hidden="true">→</span>');
   }
 
@@ -201,7 +206,7 @@ function dibuja(el, C, D) {
     const env = q(".tq-tabla-env"), pie = q(".tq-pie");
     if (!e) { q(".tq-bloque-tabla").style.display = "none"; return; }
     q(".tq-bloque-tabla").style.display = "";
-    const especial = new Set(["__where", "__on", "__grupo", "__having", "__nueva", "__sin_pareja"]);
+    const especial = new Set(["__where", "__on", "__grupo", "__having", "__nueva", "__sin_pareja", "__de", "__queda"]);
     const iS = e.columnas.findIndex(c => c.nombre === "__sin_pareja");
     const iN = e.columnas.findIndex(c => c.nombre === "__nueva");
     const cambio = modo && modo.fase;   // la tabla de un INSERT, UPDATE o DELETE
@@ -213,8 +218,10 @@ function dibuja(el, C, D) {
     const iW = iO >= 0 ? iO : e.columnas.findIndex(c => c.nombre === "__where");
     const iG = e.columnas.findIndex(c => c.nombre === "__grupo");
     const iH = e.columnas.findIndex(c => c.nombre === "__having");
+    const iD = e.columnas.findIndex(c => c.nombre === "__de"), iQ = e.columnas.findIndex(c => c.nombre === "__queda");
     const pregunta = cambio ? (modo.tipo === "delete" ? "¿se borra?" : "¿se cambia?") : "¿pasa?";
-    const extra = iO >= 0 ? "<th><span class='nc'>ON</span><span class='tc'>¿encaja?</span></th>" :
+    const extra = iQ >= 0 ? "<th><span class='nc'>" + esc(e.op) + "</span><span class='tc'>¿queda?</span></th><th><span class='nc'>de</span><span class='tc'>&nbsp;</span></th>" :
+      iO >= 0 ? "<th><span class='nc'>ON</span><span class='tc'>¿encaja?</span></th>" :
       iW >= 0 ? "<th><span class='nc'>WHERE</span><span class='tc'>" + pregunta + "</span></th>" :
       iH >= 0 ? "<th><span class='nc'>HAVING</span><span class='tc'>¿pasa?</span></th>" :
       iG >= 0 ? "<th><span class='nc'>grupo</span><span class='tc'>&nbsp;</span></th>" : "";
@@ -229,6 +236,12 @@ function dibuja(el, C, D) {
         if (ant) return '<tr class="nueva">' + vis.map(c => celda(f[c.i], c.tipo, ant[c.i] !== f[c.i])).join("") + "</tr>";
       }
       if (iH >= 0) { if (f[iH] !== "t") cl = "fuera"; ex = '<td class="vd">' + veredicto(f[iH]) + "</td>"; }
+      if (iQ >= 0) {
+        const d = f[iD];
+        cl = (Number(d) % 2 ? "g1" : "g2") + (previo !== null && d !== previo ? " ini" : "") + (f[iQ] === "t" ? "" : " fuera");
+        ex = '<td class="vd">' + (f[iQ] === "t" ? '<span class="ver t">sí</span>' : '<span class="ver f">no</span>') + '</td><td class="gr">' + (d !== previo ? "consulta " + esc(d) : "") + "</td>";
+        previo = d;
+      }
       if (iG >= 0) { const g = f[iG]; cl = (Number(g) % 2 ? "g1" : "g2") + (previo !== null && g !== previo ? " ini" : ""); ex = '<td class="gr">' + (g !== previo ? "grupo " + esc(g) : "") + "</td>"; previo = g; }
       return '<tr class="' + cl + '">' + ex + vis.map(c => celda(f[c.i], c.tipo)).join("") + "</tr>";
     }).join("");
@@ -241,10 +254,11 @@ function dibuja(el, C, D) {
     const nulo = env.querySelector("tr.sola .nulo");
     const td = env.querySelector("td.cambia") || (nulo && nulo.closest("td"));
     env.scrollLeft = td ? Math.max(0, td.offsetLeft + td.offsetWidth - env.clientWidth + 12) : 0;
-    const nombreEtapa = e.etapa === "JOIN" ? "JOIN " + nombreTabla(e.tabla) + (e.cruzado ? "" : " (todas las parejas)") : (NOMBRES[e.etapa] || e.etapa);
+    const nombre = e.etapa === "JOIN" ? "JOIN " + nombreTabla(e.tabla) + (e.cruzado ? "" : " (todas las parejas)") : (NOMBRES[e.etapa] || e.etapa);
     q(".tq-tabla-tit").textContent = cambio
       ? "Tabla " + modo.tabla + (modo.fase === "antes" ? " antes del " : modo.fase === "error" ? ", sin cambios" : " después del ") + (modo.fase === "error" ? "" : (modo.tipo === "create" ? "CREATE TABLE" : modo.tipo.toUpperCase()))
-      : e.etapa === "SUBCONSULTA" ? "Resultado de la subconsulta" : "Tabla después de " + nombreEtapa;
+      : e.etapa === "SUBCONSULTA" ? "Resultado de la subconsulta" : e.etapa === "CONSULTA" ? "Resultado de la consulta " + e.rama :
+        e.etapa === "CONJUNTO" ? "Las " + e.ramas + " consultas, una debajo de otra" : e.etapa === "RESULTADO" ? "Resultado de " + e.op : "Tabla después de " + nombre;
     q(".tq-tabla-tam").textContent = iH >= 0 ? e.total + " grupos" : filas(e.total) + " × " + cols(vis.length);
     pie.textContent = e.total > e.filas.length ? "Se ven las " + e.filas.length + " primeras de " + e.total + " filas." : "";
     pie.style.display = pie.textContent ? "" : "none";
@@ -293,6 +307,38 @@ function dibuja(el, C, D) {
         } else if (sub.tipo === "exists") t += " Da " + filas(e.total) + ": a EXISTS solo le importa si hay alguna.";
         break;
       }
+      case "CONSULTA": {
+        const k = e.rama;
+        t = (k === 1 ? "PostgreSQL hace primero cada consulta por separado, con todas sus etapas. La " : "La ") + (["", "primera", "segunda", "tercera", "cuarta", "quinta"][k] || "consulta " + k) +
+          ", sola, da " + filas(e.total) + " y " + cols(vis) + ".";
+        if (k === 1) t += " Las columnas del resultado se llamarán como las de esta primera consulta.";
+        else {
+          const primera = p.etapas[0];
+          if (e.columnas.some((c, i) => primera.columnas[i] && c.nombre !== primera.columnas[i].nombre))
+            t += " Sus columnas se llaman distinto que las de la primera, pero da igual: se emparejan por su posición, la primera con la primera.";
+        }
+        break;
+      }
+      case "CONJUNTO": {
+        const iD = e.columnas.findIndex(c => c.nombre === "__de"), iQ = e.columnas.findIndex(c => c.nombre === "__queda");
+        const base = e.op.split(" ")[0], todo = / ALL$/.test(e.op);
+        const ops = Object.keys(p.tramos).filter(x => x.startsWith("OP·")).map(x => textoDe(p, x));
+        const cuantas = e.filas.reduce((m, f) => (m[f[iD]] = (m[f[iD]] || 0) + 1, m), {});
+        const suma = Object.values(cuantas).join(" + ");
+        t = codigo(ops[0]) + ": pone las filas de " + (e.ramas === 2 ? "las dos consultas" : "las " + e.ramas + " consultas") + " una debajo de otra (" + suma + " = " + filas(e.total) + ")";
+        if (base === "UNION") t += todo ? ". Con <b>ALL</b> no quita nada: se quedan todas." : " y quita las repetidas, como DISTINCT: de cada fila, se queda la primera vez que sale. Quedan " + e.quedan + ".";
+        else if (base === "INTERSECT") t += ". Se queda con las filas de la primera que también salen en la segunda" + (todo ? ": con ALL, tantas veces como salgan en las dos." : ", sin repetir.") +
+          " Las de la segunda solo sirven para comparar. Quedan " + e.quedan + ".";
+        else t += ". Se queda con las filas de la primera que <b>no</b> salen en la segunda" + (todo ? ": con ALL, cada vez que sale en la segunda se quita una copia." : ", sin repetir.") +
+          " Las de la segunda solo sirven para comparar. Quedan " + e.quedan + ".";
+        // un NULL que hay que comparar: aquí cuenta como un valor más
+        const conNulo = e.filas.filter(f => f.slice(0, iD).includes(null));
+        const clave = f => JSON.stringify(f.slice(0, iD));
+        const importa = base === "UNION" ? !todo && conNulo.some(f => conNulo.filter(g => clave(g) === clave(f)).length > 1) : conNulo.some(f => f[iD] === "1");
+        if (importa) t += " Para comparar filas, " + codigo("NULL") + " cuenta como un valor más: es igual a otro " + codigo("NULL") + " y distinto de todo lo demás, como en DISTINCT. No es como " + codigo("=") + ", que daría NULL.";
+        break;
+      }
+      case "RESULTADO": t = "Lo que da " + codigo(e.op) + ": " + filas(e.total) + "."; break;
       case "FROM": {
         t = codigo(textoDe(p, "FROM")) + ": PostgreSQL empieza por aquí, no por el SELECT. " + (multi ? "Lee la primera tabla" : "Lee la tabla entera") + ": " + filas(e.total) + " y " + cols(vis) + ".";
         if (subs.some(s => s.tipo === "tabla")) t += " Lo que hay en el FROM es una subconsulta: PostgreSQL la calcula primero, y su resultado es la tabla que lee el resto de la consulta.";
@@ -364,6 +410,7 @@ function dibuja(el, C, D) {
       case "ORDER BY": {
         const ob = textoDe(p, "ORDER BY");
         t = codigo(ob) + ": ordena las filas. Hasta ahora, su orden no estaba garantizado.";
+        if (p.conjunto) t += " Va al final y ordena el resultado entero, no solo la última consulta.";
         if (!/NULLS/i.test(ob) && e.filas.some(f => f.includes(null)))
           t += " Para ordenar, un NULL cuenta como mayor que cualquier valor: va al final de menor a mayor y al principio con DESC.";
         break;
@@ -438,6 +485,9 @@ function dibuja(el, C, D) {
       let marca = null;
       if (p.tipo === "select" && paso.e) {
         if (paso.e.etapa === "SUBCONSULTA" && p.subconsultas) { const s = p.subconsultas[paso.e.sub - 1]; marca = [s.inicio, s.fin]; }
+        const e = paso.e;
+        if (e.etapa === "CONSULTA") marca = p.tramos["CONSULTA·" + e.rama];
+        if (e.etapa === "CONJUNTO") marca = Object.keys(p.tramos).filter(x => x.startsWith("OP·")).map(x => p.tramos[x]);
         const nombres = paso.e.join ? [(paso.e.etapa === "ON" ? "ON·" : "JOIN·") + paso.e.join] : (TRAMO[paso.e.etapa] || []);
         const rs = nombres.map(x => p.tramos[x]).filter(Boolean);
         if (rs.length && !marca) marca = [Math.min(...rs.map(r => r[0])), Math.max(...rs.map(r => r[1]))];

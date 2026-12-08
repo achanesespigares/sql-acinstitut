@@ -1,0 +1,220 @@
+ nombre |  ciudad   
+--------+-----------
+ Lucía  | Barcelona
+ Marc   | Badalona
+ Elena  | 
+ Nora   | Barcelona
+(4 rows)
+
+ nombre |  ciudad   
+--------+-----------
+ Aisha  | Barcelona
+ Pau    | Sabadell
+ Hugo   | Terrassa
+ Iker   | Badalona
+(4 rows)
+
+ count 
+-------
+     8
+(1 row)
+
+  ciudad   
+-----------
+ Badalona
+ Barcelona
+ Sabadell
+ Terrassa
+ 
+(5 rows)
+
+  ciudad   
+-----------
+ Badalona
+ Barcelona
+ Sabadell
+ Terrassa
+ 
+(5 rows)
+
+  ciudad   
+-----------
+ Badalona
+ Barcelona
+(2 rows)
+
+  ciudad   
+-----------
+ Badalona
+ Barcelona
+(2 rows)
+
+  ciudad  
+----------
+ Sabadell
+ Terrassa
+(2 rows)
+
+ ciudad 
+--------
+ 
+(1 row)
+
+ asignatura | notas | media 
+------------+-------+-------
+ Física     |     6 |  6.70
+ Química    |     4 |  7.40
+ Todas      |    17 |  6.92
+(3 rows)
+
+psql:17: ERROR:  each UNION query must have the same number of columns
+LINE 1: SELECT nombre, edad FROM alumnos UNION SELECT nombre FROM gr...
+                                                      ^
+psql:18: ERROR:  UNION types text and integer cannot be matched
+LINE 1: SELECT nombre FROM alumnos UNION SELECT edad FROM alumnos;
+                                                ^
+  nombre  |  ciudad   
+----------+-----------
+ Badalona | Marc
+ Lucía    | Barcelona
+(2 rows)
+
+  ciudad   
+-----------
+ Badalona
+ Barcelona
+(2 rows)
+
+  ciudad   
+-----------
+ Barcelona
+ 
+(2 rows)
+
+                    QUERY PLAN                    
+--------------------------------------------------
+ Unique
+   ->  Sort
+         Sort Key: alumnos.ciudad
+         ->  Append
+               ->  Seq Scan on alumnos
+                     Filter: (grupo = '2A'::text)
+               ->  Seq Scan on alumnos alumnos_1
+                     Filter: (grupo = '2B'::text)
+(8 rows)
+
+              QUERY PLAN              
+--------------------------------------
+ Append
+   ->  Seq Scan on alumnos
+         Filter: (grupo = '2A'::text)
+   ->  Seq Scan on alumnos alumnos_1
+         Filter: (grupo = '2B'::text)
+(5 rows)
+
+                 QUERY PLAN                 
+--------------------------------------------
+ SetOp Except
+   ->  Sort
+         Sort Key: alumnos.ciudad
+         ->  Seq Scan on alumnos
+               Filter: (grupo = '2B'::text)
+   ->  Sort
+         Sort Key: alumnos_1.ciudad
+         ->  Seq Scan on alumnos alumnos_1
+               Filter: (grupo = '2A'::text)
+(9 rows)
+
+  ciudad   
+-----------
+ Badalona
+ Barcelona
+ Terrassa
+(3 rows)
+
+ alumno_id 
+-----------
+         1
+         3
+         4
+         6
+         8
+(5 rows)
+
+ alumno_id 
+-----------
+         7
+(1 row)
+
+ ?column? 
+----------
+        1
+        1
+(2 rows)
+
+ ?column? 
+----------
+        1
+(1 row)
+
+psql:32: ERROR:  UNION types integer and text cannot be matched
+LINE 1: SELECT id FROM alumnos UNION SELECT nombre FROM grupos;
+                                            ^
+ x  
+----
+ 1
+ 2
+ 2A
+ 2B
+ 2C
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+(11 rows)
+
+    tipo    |   nombre    
+------------+-------------
+ alumno     | Aisha
+ alumno     | Elena
+ alumno     | Hugo
+ alumno     | Iker
+ alumno     | Lucía
+ alumno     | Marc
+ alumno     | Nora
+ alumno     | Pau
+ asignatura | Física
+ asignatura | Inglés
+ asignatura | Matemáticas
+ asignatura | Química
+ grupo      | 2A
+ grupo      | 2B
+ grupo      | 2C
+(15 rows)
+
+ orden | asignatura | media 
+-------+------------+-------
+     1 | Física     |  6.70
+     1 | Química    |  7.40
+     2 | Todas      |  6.92
+(3 rows)
+
+  ciudad   
+-----------
+ Badalona
+ Barcelona
+ Sabadell
+ 
+(4 rows)
+
+  ciudad  
+----------
+ Sabadell
+(1 row)
+
+ ciudad 
+--------
+(0 rows)
+

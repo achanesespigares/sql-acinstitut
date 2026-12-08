@@ -1,0 +1,420 @@
+{
+ "codigo": "SELECT ciudad FROM alumnos WHERE grupo = '2A'\nINTERSECT ALL\nSELECT ciudad FROM alumnos WHERE grupo = '2B'\nORDER BY ciudad;\nSELECT ciudad FROM alumnos WHERE grupo = '2A'\nEXCEPT ALL\nSELECT ciudad FROM alumnos WHERE grupo = '2B'\nORDER BY ciudad;\nEXPLAIN (COSTS OFF)\nSELECT ciudad FROM alumnos WHERE grupo = '2A'\nUNION\nSELECT ciudad FROM alumnos WHERE grupo = '2B';\nEXPLAIN (COSTS OFF)\nSELECT ciudad FROM alumnos WHERE grupo = '2B'\nEXCEPT\nSELECT ciudad FROM alumnos WHERE grupo = '2A';\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 121,
+   "salida": "  ciudad   \n-----------\n Badalona\n Barcelona\n(2 rows)\n\n",
+   "tipo": "select",
+   "conjunto": true,
+   "tramos": {
+    "CONSULTA·1": [
+     0,
+     45
+    ],
+    "OP·1": [
+     46,
+     59
+    ],
+    "CONSULTA·2": [
+     60,
+     105
+    ],
+    "ORDER BY": [
+     106,
+     121
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "CONSULTA",
+     "consulta": "SELECT ciudad FROM alumnos WHERE grupo = '2A'",
+     "rama": 1,
+     "columnas": [
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Barcelona"
+      ],
+      [
+       "Badalona"
+      ],
+      [
+       null
+      ],
+      [
+       "Barcelona"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "CONSULTA",
+     "consulta": "SELECT ciudad FROM alumnos WHERE grupo = '2B'",
+     "rama": 2,
+     "columnas": [
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Barcelona"
+      ],
+      [
+       "Sabadell"
+      ],
+      [
+       "Terrassa"
+      ],
+      [
+       "Badalona"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "CONJUNTO",
+     "consulta": "SELECT q.*, 1 AS \"__de\" FROM (SELECT ciudad FROM alumnos WHERE grupo = '2A') AS q UNION ALL SELECT q.*, 2 AS \"__de\" FROM (SELECT ciudad FROM alumnos WHERE grupo = '2B') AS q",
+     "op": "INTERSECT ALL",
+     "ramas": 2,
+     "columnas": [
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__de",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__queda",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "Barcelona",
+       "1",
+       "t"
+      ],
+      [
+       "Badalona",
+       "1",
+       "t"
+      ],
+      [
+       null,
+       "1",
+       "f"
+      ],
+      [
+       "Barcelona",
+       "1",
+       "f"
+      ],
+      [
+       "Barcelona",
+       "2",
+       "f"
+      ],
+      [
+       "Sabadell",
+       "2",
+       "f"
+      ],
+      [
+       "Terrassa",
+       "2",
+       "f"
+      ],
+      [
+       "Badalona",
+       "2",
+       "f"
+      ]
+     ],
+     "total": 8,
+     "quedan": 2
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT ciudad FROM alumnos WHERE grupo = '2A' INTERSECT ALL SELECT ciudad FROM alumnos WHERE grupo = '2B' ORDER BY ciudad",
+     "columnas": [
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Badalona"
+      ],
+      [
+       "Barcelona"
+      ]
+     ],
+     "total": 2
+    }
+   ]
+  },
+  {
+   "inicio": 123,
+   "fin": 241,
+   "salida": "  ciudad   \n-----------\n Barcelona\n \n(2 rows)\n\n",
+   "tipo": "select",
+   "conjunto": true,
+   "tramos": {
+    "CONSULTA·1": [
+     123,
+     168
+    ],
+    "OP·1": [
+     169,
+     179
+    ],
+    "CONSULTA·2": [
+     180,
+     225
+    ],
+    "ORDER BY": [
+     226,
+     241
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "CONSULTA",
+     "consulta": "SELECT ciudad FROM alumnos WHERE grupo = '2A'",
+     "rama": 1,
+     "columnas": [
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Barcelona"
+      ],
+      [
+       "Badalona"
+      ],
+      [
+       null
+      ],
+      [
+       "Barcelona"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "CONSULTA",
+     "consulta": "SELECT ciudad FROM alumnos WHERE grupo = '2B'",
+     "rama": 2,
+     "columnas": [
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Barcelona"
+      ],
+      [
+       "Sabadell"
+      ],
+      [
+       "Terrassa"
+      ],
+      [
+       "Badalona"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "CONJUNTO",
+     "consulta": "SELECT q.*, 1 AS \"__de\" FROM (SELECT ciudad FROM alumnos WHERE grupo = '2A') AS q UNION ALL SELECT q.*, 2 AS \"__de\" FROM (SELECT ciudad FROM alumnos WHERE grupo = '2B') AS q",
+     "op": "EXCEPT ALL",
+     "ramas": 2,
+     "columnas": [
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__de",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__queda",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "Barcelona",
+       "1",
+       "f"
+      ],
+      [
+       "Badalona",
+       "1",
+       "f"
+      ],
+      [
+       null,
+       "1",
+       "t"
+      ],
+      [
+       "Barcelona",
+       "1",
+       "t"
+      ],
+      [
+       "Barcelona",
+       "2",
+       "f"
+      ],
+      [
+       "Sabadell",
+       "2",
+       "f"
+      ],
+      [
+       "Terrassa",
+       "2",
+       "f"
+      ],
+      [
+       "Badalona",
+       "2",
+       "f"
+      ]
+     ],
+     "total": 8,
+     "quedan": 2
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT ciudad FROM alumnos WHERE grupo = '2A' EXCEPT ALL SELECT ciudad FROM alumnos WHERE grupo = '2B' ORDER BY ciudad",
+     "columnas": [
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Barcelona"
+      ],
+      [
+       null
+      ]
+     ],
+     "total": 2
+    }
+   ]
+  },
+  {
+   "inicio": 243,
+   "fin": 360,
+   "salida": "                    QUERY PLAN                    \n--------------------------------------------------\n Unique\n   ->  Sort\n         Sort Key: alumnos.ciudad\n         ->  Append\n               ->  Seq Scan on alumnos\n                     Filter: (grupo = '2A'::text)\n               ->  Seq Scan on alumnos alumnos_1\n                     Filter: (grupo = '2B'::text)\n(8 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 8,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Unique"
+     ],
+     [
+      "  ->  Sort"
+     ],
+     [
+      "        Sort Key: alumnos.ciudad"
+     ],
+     [
+      "        ->  Append"
+     ],
+     [
+      "              ->  Seq Scan on alumnos"
+     ],
+     [
+      "                    Filter: (grupo = '2A'::text)"
+     ],
+     [
+      "              ->  Seq Scan on alumnos alumnos_1"
+     ],
+     [
+      "                    Filter: (grupo = '2B'::text)"
+     ]
+    ],
+    "total": 8
+   }
+  },
+  {
+   "inicio": 362,
+   "fin": 480,
+   "salida": "                 QUERY PLAN                 \n--------------------------------------------\n SetOp Except\n   ->  Sort\n         Sort Key: alumnos.ciudad\n         ->  Seq Scan on alumnos\n               Filter: (grupo = '2B'::text)\n   ->  Sort\n         Sort Key: alumnos_1.ciudad\n         ->  Seq Scan on alumnos alumnos_1\n               Filter: (grupo = '2A'::text)\n(9 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 9,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "SetOp Except"
+     ],
+     [
+      "  ->  Sort"
+     ],
+     [
+      "        Sort Key: alumnos.ciudad"
+     ],
+     [
+      "        ->  Seq Scan on alumnos"
+     ],
+     [
+      "              Filter: (grupo = '2B'::text)"
+     ],
+     [
+      "  ->  Sort"
+     ],
+     [
+      "        Sort Key: alumnos_1.ciudad"
+     ],
+     [
+      "        ->  Seq Scan on alumnos alumnos_1"
+     ],
+     [
+      "              Filter: (grupo = '2A'::text)"
+     ]
+    ],
+    "total": 9
+   }
+  }
+ ]
+}

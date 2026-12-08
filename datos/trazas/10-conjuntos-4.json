@@ -1,0 +1,210 @@
+{
+ "codigo": "SELECT 'Física' AS asignatura, count(*) AS notas, round(avg(nota), 2) AS media\nFROM notas WHERE asignatura_id = 2\nUNION ALL\nSELECT 'Química', count(*), round(avg(nota), 2)\nFROM notas WHERE asignatura_id = 3\nUNION ALL\nSELECT 'Todas', count(*), round(avg(nota), 2)\nFROM notas\nORDER BY asignatura;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 293,
+   "salida": " asignatura | notas | media \n------------+-------+-------\n Física     |     6 |  6.70\n Química    |     4 |  7.40\n Todas      |    17 |  6.92\n(3 rows)\n\n",
+   "tipo": "select",
+   "conjunto": true,
+   "tramos": {
+    "CONSULTA·1": [
+     0,
+     113
+    ],
+    "OP·1": [
+     114,
+     123
+    ],
+    "CONSULTA·2": [
+     124,
+     206
+    ],
+    "OP·2": [
+     207,
+     216
+    ],
+    "CONSULTA·3": [
+     217,
+     273
+    ],
+    "ORDER BY": [
+     274,
+     293
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "CONSULTA",
+     "consulta": "SELECT 'Física' AS asignatura, COUNT(*) AS notas, ROUND(CAST(AVG(nota) AS DECIMAL), 2) AS media FROM notas WHERE asignatura_id = 2",
+     "rama": 1,
+     "columnas": [
+      {
+       "nombre": "asignatura",
+       "tipo": "text"
+      },
+      {
+       "nombre": "notas",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "media",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "Física",
+       "6",
+       "6.70"
+      ]
+     ],
+     "total": 1
+    },
+    {
+     "etapa": "CONSULTA",
+     "consulta": "SELECT 'Química', COUNT(*), ROUND(CAST(AVG(nota) AS DECIMAL), 2) FROM notas WHERE asignatura_id = 3",
+     "rama": 2,
+     "columnas": [
+      {
+       "nombre": "?column?",
+       "tipo": "text"
+      },
+      {
+       "nombre": "count",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "round",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "Química",
+       "4",
+       "7.40"
+      ]
+     ],
+     "total": 1
+    },
+    {
+     "etapa": "CONSULTA",
+     "consulta": "SELECT 'Todas', COUNT(*), ROUND(CAST(AVG(nota) AS DECIMAL), 2) FROM notas",
+     "rama": 3,
+     "columnas": [
+      {
+       "nombre": "?column?",
+       "tipo": "text"
+      },
+      {
+       "nombre": "count",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "round",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "Todas",
+       "17",
+       "6.92"
+      ]
+     ],
+     "total": 1
+    },
+    {
+     "etapa": "CONJUNTO",
+     "consulta": "SELECT q.*, 1 AS \"__de\" FROM (SELECT 'Física' AS asignatura, COUNT(*) AS notas, ROUND(CAST(AVG(nota) AS DECIMAL), 2) AS media FROM notas WHERE asignatura_id = 2) AS q UNION ALL SELECT q.*, 2 AS \"__de\" FROM (SELECT 'Química', COUNT(*), ROUND(CAST(AVG(nota) AS DECIMAL), 2) FROM notas WHERE asignatura_id = 3) AS q UNION ALL SELECT q.*, 3 AS \"__de\" FROM (SELECT 'Todas', COUNT(*), ROUND(CAST(AVG(nota) AS DECIMAL), 2) FROM notas) AS q",
+     "op": "UNION ALL",
+     "ramas": 3,
+     "columnas": [
+      {
+       "nombre": "asignatura",
+       "tipo": "text"
+      },
+      {
+       "nombre": "notas",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "media",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "__de",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__queda",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "Física",
+       "6",
+       "6.70",
+       "1",
+       "t"
+      ],
+      [
+       "Química",
+       "4",
+       "7.40",
+       "2",
+       "t"
+      ],
+      [
+       "Todas",
+       "17",
+       "6.92",
+       "3",
+       "t"
+      ]
+     ],
+     "total": 3,
+     "quedan": 3
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT 'Física' AS asignatura, COUNT(*) AS notas, ROUND(CAST(AVG(nota) AS DECIMAL), 2) AS media FROM notas WHERE asignatura_id = 2 UNION ALL SELECT 'Química', COUNT(*), ROUND(CAST(AVG(nota) AS DECIMAL), 2) FROM notas WHERE asignatura_id = 3 UNION ALL SELECT 'Todas', COUNT(*), ROUND(CAST(AVG(nota) AS DECIMAL), 2) FROM notas ORDER BY asignatura",
+     "columnas": [
+      {
+       "nombre": "asignatura",
+       "tipo": "text"
+      },
+      {
+       "nombre": "notas",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "media",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "Física",
+       "6",
+       "6.70"
+      ],
+      [
+       "Química",
+       "4",
+       "7.40"
+      ],
+      [
+       "Todas",
+       "17",
+       "6.92"
+      ]
+     ],
+     "total": 3
+    }
+   ]
+  }
+ ]
+}

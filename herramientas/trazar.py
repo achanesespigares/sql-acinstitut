@@ -135,6 +135,114 @@ def tramos(texto, base):
     return out
 
 
+OPERACIONES = {"UNION", "INTERSECT", "EXCEPT"}
+
+
+def tramos_conjunto(texto, base):
+    """Dónde está cada parte de una consulta con UNION, INTERSECT o EXCEPT: «CONSULTA·k» (cada consulta),
+    «OP·k» (la palabra que las junta, con ALL o DISTINCT), y ORDER BY, LIMIT y OFFSET, que son de la consulta entera."""
+    toks = [t for t in Postgres().tokenize(texto)]
+    nivel, ops, cola = 0, [], None
+    for i, t in enumerate(toks):
+        tipo = t.token_type.name
+        if tipo == "L_PAREN":
+            nivel += 1
+        elif tipo == "R_PAREN":
+            nivel -= 1
+        elif nivel == 0 and tipo in OPERACIONES:
+            fin = i + 1 if i + 1 < len(toks) and toks[i + 1].token_type.name in ("ALL", "DISTINCT") else i
+            ops.append((i, fin))
+            cola = None
+        elif nivel == 0 and ops and cola is None and tipo in ("ORDER_BY", "LIMIT", "OFFSET"):
+            cola = i
+    out = {}
+    def tramo(ini, fin):          # de ini a fin, en caracteres, sin los espacios de los bordes
+        while ini < fin and texto[ini].isspace():
+            ini += 1
+        while fin > ini and texto[fin - 1].isspace():
+            fin -= 1
+        return [base + ini, base + fin]
+    inicio = 0
+    for k, (i, f) in enumerate(ops, 1):
+        out[f"CONSULTA·{k}"] = tramo(inicio, toks[i].start)
+        out[f"OP·{k}"] = tramo(toks[i].start, toks[f].end + 1)
+        inicio = toks[f].end + 1
+    out[f"CONSULTA·{len(ops) + 1}"] = tramo(inicio, toks[cola].start if cola is not None else len(texto))
+    if cola is not None:
+        for nombre, r in tramos(texto[toks[cola].start:], base + toks[cola].start).items():
+            if nombre in ("ORDER BY", "LIMIT", "OFFSET"):
+                out[nombre] = r
+    return out
+
+
+def ramas(e):
+    """Las consultas que junta una operación de conjuntos: [A, B]; con varios UNION seguidos, A UNION B UNION C
+    da [A, B, C] si son todos iguales (todos con ALL o todos sin ALL). Si no, None."""
+    out = []
+    while isinstance(e, exp.SetOperation):
+        izq = e.this
+        if isinstance(izq, exp.SetOperation) and (not isinstance(e, exp.Union) or type(izq) is not type(e) or bool(izq.args.get("distinct")) != bool(e.args.get("distinct"))
+                                                   or izq.args.get("order") or izq.args.get("limit")):
+            return None
+        if isinstance(e.expression, exp.SetOperation):
+            return None
+        out.insert(0, e.expression)
+        e = izq
+    out.insert(0, e)
+    return out
+
+
+def etapas_conjunto(c, arbol):
+    """Las etapas de una consulta con UNION, INTERSECT o EXCEPT: cada consulta sola, las filas de todas una
+    debajo de otra con lo que queda (__de, __queda), y después ORDER BY y LIMIT, o el resultado."""
+    partes = ramas(arbol)
+    op = type(arbol).__name__.upper() + ("" if arbol.args.get("distinct") else " ALL")
+    sin_cola = sin(arbol, "order", "limit", "offset").sql(dialect="postgres")
+    fuera = []
+    if partes is None:
+        fuera.append(("RESULTADO", sin_cola, {"op": op}))
+        return fuera, None
+    for k, r in enumerate(partes, 1):
+        fuera.append(("CONSULTA", r.sql(dialect="postgres"), {"rama": k}))
+    # todas las filas, una debajo de otra; PostgreSQL da a las columnas el tipo común
+    pila = " UNION ALL ".join(f"SELECT q.*, {k} AS \"__de\" FROM ({r.sql(dialect='postgres')}) AS q" for k, r in enumerate(partes, 1))
+    fuera.append(("CONJUNTO", pila, {"op": op, "ramas": len(partes)}))
+    if arbol.args.get("order"):
+        fuera.append(("ORDER BY", sin(arbol, "limit", "offset").sql(dialect="postgres"), {}))
+    if arbol.args.get("limit") or arbol.args.get("offset"):
+        fuera.append(("LIMIT", arbol.sql(dialect="postgres"), {}))
+    if not (arbol.args.get("order") or arbol.args.get("limit") or arbol.args.get("offset")):
+        fuera.append(("RESULTADO", sin_cola, {"op": op}))
+    return fuera, sin_cola
+
+
+def quedan(etapa, op, resultado):
+    """Marca (__queda) qué filas de la pila llegan al resultado, y comprueba que son las que da PostgreSQL."""
+    i_de = len(etapa["columnas"]) - 1
+    todas = etapa["_todas"]
+    filas = [tuple(f[:i_de]) for f in todas]
+    de = [f[i_de] for f in todas]
+    base, todo = op.split(" ")[0], op.endswith("ALL")
+    otras = [f for f, d in zip(filas, de) if d != "1"]
+    marca, vistas = [], {}
+    for f, d in zip(filas, de):
+        vistas[f] = vistas.get(f, 0) + (d == "1" or base == "UNION")
+        if base == "UNION":
+            marca.append(todo or vistas[f] == 1)
+        elif d != "1":
+            marca.append(False)                 # las de las otras consultas solo sirven para comparar
+        elif base == "INTERSECT":
+            marca.append(vistas[f] <= otras.count(f) if todo else (vistas[f] == 1 and f in otras))
+        else:  # EXCEPT
+            marca.append(vistas[f] > otras.count(f) if todo else (vistas[f] == 1 and f not in otras))
+    elegidas = sorted((f for f, m in zip(filas, marca) if m), key=repr)
+    if elegidas != sorted((tuple(f) for f in resultado), key=repr):
+        raise RuntimeError(f"__queda no coincide con el resultado de PostgreSQL ({op})")
+    etapa["columnas"].append({"nombre": "__queda", "tipo": "boolean"})
+    etapa["filas"] = [list(f) + ["t" if m else "f"] for f, m in zip([list(x) for x in todas], marca)][:MAX_FILAS]
+    etapa["quedan"] = sum(marca)
+
+
 # ── las etapas de un SELECT ─────────────────────────────────────────────────────────────────────
 def subconsultas(texto, base):
     """Las subconsultas de primer nivel de una instrucción: [{inicio, fin, tipo}] (con los paréntesis), en
@@ -250,7 +358,7 @@ def etapas(e):
     return fuera
 
 
-def tabla(c, consulta, origen=False):
+def tabla(c, consulta, origen=False, todas=False):
     cur = c.execute(consulta)
     filas = cur.fetchall()
     res = cur.pgresult
@@ -265,6 +373,8 @@ def tabla(c, consulta, origen=False):
             if oid:
                 col["origen"] = c.execute("SELECT relname FROM pg_class WHERE oid = %s", (oid,)).fetchone()[0]
     out = {"columnas": cols, "filas": [list(f) for f in filas[:MAX_FILAS]], "total": len(filas)}
+    if todas:
+        out["_todas"] = [list(f) for f in filas]
     if len(filas) > MAX_FILAS:
         # si no caben todas las filas, el recuento de cada columna de veredictos, con todas
         for i, col in enumerate(cols):
@@ -392,6 +502,31 @@ def traza(ruta):
                         # la etapa en la que PostgreSQL se para: el error es el de la consulta entera
                         paso["error"] = {"etapa": nombre, "mensaje": err.diag.message_primary}
                         break
+            elif isinstance(arbol, exp.SetOperation):
+                paso["tipo"] = "select"
+                paso["conjunto"] = True
+                paso["tramos"] = tramos_conjunto(sql, a)
+                paso["etapas"] = []
+                lista, entera = etapas_conjunto(c, arbol)
+                op = type(arbol).__name__.upper() + ("" if arbol.args.get("distinct") else " ALL")
+                try:
+                    resultado = c.execute(entera or sql).fetchall()
+                except psycopg.Error as err:
+                    resultado, fallo = None, err.diag.message_primary
+                for nombre, consulta, datos in lista:
+                    if nombre != "CONSULTA" and resultado is None:
+                        # la consulta entera falla: PostgreSQL se para al juntar (el error es el suyo, no el de la pila)
+                        paso["error"] = {"etapa": op, "mensaje": fallo}
+                        break
+                    try:
+                        etapa = {"etapa": nombre, "consulta": consulta, **datos, **tabla(c, consulta, todas=nombre == "CONJUNTO")}
+                    except psycopg.Error as err:
+                        paso["error"] = {"etapa": nombre if nombre != "CONSULTA" else f"consulta {datos['rama']}", "mensaje": err.diag.message_primary}
+                        break
+                    if nombre == "CONJUNTO":
+                        quedan(etapa, op, resultado)
+                        del etapa["_todas"]
+                    paso["etapas"].append(etapa)
             else:
                 paso["tipo"] = (arbol.key if arbol is not None else "otra")
                 if isinstance(arbol, exp.Command) and str(arbol.this).upper() == "EXPLAIN":
