@@ -297,7 +297,7 @@ Para todos hacen falta dos ventanas de psql contra la misma base de datos: la se
 
 4. **Una fila que no aparece.** En B: `BEGIN ISOLATION LEVEL REPEATABLE READ;` y cuenta las notas de Física. En A: `INSERT INTO notas VALUES (2, 2, 7.5);`, la primera nota de Física de Marc. ¿Cuántas cuenta B antes y después del `COMMIT`?
 
-5. **¿En qué nivel estoy?** `SHOW transaction_isolation;` dice el nivel de aislamiento. Pruébalo fuera de una transacción, dentro de una abierta con `BEGIN ISOLATION LEVEL REPEATABLE READ` y después del `COMMIT`. (Este se puede hacer en el laboratorio.)
+5. **¿En qué nivel estoy?** `SHOW transaction_isolation;` dice el nivel de aislamiento. Pruébalo fuera de una transacción, dentro de una abierta con `BEGIN ISOLATION LEVEL REPEATABLE READ` y después del `COMMIT`. Este se puede hacer en el laboratorio, con un detalle: el laboratorio manda juntas todas las instrucciones de cada ejecución, y el nivel solo se puede elegir antes de la primera consulta. El `BEGIN ISOLATION LEVEL …` tiene que ir el primero.
 
 6. **No esperar.** En A: `BEGIN` y la fila del 2C con `FOR UPDATE`. En B, sin `BEGIN`: `SELECT plazas FROM grupos WHERE nombre = '2C' FOR UPDATE NOWAIT;`. ¿Qué pasa? ¿Y con el mismo `SELECT` sin `FOR UPDATE NOWAIT`?
 
@@ -314,7 +314,7 @@ Para todos hacen falta dos ventanas de psql contra la misma base de datos: la se
 2. A ve 6.1 dentro de la transacción y **5.6** después del `ROLLBACK`. B ve 5.6 todo el tiempo: el 6.1 no llegó a guardarse nunca.
 3. B **no espera**: `UPDATE 1` en el acto. PostgreSQL bloquea filas, no tablas, y son filas distintas. Al final, Pau tiene **5.0** en Matemáticas (el cambio de B, guardado al acabar) y **5.6** en Física (el de A, deshecho).
 4. B cuenta **6** antes y después del `INSERT` de A, y **7** después de su `COMMIT`. Una fila que aparece entre dos consultas iguales se llama **fantasma**. El estándar de SQL permite que aparezca con `REPEATABLE READ`; PostgreSQL no lo hace, como dice la tabla de su [documentación](https://www.postgresql.org/docs/19/transaction-iso.html).
-5. `read committed`, `repeatable read` y otra vez `read committed`. El nivel es de cada transacción: al acabar, la sesión vuelve al de siempre.
+5. `read committed`, `repeatable read` y otra vez `read committed`. El nivel es de cada transacción: al acabar, la sesión vuelve al de siempre. Si en el laboratorio el `BEGIN ISOLATION LEVEL …` va después de otra consulta, PostgreSQL contesta `SET TRANSACTION ISOLATION LEVEL must be called before any query`.
 6. Con `NOWAIT`, B no espera: da un error, **`could not obtain lock on row in relation "grupos"`** (no se ha podido bloquear la fila). Así un programa puede decir «está ocupada, prueba más tarde» en vez de quedarse colgado. Sin `FOR UPDATE NOWAIT`, el `SELECT` lee **1** al momento: leer no espera. Hay otra opción, `SKIP LOCKED`, que se salta las filas bloqueadas ([documentación de `SELECT`](https://www.postgresql.org/docs/19/sql-select.html#SQL-FOR-UPDATE-SHARE)).
 
 ::::{div}
