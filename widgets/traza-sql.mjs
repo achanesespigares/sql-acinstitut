@@ -234,7 +234,9 @@ function dibuja(el, C, D) {
         if (iW >= 0) {
           const v = e.filas.map(f => f[iW]);
           const n = x => v.filter(y => y === x).length;
-          t += " Al lado de cada fila, lo que vale para ella la condición del WHERE: " + n("t") + " verdadero, " + n("f") + " falso" + (n(null) ? " y " + n(null) + " NULL (desconocido)" : "") + ".";
+          const pl = (x, s, p) => x + " " + (x === 1 ? s : p);
+          t += " Al lado de cada fila, lo que vale para ella la condición del WHERE: " + pl(n("t"), "verdadera", "verdaderas") + ", " + pl(n("f"), "falsa", "falsas") +
+            (n(null) ? " y " + n(null) + " NULL (no se sabe)" : "") + ".";
         }
         break;
       }

@@ -1,0 +1,117 @@
+ aprobados 
+-----------
+         6
+(1 row)
+
+ suspensos 
+-----------
+         1
+(1 row)
+
+ con_not 
+---------
+       1
+(1 row)
+
+ todos 
+-------
+     8
+(1 row)
+
+ igual | distinto | es_nulo | no_distinto 
+-------+----------+---------+-------------
+       |          | t       | t
+(1 row)
+
+ a | b | c | d | e 
+---+---+---+---+---
+ f |   | t |   | 
+(1 row)
+
+ nombre 
+--------
+ Lucía
+ Marc
+ Aisha
+ Elena
+ Nora
+(5 rows)
+
+ nombre 
+--------
+ Lucía
+ Aisha
+ Elena
+(3 rows)
+
+ nombre 
+--------
+ Marc
+ Pau
+ Elena
+ Hugo
+ Iker
+(5 rows)
+
+ nombre |   ciudad   
+--------+------------
+ Elena  | sin ciudad
+(1 row)
+
+ nombre 
+--------
+(0 rows)
+
+ nombre 
+--------
+ Lucía
+(1 row)
+
+ nombre 
+--------
+ Marc
+ Pau
+(2 rows)
+
+ nombre 
+--------
+ Lucía
+ Aisha
+ Nora
+(3 rows)
+
+ nombre 
+--------
+ Marc
+ Pau
+ Elena
+ Nora
+ Iker
+(5 rows)
+
+ nombre 
+--------
+ Elena
+(1 row)
+
+ nombre 
+--------
+ Marc
+ Nora
+ Iker
+(3 rows)
+
+ nombre 
+--------
+ Lucía
+ Aisha
+ Hugo
+(3 rows)
+
+ nombre | nota 
+--------+------
+ Marc   |  6.0
+ Elena  |  7.1
+ Iker   |  6.7
+(3 rows)
+
