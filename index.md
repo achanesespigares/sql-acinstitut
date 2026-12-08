@@ -24,7 +24,7 @@ Elige aquí tu ruta. La elección se recuerda en todo el libro, y puedes cambiar
 
 ## Lo que hay ahora
 
-El libro acaba de empezar. Puedes leer [Cómo leer este libro](capitulos/00-como-leer.md) y los tres primeros capítulos, [Una tabla y SELECT](capitulos/01-select.md), [Filtrar con WHERE y el NULL](capitulos/02-where.md) y [Ordenar, limitar y calcular columnas](capitulos/03-ordenar.md). También puedes abrir el [laboratorio](capitulos/laboratorio.md), con PostgreSQL de verdad dentro del navegador, para escribir y ejecutar tus propias consultas. El plan completo (en negrita, lo que ya está escrito):
+El libro acaba de empezar. Puedes leer [Cómo leer este libro](capitulos/00-como-leer.md) y los cuatro primeros capítulos, [Una tabla y SELECT](capitulos/01-select.md), [Filtrar con WHERE y el NULL](capitulos/02-where.md), [Ordenar, limitar y calcular columnas](capitulos/03-ordenar.md) y [Agrupar](capitulos/04-agrupar.md). También puedes abrir el [laboratorio](capitulos/laboratorio.md), con PostgreSQL de verdad dentro del navegador, para escribir y ejecutar tus propias consultas. El plan completo (en negrita, lo que ya está escrito):
 
 | Parte | Capítulos |
 |---|---|
