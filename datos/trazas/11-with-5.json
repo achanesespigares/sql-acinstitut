@@ -1,0 +1,664 @@
+{
+ "codigo": "WITH RECURSIVE antes (id, nombre, previo, paso) AS (\n    SELECT id, nombre, previo, 0\n    FROM temas WHERE nombre = 'Integrales'\n    UNION ALL\n    SELECT t.id, t.nombre, t.previo, a.paso + 1\n    FROM temas AS t JOIN antes AS a ON t.id = a.previo\n)\nSELECT paso, nombre\nFROM antes\nORDER BY paso;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 292,
+   "salida": " paso |   nombre   \n------+------------\n    0 | Integrales\n    1 | Derivadas\n    2 | Funciones\n    3 | Ecuaciones\n    4 | Fracciones\n    5 | Números\n(6 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     248,
+     267
+    ],
+    "FROM": [
+     268,
+     278
+    ],
+    "ORDER BY": [
+     279,
+     292
+    ],
+    "WITH·1": [
+     15,
+     247
+    ],
+    "ANCLA·1": [
+     57,
+     128
+    ],
+    "UNION·1": [
+     133,
+     142
+    ],
+    "RECURSIVA·1": [
+     147,
+     245
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "VUELTA",
+     "cte": 1,
+     "nombre": "antes",
+     "vuelta": 0,
+     "nuevas": 1,
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "previo",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "paso",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__vuelta",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__nueva",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "6",
+       "Integrales",
+       "5",
+       "0",
+       "0",
+       "t"
+      ]
+     ],
+     "total": 1,
+     "todo": true
+    },
+    {
+     "etapa": "VUELTA",
+     "cte": 1,
+     "nombre": "antes",
+     "vuelta": 1,
+     "nuevas": 1,
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "previo",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "paso",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__vuelta",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__nueva",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "6",
+       "Integrales",
+       "5",
+       "0",
+       "0",
+       "f"
+      ],
+      [
+       "5",
+       "Derivadas",
+       "4",
+       "1",
+       "1",
+       "t"
+      ]
+     ],
+     "total": 2,
+     "todo": true
+    },
+    {
+     "etapa": "VUELTA",
+     "cte": 1,
+     "nombre": "antes",
+     "vuelta": 2,
+     "nuevas": 1,
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "previo",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "paso",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__vuelta",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__nueva",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "6",
+       "Integrales",
+       "5",
+       "0",
+       "0",
+       "f"
+      ],
+      [
+       "5",
+       "Derivadas",
+       "4",
+       "1",
+       "1",
+       "f"
+      ],
+      [
+       "4",
+       "Funciones",
+       "3",
+       "2",
+       "2",
+       "t"
+      ]
+     ],
+     "total": 3,
+     "todo": true
+    },
+    {
+     "etapa": "VUELTA",
+     "cte": 1,
+     "nombre": "antes",
+     "vuelta": 3,
+     "nuevas": 1,
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "previo",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "paso",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__vuelta",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__nueva",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "6",
+       "Integrales",
+       "5",
+       "0",
+       "0",
+       "f"
+      ],
+      [
+       "5",
+       "Derivadas",
+       "4",
+       "1",
+       "1",
+       "f"
+      ],
+      [
+       "4",
+       "Funciones",
+       "3",
+       "2",
+       "2",
+       "f"
+      ],
+      [
+       "3",
+       "Ecuaciones",
+       "2",
+       "3",
+       "3",
+       "t"
+      ]
+     ],
+     "total": 4,
+     "todo": true
+    },
+    {
+     "etapa": "VUELTA",
+     "cte": 1,
+     "nombre": "antes",
+     "vuelta": 4,
+     "nuevas": 1,
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "previo",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "paso",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__vuelta",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__nueva",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "6",
+       "Integrales",
+       "5",
+       "0",
+       "0",
+       "f"
+      ],
+      [
+       "5",
+       "Derivadas",
+       "4",
+       "1",
+       "1",
+       "f"
+      ],
+      [
+       "4",
+       "Funciones",
+       "3",
+       "2",
+       "2",
+       "f"
+      ],
+      [
+       "3",
+       "Ecuaciones",
+       "2",
+       "3",
+       "3",
+       "f"
+      ],
+      [
+       "2",
+       "Fracciones",
+       "1",
+       "4",
+       "4",
+       "t"
+      ]
+     ],
+     "total": 5,
+     "todo": true
+    },
+    {
+     "etapa": "VUELTA",
+     "cte": 1,
+     "nombre": "antes",
+     "vuelta": 5,
+     "nuevas": 1,
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "previo",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "paso",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__vuelta",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__nueva",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "6",
+       "Integrales",
+       "5",
+       "0",
+       "0",
+       "f"
+      ],
+      [
+       "5",
+       "Derivadas",
+       "4",
+       "1",
+       "1",
+       "f"
+      ],
+      [
+       "4",
+       "Funciones",
+       "3",
+       "2",
+       "2",
+       "f"
+      ],
+      [
+       "3",
+       "Ecuaciones",
+       "2",
+       "3",
+       "3",
+       "f"
+      ],
+      [
+       "2",
+       "Fracciones",
+       "1",
+       "4",
+       "4",
+       "f"
+      ],
+      [
+       "1",
+       "Números",
+       null,
+       "5",
+       "5",
+       "t"
+      ]
+     ],
+     "total": 6,
+     "todo": true
+    },
+    {
+     "etapa": "VUELTA",
+     "cte": 1,
+     "nombre": "antes",
+     "vuelta": 6,
+     "nuevas": 0,
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "previo",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "paso",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__vuelta",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__nueva",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "6",
+       "Integrales",
+       "5",
+       "0",
+       "0",
+       "f"
+      ],
+      [
+       "5",
+       "Derivadas",
+       "4",
+       "1",
+       "1",
+       "f"
+      ],
+      [
+       "4",
+       "Funciones",
+       "3",
+       "2",
+       "2",
+       "f"
+      ],
+      [
+       "3",
+       "Ecuaciones",
+       "2",
+       "3",
+       "3",
+       "f"
+      ],
+      [
+       "2",
+       "Fracciones",
+       "1",
+       "4",
+       "4",
+       "f"
+      ],
+      [
+       "1",
+       "Números",
+       null,
+       "5",
+       "5",
+       "f"
+      ]
+     ],
+     "total": 6,
+     "todo": true
+    },
+    {
+     "etapa": "FROM",
+     "consulta": "WITH RECURSIVE antes(id, nombre, previo, paso) AS (SELECT id, nombre, previo, 0 FROM temas WHERE nombre = 'Integrales' UNION ALL SELECT t.id, t.nombre, t.previo, a.paso + 1 FROM temas AS t JOIN antes AS a ON t.id = a.previo) SELECT * FROM antes",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "previo",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "paso",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [
+      [
+       "6",
+       "Integrales",
+       "5",
+       "0"
+      ],
+      [
+       "5",
+       "Derivadas",
+       "4",
+       "1"
+      ],
+      [
+       "4",
+       "Funciones",
+       "3",
+       "2"
+      ],
+      [
+       "3",
+       "Ecuaciones",
+       "2",
+       "3"
+      ],
+      [
+       "2",
+       "Fracciones",
+       "1",
+       "4"
+      ],
+      [
+       "1",
+       "Números",
+       null,
+       "5"
+      ]
+     ],
+     "total": 6
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "WITH RECURSIVE antes(id, nombre, previo, paso) AS (SELECT id, nombre, previo, 0 FROM temas WHERE nombre = 'Integrales' UNION ALL SELECT t.id, t.nombre, t.previo, a.paso + 1 FROM temas AS t JOIN antes AS a ON t.id = a.previo) SELECT paso, nombre FROM antes",
+     "columnas": [
+      {
+       "nombre": "paso",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "0",
+       "Integrales"
+      ],
+      [
+       "1",
+       "Derivadas"
+      ],
+      [
+       "2",
+       "Funciones"
+      ],
+      [
+       "3",
+       "Ecuaciones"
+      ],
+      [
+       "4",
+       "Fracciones"
+      ],
+      [
+       "5",
+       "Números"
+      ]
+     ],
+     "total": 6
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "WITH RECURSIVE antes(id, nombre, previo, paso) AS (SELECT id, nombre, previo, 0 FROM temas WHERE nombre = 'Integrales' UNION ALL SELECT t.id, t.nombre, t.previo, a.paso + 1 FROM temas AS t JOIN antes AS a ON t.id = a.previo) SELECT paso, nombre FROM antes ORDER BY paso",
+     "columnas": [
+      {
+       "nombre": "paso",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "0",
+       "Integrales"
+      ],
+      [
+       "1",
+       "Derivadas"
+      ],
+      [
+       "2",
+       "Funciones"
+      ],
+      [
+       "3",
+       "Ecuaciones"
+      ],
+      [
+       "4",
+       "Fracciones"
+      ],
+      [
+       "5",
+       "Números"
+      ]
+     ],
+     "total": 6
+    }
+   ],
+   "ctes": [
+    "antes"
+   ]
+  }
+ ]
+}

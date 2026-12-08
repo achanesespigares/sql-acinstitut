@@ -243,6 +243,133 @@ def quedan(etapa, op, resultado):
     etapa["quedan"] = sum(marca)
 
 
+# ── WITH: los resultados con nombre ─────────────────────────────────────────────────────────────
+def cierre(toks, i):
+    """El índice del paréntesis que cierra el que abre toks[i]."""
+    nivel = 0
+    for j in range(i, len(toks)):
+        n = toks[j].token_type.name
+        nivel += n == "L_PAREN"
+        nivel -= n == "R_PAREN"
+        if nivel == 0:
+            return j
+    return len(toks) - 1
+
+
+def tramos_with(texto, base):
+    """Dónde está cada consulta de un WITH: «WITH·k» (del nombre al paréntesis que cierra) y, si tiene un UNION
+    dentro, «ANCLA·k» (lo de antes), «UNION·k» y «RECURSIVA·k» (lo de después). Y dónde empieza la consulta principal."""
+    toks = [t for t in Postgres().tokenize(texto)]
+    if not toks or toks[0].token_type.name != "WITH":
+        return {}, 0
+    out, i, k = {}, 1, 0
+    if toks[i].token_type.name == "RECURSIVE":
+        i += 1
+    while i < len(toks):
+        k += 1
+        ini = toks[i].start
+        j = i + 1
+        if toks[j].token_type.name == "L_PAREN":          # la lista de columnas: numeros (n)
+            j = cierre(toks, j) + 1
+        while toks[j].token_type.name != "L_PAREN":       # AS, MATERIALIZED, NOT MATERIALIZED
+            j += 1
+        fin = cierre(toks, j)
+        out[f"WITH·{k}"] = [base + ini, base + toks[fin].end + 1]
+        nivel = 0
+        for m in range(j, fin):
+            n = toks[m].token_type.name
+            nivel += n == "L_PAREN"
+            nivel -= n == "R_PAREN"
+            if nivel == 1 and n == "UNION":
+                f = m + 1 if toks[m + 1].token_type.name in ("ALL", "DISTINCT") else m
+                out[f"ANCLA·{k}"] = [base + toks[j + 1].start, base + toks[m - 1].end + 1]
+                out[f"UNION·{k}"] = [base + toks[m].start, base + toks[f].end + 1]
+                out[f"RECURSIVA·{k}"] = [base + toks[f + 1].start, base + toks[fin - 1].end + 1]
+                break
+        i = fin + 1
+        if i < len(toks) and toks[i].token_type.name == "COMMA":
+            i += 1
+            continue
+        break
+    return out, (toks[i].start if i < len(toks) else len(texto))
+
+
+def se_usa(consulta, nombre):
+    return any(t.name == nombre for t in consulta.find_all(exp.Table))
+
+
+def etapas_with(c, arbol):
+    """Las etapas de los WITH de una consulta: la tabla de cada uno y, en uno recursivo, una etapa por vuelta.
+    Las vueltas se repiten aquí como las hace PostgreSQL: la parte recursiva se ejecuta cada vez con las filas
+    de la vuelta anterior (una tabla temporal con el nombre del WITH), hasta que no da ninguna fila nueva.
+    Al final se comprueba que todas las vueltas juntas dan lo mismo que el WITH de verdad."""
+    w = arbol.args["with_"]
+    ctes = list(w.expressions)
+    fuera = []
+    for k, cte in enumerate(ctes, 1):
+        nombre = cte.alias
+        hasta = w.copy()
+        hasta.set("expressions", [x.copy() for x in ctes[:k]])
+        prefijo = hasta.sql(dialect="postgres")
+        cuerpo = cte.this
+        entera = f"{prefijo} SELECT * FROM {exp.to_identifier(nombre).sql(dialect='postgres')}"
+        recursiva = (w.args.get("recursive") and isinstance(cuerpo, exp.Union) and se_usa(cuerpo.expression, nombre)
+                     and not se_usa(cuerpo.this, nombre))
+        if not recursiva:
+            fuera.append({"etapa": "WITH", "cte": k, "nombre": nombre, "consulta": entera, **tabla(c, entera)})
+            continue
+        antes = w.copy()
+        antes.set("expressions", [x.copy() for x in ctes[:k - 1]])
+        antes.set("recursive", None)
+        pre = antes.sql(dialect="postgres") + " " if k > 1 else ""
+        todo = not cuerpo.args.get("distinct")
+        cols = [x.sql(dialect="postgres") for x in cte.args["alias"].columns]
+        if not cols:
+            cols = [d.name for d in c.execute(f"{pre}SELECT * FROM ({cuerpo.this.sql(dialect='postgres')}) AS q LIMIT 0").description]
+        q_cols = ", ".join(exp.to_identifier(x).sql(dialect="postgres") for x in cols)
+        tn = exp.to_identifier(nombre).sql(dialect="postgres")
+        acumuladas, vuelta = [], 0
+        try:
+            sel = f"SELECT * FROM ({cuerpo.this.sql(dialect='postgres')}) AS q({q_cols})"
+            if not todo:          # con UNION, sin ALL, tampoco se repite nada en la vuelta 0
+                sel = f"SELECT DISTINCT * FROM ({sel}) AS d"
+            c.execute(f"CREATE TEMP TABLE {tn} AS {pre}{sel}")
+            if not todo:
+                c.execute(f"CREATE TEMP TABLE __todas AS SELECT * FROM {tn}")
+            while True:
+                t = tabla(c, f"SELECT * FROM {tn}")
+                nuevas = [list(f) for f in c.execute(f"SELECT * FROM {tn}").fetchall()]
+                acumuladas += [(f, vuelta) for f in nuevas]
+                etapa = {"etapa": "VUELTA", "cte": k, "nombre": nombre, "vuelta": vuelta, "nuevas": len(nuevas),
+                         "columnas": t["columnas"] + [{"nombre": "__vuelta", "tipo": "integer"}, {"nombre": "__nueva", "tipo": "boolean"}],
+                         "filas": [f + [str(v), "t" if v == vuelta and len(nuevas) else "f"] for f, v in acumuladas][:MAX_FILAS],
+                         "total": len(acumuladas), "todo": todo}
+                fuera.append(etapa)
+                if not nuevas:
+                    break
+                if vuelta >= 40:
+                    raise RuntimeError(f"el WITH RECURSIVE {nombre} no se para en 40 vueltas")
+                term = f"SELECT * FROM ({cuerpo.expression.sql(dialect='postgres')}) AS q({q_cols})"
+                if not todo:
+                    term = f"SELECT DISTINCT * FROM ({term}) AS d EXCEPT SELECT * FROM __todas"
+                c.execute(f"CREATE TEMP TABLE __sig AS {pre}{term}")
+                c.execute(f"DROP TABLE {tn}")
+                c.execute(f"ALTER TABLE __sig RENAME TO {tn}")
+                if not todo:
+                    c.execute(f"INSERT INTO __todas SELECT * FROM {tn}")
+                vuelta += 1
+            # la vuelta en la que ya no sale nada: todas las filas, ninguna nueva
+            fuera[-1]["filas"] = [f + [str(v), "f"] for f, v in acumuladas][:MAX_FILAS]
+        finally:
+            c.execute(f"DROP TABLE IF EXISTS {tn}")
+            c.execute("DROP TABLE IF EXISTS __sig")
+            c.execute("DROP TABLE IF EXISTS __todas")
+        de_verdad = sorted((tuple(f) for f in c.execute(entera).fetchall()), key=repr)
+        if sorted((tuple(f) for f, _ in acumuladas), key=repr) != de_verdad:
+            raise RuntimeError(f"las vueltas de {nombre} no dan lo mismo que el WITH RECURSIVE")
+    return fuera
+
+
 # ── las etapas de un SELECT ─────────────────────────────────────────────────────────────────────
 def subconsultas(texto, base):
     """Las subconsultas de primer nivel de una instrucción: [{inicio, fin, tipo}] (con los paréntesis), en
@@ -472,11 +599,22 @@ def traza(ruta):
                     paso["agrega"] = True
                 paso["etapas"] = []
                 varias = bool(arbol.args.get("joins"))
+                con_with = arbol.args.get("with_") is not None
+                principal, prefijo_with = 0, ""
+                if con_with:
+                    t_with, principal = tramos_with(sql, a)
+                    paso["tramos"].update(t_with)
+                    paso["ctes"] = [x.alias for x in arbol.args["with_"].expressions]
+                    prefijo_with = sql[:principal]
+                    try:
+                        paso["etapas"] += etapas_with(c, arbol)
+                    except psycopg.Error as err:
+                        paso["error"] = {"etapa": "WITH", "mensaje": err.diag.message_primary}
                 # cada subconsulta, ejecutada sola: si funciona, no depende de la fila de fuera y PostgreSQL la
                 # calcula una vez, antes de todo; si no, es correlacionada y se calcula una vez por fila
-                subs = subconsultas(sql, a)
+                subs = subconsultas(sql[principal:], a + principal)
                 for k, sub in enumerate(subs, 1):
-                    dentro = texto[sub["inicio"] + 1:sub["fin"] - 1]
+                    dentro = prefijo_with + texto[sub["inicio"] + 1:sub["fin"] - 1]
                     try:
                         t = tabla(c, dentro)
                         sub["correlacionada"] = False
@@ -486,7 +624,7 @@ def traza(ruta):
                         sub["correlacionada"] = True
                 if subs:
                     paso["subconsultas"] = subs
-                for nombre, e, *extra in etapas(arbol):
+                for nombre, e, *extra in ([] if paso.get("error") else etapas(arbol)):
                     consulta = e.sql(dialect="postgres")
                     datos = dict(extra[0]) if extra else {}
                     interior = datos.pop("interior", None)

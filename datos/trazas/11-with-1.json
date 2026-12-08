@@ -1,0 +1,147 @@
+{
+ "codigo": "WITH medias AS (\n    SELECT alumno_id, avg(nota) AS media\n    FROM notas\n    GROUP BY alumno_id\n)\nSELECT round(avg(media), 2) AS media_de_alumnos\nFROM medias;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 157,
+   "salida": " media_de_alumnos \n------------------\n             6.78\n(1 row)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     98,
+     145
+    ],
+    "FROM": [
+     146,
+     157
+    ],
+    "WITH·1": [
+     5,
+     97
+    ]
+   },
+   "agrega": true,
+   "etapas": [
+    {
+     "etapa": "WITH",
+     "cte": 1,
+     "nombre": "medias",
+     "consulta": "WITH medias AS (SELECT alumno_id, AVG(nota) AS media FROM notas GROUP BY alumno_id) SELECT * FROM medias",
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "media",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "3",
+       "9.1666666666666667"
+      ],
+      [
+       "5",
+       "6.9500000000000000"
+      ],
+      [
+       "4",
+       "5.2000000000000000"
+      ],
+      [
+       "6",
+       "5.0000000000000000"
+      ],
+      [
+       "2",
+       "5.6000000000000000"
+      ],
+      [
+       "7",
+       "7.2500000000000000"
+      ],
+      [
+       "1",
+       "8.2000000000000000"
+      ],
+      [
+       "8",
+       "6.8500000000000000"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "FROM",
+     "consulta": "WITH medias AS (SELECT alumno_id, AVG(nota) AS media FROM notas GROUP BY alumno_id) SELECT * FROM medias",
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "media",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "3",
+       "9.1666666666666667"
+      ],
+      [
+       "5",
+       "6.9500000000000000"
+      ],
+      [
+       "4",
+       "5.2000000000000000"
+      ],
+      [
+       "6",
+       "5.0000000000000000"
+      ],
+      [
+       "2",
+       "5.6000000000000000"
+      ],
+      [
+       "7",
+       "7.2500000000000000"
+      ],
+      [
+       "1",
+       "8.2000000000000000"
+      ],
+      [
+       "8",
+       "6.8500000000000000"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "WITH medias AS (SELECT alumno_id, AVG(nota) AS media FROM notas GROUP BY alumno_id) SELECT ROUND(CAST(AVG(media) AS DECIMAL), 2) AS media_de_alumnos FROM medias",
+     "columnas": [
+      {
+       "nombre": "media_de_alumnos",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "6.78"
+      ]
+     ],
+     "total": 1
+    }
+   ],
+   "ctes": [
+    "medias"
+   ]
+  }
+ ]
+}

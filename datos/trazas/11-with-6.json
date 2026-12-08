@@ -1,0 +1,675 @@
+{
+ "codigo": "WITH RECURSIVE despues (id, nombre, ruta) AS (\n    SELECT id, nombre, nombre\n    FROM temas WHERE nombre = 'Fracciones'\n    UNION ALL\n    SELECT t.id, t.nombre, d.ruta || ' → ' || t.nombre\n    FROM temas AS t JOIN despues AS d ON t.previo = d.id\n)\nSELECT nombre, ruta\nFROM despues\nORDER BY ruta;\nEXPLAIN (COSTS OFF)\nWITH RECURSIVE antes (id, nombre, previo, paso) AS (\n    SELECT id, nombre, previo, 0\n    FROM temas WHERE nombre = 'Integrales'\n    UNION ALL\n    SELECT t.id, t.nombre, t.previo, a.paso + 1\n    FROM temas AS t JOIN antes AS a ON t.id = a.previo\n)\nSELECT paso, nombre FROM antes;\nEXPLAIN (COSTS OFF)\nWITH medias AS (\n    SELECT alumno_id, avg(nota) AS media\n    FROM notas GROUP BY alumno_id\n)\nSELECT round(avg(media), 2) FROM medias;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 294,
+   "salida": "    nombre    |                             ruta                             \n--------------+--------------------------------------------------------------\n Fracciones   | Fracciones\n Ecuaciones   | Fracciones → Ecuaciones\n Funciones    | Fracciones → Ecuaciones → Funciones\n Derivadas    | Fracciones → Ecuaciones → Funciones → Derivadas\n Integrales   | Fracciones → Ecuaciones → Funciones → Derivadas → Integrales\n Probabilidad | Fracciones → Probabilidad\n Estadística  | Fracciones → Probabilidad → Estadística\n(7 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     248,
+     267
+    ],
+    "FROM": [
+     268,
+     280
+    ],
+    "ORDER BY": [
+     281,
+     294
+    ],
+    "WITH·1": [
+     15,
+     247
+    ],
+    "ANCLA·1": [
+     51,
+     119
+    ],
+    "UNION·1": [
+     124,
+     133
+    ],
+    "RECURSIVA·1": [
+     138,
+     245
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "VUELTA",
+     "cte": 1,
+     "nombre": "despues",
+     "vuelta": 0,
+     "nuevas": 1,
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "ruta",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__vuelta",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__nueva",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "2",
+       "Fracciones",
+       "Fracciones",
+       "0",
+       "t"
+      ]
+     ],
+     "total": 1,
+     "todo": true
+    },
+    {
+     "etapa": "VUELTA",
+     "cte": 1,
+     "nombre": "despues",
+     "vuelta": 1,
+     "nuevas": 2,
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "ruta",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__vuelta",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__nueva",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "2",
+       "Fracciones",
+       "Fracciones",
+       "0",
+       "f"
+      ],
+      [
+       "7",
+       "Probabilidad",
+       "Fracciones → Probabilidad",
+       "1",
+       "t"
+      ],
+      [
+       "3",
+       "Ecuaciones",
+       "Fracciones → Ecuaciones",
+       "1",
+       "t"
+      ]
+     ],
+     "total": 3,
+     "todo": true
+    },
+    {
+     "etapa": "VUELTA",
+     "cte": 1,
+     "nombre": "despues",
+     "vuelta": 2,
+     "nuevas": 2,
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "ruta",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__vuelta",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__nueva",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "2",
+       "Fracciones",
+       "Fracciones",
+       "0",
+       "f"
+      ],
+      [
+       "7",
+       "Probabilidad",
+       "Fracciones → Probabilidad",
+       "1",
+       "f"
+      ],
+      [
+       "3",
+       "Ecuaciones",
+       "Fracciones → Ecuaciones",
+       "1",
+       "f"
+      ],
+      [
+       "4",
+       "Funciones",
+       "Fracciones → Ecuaciones → Funciones",
+       "2",
+       "t"
+      ],
+      [
+       "8",
+       "Estadística",
+       "Fracciones → Probabilidad → Estadística",
+       "2",
+       "t"
+      ]
+     ],
+     "total": 5,
+     "todo": true
+    },
+    {
+     "etapa": "VUELTA",
+     "cte": 1,
+     "nombre": "despues",
+     "vuelta": 3,
+     "nuevas": 1,
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "ruta",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__vuelta",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__nueva",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "2",
+       "Fracciones",
+       "Fracciones",
+       "0",
+       "f"
+      ],
+      [
+       "7",
+       "Probabilidad",
+       "Fracciones → Probabilidad",
+       "1",
+       "f"
+      ],
+      [
+       "3",
+       "Ecuaciones",
+       "Fracciones → Ecuaciones",
+       "1",
+       "f"
+      ],
+      [
+       "4",
+       "Funciones",
+       "Fracciones → Ecuaciones → Funciones",
+       "2",
+       "f"
+      ],
+      [
+       "8",
+       "Estadística",
+       "Fracciones → Probabilidad → Estadística",
+       "2",
+       "f"
+      ],
+      [
+       "5",
+       "Derivadas",
+       "Fracciones → Ecuaciones → Funciones → Derivadas",
+       "3",
+       "t"
+      ]
+     ],
+     "total": 6,
+     "todo": true
+    },
+    {
+     "etapa": "VUELTA",
+     "cte": 1,
+     "nombre": "despues",
+     "vuelta": 4,
+     "nuevas": 1,
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "ruta",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__vuelta",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__nueva",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "2",
+       "Fracciones",
+       "Fracciones",
+       "0",
+       "f"
+      ],
+      [
+       "7",
+       "Probabilidad",
+       "Fracciones → Probabilidad",
+       "1",
+       "f"
+      ],
+      [
+       "3",
+       "Ecuaciones",
+       "Fracciones → Ecuaciones",
+       "1",
+       "f"
+      ],
+      [
+       "4",
+       "Funciones",
+       "Fracciones → Ecuaciones → Funciones",
+       "2",
+       "f"
+      ],
+      [
+       "8",
+       "Estadística",
+       "Fracciones → Probabilidad → Estadística",
+       "2",
+       "f"
+      ],
+      [
+       "5",
+       "Derivadas",
+       "Fracciones → Ecuaciones → Funciones → Derivadas",
+       "3",
+       "f"
+      ],
+      [
+       "6",
+       "Integrales",
+       "Fracciones → Ecuaciones → Funciones → Derivadas → Integrales",
+       "4",
+       "t"
+      ]
+     ],
+     "total": 7,
+     "todo": true
+    },
+    {
+     "etapa": "VUELTA",
+     "cte": 1,
+     "nombre": "despues",
+     "vuelta": 5,
+     "nuevas": 0,
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "ruta",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__vuelta",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__nueva",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "2",
+       "Fracciones",
+       "Fracciones",
+       "0",
+       "f"
+      ],
+      [
+       "7",
+       "Probabilidad",
+       "Fracciones → Probabilidad",
+       "1",
+       "f"
+      ],
+      [
+       "3",
+       "Ecuaciones",
+       "Fracciones → Ecuaciones",
+       "1",
+       "f"
+      ],
+      [
+       "4",
+       "Funciones",
+       "Fracciones → Ecuaciones → Funciones",
+       "2",
+       "f"
+      ],
+      [
+       "8",
+       "Estadística",
+       "Fracciones → Probabilidad → Estadística",
+       "2",
+       "f"
+      ],
+      [
+       "5",
+       "Derivadas",
+       "Fracciones → Ecuaciones → Funciones → Derivadas",
+       "3",
+       "f"
+      ],
+      [
+       "6",
+       "Integrales",
+       "Fracciones → Ecuaciones → Funciones → Derivadas → Integrales",
+       "4",
+       "f"
+      ]
+     ],
+     "total": 7,
+     "todo": true
+    },
+    {
+     "etapa": "FROM",
+     "consulta": "WITH RECURSIVE despues(id, nombre, ruta) AS (SELECT id, nombre, nombre FROM temas WHERE nombre = 'Fracciones' UNION ALL SELECT t.id, t.nombre, d.ruta || ' → ' || t.nombre FROM temas AS t JOIN despues AS d ON t.previo = d.id) SELECT * FROM despues",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "ruta",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "2",
+       "Fracciones",
+       "Fracciones"
+      ],
+      [
+       "3",
+       "Ecuaciones",
+       "Fracciones → Ecuaciones"
+      ],
+      [
+       "7",
+       "Probabilidad",
+       "Fracciones → Probabilidad"
+      ],
+      [
+       "4",
+       "Funciones",
+       "Fracciones → Ecuaciones → Funciones"
+      ],
+      [
+       "8",
+       "Estadística",
+       "Fracciones → Probabilidad → Estadística"
+      ],
+      [
+       "5",
+       "Derivadas",
+       "Fracciones → Ecuaciones → Funciones → Derivadas"
+      ],
+      [
+       "6",
+       "Integrales",
+       "Fracciones → Ecuaciones → Funciones → Derivadas → Integrales"
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "WITH RECURSIVE despues(id, nombre, ruta) AS (SELECT id, nombre, nombre FROM temas WHERE nombre = 'Fracciones' UNION ALL SELECT t.id, t.nombre, d.ruta || ' → ' || t.nombre FROM temas AS t JOIN despues AS d ON t.previo = d.id) SELECT nombre, ruta FROM despues",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "ruta",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Fracciones",
+       "Fracciones"
+      ],
+      [
+       "Ecuaciones",
+       "Fracciones → Ecuaciones"
+      ],
+      [
+       "Probabilidad",
+       "Fracciones → Probabilidad"
+      ],
+      [
+       "Funciones",
+       "Fracciones → Ecuaciones → Funciones"
+      ],
+      [
+       "Estadística",
+       "Fracciones → Probabilidad → Estadística"
+      ],
+      [
+       "Derivadas",
+       "Fracciones → Ecuaciones → Funciones → Derivadas"
+      ],
+      [
+       "Integrales",
+       "Fracciones → Ecuaciones → Funciones → Derivadas → Integrales"
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "WITH RECURSIVE despues(id, nombre, ruta) AS (SELECT id, nombre, nombre FROM temas WHERE nombre = 'Fracciones' UNION ALL SELECT t.id, t.nombre, d.ruta || ' → ' || t.nombre FROM temas AS t JOIN despues AS d ON t.previo = d.id) SELECT nombre, ruta FROM despues ORDER BY ruta",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "ruta",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Fracciones",
+       "Fracciones"
+      ],
+      [
+       "Ecuaciones",
+       "Fracciones → Ecuaciones"
+      ],
+      [
+       "Funciones",
+       "Fracciones → Ecuaciones → Funciones"
+      ],
+      [
+       "Derivadas",
+       "Fracciones → Ecuaciones → Funciones → Derivadas"
+      ],
+      [
+       "Integrales",
+       "Fracciones → Ecuaciones → Funciones → Derivadas → Integrales"
+      ],
+      [
+       "Probabilidad",
+       "Fracciones → Probabilidad"
+      ],
+      [
+       "Estadística",
+       "Fracciones → Probabilidad → Estadística"
+      ]
+     ],
+     "total": 7
+    }
+   ],
+   "ctes": [
+    "despues"
+   ]
+  },
+  {
+   "inicio": 296,
+   "fin": 594,
+   "salida": "                        QUERY PLAN                         \n-----------------------------------------------------------\n CTE Scan on antes\n   CTE antes\n     ->  Recursive Union\n           ->  Index Scan using temas_nombre_key on temas\n                 Index Cond: (nombre = 'Integrales'::text)\n           ->  Hash Join\n                 Hash Cond: (t.id = a.previo)\n                 ->  Seq Scan on temas t\n                 ->  Hash\n                       ->  WorkTable Scan on antes a\n(10 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 10,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "CTE Scan on antes"
+     ],
+     [
+      "  CTE antes"
+     ],
+     [
+      "    ->  Recursive Union"
+     ],
+     [
+      "          ->  Index Scan using temas_nombre_key on temas"
+     ],
+     [
+      "                Index Cond: (nombre = 'Integrales'::text)"
+     ],
+     [
+      "          ->  Hash Join"
+     ],
+     [
+      "                Hash Cond: (t.id = a.previo)"
+     ],
+     [
+      "                ->  Seq Scan on temas t"
+     ],
+     [
+      "                ->  Hash"
+     ],
+     [
+      "                      ->  WorkTable Scan on antes a"
+     ]
+    ],
+    "total": 10
+   }
+  },
+  {
+   "inicio": 596,
+   "fin": 749,
+   "salida": "             QUERY PLAN             \n------------------------------------\n Aggregate\n   ->  HashAggregate\n         Group Key: notas.alumno_id\n         ->  Seq Scan on notas\n(4 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 4,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Aggregate"
+     ],
+     [
+      "  ->  HashAggregate"
+     ],
+     [
+      "        Group Key: notas.alumno_id"
+     ],
+     [
+      "        ->  Seq Scan on notas"
+     ]
+    ],
+    "total": 4
+   }
+  }
+ ]
+}

@@ -1,0 +1,1211 @@
+{
+ "codigo": "WITH medias AS (\n    SELECT alumno_id, avg(nota) AS media\n    FROM notas\n    GROUP BY alumno_id\n)\nSELECT a.nombre, round(m.media, 2) AS media\nFROM medias AS m\nJOIN alumnos AS a ON a.id = m.alumno_id\nWHERE m.media > (SELECT avg(media) FROM medias)\nORDER BY m.media DESC;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 268,
+   "salida": " nombre | media \n--------+-------\n Aisha  |  9.17\n Lucía  |  8.20\n Nora   |  7.25\n Elena  |  6.95\n Iker   |  6.85\n(5 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     98,
+     141
+    ],
+    "FROM": [
+     142,
+     158
+    ],
+    "JOIN·1": [
+     159,
+     176
+    ],
+    "ON·1": [
+     177,
+     198
+    ],
+    "WHERE": [
+     199,
+     246
+    ],
+    "ORDER BY": [
+     247,
+     268
+    ],
+    "WITH·1": [
+     5,
+     97
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "WITH",
+     "cte": 1,
+     "nombre": "medias",
+     "consulta": "WITH medias AS (SELECT alumno_id, AVG(nota) AS media FROM notas GROUP BY alumno_id) SELECT * FROM medias",
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "media",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "3",
+       "9.1666666666666667"
+      ],
+      [
+       "5",
+       "6.9500000000000000"
+      ],
+      [
+       "4",
+       "5.2000000000000000"
+      ],
+      [
+       "6",
+       "5.0000000000000000"
+      ],
+      [
+       "2",
+       "5.6000000000000000"
+      ],
+      [
+       "7",
+       "7.2500000000000000"
+      ],
+      [
+       "1",
+       "8.2000000000000000"
+      ],
+      [
+       "8",
+       "6.8500000000000000"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "SUBCONSULTA",
+     "sub": 1,
+     "tipo": "valor",
+     "consulta": "WITH medias AS (\n    SELECT alumno_id, avg(nota) AS media\n    FROM notas\n    GROUP BY alumno_id\n)\nSELECT avg(media) FROM medias",
+     "columnas": [
+      {
+       "nombre": "avg",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "6.7770833333333333"
+      ]
+     ],
+     "total": 1
+    },
+    {
+     "etapa": "FROM",
+     "consulta": "WITH medias AS (SELECT alumno_id, AVG(nota) AS media FROM notas GROUP BY alumno_id) SELECT * FROM medias AS m",
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer",
+       "origen": "notas"
+      },
+      {
+       "nombre": "media",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "3",
+       "9.1666666666666667"
+      ],
+      [
+       "5",
+       "6.9500000000000000"
+      ],
+      [
+       "4",
+       "5.2000000000000000"
+      ],
+      [
+       "6",
+       "5.0000000000000000"
+      ],
+      [
+       "2",
+       "5.6000000000000000"
+      ],
+      [
+       "7",
+       "7.2500000000000000"
+      ],
+      [
+       "1",
+       "8.2000000000000000"
+      ],
+      [
+       "8",
+       "6.8500000000000000"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "JOIN",
+     "consulta": "WITH medias AS (SELECT alumno_id, AVG(nota) AS media FROM notas GROUP BY alumno_id) SELECT *, a.id = m.alumno_id AS \"__on\" FROM medias AS m CROSS JOIN alumnos AS a",
+     "join": 1,
+     "tabla": "alumnos AS a",
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer",
+       "origen": "notas"
+      },
+      {
+       "nombre": "media",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "__on",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "3",
+       "9.1666666666666667",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "f"
+      ],
+      [
+       "5",
+       "6.9500000000000000",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "f"
+      ],
+      [
+       "4",
+       "5.2000000000000000",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "f"
+      ],
+      [
+       "6",
+       "5.0000000000000000",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "f"
+      ],
+      [
+       "2",
+       "5.6000000000000000",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "f"
+      ],
+      [
+       "7",
+       "7.2500000000000000",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "f"
+      ],
+      [
+       "1",
+       "8.2000000000000000",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "t"
+      ],
+      [
+       "8",
+       "6.8500000000000000",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "f"
+      ],
+      [
+       "3",
+       "9.1666666666666667",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "f"
+      ],
+      [
+       "5",
+       "6.9500000000000000",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "f"
+      ],
+      [
+       "4",
+       "5.2000000000000000",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "f"
+      ],
+      [
+       "6",
+       "5.0000000000000000",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "f"
+      ],
+      [
+       "2",
+       "5.6000000000000000",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "t"
+      ],
+      [
+       "7",
+       "7.2500000000000000",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "f"
+      ],
+      [
+       "1",
+       "8.2000000000000000",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "f"
+      ],
+      [
+       "8",
+       "6.8500000000000000",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "f"
+      ],
+      [
+       "3",
+       "9.1666666666666667",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "t"
+      ],
+      [
+       "5",
+       "6.9500000000000000",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "f"
+      ],
+      [
+       "4",
+       "5.2000000000000000",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "f"
+      ],
+      [
+       "6",
+       "5.0000000000000000",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "f"
+      ],
+      [
+       "2",
+       "5.6000000000000000",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "f"
+      ],
+      [
+       "7",
+       "7.2500000000000000",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "f"
+      ],
+      [
+       "1",
+       "8.2000000000000000",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "f"
+      ],
+      [
+       "8",
+       "6.8500000000000000",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "f"
+      ],
+      [
+       "3",
+       "9.1666666666666667",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "f"
+      ],
+      [
+       "5",
+       "6.9500000000000000",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "f"
+      ],
+      [
+       "4",
+       "5.2000000000000000",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "t"
+      ],
+      [
+       "6",
+       "5.0000000000000000",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "f"
+      ],
+      [
+       "2",
+       "5.6000000000000000",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "f"
+      ],
+      [
+       "7",
+       "7.2500000000000000",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "f"
+      ],
+      [
+       "1",
+       "8.2000000000000000",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "f"
+      ],
+      [
+       "8",
+       "6.8500000000000000",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "f"
+      ],
+      [
+       "3",
+       "9.1666666666666667",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "f"
+      ],
+      [
+       "5",
+       "6.9500000000000000",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "t"
+      ],
+      [
+       "4",
+       "5.2000000000000000",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "f"
+      ],
+      [
+       "6",
+       "5.0000000000000000",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "f"
+      ],
+      [
+       "2",
+       "5.6000000000000000",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "f"
+      ],
+      [
+       "7",
+       "7.2500000000000000",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "f"
+      ],
+      [
+       "1",
+       "8.2000000000000000",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "f"
+      ],
+      [
+       "8",
+       "6.8500000000000000",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "f"
+      ],
+      [
+       "3",
+       "9.1666666666666667",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "f"
+      ],
+      [
+       "5",
+       "6.9500000000000000",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "f"
+      ],
+      [
+       "4",
+       "5.2000000000000000",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "f"
+      ],
+      [
+       "6",
+       "5.0000000000000000",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "t"
+      ],
+      [
+       "2",
+       "5.6000000000000000",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "f"
+      ],
+      [
+       "7",
+       "7.2500000000000000",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "f"
+      ],
+      [
+       "1",
+       "8.2000000000000000",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "f"
+      ],
+      [
+       "8",
+       "6.8500000000000000",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "f"
+      ],
+      [
+       "3",
+       "9.1666666666666667",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "f"
+      ],
+      [
+       "5",
+       "6.9500000000000000",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "f"
+      ],
+      [
+       "4",
+       "5.2000000000000000",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "f"
+      ],
+      [
+       "6",
+       "5.0000000000000000",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "f"
+      ],
+      [
+       "2",
+       "5.6000000000000000",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "f"
+      ],
+      [
+       "7",
+       "7.2500000000000000",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "t"
+      ],
+      [
+       "1",
+       "8.2000000000000000",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "f"
+      ],
+      [
+       "8",
+       "6.8500000000000000",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "f"
+      ],
+      [
+       "3",
+       "9.1666666666666667",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "f"
+      ],
+      [
+       "5",
+       "6.9500000000000000",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "f"
+      ],
+      [
+       "4",
+       "5.2000000000000000",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "f"
+      ],
+      [
+       "6",
+       "5.0000000000000000",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "f"
+      ]
+     ],
+     "total": 64,
+     "recuentos": {
+      "__on": {
+       "t": 8,
+       "f": 56,
+       "nulo": 0
+      }
+     }
+    },
+    {
+     "etapa": "ON",
+     "consulta": "WITH medias AS (SELECT alumno_id, AVG(nota) AS media FROM notas GROUP BY alumno_id) SELECT *, m.media > (SELECT AVG(media) FROM medias) AS \"__where\" FROM medias AS m JOIN alumnos AS a ON a.id = m.alumno_id",
+     "join": 1,
+     "tabla": "alumnos AS a",
+     "cruzado": false,
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer",
+       "origen": "notas"
+      },
+      {
+       "nombre": "media",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "8.2000000000000000",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "t"
+      ],
+      [
+       "2",
+       "5.6000000000000000",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "f"
+      ],
+      [
+       "3",
+       "9.1666666666666667",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "t"
+      ],
+      [
+       "4",
+       "5.2000000000000000",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "f"
+      ],
+      [
+       "5",
+       "6.9500000000000000",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "t"
+      ],
+      [
+       "6",
+       "5.0000000000000000",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "f"
+      ],
+      [
+       "7",
+       "7.2500000000000000",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "t"
+      ],
+      [
+       "8",
+       "6.8500000000000000",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "t"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "WITH medias AS (SELECT alumno_id, AVG(nota) AS media FROM notas GROUP BY alumno_id) SELECT * FROM medias AS m JOIN alumnos AS a ON a.id = m.alumno_id WHERE m.media > (SELECT AVG(media) FROM medias)",
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer",
+       "origen": "notas"
+      },
+      {
+       "nombre": "media",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)",
+       "origen": "alumnos"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "8.2000000000000000",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5"
+      ],
+      [
+       "3",
+       "9.1666666666666667",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2"
+      ],
+      [
+       "5",
+       "6.9500000000000000",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1"
+      ],
+      [
+       "7",
+       "7.2500000000000000",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null
+      ],
+      [
+       "8",
+       "6.8500000000000000",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7"
+      ]
+     ],
+     "total": 5
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "WITH medias AS (SELECT alumno_id, AVG(nota) AS media FROM notas GROUP BY alumno_id) SELECT a.nombre, ROUND(m.media, 2) AS media FROM medias AS m JOIN alumnos AS a ON a.id = m.alumno_id WHERE m.media > (SELECT AVG(media) FROM medias)",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "media",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "8.20"
+      ],
+      [
+       "Aisha",
+       "9.17"
+      ],
+      [
+       "Elena",
+       "6.95"
+      ],
+      [
+       "Nora",
+       "7.25"
+      ],
+      [
+       "Iker",
+       "6.85"
+      ]
+     ],
+     "total": 5
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "WITH medias AS (SELECT alumno_id, AVG(nota) AS media FROM notas GROUP BY alumno_id) SELECT a.nombre, ROUND(m.media, 2) AS media FROM medias AS m JOIN alumnos AS a ON a.id = m.alumno_id WHERE m.media > (SELECT AVG(media) FROM medias) ORDER BY m.media DESC",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "media",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "9.17"
+      ],
+      [
+       "Lucía",
+       "8.20"
+      ],
+      [
+       "Nora",
+       "7.25"
+      ],
+      [
+       "Elena",
+       "6.95"
+      ],
+      [
+       "Iker",
+       "6.85"
+      ]
+     ],
+     "total": 5
+    }
+   ],
+   "ctes": [
+    "medias"
+   ],
+   "subconsultas": [
+    {
+     "inicio": 215,
+     "fin": 246,
+     "tipo": "valor",
+     "correlacionada": false
+    }
+   ]
+  }
+ ]
+}

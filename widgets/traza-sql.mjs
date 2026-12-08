@@ -122,7 +122,8 @@ const TRAMO = { "FROM": ["FROM"], "WHERE": ["WHERE"], "GROUP BY": ["GROUP BY"], 
 // el nombre corto de lo que se junta: la tabla sin su alias, o el alias de una lista VALUES o una subconsulta
 // el nombre de una etapa en el tubo: las de UNION, INTERSECT y EXCEPT llevan su número o su operación
 const nombreEtapa = e => e.etapa === "JOIN" ? "JOIN " + nombreTabla(e.tabla) : e.etapa === "CONSULTA" ? "consulta " + e.rama :
-  e.etapa === "CONJUNTO" ? e.op : e.etapa === "RESULTADO" ? "resultado" : (NOMBRES[e.etapa] || e.etapa);
+  e.etapa === "CONJUNTO" ? e.op : e.etapa === "RESULTADO" ? "resultado" : e.etapa === "WITH" ? "WITH " + e.nombre :
+  e.etapa === "VUELTA" ? "vuelta " + e.vuelta : (NOMBRES[e.etapa] || e.etapa);
 const nombreTabla = s => s.startsWith("(") ? ((s.match(/\)\s+AS\s+(\w+)/i) || [])[1] || "subconsulta") : s.split(" ")[0];
 const NUMERICOS = /^(integer|bigint|smallint|numeric|real|double precision)/;
 
@@ -206,7 +207,7 @@ function dibuja(el, C, D) {
     const env = q(".tq-tabla-env"), pie = q(".tq-pie");
     if (!e) { q(".tq-bloque-tabla").style.display = "none"; return; }
     q(".tq-bloque-tabla").style.display = "";
-    const especial = new Set(["__where", "__on", "__grupo", "__having", "__nueva", "__sin_pareja", "__de", "__queda"]);
+    const especial = new Set(["__where", "__on", "__grupo", "__having", "__nueva", "__sin_pareja", "__de", "__queda", "__vuelta"]);
     const iS = e.columnas.findIndex(c => c.nombre === "__sin_pareja");
     const iN = e.columnas.findIndex(c => c.nombre === "__nueva");
     const cambio = modo && modo.fase;   // la tabla de un INSERT, UPDATE o DELETE
@@ -218,9 +219,10 @@ function dibuja(el, C, D) {
     const iW = iO >= 0 ? iO : e.columnas.findIndex(c => c.nombre === "__where");
     const iG = e.columnas.findIndex(c => c.nombre === "__grupo");
     const iH = e.columnas.findIndex(c => c.nombre === "__having");
+    const iV = e.columnas.findIndex(c => c.nombre === "__vuelta");
     const iD = e.columnas.findIndex(c => c.nombre === "__de"), iQ = e.columnas.findIndex(c => c.nombre === "__queda");
     const pregunta = cambio ? (modo.tipo === "delete" ? "¿se borra?" : "¿se cambia?") : "¿pasa?";
-    const extra = iQ >= 0 ? "<th><span class='nc'>" + esc(e.op) + "</span><span class='tc'>¿queda?</span></th><th><span class='nc'>de</span><span class='tc'>&nbsp;</span></th>" :
+    const extra = iV >= 0 ? "<th><span class='nc'>vuelta</span><span class='tc'>&nbsp;</span></th>" : iQ >= 0 ? "<th><span class='nc'>" + esc(e.op) + "</span><span class='tc'>¿queda?</span></th><th><span class='nc'>de</span><span class='tc'>&nbsp;</span></th>" :
       iO >= 0 ? "<th><span class='nc'>ON</span><span class='tc'>¿encaja?</span></th>" :
       iW >= 0 ? "<th><span class='nc'>WHERE</span><span class='tc'>" + pregunta + "</span></th>" :
       iH >= 0 ? "<th><span class='nc'>HAVING</span><span class='tc'>¿pasa?</span></th>" :
@@ -230,6 +232,13 @@ function dibuja(el, C, D) {
       let cl = "", ex = "";
       if (iW >= 0) { if (cambio) { if (f[iW] === "t") cl = "toca"; } else if (f[iW] !== "t") cl = "fuera"; ex = '<td class="vd">' + veredicto(f[iW]) + "</td>"; }
       if (iS >= 0 && f[iS] === "t") cl = (cl ? cl + " " : "") + "sola";
+      if (iV >= 0) {
+        const v = f[iV];
+        cl = f[iN] === "t" ? "nueva" : (Number(v) % 2 ? "g2" : "g1") + (previo !== null && v !== previo ? " ini" : "");
+        ex = '<td class="gr">' + (v !== previo ? "vuelta " + esc(v) : "") + "</td>";
+        previo = v;
+        return '<tr class="' + cl + '">' + ex + vis.map(c => celda(f[c.i], c.tipo)).join("") + "</tr>";
+      }
       if (iN >= 0 && f[iN] === "t") {
         cl = "nueva";
         const ant = previas[f[0]];
@@ -258,7 +267,9 @@ function dibuja(el, C, D) {
     q(".tq-tabla-tit").textContent = cambio
       ? "Tabla " + modo.tabla + (modo.fase === "antes" ? " antes del " : modo.fase === "error" ? ", sin cambios" : " después del ") + (modo.fase === "error" ? "" : (modo.tipo === "create" ? "CREATE TABLE" : modo.tipo.toUpperCase()))
       : e.etapa === "SUBCONSULTA" ? "Resultado de la subconsulta" : e.etapa === "CONSULTA" ? "Resultado de la consulta " + e.rama :
-        e.etapa === "CONJUNTO" ? "Las " + e.ramas + " consultas, una debajo de otra" : e.etapa === "RESULTADO" ? "Resultado de " + e.op : "Tabla después de " + nombre;
+        e.etapa === "CONJUNTO" ? "Las " + e.ramas + " consultas, una debajo de otra" : e.etapa === "RESULTADO" ? "Resultado de " + e.op :
+        e.etapa === "WITH" ? "Resultado de WITH " + e.nombre : e.etapa === "VUELTA" ? e.nombre + (e.vuelta ? " después de la vuelta " + e.vuelta : ": la vuelta 0") :
+        "Tabla después de " + nombre;
     q(".tq-tabla-tam").textContent = iH >= 0 ? e.total + " grupos" : filas(e.total) + " × " + cols(vis.length);
     pie.textContent = e.total > e.filas.length ? "Se ven las " + e.filas.length + " primeras de " + e.total + " filas." : "";
     pie.style.display = pie.textContent ? "" : "none";
@@ -298,7 +309,7 @@ function dibuja(el, C, D) {
         const sub = subs[e.sub - 1] || {};
         const vals = e.filas.map(f => f[0]);
         const lista = vals.slice(0, 8).map(v => v === null ? "NULL" : v).join(", ") + (e.total > 8 ? "…" : "");
-        t = "Antes de nada, PostgreSQL calcula la subconsulta, <b>una sola vez</b>: no depende de ninguna fila de fuera.";
+        t = (paso.j > 0 && previa.etapa !== "SUBCONSULTA" ? "Antes del FROM" : "Antes de nada") + ", PostgreSQL calcula la subconsulta, <b>una sola vez</b>: no depende de ninguna fila de fuera.";
         if (sub.tipo === "valor") t += e.total === 1 ? " Da un solo valor, " + codigo(vals[0] === null ? "NULL" : vals[0]) + ", y en el resto de la consulta la subconsulta vale eso." :
           " Da " + filas(e.total) + ", pero donde está hace falta un solo valor.";
         else if (sub.tipo === "lista") {
@@ -338,9 +349,27 @@ function dibuja(el, C, D) {
         if (importa) t += " Para comparar filas, " + codigo("NULL") + " cuenta como un valor más: es igual a otro " + codigo("NULL") + " y distinto de todo lo demás, como en DISTINCT. No es como " + codigo("=") + ", que daría NULL.";
         break;
       }
+      case "WITH": {
+        t = codigo("WITH " + e.nombre + " AS (…)") + ": PostgreSQL calcula primero esta consulta, y su resultado se llama " + codigo(e.nombre) + ": " + filas(e.total) + " y " + cols(vis) + ".";
+        t += " En lo que viene después, " + codigo(e.nombre) + " se usa como una tabla más" + (e.cte > 1 ? ", igual que los WITH de antes." : ".");
+        break;
+      }
+      case "VUELTA": {
+        const ant = previa && previa.etapa === "VUELTA" ? previa.nuevas : 0;
+        if (e.vuelta === 0) t = codigo("WITH RECURSIVE " + e.nombre) + ": empieza por la parte de arriba del " + codigo(e.todo ? "UNION ALL" : "UNION") + ", " + codigo(textoDe(p, "ANCLA·" + e.cte)) +
+          ", que no usa " + codigo(e.nombre) + ": da " + filas(e.nuevas) + ". Es la vuelta 0.";
+        else if (e.nuevas) t = "Vuelta " + e.vuelta + ": " + (e.vuelta === 1 ? "la parte de abajo, " + codigo(textoDe(p, "RECURSIVA·" + e.cte)) + ", se ejecuta con " + codigo(e.nombre) +
+          " valiendo solo lo de la vuelta anterior (" + filas(ant) + "), no todo." : "otra vez la parte de abajo, ahora con " + codigo(e.nombre) + " valiendo las filas de la vuelta " + (e.vuelta - 1) + " (" + filas(ant) + ").") + " Da " + (e.nuevas === 1 ? "1 fila nueva" : e.nuevas + " filas nuevas") + ", en color" +
+          (e.todo ? "" : " (con UNION, sin ALL, las que ya estaban no cuentan como nuevas)") + ". Ya van " + filas(e.total) + ".";
+        else t = "Vuelta " + e.vuelta + ": con " + (ant === 1 ? "la fila" : "las " + filas(ant)) + " de la vuelta anterior, la parte de abajo ya no da ninguna fila. Ahí se para. " +
+          codigo(e.nombre) + " tiene " + filas(e.total) + ": las de todas las vueltas, una debajo de otra.";
+        break;
+      }
       case "RESULTADO": t = "Lo que da " + codigo(e.op) + ": " + filas(e.total) + "."; break;
       case "FROM": {
         t = codigo(textoDe(p, "FROM")) + ": PostgreSQL empieza por aquí, no por el SELECT. " + (multi ? "Lee la primera tabla" : "Lee la tabla entera") + ": " + filas(e.total) + " y " + cols(vis) + ".";
+        const leida = (textoDe(p, "FROM").match(/^FROM\s+(\w+)/i) || [])[1];
+        if (leida && (p.ctes || []).includes(leida)) t += " " + codigo(leida) + " no es una tabla guardada: es el resultado del WITH.";
         if (subs.some(s => s.tipo === "tabla")) t += " Lo que hay en el FROM es una subconsulta: PostgreSQL la calcula primero, y su resultado es la tabla que lee el resto de la consulta.";
         t += recuento("__where", "la condición del WHERE");
         if (correlDentro("WHERE")) t += notaCorrel;
@@ -487,6 +516,8 @@ function dibuja(el, C, D) {
         if (paso.e.etapa === "SUBCONSULTA" && p.subconsultas) { const s = p.subconsultas[paso.e.sub - 1]; marca = [s.inicio, s.fin]; }
         const e = paso.e;
         if (e.etapa === "CONSULTA") marca = p.tramos["CONSULTA·" + e.rama];
+        if (e.etapa === "WITH") marca = p.tramos["WITH·" + e.cte];
+        if (e.etapa === "VUELTA") marca = p.tramos[(e.vuelta === 0 ? "ANCLA·" : "RECURSIVA·") + e.cte];
         if (e.etapa === "CONJUNTO") marca = Object.keys(p.tramos).filter(x => x.startsWith("OP·")).map(x => p.tramos[x]);
         const nombres = paso.e.join ? [(paso.e.etapa === "ON" ? "ON·" : "JOIN·") + paso.e.join] : (TRAMO[paso.e.etapa] || []);
         const rs = nombres.map(x => p.tramos[x]).filter(Boolean);

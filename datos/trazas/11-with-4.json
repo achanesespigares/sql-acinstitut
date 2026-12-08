@@ -1,0 +1,348 @@
+{
+ "codigo": "WITH RECURSIVE numeros (n) AS (\n    SELECT 1\n    UNION ALL\n    SELECT n + 1 FROM numeros WHERE n < 5\n)\nSELECT n FROM numeros;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 124,
+   "salida": " n \n---\n 1\n 2\n 3\n 4\n 5\n(5 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     103,
+     111
+    ],
+    "FROM": [
+     112,
+     124
+    ],
+    "WITH·1": [
+     15,
+     102
+    ],
+    "ANCLA·1": [
+     36,
+     44
+    ],
+    "UNION·1": [
+     49,
+     58
+    ],
+    "RECURSIVA·1": [
+     63,
+     100
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "VUELTA",
+     "cte": 1,
+     "nombre": "numeros",
+     "vuelta": 0,
+     "nuevas": 1,
+     "columnas": [
+      {
+       "nombre": "n",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__vuelta",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__nueva",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "0",
+       "t"
+      ]
+     ],
+     "total": 1,
+     "todo": true
+    },
+    {
+     "etapa": "VUELTA",
+     "cte": 1,
+     "nombre": "numeros",
+     "vuelta": 1,
+     "nuevas": 1,
+     "columnas": [
+      {
+       "nombre": "n",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__vuelta",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__nueva",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "0",
+       "f"
+      ],
+      [
+       "2",
+       "1",
+       "t"
+      ]
+     ],
+     "total": 2,
+     "todo": true
+    },
+    {
+     "etapa": "VUELTA",
+     "cte": 1,
+     "nombre": "numeros",
+     "vuelta": 2,
+     "nuevas": 1,
+     "columnas": [
+      {
+       "nombre": "n",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__vuelta",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__nueva",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "0",
+       "f"
+      ],
+      [
+       "2",
+       "1",
+       "f"
+      ],
+      [
+       "3",
+       "2",
+       "t"
+      ]
+     ],
+     "total": 3,
+     "todo": true
+    },
+    {
+     "etapa": "VUELTA",
+     "cte": 1,
+     "nombre": "numeros",
+     "vuelta": 3,
+     "nuevas": 1,
+     "columnas": [
+      {
+       "nombre": "n",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__vuelta",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__nueva",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "0",
+       "f"
+      ],
+      [
+       "2",
+       "1",
+       "f"
+      ],
+      [
+       "3",
+       "2",
+       "f"
+      ],
+      [
+       "4",
+       "3",
+       "t"
+      ]
+     ],
+     "total": 4,
+     "todo": true
+    },
+    {
+     "etapa": "VUELTA",
+     "cte": 1,
+     "nombre": "numeros",
+     "vuelta": 4,
+     "nuevas": 1,
+     "columnas": [
+      {
+       "nombre": "n",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__vuelta",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__nueva",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "0",
+       "f"
+      ],
+      [
+       "2",
+       "1",
+       "f"
+      ],
+      [
+       "3",
+       "2",
+       "f"
+      ],
+      [
+       "4",
+       "3",
+       "f"
+      ],
+      [
+       "5",
+       "4",
+       "t"
+      ]
+     ],
+     "total": 5,
+     "todo": true
+    },
+    {
+     "etapa": "VUELTA",
+     "cte": 1,
+     "nombre": "numeros",
+     "vuelta": 5,
+     "nuevas": 0,
+     "columnas": [
+      {
+       "nombre": "n",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__vuelta",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__nueva",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "0",
+       "f"
+      ],
+      [
+       "2",
+       "1",
+       "f"
+      ],
+      [
+       "3",
+       "2",
+       "f"
+      ],
+      [
+       "4",
+       "3",
+       "f"
+      ],
+      [
+       "5",
+       "4",
+       "f"
+      ]
+     ],
+     "total": 5,
+     "todo": true
+    },
+    {
+     "etapa": "FROM",
+     "consulta": "WITH RECURSIVE numeros(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM numeros WHERE n < 5) SELECT * FROM numeros",
+     "columnas": [
+      {
+       "nombre": "n",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [
+      [
+       "1"
+      ],
+      [
+       "2"
+      ],
+      [
+       "3"
+      ],
+      [
+       "4"
+      ],
+      [
+       "5"
+      ]
+     ],
+     "total": 5
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "WITH RECURSIVE numeros(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM numeros WHERE n < 5) SELECT n FROM numeros",
+     "columnas": [
+      {
+       "nombre": "n",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [
+      [
+       "1"
+      ],
+      [
+       "2"
+      ],
+      [
+       "3"
+      ],
+      [
+       "4"
+      ],
+      [
+       "5"
+      ]
+     ],
+     "total": 5
+    }
+   ],
+   "ctes": [
+    "numeros"
+   ]
+  }
+ ]
+}
