@@ -1,0 +1,350 @@
+{
+ "codigo": "SELECT a.nombre,\n       (SELECT count(*) FROM notas AS n WHERE n.alumno_id = a.id) AS notas\nFROM alumnos AS a\nORDER BY a.nombre;\nEXPLAIN (COSTS OFF)\nSELECT nombre FROM alumnos\nWHERE nota > (SELECT avg(nota) FROM alumnos);\nEXPLAIN (COSTS OFF)\nSELECT a.nombre,\n       (SELECT count(*) FROM notas AS n WHERE n.alumno_id = a.id) AS notas\nFROM alumnos AS a;\nEXPLAIN (COSTS OFF)\nSELECT a.nombre FROM alumnos AS a\nWHERE NOT EXISTS (SELECT 1 FROM notas AS n\n                  WHERE n.alumno_id = a.id AND n.asignatura_id = 3);\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 127,
+   "salida": " nombre | notas \n--------+-------\n Aisha  |     3\n Elena  |     2\n Hugo   |     2\n Iker   |     2\n Lucía  |     2\n Marc   |     2\n Nora   |     2\n Pau    |     2\n(8 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     91
+    ],
+    "FROM": [
+     92,
+     109
+    ],
+    "ORDER BY": [
+     110,
+     127
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM alumnos AS a",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT a.nombre, (SELECT COUNT(*) FROM notas AS n WHERE n.alumno_id = a.id) AS notas FROM alumnos AS a",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "notas",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "2"
+      ],
+      [
+       "Marc",
+       "2"
+      ],
+      [
+       "Aisha",
+       "3"
+      ],
+      [
+       "Pau",
+       "2"
+      ],
+      [
+       "Elena",
+       "2"
+      ],
+      [
+       "Hugo",
+       "2"
+      ],
+      [
+       "Nora",
+       "2"
+      ],
+      [
+       "Iker",
+       "2"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT a.nombre, (SELECT COUNT(*) FROM notas AS n WHERE n.alumno_id = a.id) AS notas FROM alumnos AS a ORDER BY a.nombre",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "notas",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "3"
+      ],
+      [
+       "Elena",
+       "2"
+      ],
+      [
+       "Hugo",
+       "2"
+      ],
+      [
+       "Iker",
+       "2"
+      ],
+      [
+       "Lucía",
+       "2"
+      ],
+      [
+       "Marc",
+       "2"
+      ],
+      [
+       "Nora",
+       "2"
+      ],
+      [
+       "Pau",
+       "2"
+      ]
+     ],
+     "total": 8
+    }
+   ],
+   "subconsultas": [
+    {
+     "inicio": 24,
+     "fin": 82,
+     "tipo": "valor",
+     "correlacionada": true
+    }
+   ]
+  },
+  {
+   "inicio": 129,
+   "fin": 220,
+   "salida": "                 QUERY PLAN                  \n---------------------------------------------\n Seq Scan on alumnos\n   Filter: (nota > (InitPlan expr_1).col1)\n   InitPlan expr_1\n     ->  Aggregate\n           ->  Seq Scan on alumnos alumnos_1\n(5 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 5,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Seq Scan on alumnos"
+     ],
+     [
+      "  Filter: (nota > (InitPlan expr_1).col1)"
+     ],
+     [
+      "  InitPlan expr_1"
+     ],
+     [
+      "    ->  Aggregate"
+     ],
+     [
+      "          ->  Seq Scan on alumnos alumnos_1"
+     ]
+    ],
+    "total": 5
+   }
+  },
+  {
+   "inicio": 222,
+   "fin": 351,
+   "salida": "                      QUERY PLAN                      \n------------------------------------------------------\n Seq Scan on alumnos a\n   SubPlan expr_1\n     ->  Aggregate\n           ->  Bitmap Heap Scan on notas n\n                 Recheck Cond: (alumno_id = a.id)\n                 ->  Bitmap Index Scan on notas_pkey\n                       Index Cond: (alumno_id = a.id)\n(7 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 7,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Seq Scan on alumnos a"
+     ],
+     [
+      "  SubPlan expr_1"
+     ],
+     [
+      "    ->  Aggregate"
+     ],
+     [
+      "          ->  Bitmap Heap Scan on notas n"
+     ],
+     [
+      "                Recheck Cond: (alumno_id = a.id)"
+     ],
+     [
+      "                ->  Bitmap Index Scan on notas_pkey"
+     ],
+     [
+      "                      Index Cond: (alumno_id = a.id)"
+     ]
+    ],
+    "total": 7
+   }
+  },
+  {
+   "inicio": 353,
+   "fin": 517,
+   "salida": "                     QUERY PLAN                      \n-----------------------------------------------------\n Hash Anti Join\n   Hash Cond: (a.id = n.alumno_id)\n   ->  Seq Scan on alumnos a\n   ->  Hash\n         ->  Bitmap Heap Scan on notas n\n               Recheck Cond: (asignatura_id = 3)\n               ->  Bitmap Index Scan on notas_pkey\n                     Index Cond: (asignatura_id = 3)\n(8 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 8,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Hash Anti Join"
+     ],
+     [
+      "  Hash Cond: (a.id = n.alumno_id)"
+     ],
+     [
+      "  ->  Seq Scan on alumnos a"
+     ],
+     [
+      "  ->  Hash"
+     ],
+     [
+      "        ->  Bitmap Heap Scan on notas n"
+     ],
+     [
+      "              Recheck Cond: (asignatura_id = 3)"
+     ],
+     [
+      "              ->  Bitmap Index Scan on notas_pkey"
+     ],
+     [
+      "                    Index Cond: (asignatura_id = 3)"
+     ]
+    ],
+    "total": 8
+   }
+  }
+ ]
+}

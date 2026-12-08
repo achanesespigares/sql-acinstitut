@@ -113,7 +113,7 @@ function clases(texto) {
   return out;
 }
 
-const NOMBRES = { "FROM": "FROM", "JOIN": "JOIN", "ON": "ON", "WHERE": "WHERE", "GROUP BY": "GROUP BY", "HAVING": "HAVING", "SELECT": "SELECT",
+const NOMBRES = { "SUBCONSULTA": "subconsulta", "FROM": "FROM", "JOIN": "JOIN", "ON": "ON", "WHERE": "WHERE", "GROUP BY": "GROUP BY", "HAVING": "HAVING", "SELECT": "SELECT",
   "DISTINCT": "DISTINCT", "ORDER BY": "ORDER BY", "LIMIT": "LIMIT" };
 // dónde está en el texto lo que hace cada etapa
 const TRAMO = { "FROM": ["FROM"], "WHERE": ["WHERE"], "GROUP BY": ["GROUP BY"], "HAVING": ["HAVING"], "SELECT": ["SELECT"],
@@ -244,7 +244,7 @@ function dibuja(el, C, D) {
     const nombreEtapa = e.etapa === "JOIN" ? "JOIN " + nombreTabla(e.tabla) + (e.cruzado ? "" : " (todas las parejas)") : (NOMBRES[e.etapa] || e.etapa);
     q(".tq-tabla-tit").textContent = cambio
       ? "Tabla " + modo.tabla + (modo.fase === "antes" ? " antes del " : modo.fase === "error" ? ", sin cambios" : " después del ") + (modo.fase === "error" ? "" : (modo.tipo === "create" ? "CREATE TABLE" : modo.tipo.toUpperCase()))
-      : "Tabla después de " + nombreEtapa;
+      : e.etapa === "SUBCONSULTA" ? "Resultado de la subconsulta" : "Tabla después de " + nombreEtapa;
     q(".tq-tabla-tam").textContent = iH >= 0 ? e.total + " grupos" : filas(e.total) + " × " + cols(vis.length);
     pie.textContent = e.total > e.filas.length ? "Se ven las " + e.filas.length + " primeras de " + e.total + " filas." : "";
     pie.style.display = pie.textContent ? "" : "none";
@@ -275,10 +275,29 @@ function dibuja(el, C, D) {
         (n(null) ? " y " + n(null) + " NULL (no se sabe)" : "") + ".";
     };
     const multi = p.etapas.some(x => x.etapa === "JOIN" || x.etapa === "ON");
+    // las subconsultas correlacionadas que hay dentro de una cláusula: se calculan una vez por fila
+    const subs = p.subconsultas || [];
+    const correlDentro = nombre => { const r = p.tramos && p.tramos[nombre]; return r && subs.some(s => s.correlacionada && s.inicio >= r[0] && s.fin <= r[1]); };
+    const notaCorrel = " La subconsulta mira la fila de fuera, así que no se puede calcular de una vez: PostgreSQL la calcula otra vez para cada fila, con los datos de esa fila.";
     switch (e.etapa) {
+      case "SUBCONSULTA": {
+        const sub = subs[e.sub - 1] || {};
+        const vals = e.filas.map(f => f[0]);
+        const lista = vals.slice(0, 8).map(v => v === null ? "NULL" : v).join(", ") + (e.total > 8 ? "…" : "");
+        t = "Antes de nada, PostgreSQL calcula la subconsulta, <b>una sola vez</b>: no depende de ninguna fila de fuera.";
+        if (sub.tipo === "valor") t += e.total === 1 ? " Da un solo valor, " + codigo(vals[0] === null ? "NULL" : vals[0]) + ", y en el resto de la consulta la subconsulta vale eso." :
+          " Da " + filas(e.total) + ", pero donde está hace falta un solo valor.";
+        else if (sub.tipo === "lista") {
+          t += " Da una lista de " + (e.total === 1 ? "un valor" : e.total + " valores") + (e.total ? ": " + lista : "") + ". Para cada fila, se mira si su valor está en esa lista.";
+          if (vals.includes(null)) t += " Ojo: <b>la lista tiene un NULL</b>.";
+        } else if (sub.tipo === "exists") t += " Da " + filas(e.total) + ": a EXISTS solo le importa si hay alguna.";
+        break;
+      }
       case "FROM": {
         t = codigo(textoDe(p, "FROM")) + ": PostgreSQL empieza por aquí, no por el SELECT. " + (multi ? "Lee la primera tabla" : "Lee la tabla entera") + ": " + filas(e.total) + " y " + cols(vis) + ".";
+        if (subs.some(s => s.tipo === "tabla")) t += " Lo que hay en el FROM es una subconsulta: PostgreSQL la calcula primero, y su resultado es la tabla que lee el resto de la consulta.";
         t += recuento("__where", "la condición del WHERE");
+        if (correlDentro("WHERE")) t += notaCorrel;
         break;
       }
       case "JOIN": {
@@ -334,10 +353,11 @@ function dibuja(el, C, D) {
       case "SELECT": {
         const sel = textoDe(p, "SELECT");
         if (!p.tramos || !p.tramos.FROM) t = codigo(sel) + ": sin FROM no hay tabla que leer. PostgreSQL calcula una sola fila con lo que le pides.";
-        else if (p.tramos["GROUP BY"]) t = codigo(sel) + ": ahora, y no antes, se calculan las columnas pedidas, una fila por grupo: las funciones como count o avg resumen las filas de cada grupo. Quedan " + filas(e.total) + " y " + cols(vis) + ".";
+        else if (p.tramos["GROUP BY"]) t = codigo(sel) + ": ahora, y no antes, se calculan las columnas pedidas, una fila por grupo: las funciones como count o avg resumen las filas de cada grupo. " + (e.total === 1 ? "Queda " : "Quedan ") + filas(e.total) + " y " + cols(vis) + ".";
         else if (p.agrega) t = codigo(sel) + ": las funciones de agregado (count, sum, avg…) resumen todas las filas en una. Sin GROUP BY, la tabla entera es un solo grupo, y sale una sola fila" +
           (previa && previa.total === 0 ? ", aunque no quede ninguna: count da 0" + (/\b(sum|avg|min|max)\s*\(/i.test(sel) ? ", y sum, avg, min o max dan NULL." : ".") : ".");
-        else t = codigo(sel) + ": ahora, y no antes, se calculan las columnas pedidas, fila a fila. Quedan " + cols(vis) + ".";
+        else t = codigo(sel) + ": ahora, y no antes, se calculan las columnas pedidas, fila a fila. " + (vis === 1 ? "Queda " : "Quedan ") + cols(vis) + ".";
+        if (correlDentro("SELECT")) t += notaCorrel;
         break;
       }
       case "DISTINCT": t = codigo("DISTINCT") + ": quita las filas repetidas. De " + (previa ? previa.total : "?") + " quedan " + e.total + "."; break;
@@ -417,9 +437,10 @@ function dibuja(el, C, D) {
       const p = paso.p;
       let marca = null;
       if (p.tipo === "select" && paso.e) {
+        if (paso.e.etapa === "SUBCONSULTA" && p.subconsultas) { const s = p.subconsultas[paso.e.sub - 1]; marca = [s.inicio, s.fin]; }
         const nombres = paso.e.join ? [(paso.e.etapa === "ON" ? "ON·" : "JOIN·") + paso.e.join] : (TRAMO[paso.e.etapa] || []);
         const rs = nombres.map(x => p.tramos[x]).filter(Boolean);
-        if (rs.length) marca = [Math.min(...rs.map(r => r[0])), Math.max(...rs.map(r => r[1]))];
+        if (rs.length && !marca) marca = [Math.min(...rs.map(r => r[0])), Math.max(...rs.map(r => r[1]))];
       }
       if (p.tipo !== "select" && p.tramos) {
         const r = paso.fase === "antes" ? p.tramos.WHERE : (p.tipo === "update" ? p.tramos.SET : null);

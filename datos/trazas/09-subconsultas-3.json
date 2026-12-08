@@ -1,0 +1,263 @@
+{
+ "codigo": "SELECT a.nombre\nFROM alumnos AS a\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM notas AS n\n    WHERE n.alumno_id = a.id AND n.asignatura_id = 3\n)\nORDER BY a.nombre;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 158,
+   "salida": " nombre \n--------\n Hugo\n Iker\n Lucía\n Pau\n(4 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     15
+    ],
+    "FROM": [
+     16,
+     33
+    ],
+    "WHERE": [
+     34,
+     140
+    ],
+    "ORDER BY": [
+     141,
+     158
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, NOT EXISTS(SELECT 1 FROM notas AS n WHERE n.alumno_id = a.id AND n.asignatura_id = 3) AS \"__where\" FROM alumnos AS a",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "t"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "f"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "f"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "t"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "f"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "t"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "f"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "t"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM alumnos AS a WHERE NOT EXISTS(SELECT 1 FROM notas AS n WHERE n.alumno_id = a.id AND n.asignatura_id = 3)",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT a.nombre FROM alumnos AS a WHERE NOT EXISTS(SELECT 1 FROM notas AS n WHERE n.alumno_id = a.id AND n.asignatura_id = 3)",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía"
+      ],
+      [
+       "Pau"
+      ],
+      [
+       "Hugo"
+      ],
+      [
+       "Iker"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT a.nombre FROM alumnos AS a WHERE NOT EXISTS(SELECT 1 FROM notas AS n WHERE n.alumno_id = a.id AND n.asignatura_id = 3) ORDER BY a.nombre",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Hugo"
+      ],
+      [
+       "Iker"
+      ],
+      [
+       "Lucía"
+      ],
+      [
+       "Pau"
+      ]
+     ],
+     "total": 4
+    }
+   ],
+   "subconsultas": [
+    {
+     "inicio": 51,
+     "fin": 140,
+     "tipo": "exists",
+     "correlacionada": true
+    }
+   ]
+  }
+ ]
+}

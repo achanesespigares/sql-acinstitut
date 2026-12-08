@@ -24,12 +24,12 @@ Elige aquí tu ruta. La elección se recuerda en todo el libro, y puedes cambiar
 
 ## Lo que hay ahora
 
-El libro acaba de empezar. Puedes leer [Cómo leer este libro](capitulos/00-como-leer.md) y la primera parte entera, [Una tabla y SELECT](capitulos/01-select.md), [Filtrar con WHERE y el NULL](capitulos/02-where.md), [Ordenar, limitar y calcular columnas](capitulos/03-ordenar.md), [Agrupar](capitulos/04-agrupar.md) y [Crear tablas y cambiar datos](capitulos/05-cambiar.md), y los tres primeros de la segunda, [Claves y relaciones](capitulos/06-claves.md), [JOIN por dentro](capitulos/07-join.md) y [LEFT JOIN y lo que falta](capitulos/08-left-join.md). También puedes abrir el [laboratorio](capitulos/laboratorio.md), con PostgreSQL de verdad dentro del navegador, para escribir y ejecutar tus propias consultas. El plan completo (en negrita, lo que ya está escrito):
+El libro acaba de empezar. Puedes leer [Cómo leer este libro](capitulos/00-como-leer.md) y la primera parte entera, [Una tabla y SELECT](capitulos/01-select.md), [Filtrar con WHERE y el NULL](capitulos/02-where.md), [Ordenar, limitar y calcular columnas](capitulos/03-ordenar.md), [Agrupar](capitulos/04-agrupar.md) y [Crear tablas y cambiar datos](capitulos/05-cambiar.md), y los cuatro primeros de la segunda, [Claves y relaciones](capitulos/06-claves.md), [JOIN por dentro](capitulos/07-join.md), [LEFT JOIN y lo que falta](capitulos/08-left-join.md) y [Subconsultas y EXISTS](capitulos/09-subconsultas.md). También puedes abrir el [laboratorio](capitulos/laboratorio.md), con PostgreSQL de verdad dentro del navegador, para escribir y ejecutar tus propias consultas. El plan completo (en negrita, lo que ya está escrito):
 
 | Parte | Capítulos |
 |---|---|
 | I · Primeros pasos | **Una tabla y `SELECT`** · **Filtrar con `WHERE` y el `NULL`** · **Ordenar, limitar y calcular columnas** · **Agrupar: `COUNT`, `SUM`, `GROUP BY`** · **Crear tablas y cambiar datos** |
-| II · Varias tablas | **Claves y relaciones** · **`JOIN` por dentro** · **`LEFT JOIN` y lo que falta** · Subconsultas y `EXISTS` · `UNION`, `INTERSECT`, `EXCEPT` |
+| II · Varias tablas | **Claves y relaciones** · **`JOIN` por dentro** · **`LEFT JOIN` y lo que falta** · **Subconsultas y `EXISTS`** · `UNION`, `INTERSECT`, `EXCEPT` |
 | III · Analizar datos | `WITH` y consultas recursivas · Funciones de ventana · Fechas y horas · Texto y expresiones regulares · Limpiar datos sucios · Estadística en SQL |
 | IV · El motor por dentro | El orden en que se ejecuta una consulta · Índices y `EXPLAIN` · Transacciones y aislamiento · Restricciones e integridad · Diseñar tablas: normalización |
 | V · Trabajar como profesional | Vistas y funciones · Probar una base de datos · SQL desde Python y R · Rendimiento |

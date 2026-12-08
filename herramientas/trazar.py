@@ -136,6 +136,32 @@ def tramos(texto, base):
 
 
 # ── las etapas de un SELECT ─────────────────────────────────────────────────────────────────────
+def subconsultas(texto, base):
+    """Las subconsultas de primer nivel de una instrucción: [{inicio, fin, tipo}] (con los paréntesis), en
+    caracteres del programa. tipo: «exists», «lista» (IN, ANY, ALL), «tabla» (en un FROM o un JOIN) o «valor»."""
+    toks = [t for t in Postgres().tokenize(texto)]
+    out, i = [], 0
+    while i < len(toks):
+        t = toks[i]
+        if t.token_type.name == "L_PAREN" and i + 1 < len(toks) and toks[i + 1].token_type.name in ("SELECT", "WITH"):
+            nivel, j = 0, i
+            while j < len(toks):
+                n = toks[j].token_type.name
+                nivel += n == "L_PAREN"
+                nivel -= n == "R_PAREN"
+                if nivel == 0:
+                    break
+                j += 1
+            antes = toks[i - 1].token_type.name if i else ""
+            tipo = ("exists" if antes == "EXISTS" else "lista" if antes in ("IN", "ANY", "ALL", "SOME")
+                    else "tabla" if antes in ("FROM", "JOIN") else "valor")
+            out.append({"inicio": base + t.start, "fin": base + toks[j].end + 1, "tipo": tipo})
+            i = j + 1          # las subconsultas de dentro de esta no son de primer nivel
+        else:
+            i += 1
+    return out
+
+
 def sin(e, *claves):
     e = e.copy()
     for k in claves:
@@ -331,10 +357,25 @@ def traza(ruta):
                 paso["tipo"] = "select"
                 paso["tramos"] = tramos(sql, a)
                 # funciones de agregado (count, sum, avg…) fuera de una ventana: juntan filas en una
-                if any(f.find_ancestor(exp.Window) is None for f in arbol.find_all(exp.AggFunc)):
+                # (solo las de esta consulta: las de una subconsulta resumen las filas de la subconsulta)
+                if any(f.find_ancestor(exp.Window) is None and f.find_ancestor(exp.Select) is arbol for f in arbol.find_all(exp.AggFunc)):
                     paso["agrega"] = True
                 paso["etapas"] = []
                 varias = bool(arbol.args.get("joins"))
+                # cada subconsulta, ejecutada sola: si funciona, no depende de la fila de fuera y PostgreSQL la
+                # calcula una vez, antes de todo; si no, es correlacionada y se calcula una vez por fila
+                subs = subconsultas(sql, a)
+                for k, sub in enumerate(subs, 1):
+                    dentro = texto[sub["inicio"] + 1:sub["fin"] - 1]
+                    try:
+                        t = tabla(c, dentro)
+                        sub["correlacionada"] = False
+                        if sub["tipo"] != "tabla":     # la del FROM ya la enseña la etapa FROM
+                            paso["etapas"].append({"etapa": "SUBCONSULTA", "sub": k, "tipo": sub["tipo"], "consulta": dentro, **t})
+                    except psycopg.Error:
+                        sub["correlacionada"] = True
+                if subs:
+                    paso["subconsultas"] = subs
                 for nombre, e, *extra in etapas(arbol):
                     consulta = e.sql(dialect="postgres")
                     datos = dict(extra[0]) if extra else {}
