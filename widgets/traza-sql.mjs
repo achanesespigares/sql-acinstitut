@@ -431,7 +431,9 @@ function dibuja(el, C, D) {
       }
       case "RESULTADO": t = "Lo que da " + codigo(e.op) + ": " + filas(e.total) + "."; break;
       case "FROM": {
-        t = codigo(textoDe(p, "FROM")) + ": PostgreSQL empieza por aquí, no por el SELECT. " + (multi ? "Lee la primera tabla" : "Lee la tabla entera") + ": " + filas(e.total) + " y " + cols(vis) + ".";
+        // una función en el FROM (generate_series…) no lee nada: fabrica sus filas
+        const funcion = (textoDe(p, "FROM").match(/^FROM\s+(\w+)\s*\(/i) || [])[1];
+        t = codigo(textoDe(p, "FROM")) + ": PostgreSQL empieza por aquí, no por el SELECT. " + (funcion ? "No lee ninguna tabla: la función " + codigo(funcion) + " fabrica " : (multi ? "Lee la primera tabla" : "Lee la tabla entera") + ": ") + filas(e.total) + " y " + cols(vis) + ".";
         const leida = (textoDe(p, "FROM").match(/^FROM\s+(\w+)/i) || [])[1];
         if (leida && (p.ctes || []).includes(leida)) t += " " + codigo(leida) + " no es una tabla guardada: es el resultado del WITH.";
         if (subs.some(s => s.tipo === "tabla")) t += " Lo que hay en el FROM es una subconsulta: PostgreSQL la calcula primero, y su resultado es la tabla que lee el resto de la consulta.";

@@ -1,0 +1,393 @@
+{
+ "codigo": "SELECT DATE '2027-01-31' + interval '1 month' AS un_mes,\n       DATE '2027-01-31' + interval '1 month' + interval '1 month' AS mes_y_mes,\n       DATE '2027-01-31' + interval '2 months' AS dos_meses;\nSELECT DATE '2027-02-29';\nSELECT id, grupo, inicio, minutos,\n       inicio + minutos * interval '1 minute' AS fin\nFROM examenes\nWHERE grupo = '2A'\nORDER BY inicio;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 197,
+   "salida": "       un_mes        |      mes_y_mes      |      dos_meses      \n---------------------+---------------------+---------------------\n 2027-02-28 00:00:00 | 2027-03-28 00:00:00 | 2027-03-31 00:00:00\n(1 row)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     197
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT CAST('2027-01-31' AS DATE) + INTERVAL '1 MONTH' AS un_mes, CAST('2027-01-31' AS DATE) + INTERVAL '1 MONTH' + INTERVAL '1 MONTH' AS mes_y_mes, CAST('2027-01-31' AS DATE) + INTERVAL '2 MONTHS' AS dos_meses",
+     "columnas": [
+      {
+       "nombre": "un_mes",
+       "tipo": "timestamp without time zone"
+      },
+      {
+       "nombre": "mes_y_mes",
+       "tipo": "timestamp without time zone"
+      },
+      {
+       "nombre": "dos_meses",
+       "tipo": "timestamp without time zone"
+      }
+     ],
+     "filas": [
+      [
+       "2027-02-28 00:00:00",
+       "2027-03-28 00:00:00",
+       "2027-03-31 00:00:00"
+      ]
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "inicio": 199,
+   "fin": 223,
+   "salida": "ERROR:  date/time field value out of range: \"2027-02-29\"\nLINE 1: SELECT DATE '2027-02-29';\n                    ^\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     199,
+     223
+    ]
+   },
+   "etapas": [],
+   "error": {
+    "etapa": "SELECT",
+    "mensaje": "date/time field value out of range: \"2027-02-29\""
+   }
+  },
+  {
+   "inicio": 225,
+   "fin": 361,
+   "salida": " id | grupo |         inicio         | minutos |          fin           \n----+-------+------------------------+---------+------------------------\n  1 | 2A    | 2026-10-14 09:00:00+02 |      60 | 2026-10-14 10:00:00+02\n  3 | 2A    | 2026-11-05 09:00:00+01 |      90 | 2026-11-05 10:30:00+01\n  5 | 2A    | 2026-12-16 10:00:00+01 |      60 | 2026-12-16 11:00:00+01\n  7 | 2A    | 2027-03-25 09:00:00+01 |      90 | 2027-03-25 10:30:00+01\n  9 | 2A    | 2027-04-20 09:00:00+02 |     120 | 2027-04-20 11:00:00+02\n(5 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     225,
+     312
+    ],
+    "FROM": [
+     313,
+     326
+    ],
+    "WHERE": [
+     327,
+     345
+    ],
+    "ORDER BY": [
+     346,
+     361
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, grupo = '2A' AS \"__where\" FROM examenes",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "asignatura_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "inicio",
+       "tipo": "timestamp with time zone"
+      },
+      {
+       "nombre": "minutos",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "1",
+       "2A",
+       "2026-10-14 09:00:00+02",
+       "60",
+       "t"
+      ],
+      [
+       "2",
+       "1",
+       "2B",
+       "2026-10-14 11:00:00+02",
+       "60",
+       "f"
+      ],
+      [
+       "3",
+       "2",
+       "2A",
+       "2026-11-05 09:00:00+01",
+       "90",
+       "t"
+      ],
+      [
+       "4",
+       "2",
+       "2B",
+       "2026-11-05 11:00:00+01",
+       "90",
+       "f"
+      ],
+      [
+       "5",
+       "3",
+       "2A",
+       "2026-12-16 10:00:00+01",
+       "60",
+       "t"
+      ],
+      [
+       "6",
+       "3",
+       "2B",
+       "2026-12-17 10:00:00+01",
+       "60",
+       "f"
+      ],
+      [
+       "7",
+       "1",
+       "2A",
+       "2027-03-25 09:00:00+01",
+       "90",
+       "t"
+      ],
+      [
+       "8",
+       "1",
+       "2B",
+       "2027-03-30 09:00:00+02",
+       "90",
+       "f"
+      ],
+      [
+       "9",
+       "2",
+       "2A",
+       "2027-04-20 09:00:00+02",
+       "120",
+       "t"
+      ],
+      [
+       "10",
+       "4",
+       "2C",
+       "2027-05-12 16:00:00+02",
+       "45",
+       "f"
+      ]
+     ],
+     "total": 10
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM examenes WHERE grupo = '2A'",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "asignatura_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "inicio",
+       "tipo": "timestamp with time zone"
+      },
+      {
+       "nombre": "minutos",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "1",
+       "2A",
+       "2026-10-14 09:00:00+02",
+       "60"
+      ],
+      [
+       "3",
+       "2",
+       "2A",
+       "2026-11-05 09:00:00+01",
+       "90"
+      ],
+      [
+       "5",
+       "3",
+       "2A",
+       "2026-12-16 10:00:00+01",
+       "60"
+      ],
+      [
+       "7",
+       "1",
+       "2A",
+       "2027-03-25 09:00:00+01",
+       "90"
+      ],
+      [
+       "9",
+       "2",
+       "2A",
+       "2027-04-20 09:00:00+02",
+       "120"
+      ]
+     ],
+     "total": 5
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT id, grupo, inicio, minutos, inicio + minutos * INTERVAL '1 MINUTE' AS fin FROM examenes WHERE grupo = '2A'",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "inicio",
+       "tipo": "timestamp with time zone"
+      },
+      {
+       "nombre": "minutos",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "fin",
+       "tipo": "timestamp with time zone"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "2A",
+       "2026-10-14 09:00:00+02",
+       "60",
+       "2026-10-14 10:00:00+02"
+      ],
+      [
+       "3",
+       "2A",
+       "2026-11-05 09:00:00+01",
+       "90",
+       "2026-11-05 10:30:00+01"
+      ],
+      [
+       "5",
+       "2A",
+       "2026-12-16 10:00:00+01",
+       "60",
+       "2026-12-16 11:00:00+01"
+      ],
+      [
+       "7",
+       "2A",
+       "2027-03-25 09:00:00+01",
+       "90",
+       "2027-03-25 10:30:00+01"
+      ],
+      [
+       "9",
+       "2A",
+       "2027-04-20 09:00:00+02",
+       "120",
+       "2027-04-20 11:00:00+02"
+      ]
+     ],
+     "total": 5
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT id, grupo, inicio, minutos, inicio + minutos * INTERVAL '1 MINUTE' AS fin FROM examenes WHERE grupo = '2A' ORDER BY inicio",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "inicio",
+       "tipo": "timestamp with time zone"
+      },
+      {
+       "nombre": "minutos",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "fin",
+       "tipo": "timestamp with time zone"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "2A",
+       "2026-10-14 09:00:00+02",
+       "60",
+       "2026-10-14 10:00:00+02"
+      ],
+      [
+       "3",
+       "2A",
+       "2026-11-05 09:00:00+01",
+       "90",
+       "2026-11-05 10:30:00+01"
+      ],
+      [
+       "5",
+       "2A",
+       "2026-12-16 10:00:00+01",
+       "60",
+       "2026-12-16 11:00:00+01"
+      ],
+      [
+       "7",
+       "2A",
+       "2027-03-25 09:00:00+01",
+       "90",
+       "2027-03-25 10:30:00+01"
+      ],
+      [
+       "9",
+       "2A",
+       "2027-04-20 09:00:00+02",
+       "120",
+       "2027-04-20 11:00:00+02"
+      ]
+     ],
+     "total": 5
+    }
+   ]
+  }
+ ]
+}
