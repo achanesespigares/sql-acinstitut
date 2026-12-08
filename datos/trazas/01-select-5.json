@@ -1,0 +1,174 @@
+{
+ "codigo": "SELECT nombre || ' (' || grupo || ')' AS ficha\nFROM alumnos;\nSELECT \"Lucía\";\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 59,
+   "salida": "   ficha    \n------------\n Lucía (2A)\n Marc (2A)\n Aisha (2B)\n Pau (2B)\n Elena (2A)\n Hugo (2B)\n Nora (2A)\n Iker (2B)\n(8 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     46
+    ],
+    "FROM": [
+     47,
+     59
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT nombre || ' (' || grupo || ')' AS ficha FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "ficha",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía (2A)"
+      ],
+      [
+       "Marc (2A)"
+      ],
+      [
+       "Aisha (2B)"
+      ],
+      [
+       "Pau (2B)"
+      ],
+      [
+       "Elena (2A)"
+      ],
+      [
+       "Hugo (2B)"
+      ],
+      [
+       "Nora (2A)"
+      ],
+      [
+       "Iker (2B)"
+      ]
+     ],
+     "total": 8
+    }
+   ]
+  },
+  {
+   "inicio": 61,
+   "fin": 75,
+   "salida": "ERROR:  column \"Lucía\" does not exist\nLINE 1: SELECT \"Lucía\";\n               ^\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     61,
+     75
+    ]
+   },
+   "etapas": [],
+   "error": {
+    "etapa": "SELECT",
+    "mensaje": "column \"Lucía\" does not exist"
+   }
+  }
+ ]
+}

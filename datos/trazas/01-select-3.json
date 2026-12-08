@@ -1,0 +1,181 @@
+{
+ "codigo": "SELECT nombre,\n       nota * 10 AS sobre_cien,\n       edad + 1 AS edad_el_ano_que_viene\nFROM alumnos;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 100,
+   "salida": " nombre | sobre_cien | edad_el_ano_que_viene \n--------+------------+-----------------------\n Lucía  |       85.0 |                    18\n Marc   |       60.0 |                    19\n Aisha  |       92.0 |                    18\n Pau    |       48.0 |                    20\n Elena  |       71.0 |                    19\n Hugo   |       55.0 |                    18\n Nora   |            |                    19\n Iker   |       67.0 |                    21\n(8 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     87
+    ],
+    "FROM": [
+     88,
+     100
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT nombre, nota * 10 AS sobre_cien, edad + 1 AS edad_el_ano_que_viene FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "sobre_cien",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "edad_el_ano_que_viene",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "85.0",
+       "18"
+      ],
+      [
+       "Marc",
+       "60.0",
+       "19"
+      ],
+      [
+       "Aisha",
+       "92.0",
+       "18"
+      ],
+      [
+       "Pau",
+       "48.0",
+       "20"
+      ],
+      [
+       "Elena",
+       "71.0",
+       "19"
+      ],
+      [
+       "Hugo",
+       "55.0",
+       "18"
+      ],
+      [
+       "Nora",
+       null,
+       "19"
+      ],
+      [
+       "Iker",
+       "67.0",
+       "21"
+      ]
+     ],
+     "total": 8
+    }
+   ]
+  }
+ ]
+}

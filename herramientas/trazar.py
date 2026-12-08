@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+"""trazar.py · ejecuta cada programa del libro en PostgreSQL y escribe su traza.
+
+Para cada programa (programas/NOMBRE.sql):
+
+1. Crea una base de datos nueva y limpia, «libro», y carga datos/academia.sql.
+2. Ejecuta el programa entero con psql, tal como lo ejecutaría el lector, y guarda lo que escribe
+   psql después de cada instrucción: es la «ventana de psql» del visualizador.
+3. Vuelve a empezar con la base de datos limpia y ejecuta las instrucciones una a una. De cada
+   SELECT saca sus etapas, en el orden en que PostgreSQL las hace de verdad (FROM, WHERE,
+   GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, LIMIT), y le pide a PostgreSQL la tabla que hay
+   después de cada una. Todas las tablas de la traza son resultados de PostgreSQL: el visualizador
+   no calcula nada.
+
+La base de datos se crea con la ordenación de texto «C» (por bytes), la misma que usa PGlite, el
+PostgreSQL del laboratorio: así, lo que el lector ve en el laboratorio es lo mismo que en el libro.
+
+La conexión se toma de las variables de siempre de PostgreSQL (PGHOST, PGPORT, PGUSER).
+
+Uso:  python3 herramientas/trazar.py [programas/NOMBRE.sql ...]
+"""
+import json
+import os
+import pathlib
+import re
+import subprocess
+import sys
+
+import psycopg
+import sqlglot
+from psycopg.types.string import TextLoader
+from sqlglot import exp
+from sqlglot.dialects.postgres import Postgres
+
+RAIZ = pathlib.Path(__file__).resolve().parent.parent
+BD = "libro"
+MAX_FILAS = 60          # más filas no caben en un visualizador: se guardan las primeras
+MARCA = "@@paso-{}@@"   # separa en la salida de psql lo que escribe cada instrucción
+
+
+# ── la base de datos limpia ─────────────────────────────────────────────────────────────────────
+def base_limpia():
+    with psycopg.connect(dbname="postgres", autocommit=True) as c:
+        c.execute(f"DROP DATABASE IF EXISTS {BD} WITH (FORCE)")
+        c.execute(f"CREATE DATABASE {BD} TEMPLATE template0 ENCODING 'UTF8' LC_COLLATE 'C' LC_CTYPE 'C.UTF-8'")
+    with psycopg.connect(dbname=BD, autocommit=True) as c:
+        c.execute((RAIZ / "datos" / "academia.sql").read_text(encoding="utf-8"))
+
+
+def conecta():
+    """Una conexión que devuelve todos los valores como texto, tal como los escribe PostgreSQL."""
+    c = psycopg.connect(dbname=BD, autocommit=True)
+    oids = [r[0] for r in c.execute("SELECT oid FROM pg_type WHERE typtype IN ('b', 'e', 'r', 'm', 'd') OR typcategory = 'A'")]
+    for oid in oids:
+        c.adapters.register_loader(oid, TextLoader)
+    return c
+
+
+# ── trocear el programa ─────────────────────────────────────────────────────────────────────────
+def instrucciones(texto):
+    """Las instrucciones del programa: [(inicio, fin)] en caracteres, sin el punto y coma."""
+    out, inicio = [], None
+    for t in Postgres().tokenize(texto):
+        if t.token_type.name == "SEMICOLON":
+            if inicio is not None:
+                out.append((inicio, t.start))
+            inicio = None
+        elif inicio is None:
+            inicio = t.start
+    if inicio is not None:
+        out.append((inicio, len(texto.rstrip())))
+    return out
+
+
+# las palabras que abren cada cláusula de un SELECT, al nivel de fuera (no dentro de un paréntesis)
+CLAUSULAS = {"SELECT": "SELECT", "FROM": "FROM", "WHERE": "WHERE", "GROUP_BY": "GROUP BY", "HAVING": "HAVING",
+             "ORDER_BY": "ORDER BY", "LIMIT": "LIMIT", "OFFSET": "OFFSET", "WINDOW": "WINDOW"}
+
+
+def tramos(texto, base):
+    """Dónde está cada cláusula en el texto: {"WHERE": [ini, fin]} (fin no incluido), en caracteres del programa."""
+    toks = [t for t in Postgres().tokenize(texto)]
+    nivel, abre = 0, []
+    for t in toks:
+        tipo = t.token_type.name
+        if tipo == "L_PAREN":
+            nivel += 1
+        elif tipo == "R_PAREN":
+            nivel -= 1
+        elif nivel == 0 and tipo in CLAUSULAS:
+            abre.append((CLAUSULAS[tipo], t.start))
+    out = {}
+    for i, (nombre, ini) in enumerate(abre):
+        fin = abre[i + 1][1] if i + 1 < len(abre) else len(texto)
+        while fin > ini and texto[fin - 1].isspace():
+            fin -= 1
+        out[nombre] = [base + ini, base + fin]
+    return out
+
+
+# ── las etapas de un SELECT ─────────────────────────────────────────────────────────────────────
+def sin(e, *claves):
+    e = e.copy()
+    for k in claves:
+        e.set(k, None)
+    return e
+
+
+def etapas(e):
+    """Las consultas que dan la tabla de cada etapa: [(etapa, consulta)]."""
+    fuera = []
+    hay = lambda k: e.args.get(k) is not None and e.args.get(k) != []
+    estrella = [exp.Star()]
+    if hay("from_"):
+        base = sin(e, "where", "group", "having", "order", "limit", "offset", "distinct", "qualify")
+        base.set("expressions", list(estrella))
+        if hay("where"):
+            # cada fila, con lo que vale la condición del WHERE para ella (verdadero, falso o NULL)
+            base.set("expressions", list(estrella) + [exp.alias_(e.args["where"].this.copy(), "__where", quoted=True)])
+        fuera.append(("FROM", base))
+        if hay("where"):
+            w = sin(e, "group", "having", "order", "limit", "offset", "distinct", "qualify")
+            w.set("expressions", list(estrella))
+            fuera.append(("WHERE", w))
+        if hay("group"):
+            g = sin(e, "having", "order", "limit", "offset", "distinct", "qualify")
+            claves = [x.copy() for x in e.args["group"].expressions]
+            orden = exp.Order(expressions=[exp.Ordered(this=x.copy()) for x in claves])
+            g.set("group", None)
+            # las filas, ordenadas por grupo, y el número de grupo de cada una
+            g.set("expressions", list(estrella) + [exp.alias_(
+                exp.Window(this=exp.Anonymous(this="dense_rank"), order=orden), "__grupo", quoted=True)])
+            g.set("order", orden.copy())
+            fuera.append(("GROUP BY", g))
+            if hay("having"):
+                h = sin(e, "having", "order", "limit", "offset", "distinct", "qualify")
+                h.set("expressions", [x.copy() for x in claves] + [exp.alias_(e.args["having"].this.copy(), "__having", quoted=True)])
+                h.set("order", orden.copy())
+                fuera.append(("HAVING", h))
+    sel = sin(e, "order", "limit", "offset", "distinct")
+    fuera.append(("SELECT", sel))
+    if hay("distinct"):
+        fuera.append(("DISTINCT", sin(e, "order", "limit", "offset")))
+    if hay("order"):
+        fuera.append(("ORDER BY", sin(e, "limit", "offset")))
+    if hay("limit") or hay("offset"):
+        fuera.append(("LIMIT", e.copy()))
+    return fuera
+
+
+def tabla(c, consulta):
+    cur = c.execute(consulta)
+    filas = cur.fetchall()
+    res = cur.pgresult
+    # el tipo de cada columna con el nombre que le da PostgreSQL (integer, text, numeric(3,1)…)
+    tipos = [c.execute("SELECT format_type(%s, %s)", (res.ftype(i), res.fmod(i) if res.fmod(i) >= 0 else None)).fetchone()[0]
+             for i in range(res.nfields)]
+    cols = [{"nombre": d.name, "tipo": t} for d, t in zip(cur.description, tipos)]
+    return {"columnas": cols, "filas": [list(f) for f in filas[:MAX_FILAS]], "total": len(filas)}
+
+
+# ── psql: la ventana de psql de cada instrucción ────────────────────────────────────────────────
+def salida_psql(texto, trozos):
+    """Ejecuta el programa entero en psql y reparte su salida entre las instrucciones."""
+    partes = []
+    for i, (a, b) in enumerate(trozos):
+        partes.append(f"\\echo {MARCA.format(i)}\n" + texto[a:b] + ";\n")
+    entrada = "\\set ON_ERROR_STOP 0\n" + "".join(partes) + f"\\echo {MARCA.format(len(trozos))}\n"
+    # psql escribe los resultados en stdout y los errores en stderr: se juntan en una sola salida, en orden
+    r = subprocess.run(["psql", "-X", "-q", "-d", BD], input=entrada, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                       text=True, env={**os.environ, "PGCLIENTENCODING": "UTF8", "LC_ALL": "C.UTF-8"})
+    salida = r.stdout
+    out = []
+    for i in range(len(trozos)):
+        a = salida.index(MARCA.format(i)) + len(MARCA.format(i)) + 1
+        b = salida.index(MARCA.format(i + 1))
+        trozo = salida[a:b]
+        trozo = re.sub(r"^psql:<stdin>:\d+: ", "", trozo, flags=re.M)   # el aviso de dónde: no es del programa
+        out.append(trozo)
+    return out
+
+
+# ── un programa ─────────────────────────────────────────────────────────────────────────────────
+def traza(ruta):
+    texto = ruta.read_text(encoding="utf-8").rstrip("\n") + "\n"
+    trozos = instrucciones(texto)
+    base_limpia()
+    consola = salida_psql(texto, trozos)
+    base_limpia()
+    pasos = []
+    with conecta() as c:
+        for i, (a, b) in enumerate(trozos):
+            sql = texto[a:b]
+            paso = {"inicio": a, "fin": b, "salida": consola[i]}
+            try:
+                arbol = sqlglot.parse_one(sql, read="postgres")
+            except sqlglot.errors.ParseError:
+                arbol = None
+            if isinstance(arbol, exp.Select):
+                paso["tipo"] = "select"
+                paso["tramos"] = tramos(sql, a)
+                paso["etapas"] = []
+                for nombre, e in etapas(arbol):
+                    consulta = e.sql(dialect="postgres")
+                    try:
+                        paso["etapas"].append({"etapa": nombre, "consulta": consulta, **tabla(c, consulta)})
+                    except psycopg.Error as err:
+                        # la etapa en la que PostgreSQL se para: el error es el de la consulta entera
+                        paso["error"] = {"etapa": nombre, "mensaje": err.diag.message_primary}
+                        break
+            else:
+                paso["tipo"] = (arbol.key if arbol is not None else "otra")
+                try:
+                    c.execute(sql)
+                except psycopg.Error as err:
+                    paso["error"] = {"mensaje": err.diag.message_primary}
+            pasos.append(paso)
+    return {"codigo": texto, "pasos": pasos}
+
+
+def main(archivos):
+    destino = RAIZ / "datos" / "trazas"
+    destino.mkdir(parents=True, exist_ok=True)
+    for ruta in archivos:
+        ruta = pathlib.Path(ruta)
+        t = traza(ruta)
+        (destino / f"{ruta.stem}.json").write_text(json.dumps(t, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print("Traza:", ruta.stem)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:] or sorted(str(p) for p in (RAIZ / "programas").glob("*.sql")))

@@ -1,0 +1,10 @@
+{
+  "title": "Mirar y ver · SQL · cómo piensa tu código",
+  "upload_type": "lesson",
+  "description": "Libro interactivo para aprender SQL con PostgreSQL viendo cómo se ejecuta cada consulta, etapa a etapa y con la tabla a la vista. Dos rutas en cada capítulo (base y a fondo). AC Institut.",
+  "creators": [{ "name": "Chanes Espigares, Antonio" }],
+  "license": "cc-by-nc-nd-4.0",
+  "language": "spa",
+  "keywords": ["SQL", "PostgreSQL", "bases de datos", "análisis de datos", "educación", "visualización de código", "Jupyter Book"],
+  "related_identifiers": [{ "identifier": "https://sql.antonychanes.com/", "relation": "isDocumentedBy", "resource_type": "publication-book" }]
+}

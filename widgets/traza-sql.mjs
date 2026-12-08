@@ -1,0 +1,332 @@
+// traza-sql.mjs · el visualizador de SQL (AC Institut · anywidget)
+// Enseña una consulta etapa a etapa, en el orden en que PostgreSQL la hace de verdad: FROM, WHERE,
+// GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, LIMIT. En cada etapa, la tabla que hay en ese momento,
+// con el nombre y el tipo de cada columna. Al final, lo que escribe psql.
+// Todo lo que se ve sale de datos/trazas/NOMBRE.json, que escribe herramientas/trazar.py con
+// PostgreSQL: el visualizador no calcula nada, solo lo cuenta.
+const ESTILOS = `
+.tq{ --acento:#7A1F36; --suave:#F6F0EE; --oscuro:#5A1628; --banda:#6B6B6B; --filete:#9A9A9A; --fila:#D4D4D4;
+  --fondo:#F4F4F4; --sub:#333; --tinta:#111; --si:#2D5A48; --sisuave:#E6EFEA;
+  --titulo:"Montserrat","Helvetica Neue",Arial,sans-serif; --texto:"Arimo","Liberation Sans",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  font:400 15px/1.55 var(--texto); color:var(--tinta); background:#fff; display:flex; flex-direction:column; gap:16px;
+  padding:16px; border:1px solid var(--fila); border-radius:10px; margin:1.25rem 0; }
+.tq *{ box-sizing:border-box; min-width:0; }
+.tq p{ margin:0; }
+.tq-cab{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; }
+.tq-tit{ font:700 18px/1.2 var(--titulo); }
+.tq-etq{ font:600 10.5px/1 var(--titulo); letter-spacing:.1em; text-transform:uppercase; color:var(--acento);
+  border:1.5px solid var(--acento); border-radius:6px; padding:5px 8px; }
+.tq-idea{ border-left:4px solid var(--acento); padding:2px 0 2px 12px; color:var(--sub); }
+.tq-caja{ border:2px solid var(--tinta); background:#fff; }
+.tq-barra{ background:var(--acento); color:#fff; padding:6px 12px; font:600 10.5px/1.2 var(--titulo); letter-spacing:.12em;
+  text-transform:uppercase; display:flex; justify-content:space-between; gap:2px 8px; flex-wrap:wrap; }
+.tq-barra > *{ white-space:nowrap; }
+.tq-barra.negro{ background:var(--tinta); }
+pre.tq-codigo{ margin:0; font:400 14px/1.85 var(--mono); overflow-x:auto; background:var(--fondo); padding:6px 0; border:0; }
+.tq .ln{ display:flex; align-items:center; white-space:pre; padding-right:12px; border-left:4px solid transparent; min-width:max-content; }
+.tq .ln .fl{ width:20px; flex:none; text-align:center; font-size:11px; color:transparent; }
+.tq .ln .no{ width:2.4ch; flex:none; text-align:right; color:var(--filete); margin-right:12px; }
+.tq .ln.activa{ border-left-color:var(--acento); }
+.tq .ln.activa .fl{ color:var(--acento); }
+.tq .ln.error{ background:#F3E3E6; }
+.tq .marca{ background:#F2DDE2; box-shadow:0 0 0 2px #F2DDE2; border-radius:2px; }
+.tq .marca .kw{ color:var(--oscuro); }
+.tq .kw{ color:var(--acento); font-weight:600; } .tq .str{ color:#4A5A2A; } .tq .num{ color:#1E4A6B; } .tq .com{ color:var(--filete); font-style:italic; }
+.tq-tubo{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.tq-tubo .et{ font:600 12px/1 var(--mono); padding:7px 9px; border:1.5px solid var(--fila); border-radius:6px; color:var(--banda); background:#fff; }
+.tq-tubo .et.hecha{ border-color:var(--acento); color:var(--acento); }
+.tq-tubo .et.ahora{ background:var(--acento); border-color:var(--acento); color:#fff; }
+.tq-tubo .fle{ color:var(--filete); font-size:12px; }
+.tq-tabla-env{ overflow-x:auto; max-height:420px; overflow-y:auto; }
+.tq table{ border-collapse:collapse; font:500 13.5px/1.3 var(--mono); width:max-content; min-width:100%; }
+.tq th{ position:sticky; top:0; background:#fff; text-align:left; padding:6px 10px 5px; border-bottom:2px solid var(--tinta); vertical-align:bottom; }
+.tq th .nc{ display:block; font:700 13.5px/1.2 var(--mono); }
+.tq th .tc{ display:block; font:500 10.5px/1.2 var(--titulo); letter-spacing:.04em; color:var(--acento); margin-top:3px; }
+.tq td{ padding:5px 10px; border-bottom:1px solid var(--fila); white-space:pre; }
+.tq td.n{ text-align:right; }
+.tq td .nulo{ font:600 10.5px/1 var(--titulo); letter-spacing:.06em; color:var(--banda); border:1px dashed var(--filete); border-radius:3px; padding:2px 4px; }
+.tq tr.fuera td{ color:#AAA; text-decoration:line-through; text-decoration-color:#CCC; }
+.tq tr.fuera td .ver{ text-decoration:none; }
+.tq td.vd{ white-space:nowrap; }
+.tq .ver{ display:inline-block; font:700 11px/1 var(--titulo); padding:4px 6px; border-radius:4px; }
+.tq .ver.t{ background:var(--sisuave); color:var(--si); }
+.tq .ver.f{ background:#F3E3E6; color:var(--acento); }
+.tq .ver.u{ background:var(--fondo); color:var(--banda); border:1px dashed var(--filete); }
+.tq tr.g1 td{ background:#fff; } .tq tr.g2 td{ background:#FAF6F4; }
+.tq tr.ini td{ border-top:2px solid var(--acento); }
+.tq td.gr{ font:700 11px/1 var(--titulo); color:var(--acento); white-space:nowrap; }
+.tq-pie{ font:500 12px/1.3 var(--texto); color:var(--banda); padding:6px 12px 8px; }
+.tq-narr{ min-height:4.4em; padding:10px 12px; background:var(--suave); border-left:4px solid var(--acento); }
+.tq-narr code{ font:500 13px/1 var(--mono); background:#fff; padding:2px 5px; border-radius:4px; }
+.tq-narr.error{ background:#F3E3E6; }
+pre.tq-psql{ margin:0; padding:10px 12px; font:400 13px/1.35 var(--mono); background:#1B1B1B; color:#EDEDED; overflow-x:auto; min-height:3em; white-space:pre; }
+pre.tq-psql .err{ color:#F2A7B6; }
+pre.tq-psql .prompt{ color:#9A9A9A; }
+.tq-mandos{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.tq-mandos button{ font:600 14px/1 var(--titulo); min-height:40px; padding:0 14px; border:2px solid var(--tinta); background:#fff; color:var(--tinta); border-radius:6px; cursor:pointer; }
+.tq-mandos button.pri{ background:var(--acento); border-color:var(--acento); color:#fff; }
+.tq-mandos button:disabled{ opacity:.4; cursor:default; }
+.tq-mandos button:focus-visible{ outline:3px solid var(--acento); outline-offset:2px; }
+.tq-cuenta{ font:500 12.5px/1 var(--mono); color:var(--banda); margin-left:auto; }
+.tq-vacio{ font-size:14px; color:var(--banda); font-style:italic; padding:12px; }
+`;
+
+const PLANTILLA = `
+<div class="tq-cab"><p class="tq-tit"></p><span class="tq-etq"></span></div>
+<p class="tq-idea"></p>
+<div class="tq-caja"><div class="tq-barra"><span>Programa</span><span class="tq-donde"></span></div><pre class="tq-codigo"></pre></div>
+<div class="tq-tubo" aria-label="Etapas de la consulta"></div>
+<div class="tq-caja tq-bloque-tabla"><div class="tq-barra negro"><span class="tq-tabla-tit">Tabla</span><span class="tq-tabla-tam"></span></div>
+  <div class="tq-tabla-env"></div><p class="tq-pie"></p></div>
+<p class="tq-narr" aria-live="polite"></p>
+<div class="tq-caja"><div class="tq-barra negro"><span>Ventana de psql</span><span>lo que escribe PostgreSQL</span></div><pre class="tq-psql"></pre></div>
+<div class="tq-mandos"><button class="atras" aria-label="Paso atrás">◀</button><button class="pri paso">Paso ▶</button>
+  <button class="repro">Reproducir</button><button class="reini">Reiniciar</button><span class="tq-cuenta"></span></div>
+`;
+
+const PALABRAS = new Set(("select from where group by having order limit offset distinct as and or not null is in between like ilike " +
+  "join left right full inner outer cross on using union intersect except all case when then else end asc desc nulls first last " +
+  "insert into values update set delete create table primary key references unique check default drop alter add column " +
+  "with recursive over partition window filter true false exists any some cast integer text numeric boolean date varchar " +
+  "begin commit rollback index explain analyze view function returns language").split(" "));
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// el coloreado de una línea de SQL, carácter a carácter (para poder marcar trozos dentro)
+function clases(texto) {
+  const out = new Array(texto.length).fill("");
+  const re = /(--[^\n]*)|('(?:[^']|'')*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][A-Za-z_0-9]*)/g;
+  let m;
+  while ((m = re.exec(texto))) {
+    let c = "";
+    if (m[1]) c = "com"; else if (m[2]) c = "str"; else if (m[3]) c = "num";
+    else if (PALABRAS.has(m[4].toLowerCase())) c = "kw";
+    if (c) for (let i = m.index; i < m.index + m[0].length; i++) out[i] = c;
+  }
+  return out;
+}
+
+const NOMBRES = { "FROM": "FROM", "WHERE": "WHERE", "GROUP BY": "GROUP BY", "HAVING": "HAVING", "SELECT": "SELECT",
+  "DISTINCT": "DISTINCT", "ORDER BY": "ORDER BY", "LIMIT": "LIMIT" };
+// dónde está en el texto lo que hace cada etapa
+const TRAMO = { "FROM": ["FROM"], "WHERE": ["WHERE"], "GROUP BY": ["GROUP BY"], "HAVING": ["HAVING"], "SELECT": ["SELECT"],
+  "DISTINCT": ["SELECT"], "ORDER BY": ["ORDER BY"], "LIMIT": ["LIMIT", "OFFSET"] };
+const NUMERICOS = /^(integer|bigint|smallint|numeric|real|double precision)/;
+
+const filas = n => n + (n === 1 ? " fila" : " filas");
+const cols = n => n + (n === 1 ? " columna" : " columnas");
+
+function render({ model, el }) {
+  const C = model.get("config") || {};
+  const archivo = model.get("archivo");
+  if (!archivo) { el.textContent = "Falta la traza: ejecuta herramientas/trazar.py sobre este programa."; return; }
+  el.innerHTML = '<p style="font:500 13px/1.4 sans-serif;color:#6B6B6B;margin:0;padding:12px 0">Cargando el visualizador…</p>';
+  return fetch(new URL("../" + archivo, import.meta.url))
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(t => { el.innerHTML = ""; dibuja(el, C, t); })
+    .catch(() => { el.textContent = "No se ha podido cargar el visualizador (" + archivo + ")."; });
+}
+
+function dibuja(el, C, D) {
+  el.innerHTML = "<style>" + ESTILOS + '</style><div class="tq">' + PLANTILLA + "</div>";
+  const q = s => el.querySelector(s);
+  const T = D.codigo.replace(/\n$/, "");
+  const colTexto = clases(T);
+  const lineaDe = pos => T.slice(0, pos).split("\n").length;
+
+  // los pasos: cada etapa de cada SELECT es un paso; las demás instrucciones, uno cada una
+  const pasos = [];
+  D.pasos.forEach((p, i) => {
+    if (p.tipo === "select") {
+      p.etapas.forEach((e, j) => pasos.push({ p, i, e, j, ultima: j === p.etapas.length - 1 && !p.error }));
+      if (p.error) pasos.push({ p, i, error: true });
+    } else pasos.push({ p, i, ultima: true });
+  });
+
+  q(".tq-tit").textContent = C.titulo || "";
+  q(".tq-etq").textContent = C.etiqueta || "";
+  q(".tq-idea").textContent = C.idea || "";
+  if (!C.idea) q(".tq-idea").style.display = "none";
+  let k = -1, timer = null;
+
+  function pintaCodigo(marca, activa, error) {
+    // marca = [ini, fin] del trozo que se resalta; activa = [ini, fin] de la instrucción
+    const lineas = T.split("\n");
+    let pos = 0;
+    q(".tq-codigo").innerHTML = lineas.map((l, n) => {
+      const ini = pos; pos += l.length + 1;
+      let html = "", abierta = null;
+      for (let c = 0; c < l.length; c++) {
+        const g = ini + c, cl = colTexto[g], m = marca && g >= marca[0] && g < marca[1];
+        html += (m ? '<span class="marca">' : "") + (cl ? '<span class="' + cl + '">' + esc(l[c]) + "</span>" : esc(l[c])) + (m ? "</span>" : "");
+      }
+      const dentro = activa && !(pos - 1 < activa[0] || ini > activa[1]);
+      return '<span class="ln' + (dentro ? " activa" : "") + (dentro && error ? " error" : "") + '"><span class="fl">' + (dentro ? "▶" : "") +
+        '</span><span class="no">' + (n + 1) + "</span><span>" + (html || " ") + "</span></span>";
+    }).join("");
+  }
+
+  function pintaTubo(paso) {
+    const tubo = q(".tq-tubo");
+    if (!paso || paso.p.tipo !== "select") { tubo.innerHTML = ""; tubo.style.display = "none"; return; }
+    tubo.style.display = "";
+    const ets = paso.p.etapas.map(e => e.etapa);
+    const ahora = paso.error ? -1 : paso.j;
+    tubo.innerHTML = ets.map((e, j) => '<span class="et' + (j < ahora || paso.error ? " hecha" : "") + (j === ahora ? " ahora" : "") + '">' + esc(NOMBRES[e] || e) + "</span>")
+      .join('<span class="fle" aria-hidden="true">→</span>');
+  }
+
+  function celda(v, tipo) {
+    if (v === null) return '<td><span class="nulo">NULL</span></td>';
+    return "<td" + (NUMERICOS.test(tipo) ? ' class="n"' : "") + ">" + esc(v) + "</td>";
+  }
+  const veredicto = v => v === "t" ? '<span class="ver t">verdadero</span>' : v === "f" ? '<span class="ver f">falso</span>' : '<span class="ver u">NULL</span>';
+
+  function pintaTabla(e) {
+    const env = q(".tq-tabla-env"), pie = q(".tq-pie");
+    if (!e) { q(".tq-bloque-tabla").style.display = "none"; return; }
+    q(".tq-bloque-tabla").style.display = "";
+    const especial = new Set(["__where", "__grupo", "__having"]);
+    const vis = e.columnas.map((c, i) => ({ ...c, i })).filter(c => !especial.has(c.nombre));
+    const iW = e.columnas.findIndex(c => c.nombre === "__where");
+    const iG = e.columnas.findIndex(c => c.nombre === "__grupo");
+    const iH = e.columnas.findIndex(c => c.nombre === "__having");
+    const extra = iW >= 0 ? "<th><span class='nc'>WHERE</span><span class='tc'>¿pasa?</span></th>" :
+      iH >= 0 ? "<th><span class='nc'>HAVING</span><span class='tc'>¿pasa?</span></th>" :
+      iG >= 0 ? "<th><span class='nc'>grupo</span><span class='tc'>&nbsp;</span></th>" : "";
+    let previo = null;
+    const cuerpo = e.filas.map(f => {
+      let cl = "", ex = "";
+      if (iW >= 0) { if (f[iW] !== "t") cl = "fuera"; ex = '<td class="vd">' + veredicto(f[iW]) + "</td>"; }
+      if (iH >= 0) { if (f[iH] !== "t") cl = "fuera"; ex = '<td class="vd">' + veredicto(f[iH]) + "</td>"; }
+      if (iG >= 0) { const g = f[iG]; cl = (Number(g) % 2 ? "g1" : "g2") + (previo !== null && g !== previo ? " ini" : ""); ex = '<td class="gr">' + (g !== previo ? "grupo " + esc(g) : "") + "</td>"; previo = g; }
+      return '<tr class="' + cl + '">' + ex + vis.map(c => celda(f[c.i], c.tipo)).join("") + "</tr>";
+    }).join("");
+    env.innerHTML = vis.length || extra
+      ? "<table><thead><tr>" + extra + vis.map(c => "<th><span class='nc'>" + esc(c.nombre) + "</span><span class='tc'>" + esc(c.tipo) + "</span></th>").join("") +
+        "</tr></thead><tbody>" + cuerpo + "</tbody></table>"
+      : '<p class="tq-vacio">Una tabla sin columnas.</p>';
+    if (!e.filas.length) env.insertAdjacentHTML("beforeend", '<p class="tq-vacio">Ninguna fila.</p>');
+    q(".tq-tabla-tit").textContent = "Tabla después de " + (NOMBRES[e.etapa] || e.etapa);
+    q(".tq-tabla-tam").textContent = iH >= 0 ? e.total + " grupos" : filas(e.total) + " × " + cols(vis.length);
+    pie.textContent = e.total > e.filas.length ? "Se ven las " + e.filas.length + " primeras de " + e.total + " filas." : "";
+    pie.style.display = pie.textContent ? "" : "none";
+  }
+
+  const textoDe = (p, nombre) => { const r = p.tramos && p.tramos[nombre]; return r ? T.slice(r[0], r[1]).replace(/\s+/g, " ") : ""; };
+  const codigo = s => "<code>" + esc(s) + "</code>";
+
+  function narra(paso) {
+    const p = paso.p;
+    if (paso.error) {
+      const en = p.error.etapa ? " en la etapa " + codigo(p.error.etapa) : "";
+      return "PostgreSQL se para" + en + ": " + esc(p.error.mensaje) + ". No hay resultado, y psql escribe el error.";
+    }
+    if (p.tipo !== "select") return p.error ? "Error: " + esc(p.error.mensaje) + "." : "PostgreSQL ejecuta la instrucción.";
+    const e = paso.e, previa = paso.j > 0 ? p.etapas[paso.j - 1] : null;
+    const vis = e.columnas.filter(c => !c.nombre.startsWith("__")).length;
+    let t = "";
+    switch (e.etapa) {
+      case "FROM": {
+        t = codigo(textoDe(p, "FROM")) + ": PostgreSQL empieza por aquí, no por el SELECT. Lee la tabla entera: " + filas(e.total) + " y " + cols(vis) + ".";
+        const iW = e.columnas.findIndex(c => c.nombre === "__where");
+        if (iW >= 0) {
+          const v = e.filas.map(f => f[iW]);
+          const n = x => v.filter(y => y === x).length;
+          t += " Al lado de cada fila, lo que vale para ella la condición del WHERE: " + n("t") + " verdadero, " + n("f") + " falso" + (n(null) ? " y " + n(null) + " NULL (desconocido)" : "") + ".";
+        }
+        break;
+      }
+      case "WHERE": {
+        const antes = previa ? previa.total : e.total;
+        t = codigo(textoDe(p, "WHERE")) + ": se queda solo con las filas en las que la condición es <b>verdadera</b>: " + e.total + " de " + antes + ".";
+        if (previa) {
+          const iW = previa.columnas.findIndex(c => c.nombre === "__where");
+          const nulos = previa.filas.filter(f => f[iW] === null).length;
+          if (nulos) t += " Las que dan NULL tampoco pasan: NULL no es verdadero.";
+        }
+        break;
+      }
+      case "GROUP BY": {
+        const iG = e.columnas.findIndex(c => c.nombre === "__grupo");
+        const g = new Set(e.filas.map(f => f[iG])).size;
+        t = codigo(textoDe(p, "GROUP BY")) + ": reparte las " + filas(e.total) + " en " + g + " grupos, uno por cada valor distinto. A partir de aquí, cada grupo será una sola fila.";
+        break;
+      }
+      case "HAVING": {
+        const iH = e.columnas.findIndex(c => c.nombre === "__having");
+        const si = e.filas.filter(f => f[iH] === "t").length;
+        t = codigo(textoDe(p, "HAVING")) + ": la condición se mira en cada grupo, no en cada fila. Pasan " + si + " de " + e.total + " grupos.";
+        break;
+      }
+      case "SELECT": {
+        const sel = textoDe(p, "SELECT");
+        if (!p.tramos || !p.tramos.FROM) t = codigo(sel) + ": sin FROM no hay tabla que leer. PostgreSQL calcula una sola fila con lo que le pides.";
+        else t = codigo(sel) + ": ahora, y no antes, se calculan las columnas pedidas, " + (previa && previa.etapa === "GROUP BY" || p.tramos["GROUP BY"] ? "una fila por grupo" : "fila a fila") + ". Quedan " + cols(vis) + ".";
+        break;
+      }
+      case "DISTINCT": t = codigo("DISTINCT") + ": quita las filas repetidas. De " + (previa ? previa.total : "?") + " quedan " + e.total + "."; break;
+      case "ORDER BY": t = codigo(textoDe(p, "ORDER BY")) + ": ordena las filas. Hasta ahora, su orden no estaba garantizado."; break;
+      case "LIMIT": t = codigo((textoDe(p, "LIMIT") + " " + textoDe(p, "OFFSET")).trim()) + ": se queda con " + filas(e.total) + " de " + (previa ? previa.total : "?") + "."; break;
+    }
+    if (paso.ultima) t += " Es el resultado: debajo, lo que escribe psql.";
+    return t;
+  }
+
+  function pintaPsql(n) {
+    // lo que ha escrito psql hasta ahora: la salida de cada instrucción terminada
+    let html = "";
+    pasos.slice(0, n + 1).forEach(x => {
+      if (!(x.ultima || x.error)) return;
+      const s = x.p.salida.replace(/\n+$/, "");
+      html += (html ? "\n\n" : "") + esc(s).replace(/^(ERROR:.*|LINE \d+:.*|HINT:.*|DETAIL:.*)$/gm, '<span class="err">$1</span>');
+    });
+    q(".tq-psql").innerHTML = html || '<span class="prompt">(psql aún no ha escrito nada)</span>';
+  }
+
+  function ve(n) {
+    k = n;
+    const paso = pasos[n];
+    if (!paso) {
+      pintaCodigo(null, null, false); pintaTubo(null); pintaTabla(null);
+      q(".tq-narr").innerHTML = "Pulsa <b>Paso ▶</b> para ejecutar la primera instrucción.";
+      q(".tq-narr").classList.remove("error");
+      q(".tq-donde").textContent = "";
+      pintaPsql(-1);
+    } else {
+      const p = paso.p;
+      let marca = null;
+      if (p.tipo === "select" && paso.e) {
+        const nombres = TRAMO[paso.e.etapa] || [];
+        const rs = nombres.map(x => p.tramos[x]).filter(Boolean);
+        if (rs.length) marca = [Math.min(...rs.map(r => r[0])), Math.max(...rs.map(r => r[1]))];
+      }
+      pintaCodigo(marca || [p.inicio, p.fin], [p.inicio, p.fin], !!paso.error);
+      pintaTubo(paso);
+      pintaTabla(paso.e || null);
+      q(".tq-narr").innerHTML = narra(paso);
+      q(".tq-narr").classList.toggle("error", !!paso.error);
+      const l1 = lineaDe(p.inicio), l2 = lineaDe(p.fin);
+      q(".tq-donde").textContent = "instrucción " + (paso.i + 1) + " · " + (l1 === l2 ? "línea " + l1 : "líneas " + l1 + "–" + l2);
+      pintaPsql(n);
+    }
+    q(".tq-cuenta").textContent = "paso " + (n + 1) + " de " + pasos.length;
+    q(".atras").disabled = n < 0;
+    q(".paso").disabled = n >= pasos.length - 1;
+  }
+
+  const para = () => { if (timer) { clearInterval(timer); timer = null; q(".repro").textContent = "Reproducir"; } };
+  q(".paso").addEventListener("click", () => { para(); if (k < pasos.length - 1) ve(k + 1); });
+  q(".atras").addEventListener("click", () => { para(); if (k >= 0) ve(k - 1); });
+  q(".reini").addEventListener("click", () => { para(); ve(-1); });
+  q(".repro").addEventListener("click", () => {
+    if (timer) return para();
+    if (k >= pasos.length - 1) ve(-1);
+    q(".repro").textContent = "Pausa";
+    timer = setInterval(() => { if (k >= pasos.length - 1) return para(); ve(k + 1); }, 1800);
+  });
+  ve(-1);
+}
+
+export default { render };

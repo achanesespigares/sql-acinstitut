@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Si usas este libro, cítalo así."
+title: "Mirar y ver · SQL · cómo piensa tu código"
+type: software
+authors:
+  - family-names: "Chanes Espigares"
+    given-names: "Antonio"
+license: CC-BY-NC-ND-4.0
+url: "https://sql.antonychanes.com/"
+repository-code: "https://github.com/achanesespigares/sql-acinstitut"
+keywords: ["SQL", "PostgreSQL", "bases de datos", "análisis de datos", "educación", "visualización de código", "Jupyter Book"]

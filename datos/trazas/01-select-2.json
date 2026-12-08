@@ -1,0 +1,169 @@
+{
+ "codigo": "SELECT nombre, nota\nFROM alumnos;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 32,
+   "salida": " nombre | nota \n--------+------\n Lucía  |  8.5\n Marc   |  6.0\n Aisha  |  9.2\n Pau    |  4.8\n Elena  |  7.1\n Hugo   |  5.5\n Nora   |     \n Iker   |  6.7\n(8 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     19
+    ],
+    "FROM": [
+     20,
+     32
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT nombre, nota FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "8.5"
+      ],
+      [
+       "Marc",
+       "6.0"
+      ],
+      [
+       "Aisha",
+       "9.2"
+      ],
+      [
+       "Pau",
+       "4.8"
+      ],
+      [
+       "Elena",
+       "7.1"
+      ],
+      [
+       "Hugo",
+       "5.5"
+      ],
+      [
+       "Nora",
+       null
+      ],
+      [
+       "Iker",
+       "6.7"
+      ]
+     ],
+     "total": 8
+    }
+   ]
+  }
+ ]
+}

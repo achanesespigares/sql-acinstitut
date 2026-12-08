@@ -1,0 +1,59 @@
+# Comprobación con PostgreSQL de verdad. En cada push, GitHub instala PostgreSQL 19 y:
+#   1. saca de los capítulos los programas con visualizador (herramientas/extraer.py),
+#   2. los traza en PostgreSQL (herramientas/trazar.py) y ejecuta las comprobaciones de cada
+#      capítulo (herramientas/comprobar.py),
+#   3. falla si las trazas o las comprobaciones no coinciden con las guardadas en el repositorio.
+# Lo que genera PostgreSQL queda como artefacto «postgres» del trabajo, para guardarlo si cambia.
+# PostgreSQL 19 es la misma versión mayor que lleva PGlite 0.6, el PostgreSQL del laboratorio.
+name: Comprobación con PostgreSQL
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  postgres:
+    runs-on: ubuntu-24.04
+    env:
+      PGHOST: /tmp
+      PGPORT: "5432"
+      PGUSER: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Instalar las bibliotecas de Python (versiones fijadas)
+        run: pip install "psycopg[binary]==3.3.10" "sqlglot==30.38.0"
+      - name: Sacar los programas de los capítulos
+        run: |
+          python3 herramientas/extraer.py
+          git add -N programas
+          git diff --stat --exit-code programas || { echo "::error::programas/ no está al día con los capítulos"; exit 1; }
+      - name: Instalar PostgreSQL 19 (repositorio oficial de PostgreSQL)
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends postgresql-19
+      - name: Arrancar PostgreSQL
+        run: |
+          B=/usr/lib/postgresql/19/bin
+          sudo -u postgres $B/initdb -D /tmp/pgdata -U postgres --auth=trust -E UTF8 --locale=C.UTF-8
+          sudo -u postgres $B/pg_ctl -D /tmp/pgdata -o "-p 5432 -k /tmp" -l /tmp/pg.log start
+          psql -d postgres -Atc "SELECT version()"
+          psql --version
+      - name: Trazar y comprobar con PostgreSQL
+        run: |
+          python3 herramientas/trazar.py
+          python3 herramientas/comprobar.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: postgres
+          path: |
+            datos/trazas/
+            comprobaciones/*.txt
+      - name: ¿Coincide PostgreSQL con lo guardado?
+        run: |
+          python3 herramientas/coincide.py || { echo "::error::PostgreSQL da otra cosa: descarga el artefacto «postgres» y guárdalo"; exit 1; }

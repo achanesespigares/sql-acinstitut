@@ -1,0 +1,84 @@
+ filas 
+-------
+     8
+(1 row)
+
+ columnas 
+----------
+        6
+(1 row)
+
+    a    |    b    |    c    |    d    
+---------+---------+---------+---------
+ integer | numeric | numeric | integer
+(1 row)
+
+ ?column? | ?column? | ?column? | ?column? |        ?column?        
+----------+----------+----------+----------+------------------------
+        3 |       -3 |        1 |     1024 | 0.33333333333333333333
+(1 row)
+
+psql:9: ERROR:  division by zero
+ valor | letras | iguales 
+-------+--------+---------
+ Lucía |      5 | f
+(1 row)
+
+psql:12: ERROR:  column "Lucía" does not exist
+LINE 1: SELECT "Lucía";
+               ^
+ Nombre completo 
+-----------------
+ Lucía
+(1 row)
+
+                 Table "public.alumnos"
+ Column |     Type     | Collation | Nullable | Default 
+--------+--------------+-----------+----------+---------
+ id     | integer      |           | not null | 
+ nombre | text         |           | not null | 
+ edad   | integer      |           |          | 
+ ciudad | text         |           |          | 
+ grupo  | text         |           |          | 
+ nota   | numeric(3,1) |           |          | 
+Indexes:
+    "alumnos_pkey" PRIMARY KEY, btree (id)
+
+ nombre | nombre 
+--------+--------
+ Lucía  | Lucía
+ Marc   | Marc
+(2 rows)
+
+ nombre | redondeada 
+--------+------------
+ Lucía  |          9
+ Marc   |          6
+ Aisha  |          9
+ Pau    |          5
+ Elena  |          7
+ Hugo   |          6
+ Nora   |           
+ Iker   |          7
+(8 rows)
+
+ ?column? |      ?column?      | ?column? 
+----------+--------------------+----------
+        2 | 2.5000000000000000 |        2
+(1 row)
+
+        frase        
+---------------------
+ Lucía tiene 17 años
+ Marc tiene 18 años
+ Aisha tiene 17 años
+(3 rows)
+
+psql:21: ERROR:  relation "alumno" does not exist
+LINE 1: SELECT nombre FROM alumno;
+                           ^
+ con_barras |   con_concat   
+------------+----------------
+            | Elena vive en 
+(1 row)
+
