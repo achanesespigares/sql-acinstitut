@@ -1,0 +1,578 @@
+{
+ "codigo": "ALTER TABLE notas\n    DROP CONSTRAINT notas_alumno_id_fkey;\nALTER TABLE notas\n    ADD FOREIGN KEY (alumno_id) REFERENCES alumnos (id) ON DELETE CASCADE;\nDELETE FROM alumnos\nWHERE nombre = 'Iker';\nSELECT count(*) AS notas FROM notas;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 58,
+   "salida": "ALTER TABLE\n",
+   "tipo": "alter",
+   "tramos": {},
+   "tabla": "notas",
+   "filas_afectadas": -1,
+   "estado": "ALTER TABLE",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "alumno_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "asignatura_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nota",
+      "tipo": "numeric(3,1)"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "1",
+      "8.5"
+     ],
+     [
+      "1",
+      "2",
+      "7.9"
+     ],
+     [
+      "2",
+      "1",
+      "6.0"
+     ],
+     [
+      "2",
+      "3",
+      "5.2"
+     ],
+     [
+      "3",
+      "1",
+      "9.2"
+     ],
+     [
+      "3",
+      "2",
+      "8.8"
+     ],
+     [
+      "3",
+      "3",
+      "9.5"
+     ],
+     [
+      "4",
+      "1",
+      "4.8"
+     ],
+     [
+      "4",
+      "2",
+      "5.6"
+     ],
+     [
+      "5",
+      "1",
+      "7.1"
+     ],
+     [
+      "5",
+      "3",
+      "6.8"
+     ],
+     [
+      "6",
+      "1",
+      "5.5"
+     ],
+     [
+      "6",
+      "2",
+      "4.5"
+     ],
+     [
+      "7",
+      "2",
+      "6.4"
+     ],
+     [
+      "7",
+      "3",
+      "8.1"
+     ],
+     [
+      "8",
+      "1",
+      "6.7"
+     ],
+     [
+      "8",
+      "2",
+      "7.0"
+     ]
+    ],
+    "total": 17
+   }
+  },
+  {
+   "inicio": 60,
+   "fin": 151,
+   "salida": "ALTER TABLE\n",
+   "tipo": "alter",
+   "tramos": {},
+   "tabla": "notas",
+   "filas_afectadas": -1,
+   "estado": "ALTER TABLE",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "alumno_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "asignatura_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nota",
+      "tipo": "numeric(3,1)"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "1",
+      "8.5"
+     ],
+     [
+      "1",
+      "2",
+      "7.9"
+     ],
+     [
+      "2",
+      "1",
+      "6.0"
+     ],
+     [
+      "2",
+      "3",
+      "5.2"
+     ],
+     [
+      "3",
+      "1",
+      "9.2"
+     ],
+     [
+      "3",
+      "2",
+      "8.8"
+     ],
+     [
+      "3",
+      "3",
+      "9.5"
+     ],
+     [
+      "4",
+      "1",
+      "4.8"
+     ],
+     [
+      "4",
+      "2",
+      "5.6"
+     ],
+     [
+      "5",
+      "1",
+      "7.1"
+     ],
+     [
+      "5",
+      "3",
+      "6.8"
+     ],
+     [
+      "6",
+      "1",
+      "5.5"
+     ],
+     [
+      "6",
+      "2",
+      "4.5"
+     ],
+     [
+      "7",
+      "2",
+      "6.4"
+     ],
+     [
+      "7",
+      "3",
+      "8.1"
+     ],
+     [
+      "8",
+      "1",
+      "6.7"
+     ],
+     [
+      "8",
+      "2",
+      "7.0"
+     ]
+    ],
+    "total": 17
+   }
+  },
+  {
+   "inicio": 153,
+   "fin": 194,
+   "salida": "DELETE 1\n",
+   "tipo": "delete",
+   "tramos": {
+    "FROM": [
+     160,
+     172
+    ],
+    "WHERE": [
+     173,
+     194
+    ]
+   },
+   "tabla": "alumnos",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "edad",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "ciudad",
+      "tipo": "text"
+     },
+     {
+      "nombre": "grupo",
+      "tipo": "text"
+     },
+     {
+      "nombre": "nota",
+      "tipo": "numeric(3,1)"
+     },
+     {
+      "nombre": "__where",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Lucía",
+      "17",
+      "Barcelona",
+      "2A",
+      "8.5",
+      "f"
+     ],
+     [
+      "2",
+      "Marc",
+      "18",
+      "Badalona",
+      "2A",
+      "6.0",
+      "f"
+     ],
+     [
+      "3",
+      "Aisha",
+      "17",
+      "Barcelona",
+      "2B",
+      "9.2",
+      "f"
+     ],
+     [
+      "4",
+      "Pau",
+      "19",
+      "Sabadell",
+      "2B",
+      "4.8",
+      "f"
+     ],
+     [
+      "5",
+      "Elena",
+      "18",
+      null,
+      "2A",
+      "7.1",
+      "f"
+     ],
+     [
+      "6",
+      "Hugo",
+      "17",
+      "Terrassa",
+      "2B",
+      "5.5",
+      "f"
+     ],
+     [
+      "7",
+      "Nora",
+      "18",
+      "Barcelona",
+      "2A",
+      null,
+      "f"
+     ],
+     [
+      "8",
+      "Iker",
+      "20",
+      "Badalona",
+      "2B",
+      "6.7",
+      "t"
+     ]
+    ],
+    "total": 8
+   },
+   "con_where": true,
+   "filas_afectadas": 1,
+   "estado": "DELETE 1",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "edad",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "ciudad",
+      "tipo": "text"
+     },
+     {
+      "nombre": "grupo",
+      "tipo": "text"
+     },
+     {
+      "nombre": "nota",
+      "tipo": "numeric(3,1)"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Lucía",
+      "17",
+      "Barcelona",
+      "2A",
+      "8.5"
+     ],
+     [
+      "2",
+      "Marc",
+      "18",
+      "Badalona",
+      "2A",
+      "6.0"
+     ],
+     [
+      "3",
+      "Aisha",
+      "17",
+      "Barcelona",
+      "2B",
+      "9.2"
+     ],
+     [
+      "4",
+      "Pau",
+      "19",
+      "Sabadell",
+      "2B",
+      "4.8"
+     ],
+     [
+      "5",
+      "Elena",
+      "18",
+      null,
+      "2A",
+      "7.1"
+     ],
+     [
+      "6",
+      "Hugo",
+      "17",
+      "Terrassa",
+      "2B",
+      "5.5"
+     ],
+     [
+      "7",
+      "Nora",
+      "18",
+      "Barcelona",
+      "2A",
+      null
+     ]
+    ],
+    "total": 7
+   }
+  },
+  {
+   "inicio": 196,
+   "fin": 231,
+   "salida": " notas \n-------\n    15\n(1 row)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     196,
+     220
+    ],
+    "FROM": [
+     221,
+     231
+    ]
+   },
+   "agrega": true,
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM notas",
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "asignatura_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "1",
+       "8.5"
+      ],
+      [
+       "2",
+       "1",
+       "6.0"
+      ],
+      [
+       "3",
+       "1",
+       "9.2"
+      ],
+      [
+       "4",
+       "1",
+       "4.8"
+      ],
+      [
+       "5",
+       "1",
+       "7.1"
+      ],
+      [
+       "6",
+       "1",
+       "5.5"
+      ],
+      [
+       "1",
+       "2",
+       "7.9"
+      ],
+      [
+       "3",
+       "2",
+       "8.8"
+      ],
+      [
+       "4",
+       "2",
+       "5.6"
+      ],
+      [
+       "6",
+       "2",
+       "4.5"
+      ],
+      [
+       "7",
+       "2",
+       "6.4"
+      ],
+      [
+       "2",
+       "3",
+       "5.2"
+      ],
+      [
+       "3",
+       "3",
+       "9.5"
+      ],
+      [
+       "5",
+       "3",
+       "6.8"
+      ],
+      [
+       "7",
+       "3",
+       "8.1"
+      ]
+     ],
+     "total": 15
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT COUNT(*) AS notas FROM notas",
+     "columnas": [
+      {
+       "nombre": "notas",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "15"
+      ]
+     ],
+     "total": 1
+    }
+   ]
+  }
+ ]
+}

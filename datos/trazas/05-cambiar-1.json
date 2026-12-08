@@ -1,13 +1,13 @@
 {
- "codigo": "CREATE TABLE asignaturas (\n    nombre text NOT NULL,\n    horas  integer\n);\nINSERT INTO asignaturas (nombre, horas)\nVALUES ('Matemáticas', 4), ('Física', 3), ('Química', 3);\nSELECT * FROM asignaturas;\n",
+ "codigo": "CREATE TABLE aulas (\n    nombre text NOT NULL,\n    plazas integer\n);\nINSERT INTO aulas (nombre, plazas)\nVALUES ('Aula 1', 20), ('Aula 2', 16), ('Laboratorio', 12);\nSELECT * FROM aulas;\n",
  "pasos": [
   {
    "inicio": 0,
-   "fin": 73,
+   "fin": 67,
    "salida": "CREATE TABLE\n",
    "tipo": "create",
    "tramos": {},
-   "tabla": "asignaturas",
+   "tabla": "aulas",
    "filas_afectadas": -1,
    "estado": "CREATE TABLE",
    "despues": {
@@ -17,7 +17,7 @@
       "tipo": "text"
      },
      {
-      "nombre": "horas",
+      "nombre": "plazas",
       "tipo": "integer"
      }
     ],
@@ -26,17 +26,17 @@
    }
   },
   {
-   "inicio": 75,
-   "fin": 171,
+   "inicio": 69,
+   "fin": 162,
    "salida": "INSERT 0 3\n",
    "tipo": "insert",
    "tramos": {
     "VALUES": [
-     115,
-     171
+     104,
+     162
     ]
    },
-   "tabla": "asignaturas",
+   "tabla": "aulas",
    "antes": {
     "columnas": [
      {
@@ -44,7 +44,7 @@
       "tipo": "text"
      },
      {
-      "nombre": "horas",
+      "nombre": "plazas",
       "tipo": "integer"
      }
     ],
@@ -60,7 +60,7 @@
       "tipo": "text"
      },
      {
-      "nombre": "horas",
+      "nombre": "plazas",
       "tipo": "integer"
      },
      {
@@ -70,18 +70,18 @@
     ],
     "filas": [
      [
-      "Física",
-      "3",
+      "Aula 1",
+      "20",
       "t"
      ],
      [
-      "Matemáticas",
-      "4",
+      "Aula 2",
+      "16",
       "t"
      ],
      [
-      "Química",
-      "3",
+      "Laboratorio",
+      "12",
       "t"
      ]
     ],
@@ -89,75 +89,75 @@
    }
   },
   {
-   "inicio": 173,
-   "fin": 198,
-   "salida": "   nombre    | horas \n-------------+-------\n Matemáticas |     4\n Física      |     3\n Química     |     3\n(3 rows)\n\n",
+   "inicio": 164,
+   "fin": 183,
+   "salida": "   nombre    | plazas \n-------------+--------\n Aula 1      |     20\n Aula 2      |     16\n Laboratorio |     12\n(3 rows)\n\n",
    "tipo": "select",
    "tramos": {
     "SELECT": [
-     173,
-     181
+     164,
+     172
     ],
     "FROM": [
-     182,
-     198
+     173,
+     183
     ]
    },
    "etapas": [
     {
      "etapa": "FROM",
-     "consulta": "SELECT * FROM asignaturas",
+     "consulta": "SELECT * FROM aulas",
      "columnas": [
       {
        "nombre": "nombre",
        "tipo": "text"
       },
       {
-       "nombre": "horas",
+       "nombre": "plazas",
        "tipo": "integer"
       }
      ],
      "filas": [
       [
-       "Matemáticas",
-       "4"
+       "Aula 1",
+       "20"
       ],
       [
-       "Física",
-       "3"
+       "Aula 2",
+       "16"
       ],
       [
-       "Química",
-       "3"
+       "Laboratorio",
+       "12"
       ]
      ],
      "total": 3
     },
     {
      "etapa": "SELECT",
-     "consulta": "SELECT * FROM asignaturas",
+     "consulta": "SELECT * FROM aulas",
      "columnas": [
       {
        "nombre": "nombre",
        "tipo": "text"
       },
       {
-       "nombre": "horas",
+       "nombre": "plazas",
        "tipo": "integer"
       }
      ],
      "filas": [
       [
-       "Matemáticas",
-       "4"
+       "Aula 1",
+       "20"
       ],
       [
-       "Física",
-       "3"
+       "Aula 2",
+       "16"
       ],
       [
-       "Química",
-       "3"
+       "Laboratorio",
+       "12"
       ]
      ],
      "total": 3

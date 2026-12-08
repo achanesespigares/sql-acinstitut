@@ -5,7 +5,7 @@ subtitle: PostgreSQL de verdad, dentro de tu navegador
 
 Aquí puedes escribir tus propias consultas y ejecutarlas. No hace falta instalar nada: el laboratorio lleva dentro **PGlite**, que es PostgreSQL compilado para funcionar en el navegador. Es el mismo PostgreSQL 19 con el que se han hecho todas las trazas del libro, así que lo que veas aquí es lo que verías en un servidor.
 
-Al abrir la página se carga la base de datos del libro, con la tabla `alumnos`. Puedes cambiarla, borrarla o crear tablas nuevas: todo pasa en tu navegador. El botón **Datos como al principio** lo deja todo como estaba.
+Al abrir la página se carga la base de datos del libro, entera: la tabla `alumnos` y, desde el capítulo 6, `asignaturas` y `notas`. Puedes cambiarla, borrarla o crear tablas nuevas: todo pasa en tu navegador. El botón **Datos como al principio** lo deja todo como estaba.
 
 ```{anywidget} ../widgets/laboratorio.mjs
 {}

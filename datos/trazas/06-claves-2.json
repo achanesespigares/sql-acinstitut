@@ -1,0 +1,216 @@
+{
+ "codigo": "SELECT *\nFROM notas\nWHERE alumno_id = 1;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 39,
+   "salida": " alumno_id | asignatura_id | nota \n-----------+---------------+------\n         1 |             1 |  8.5\n         1 |             2 |  7.9\n(2 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     8
+    ],
+    "FROM": [
+     9,
+     19
+    ],
+    "WHERE": [
+     20,
+     39
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, alumno_id = 1 AS \"__where\" FROM notas",
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "asignatura_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "1",
+       "8.5",
+       "t"
+      ],
+      [
+       "2",
+       "1",
+       "6.0",
+       "f"
+      ],
+      [
+       "3",
+       "1",
+       "9.2",
+       "f"
+      ],
+      [
+       "4",
+       "1",
+       "4.8",
+       "f"
+      ],
+      [
+       "5",
+       "1",
+       "7.1",
+       "f"
+      ],
+      [
+       "6",
+       "1",
+       "5.5",
+       "f"
+      ],
+      [
+       "8",
+       "1",
+       "6.7",
+       "f"
+      ],
+      [
+       "1",
+       "2",
+       "7.9",
+       "t"
+      ],
+      [
+       "3",
+       "2",
+       "8.8",
+       "f"
+      ],
+      [
+       "4",
+       "2",
+       "5.6",
+       "f"
+      ],
+      [
+       "6",
+       "2",
+       "4.5",
+       "f"
+      ],
+      [
+       "7",
+       "2",
+       "6.4",
+       "f"
+      ],
+      [
+       "8",
+       "2",
+       "7.0",
+       "f"
+      ],
+      [
+       "2",
+       "3",
+       "5.2",
+       "f"
+      ],
+      [
+       "3",
+       "3",
+       "9.5",
+       "f"
+      ],
+      [
+       "5",
+       "3",
+       "6.8",
+       "f"
+      ],
+      [
+       "7",
+       "3",
+       "8.1",
+       "f"
+      ]
+     ],
+     "total": 17
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM notas WHERE alumno_id = 1",
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "asignatura_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "1",
+       "8.5"
+      ],
+      [
+       "1",
+       "2",
+       "7.9"
+      ]
+     ],
+     "total": 2
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT * FROM notas WHERE alumno_id = 1",
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "asignatura_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "1",
+       "8.5"
+      ],
+      [
+       "1",
+       "2",
+       "7.9"
+      ]
+     ],
+     "total": 2
+    }
+   ]
+  }
+ ]
+}

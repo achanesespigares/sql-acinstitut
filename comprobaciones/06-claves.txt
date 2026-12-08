@@ -1,0 +1,109 @@
+ id |   nombre    | horas 
+----+-------------+-------
+  1 | Matemáticas |     4
+  2 | Física      |     3
+  3 | Química     |     3
+(3 rows)
+
+ notas | con_nota 
+-------+----------
+    17 |       17
+(1 row)
+
+           conname            | contype 
+------------------------------+---------
+ notas_alumno_id_fkey         | f
+ notas_alumno_id_not_null     | n
+ notas_asignatura_id_fkey     | f
+ notas_asignatura_id_not_null | n
+ notas_nota_not_null          | n
+ notas_pkey                   | p
+(6 rows)
+
+         indice         
+------------------------
+ asignaturas_pkey
+ asignaturas_nombre_key
+ notas_pkey
+(3 rows)
+
+ iguales 
+---------
+       7
+(1 row)
+
+ asignatura_id | count 
+---------------+-------
+             1 |     7
+             2 |     6
+             3 |     4
+(3 rows)
+
+ alumno_id | asignatura_id | nota 
+-----------+---------------+------
+         3 |             1 |  9.2
+         3 |             2 |  8.8
+         3 |             3 |  9.5
+(3 rows)
+
+ de_quimica 
+------------
+          5
+(1 row)
+
+psql:17: ERROR:  insert or update on table "notas" violates foreign key constraint "notas_asignatura_id_fkey"
+DETAIL:  Key (asignatura_id)=(5) is not present in table "asignaturas".
+ alumno_id 
+-----------
+         3
+(1 row)
+
+ alumno_id | count 
+-----------+-------
+         1 |     2
+         2 |     2
+         3 |     3
+         4 |     2
+         5 |     2
+         6 |     2
+         7 |     2
+         8 |     2
+(8 rows)
+
+psql:20: ERROR:  update or delete on table "asignaturas" violates foreign key constraint "notas_asignatura_id_fkey" on table "notas"
+DETAIL:  Key (id)=(3) is still referenced from table "notas".
+ borradas 
+----------
+        1
+(1 row)
+
+ id 
+----
+  5
+(1 row)
+
+ id 
+----
+  6
+(1 row)
+
+ id 
+----
+  7
+(1 row)
+
+psql:32: ERROR:  duplicate key value violates unique constraint "asignaturas_nombre_key"
+DETAIL:  Key (nombre)=(Física) already exists.
+ id 
+----
+  9
+(1 row)
+
+psql:36: ERROR:  duplicate key value violates unique constraint "t_pkey"
+DETAIL:  Key (id)=(1) already exists.
+ id | x 
+----+---
+  1 | a
+  2 | c
+(2 rows)
+

@@ -1,0 +1,156 @@
+{
+ "codigo": "INSERT INTO asignaturas (nombre, horas)\nVALUES ('Biología', 2);\nINSERT INTO asignaturas (id, nombre, horas)\nVALUES (10, 'Dibujo', 2);\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 62,
+   "salida": "INSERT 0 1\n",
+   "tipo": "insert",
+   "tramos": {
+    "VALUES": [
+     40,
+     62
+    ]
+   },
+   "tabla": "asignaturas",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "horas",
+      "tipo": "integer"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Matemáticas",
+      "4"
+     ],
+     [
+      "2",
+      "Física",
+      "3"
+     ],
+     [
+      "3",
+      "Química",
+      "3"
+     ]
+    ],
+    "total": 3
+   },
+   "filas_afectadas": 1,
+   "estado": "INSERT 0 1",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "horas",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "__nueva",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Matemáticas",
+      "4",
+      "f"
+     ],
+     [
+      "2",
+      "Física",
+      "3",
+      "f"
+     ],
+     [
+      "3",
+      "Química",
+      "3",
+      "f"
+     ],
+     [
+      "4",
+      "Biología",
+      "2",
+      "t"
+     ]
+    ],
+    "total": 4
+   }
+  },
+  {
+   "inicio": 64,
+   "fin": 132,
+   "salida": "ERROR:  cannot insert a non-DEFAULT value into column \"id\"\nDETAIL:  Column \"id\" is an identity column defined as GENERATED ALWAYS.\nHINT:  Use OVERRIDING SYSTEM VALUE to override.\n",
+   "tipo": "insert",
+   "tramos": {
+    "VALUES": [
+     108,
+     132
+    ]
+   },
+   "tabla": "asignaturas",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "horas",
+      "tipo": "integer"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Matemáticas",
+      "4"
+     ],
+     [
+      "2",
+      "Física",
+      "3"
+     ],
+     [
+      "3",
+      "Química",
+      "3"
+     ],
+     [
+      "4",
+      "Biología",
+      "2"
+     ]
+    ],
+    "total": 4
+   },
+   "error": {
+    "mensaje": "cannot insert a non-DEFAULT value into column \"id\""
+   }
+  }
+ ]
+}

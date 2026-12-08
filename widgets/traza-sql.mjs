@@ -320,7 +320,7 @@ function dibuja(el, C, D) {
     const p = paso.p, tabla = p.tabla ? codigo(p.tabla) : "";
     const n = p.filas_afectadas;
     const de = (k, s, pl) => k + " " + (k === 1 ? s : pl);
-    if (p.error) return "PostgreSQL rechaza la instrucción: " + esc(p.error.mensaje) + ". No cambia nada" + (tabla ? " en " + tabla : "") + ", y psql escribe el error.";
+    if (p.error && paso.fase !== "antes") return "PostgreSQL rechaza la instrucción: " + esc(p.error.mensaje) + ". No cambia nada" + (tabla ? " en " + tabla : "") + ", y psql escribe el error.";
     switch (p.tipo) {
       case "create":
         return "<code>CREATE TABLE</code> crea la tabla " + tabla + ", con " + cols(p.despues ? p.despues.columnas.length : 0) +
@@ -346,6 +346,7 @@ function dibuja(el, C, D) {
         const quedan = p.despues ? p.despues.total : 0;
         return (n === 1 ? "Se borra esa fila" : "Se borran esas " + filas(n)) + ": " + tabla + (quedan ? " se queda con " + filas(quedan) : " se queda vacía, sin ninguna fila") + ". psql escribe " + codigo(p.estado) + ".";
       }
+      case "alter": return "<code>ALTER TABLE</code> cambia cómo es la tabla" + (tabla ? " " + tabla : "") + ": sus columnas o sus reglas. No toca ninguna fila. psql escribe " + codigo(p.estado || "ALTER TABLE") + ".";
       case "transaction": return "<code>BEGIN</code> abre una transacción: desde aquí, los cambios son provisionales hasta un <code>COMMIT</code>, que los guarda, o un <code>ROLLBACK</code>, que los deshace.";
       case "rollback": return "<code>ROLLBACK</code> deshace todo lo hecho desde el <code>BEGIN</code>, como si no hubiera pasado nada.";
       case "commit": return "<code>COMMIT</code> guarda para siempre todo lo hecho desde el <code>BEGIN</code>.";
@@ -389,7 +390,7 @@ function dibuja(el, C, D) {
       pintaTubo(paso);
       if (p.tipo === "select") pintaTabla(paso.e || null);
       else {
-        const fase = p.error ? "error" : paso.fase;
+        const fase = p.error && paso.fase !== "antes" ? "error" : paso.fase;
         const tab = fase === "antes" || fase === "error" ? p.antes : p.despues;
         pintaTabla(tab || null, tab ? { tipo: p.tipo, fase, tabla: p.tabla, antes: p.antes } : null);
       }

@@ -9,7 +9,7 @@ subtitle: CREATE TABLE, INSERT, UPDATE y DELETE
 
 ## Punto de partida
 
-Hasta ahora, la tabla `alumnos` ya estaba hecha y solo la hemos leído. Pero una academia cambia cada semana. Llega una alumna nueva, Sara. Nora, que estaba enferma, hace el examen y saca un 7.5. Se descubre un error en la corrección del 2B. Dos alumnos de Badalona se van. Y la academia quiere guardar también sus asignaturas, en una tabla que todavía no existe.
+Hasta ahora, la tabla `alumnos` ya estaba hecha y solo la hemos leído. Pero una academia cambia cada semana. Llega una alumna nueva, Sara. Nora, que estaba enferma, hace el examen y saca un 7.5. Se descubre un error en la corrección del 2B. Dos alumnos de Badalona se van. Y la academia quiere guardar también sus aulas, en una tabla que todavía no existe.
 
 ## La pregunta
 
@@ -36,25 +36,25 @@ Un `SELECT` no toca nada. Un `UPDATE` o un `DELETE` cambian la tabla guardada, p
 
 ### 1 · Una tabla nueva
 
-La academia quiere guardar sus asignaturas y las horas de clase a la semana. **`CREATE TABLE`** crea la tabla: su nombre y, entre paréntesis, cada columna con su **tipo**. **`INSERT INTO`** añade filas: primero la lista de columnas que se van a dar y, después de `VALUES`, una fila entre paréntesis por cada una que se añade.
+La academia quiere guardar sus aulas y cuántas plazas tiene cada una. **`CREATE TABLE`** crea la tabla: su nombre y, entre paréntesis, cada columna con su **tipo**. **`INSERT INTO`** añade filas: primero la lista de columnas que se van a dar y, después de `VALUES`, una fila entre paréntesis por cada una que se añade.
 
 ```sql
-CREATE TABLE asignaturas (
+CREATE TABLE aulas (
     nombre text NOT NULL,
-    horas  integer
+    plazas integer
 );
-INSERT INTO asignaturas (nombre, horas)
-VALUES ('Matemáticas', 4), ('Física', 3), ('Química', 3);
-SELECT * FROM asignaturas;
+INSERT INTO aulas (nombre, plazas)
+VALUES ('Aula 1', 20), ('Aula 2', 16), ('Laboratorio', 12);
+SELECT * FROM aulas;
 ```
 
 ```{anywidget} ../widgets/traza-sql.mjs
-{"archivo":"datos/trazas/05-cambiar-1.json","config":{"etiqueta":"CREATE TABLE e INSERT","idea":"CREATE TABLE crea una tabla vacía, con columnas y tipos. INSERT le añade filas.","titulo":"La tabla de asignaturas"}}
+{"archivo":"datos/trazas/05-cambiar-1.json","config":{"etiqueta":"CREATE TABLE e INSERT","idea":"CREATE TABLE crea una tabla vacía, con columnas y tipos. INSERT le añade filas.","titulo":"La tabla de aulas"}}
 ```
 
 Después del `CREATE TABLE`, la tabla existe pero no tiene ninguna fila. Después del `INSERT`, tiene tres. psql no enseña tablas con estas instrucciones: escribe lo que ha hecho, `CREATE TABLE` e `INSERT 0 3`. El último número son las filas añadidas; el 0 de en medio es de versiones antiguas y ya no significa nada.
 
-`NOT NULL` quiere decir que esa columna no puede quedar vacía: una asignatura sin nombre no tiene sentido. Las horas, en cambio, se pueden dejar sin dar.
+`NOT NULL` quiere decir que esa columna no puede quedar vacía: un aula sin nombre no tiene sentido. Las plazas, en cambio, se pueden dejar sin dar.
 
 ### 2 · Llega Sara
 

@@ -50,7 +50,10 @@ function render({ el }) {
   ta.value = EJEMPLO;
   let db = null, tipos = new Map();
 
-  const datos = () => fetch(new URL("../datos/academia.sql", import.meta.url)).then(r => r.text());
+  // la base de datos entera del libro: academia.sql y lo que añade cada capítulo (academia-NN.sql)
+  const ARCHIVOS = ["academia.sql", "academia-06.sql"];
+  const datos = () => Promise.all(ARCHIVOS.map(a => fetch(new URL("../datos/" + a, import.meta.url)).then(r => r.text())))
+    .then(ts => ts.join("\n"));
   async function nueva() {
     const { PGlite, types } = await import(PGLITE);
     // todos los valores como texto, tal como los escribe PostgreSQL (los mismos que en el libro)

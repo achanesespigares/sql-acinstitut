@@ -1,0 +1,395 @@
+{
+ "codigo": "INSERT INTO notas (alumno_id, asignatura_id, nota)\nVALUES (1, 1, 9.0);\nUPDATE notas\nSET nota = 9.0\nWHERE alumno_id = 1 AND asignatura_id = 1;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 69,
+   "salida": "ERROR:  duplicate key value violates unique constraint \"notas_pkey\"\nDETAIL:  Key (alumno_id, asignatura_id)=(1, 1) already exists.\n",
+   "tipo": "insert",
+   "tramos": {
+    "VALUES": [
+     51,
+     69
+    ]
+   },
+   "tabla": "notas",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "alumno_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "asignatura_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nota",
+      "tipo": "numeric(3,1)"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "1",
+      "8.5"
+     ],
+     [
+      "1",
+      "2",
+      "7.9"
+     ],
+     [
+      "2",
+      "1",
+      "6.0"
+     ],
+     [
+      "2",
+      "3",
+      "5.2"
+     ],
+     [
+      "3",
+      "1",
+      "9.2"
+     ],
+     [
+      "3",
+      "2",
+      "8.8"
+     ],
+     [
+      "3",
+      "3",
+      "9.5"
+     ],
+     [
+      "4",
+      "1",
+      "4.8"
+     ],
+     [
+      "4",
+      "2",
+      "5.6"
+     ],
+     [
+      "5",
+      "1",
+      "7.1"
+     ],
+     [
+      "5",
+      "3",
+      "6.8"
+     ],
+     [
+      "6",
+      "1",
+      "5.5"
+     ],
+     [
+      "6",
+      "2",
+      "4.5"
+     ],
+     [
+      "7",
+      "2",
+      "6.4"
+     ],
+     [
+      "7",
+      "3",
+      "8.1"
+     ],
+     [
+      "8",
+      "1",
+      "6.7"
+     ],
+     [
+      "8",
+      "2",
+      "7.0"
+     ]
+    ],
+    "total": 17
+   },
+   "error": {
+    "mensaje": "duplicate key value violates unique constraint \"notas_pkey\""
+   }
+  },
+  {
+   "inicio": 71,
+   "fin": 140,
+   "salida": "UPDATE 1\n",
+   "tipo": "update",
+   "tramos": {
+    "SET": [
+     84,
+     98
+    ],
+    "WHERE": [
+     99,
+     140
+    ]
+   },
+   "tabla": "notas",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "alumno_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "asignatura_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nota",
+      "tipo": "numeric(3,1)"
+     },
+     {
+      "nombre": "__where",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "1",
+      "8.5",
+      "t"
+     ],
+     [
+      "1",
+      "2",
+      "7.9",
+      "f"
+     ],
+     [
+      "2",
+      "1",
+      "6.0",
+      "f"
+     ],
+     [
+      "2",
+      "3",
+      "5.2",
+      "f"
+     ],
+     [
+      "3",
+      "1",
+      "9.2",
+      "f"
+     ],
+     [
+      "3",
+      "2",
+      "8.8",
+      "f"
+     ],
+     [
+      "3",
+      "3",
+      "9.5",
+      "f"
+     ],
+     [
+      "4",
+      "1",
+      "4.8",
+      "f"
+     ],
+     [
+      "4",
+      "2",
+      "5.6",
+      "f"
+     ],
+     [
+      "5",
+      "1",
+      "7.1",
+      "f"
+     ],
+     [
+      "5",
+      "3",
+      "6.8",
+      "f"
+     ],
+     [
+      "6",
+      "1",
+      "5.5",
+      "f"
+     ],
+     [
+      "6",
+      "2",
+      "4.5",
+      "f"
+     ],
+     [
+      "7",
+      "2",
+      "6.4",
+      "f"
+     ],
+     [
+      "7",
+      "3",
+      "8.1",
+      "f"
+     ],
+     [
+      "8",
+      "1",
+      "6.7",
+      "f"
+     ],
+     [
+      "8",
+      "2",
+      "7.0",
+      "f"
+     ]
+    ],
+    "total": 17
+   },
+   "con_where": true,
+   "filas_afectadas": 1,
+   "estado": "UPDATE 1",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "alumno_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "asignatura_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nota",
+      "tipo": "numeric(3,1)"
+     },
+     {
+      "nombre": "__nueva",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "1",
+      "9.0",
+      "t"
+     ],
+     [
+      "1",
+      "2",
+      "7.9",
+      "f"
+     ],
+     [
+      "2",
+      "1",
+      "6.0",
+      "f"
+     ],
+     [
+      "2",
+      "3",
+      "5.2",
+      "f"
+     ],
+     [
+      "3",
+      "1",
+      "9.2",
+      "f"
+     ],
+     [
+      "3",
+      "2",
+      "8.8",
+      "f"
+     ],
+     [
+      "3",
+      "3",
+      "9.5",
+      "f"
+     ],
+     [
+      "4",
+      "1",
+      "4.8",
+      "f"
+     ],
+     [
+      "4",
+      "2",
+      "5.6",
+      "f"
+     ],
+     [
+      "5",
+      "1",
+      "7.1",
+      "f"
+     ],
+     [
+      "5",
+      "3",
+      "6.8",
+      "f"
+     ],
+     [
+      "6",
+      "1",
+      "5.5",
+      "f"
+     ],
+     [
+      "6",
+      "2",
+      "4.5",
+      "f"
+     ],
+     [
+      "7",
+      "2",
+      "6.4",
+      "f"
+     ],
+     [
+      "7",
+      "3",
+      "8.1",
+      "f"
+     ],
+     [
+      "8",
+      "1",
+      "6.7",
+      "f"
+     ],
+     [
+      "8",
+      "2",
+      "7.0",
+      "f"
+     ]
+    ],
+    "total": 17
+   }
+  }
+ ]
+}

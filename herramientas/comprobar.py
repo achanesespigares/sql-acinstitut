@@ -14,13 +14,13 @@ import subprocess
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from trazar import BD, RAIZ, base_limpia  # noqa: E402
+from trazar import BD, RAIZ, base_limpia, capitulo_de  # noqa: E402
 
 
 def main(archivos):
     for ruta in archivos:
         ruta = pathlib.Path(ruta)
-        base_limpia()
+        base_limpia(capitulo_de(ruta))
         r = subprocess.run(["psql", "-X", "-q", "-d", BD, "-f", str(ruta)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                            text=True, env={**os.environ, "PGCLIENTENCODING": "UTF8", "LC_ALL": "C.UTF-8"})
         salida = r.stdout.replace(str(ruta) + ":", "")

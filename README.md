@@ -21,11 +21,11 @@ Si el apartado lleva dentro otra directiva (un bloque de código, un visualizado
 Cada visualizador lleva justo encima su programa, en un bloque ```` ```sql ````. En cada push, GitHub instala **PostgreSQL 19** y (`.github/workflows/sql.yml`):
 
 1. `herramientas/extraer.py` saca los programas de los capítulos a `programas/`.
-2. `herramientas/trazar.py` ejecuta cada programa en una base de datos limpia (`datos/academia.sql`). De cada `SELECT` saca sus etapas en el orden en que PostgreSQL las hace (FROM, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, LIMIT) y le pide a PostgreSQL la tabla de cada una. Lo que escribe psql se guarda tal cual. Todo queda en `datos/trazas/`.
+2. `herramientas/trazar.py` ejecuta cada programa en una base de datos limpia: `datos/academia.sql` y lo que añade cada capítulo, `datos/academia-NN.sql`, que se carga del capítulo NN en adelante (los anteriores ven la base de datos tal como era). De cada `SELECT` saca sus etapas en el orden en que PostgreSQL las hace (FROM, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, LIMIT) y le pide a PostgreSQL la tabla de cada una. Lo que escribe psql se guarda tal cual. Todo queda en `datos/trazas/`.
 3. `herramientas/comprobar.py` ejecuta con psql las comprobaciones de cada capítulo (`comprobaciones/*.sql`): cada dato que afirma el texto.
 4. `herramientas/coincide.py` falla si algo no coincide con lo guardado.
 
-La base de datos se crea con la ordenación de texto `C`, la misma que usa PGlite: el laboratorio (`widgets/laboratorio.mjs`) lleva PostgreSQL 19 dentro del navegador, y da lo mismo que el libro.
+La base de datos se crea con la ordenación de texto `C`, la misma que usa PGlite: el laboratorio (`widgets/laboratorio.mjs`) lleva PostgreSQL 19 dentro del navegador, y da lo mismo que el libro. El laboratorio carga la base de datos entera, con todos los `academia-NN.sql`.
 
 ## Trabajar con el libro
 

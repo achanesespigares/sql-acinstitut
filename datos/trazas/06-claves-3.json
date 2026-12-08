@@ -1,0 +1,340 @@
+{
+ "codigo": "SELECT asignatura_id,\n       count(*) AS notas,\n       round(avg(nota), 2) AS media\nFROM notas\nGROUP BY asignatura_id\nORDER BY asignatura_id;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 140,
+   "salida": " asignatura_id | notas | media \n---------------+-------+-------\n             1 |     7 |  6.83\n             2 |     6 |  6.70\n             3 |     4 |  7.40\n(3 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     83
+    ],
+    "FROM": [
+     84,
+     94
+    ],
+    "GROUP BY": [
+     95,
+     117
+    ],
+    "ORDER BY": [
+     118,
+     140
+    ]
+   },
+   "agrega": true,
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM notas",
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "asignatura_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "1",
+       "8.5"
+      ],
+      [
+       "2",
+       "1",
+       "6.0"
+      ],
+      [
+       "3",
+       "1",
+       "9.2"
+      ],
+      [
+       "4",
+       "1",
+       "4.8"
+      ],
+      [
+       "5",
+       "1",
+       "7.1"
+      ],
+      [
+       "6",
+       "1",
+       "5.5"
+      ],
+      [
+       "8",
+       "1",
+       "6.7"
+      ],
+      [
+       "1",
+       "2",
+       "7.9"
+      ],
+      [
+       "3",
+       "2",
+       "8.8"
+      ],
+      [
+       "4",
+       "2",
+       "5.6"
+      ],
+      [
+       "6",
+       "2",
+       "4.5"
+      ],
+      [
+       "7",
+       "2",
+       "6.4"
+      ],
+      [
+       "8",
+       "2",
+       "7.0"
+      ],
+      [
+       "2",
+       "3",
+       "5.2"
+      ],
+      [
+       "3",
+       "3",
+       "9.5"
+      ],
+      [
+       "5",
+       "3",
+       "6.8"
+      ],
+      [
+       "7",
+       "3",
+       "8.1"
+      ]
+     ],
+     "total": 17
+    },
+    {
+     "etapa": "GROUP BY",
+     "consulta": "SELECT *, DENSE_RANK() OVER (ORDER BY asignatura_id) AS \"__grupo\" FROM notas ORDER BY asignatura_id",
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "asignatura_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "__grupo",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "1",
+       "8.5",
+       "1"
+      ],
+      [
+       "2",
+       "1",
+       "6.0",
+       "1"
+      ],
+      [
+       "3",
+       "1",
+       "9.2",
+       "1"
+      ],
+      [
+       "4",
+       "1",
+       "4.8",
+       "1"
+      ],
+      [
+       "5",
+       "1",
+       "7.1",
+       "1"
+      ],
+      [
+       "6",
+       "1",
+       "5.5",
+       "1"
+      ],
+      [
+       "8",
+       "1",
+       "6.7",
+       "1"
+      ],
+      [
+       "1",
+       "2",
+       "7.9",
+       "2"
+      ],
+      [
+       "3",
+       "2",
+       "8.8",
+       "2"
+      ],
+      [
+       "4",
+       "2",
+       "5.6",
+       "2"
+      ],
+      [
+       "6",
+       "2",
+       "4.5",
+       "2"
+      ],
+      [
+       "7",
+       "2",
+       "6.4",
+       "2"
+      ],
+      [
+       "8",
+       "2",
+       "7.0",
+       "2"
+      ],
+      [
+       "2",
+       "3",
+       "5.2",
+       "3"
+      ],
+      [
+       "3",
+       "3",
+       "9.5",
+       "3"
+      ],
+      [
+       "5",
+       "3",
+       "6.8",
+       "3"
+      ],
+      [
+       "7",
+       "3",
+       "8.1",
+       "3"
+      ]
+     ],
+     "total": 17,
+     "claves": [
+      "asignatura_id"
+     ]
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT asignatura_id, COUNT(*) AS notas, ROUND(CAST(AVG(nota) AS DECIMAL), 2) AS media FROM notas GROUP BY asignatura_id",
+     "columnas": [
+      {
+       "nombre": "asignatura_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "notas",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "media",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "3",
+       "4",
+       "7.40"
+      ],
+      [
+       "2",
+       "6",
+       "6.70"
+      ],
+      [
+       "1",
+       "7",
+       "6.83"
+      ]
+     ],
+     "total": 3
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT asignatura_id, COUNT(*) AS notas, ROUND(CAST(AVG(nota) AS DECIMAL), 2) AS media FROM notas GROUP BY asignatura_id ORDER BY asignatura_id",
+     "columnas": [
+      {
+       "nombre": "asignatura_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "notas",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "media",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "7",
+       "6.83"
+      ],
+      [
+       "2",
+       "6",
+       "6.70"
+      ],
+      [
+       "3",
+       "4",
+       "7.40"
+      ]
+     ],
+     "total": 3
+    }
+   ]
+  }
+ ]
+}

@@ -1,7 +1,7 @@
-CREATE TABLE asignaturas (
+CREATE TABLE aulas (
     nombre text NOT NULL,
-    horas  integer
+    plazas integer
 );
-INSERT INTO asignaturas (nombre, horas)
-VALUES ('Matemáticas', 4), ('Física', 3), ('Química', 3);
-SELECT * FROM asignaturas;
+INSERT INTO aulas (nombre, plazas)
+VALUES ('Aula 1', 20), ('Aula 2', 16), ('Laboratorio', 12);
+SELECT * FROM aulas;

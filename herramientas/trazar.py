@@ -3,7 +3,8 @@
 
 Para cada programa (programas/NOMBRE.sql):
 
-1. Crea una base de datos nueva y limpia, «libro», y carga datos/academia.sql.
+1. Crea una base de datos nueva y limpia, «libro», y carga datos/academia.sql y los
+   datos/academia-NN.sql de los capítulos hasta el del programa (NN <= capítulo).
 2. Ejecuta el programa entero con psql, tal como lo ejecutaría el lector, y guarda lo que escribe
    psql después de cada instrucción: es la «ventana de psql» del visualizador.
 3. Vuelve a empezar con la base de datos limpia y ejecuta las instrucciones una a una. De cada
@@ -41,12 +42,28 @@ MARCA = "@@paso-{}@@"   # separa en la salida de psql lo que escribe cada instru
 
 
 # ── la base de datos limpia ─────────────────────────────────────────────────────────────────────
-def base_limpia():
+def datos_de(capitulo):
+    """Los archivos de datos de un capítulo: academia.sql y los academia-NN.sql con NN <= capítulo.
+
+    Cada capítulo que añade tablas deja su archivo academia-NN.sql: los capítulos anteriores siguen
+    viendo la base de datos tal como era, y del capítulo NN en adelante las tablas ya están hechas."""
+    extra = sorted((RAIZ / "datos").glob("academia-[0-9][0-9].sql"))
+    return [RAIZ / "datos" / "academia.sql"] + [f for f in extra if int(f.stem[-2:]) <= capitulo]
+
+
+def capitulo_de(ruta):
+    """El número de capítulo de un programa o una comprobación (NN-…)."""
+    m = re.match(r"(\d{2})-", pathlib.Path(ruta).name)
+    return int(m.group(1)) if m else 99
+
+
+def base_limpia(capitulo=99):
     with psycopg.connect(dbname="postgres", autocommit=True) as c:
         c.execute(f"DROP DATABASE IF EXISTS {BD} WITH (FORCE)")
         c.execute(f"CREATE DATABASE {BD} TEMPLATE template0 ENCODING 'UTF8' LC_COLLATE 'C' LC_CTYPE 'C.UTF-8'")
     with psycopg.connect(dbname=BD, autocommit=True) as c:
-        c.execute((RAIZ / "datos" / "academia.sql").read_text(encoding="utf-8"))
+        for f in datos_de(capitulo):
+            c.execute(f.read_text(encoding="utf-8"))
 
 
 def conecta():
@@ -213,9 +230,10 @@ def salida_psql(texto, trozos):
 def traza(ruta):
     texto = ruta.read_text(encoding="utf-8").rstrip("\n") + "\n"
     trozos = instrucciones(texto)
-    base_limpia()
+    cap = capitulo_de(ruta)
+    base_limpia(cap)
     consola = salida_psql(texto, trozos)
-    base_limpia()
+    base_limpia(cap)
     pasos = []
     with conecta() as c:
         for i, (a, b) in enumerate(trozos):
@@ -248,7 +266,7 @@ def traza(ruta):
                 paso["tipo"] = (arbol.key if arbol is not None else "otra")
                 paso["tramos"] = tramos(sql, a)
                 destino = None
-                if isinstance(arbol, (exp.Insert, exp.Update, exp.Delete, exp.Create)) and arbol.this is not None:
+                if isinstance(arbol, (exp.Insert, exp.Update, exp.Delete, exp.Create, exp.Alter)) and arbol.this is not None:
                     t = arbol.this.this if isinstance(arbol.this, exp.Schema) else arbol.this
                     if isinstance(t, exp.Table):
                         destino = t.sql(dialect="postgres")
