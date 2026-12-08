@@ -1,0 +1,106 @@
+ iguales | parejas 
+---------+---------
+       7 |       7
+(1 row)
+
+ nombre | edad | hoy | marzo 
+--------+------+-----+-------
+ Lucía  |   17 |  17 |    18
+ Marc   |   18 |  18 |    18
+ Aisha  |   17 |  17 |    18
+ Pau    |   19 |  19 |    20
+ Elena  |   18 |  18 |    19
+ Hugo   |   17 |  17 |    18
+ Nora   |   18 |  18 |    18
+ Iker   |   20 |  20 |    20
+(8 rows)
+
+ turno  | count 
+--------+-------
+ mañana |    17
+(1 row)
+
+ grupo | turnos 
+-------+--------
+ 2A    |      1
+ 2B    |      1
+(2 rows)
+
+ turno  | grupos 
+--------+--------
+ mañana |      2
+(1 row)
+
+ alumnos_con_mas_de_un_grupo 
+-----------------------------
+                           0
+(1 row)
+
+ asignatura  | horas | veces 
+-------------+-------+-------
+ Física      |     3 |     6
+ Matemáticas |     4 |     7
+ Química     |     3 |     4
+(3 rows)
+
+ asignatura  | horas 
+-------------+-------
+ Física      |     3
+ Matemáticas |     4
+(2 rows)
+
+   nombre    | horas 
+-------------+-------
+ Matemáticas |     4
+ Física      |     3
+ Química     |     3
+ Inglés      |     2
+(4 rows)
+
+ alumno | grupo | turno | asignatura | horas | nota 
+--------+-------+-------+------------+-------+------
+        |       |       | Biología   |     2 |     
+(1 row)
+
+ guardada | de_verdad 
+----------+-----------
+     5.00 |      5.25
+(1 row)
+
+psql:45: ERROR:  cannot insert a non-DEFAULT value into column "aprobado"
+DETAIL:  Column "aprobado" is a generated column.
+psql:49: ERROR:  column "aprobado" can only be updated to DEFAULT
+DETAIL:  Column "aprobado" is a generated column.
+ aprobado | count 
+----------+-------
+ f        |     2
+ t        |    15
+(2 rows)
+
+ filas_del_join 
+----------------
+             51
+(1 row)
+
+ de_mas 
+--------
+     34
+(1 row)
+
+  attname   | attgenerated 
+------------+--------------
+ sobre_cien | s
+ aprobado   | v
+(2 rows)
+
+psql:70: ERROR:  indexes on virtual generated columns are not supported
+ filas_del_join 
+----------------
+             17
+(1 row)
+
+ al_reves 
+----------
+        0
+(1 row)
+

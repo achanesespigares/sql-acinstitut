@@ -1,0 +1,1722 @@
+{
+ "codigo": "UPDATE notas SET nota = 9.0\nWHERE alumno_id = 1 AND asignatura_id = 1;\nSELECT a.nombre, a.nota AS en_alumnos, n.nota AS en_notas\nFROM alumnos a\nJOIN notas n ON n.alumno_id = a.id AND n.asignatura_id = 1\nWHERE a.nota <> n.nota;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 69,
+   "salida": "UPDATE 1\n",
+   "tipo": "update",
+   "tramos": {
+    "SET": [
+     13,
+     27
+    ],
+    "WHERE": [
+     28,
+     69
+    ]
+   },
+   "tabla": "notas",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "alumno_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "asignatura_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nota",
+      "tipo": "numeric(3,1)"
+     },
+     {
+      "nombre": "__where",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "1",
+      "8.5",
+      "t"
+     ],
+     [
+      "1",
+      "2",
+      "7.9",
+      "f"
+     ],
+     [
+      "2",
+      "1",
+      "6.0",
+      "f"
+     ],
+     [
+      "2",
+      "3",
+      "5.2",
+      "f"
+     ],
+     [
+      "3",
+      "1",
+      "9.2",
+      "f"
+     ],
+     [
+      "3",
+      "2",
+      "8.8",
+      "f"
+     ],
+     [
+      "3",
+      "3",
+      "9.5",
+      "f"
+     ],
+     [
+      "4",
+      "1",
+      "4.8",
+      "f"
+     ],
+     [
+      "4",
+      "2",
+      "5.6",
+      "f"
+     ],
+     [
+      "5",
+      "1",
+      "7.1",
+      "f"
+     ],
+     [
+      "5",
+      "3",
+      "6.8",
+      "f"
+     ],
+     [
+      "6",
+      "1",
+      "5.5",
+      "f"
+     ],
+     [
+      "6",
+      "2",
+      "4.5",
+      "f"
+     ],
+     [
+      "7",
+      "2",
+      "6.4",
+      "f"
+     ],
+     [
+      "7",
+      "3",
+      "8.1",
+      "f"
+     ],
+     [
+      "8",
+      "1",
+      "6.7",
+      "f"
+     ],
+     [
+      "8",
+      "2",
+      "7.0",
+      "f"
+     ]
+    ],
+    "total": 17
+   },
+   "con_where": true,
+   "filas_afectadas": 1,
+   "estado": "UPDATE 1",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "alumno_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "asignatura_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nota",
+      "tipo": "numeric(3,1)"
+     },
+     {
+      "nombre": "__nueva",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "1",
+      "9.0",
+      "t"
+     ],
+     [
+      "1",
+      "2",
+      "7.9",
+      "f"
+     ],
+     [
+      "2",
+      "1",
+      "6.0",
+      "f"
+     ],
+     [
+      "2",
+      "3",
+      "5.2",
+      "f"
+     ],
+     [
+      "3",
+      "1",
+      "9.2",
+      "f"
+     ],
+     [
+      "3",
+      "2",
+      "8.8",
+      "f"
+     ],
+     [
+      "3",
+      "3",
+      "9.5",
+      "f"
+     ],
+     [
+      "4",
+      "1",
+      "4.8",
+      "f"
+     ],
+     [
+      "4",
+      "2",
+      "5.6",
+      "f"
+     ],
+     [
+      "5",
+      "1",
+      "7.1",
+      "f"
+     ],
+     [
+      "5",
+      "3",
+      "6.8",
+      "f"
+     ],
+     [
+      "6",
+      "1",
+      "5.5",
+      "f"
+     ],
+     [
+      "6",
+      "2",
+      "4.5",
+      "f"
+     ],
+     [
+      "7",
+      "2",
+      "6.4",
+      "f"
+     ],
+     [
+      "7",
+      "3",
+      "8.1",
+      "f"
+     ],
+     [
+      "8",
+      "1",
+      "6.7",
+      "f"
+     ],
+     [
+      "8",
+      "2",
+      "7.0",
+      "f"
+     ]
+    ],
+    "total": 17
+   }
+  },
+  {
+   "inicio": 71,
+   "fin": 225,
+   "salida": " nombre | en_alumnos | en_notas \n--------+------------+----------\n Lucía  |        8.5 |      9.0\n(1 row)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     71,
+     128
+    ],
+    "FROM": [
+     129,
+     143
+    ],
+    "JOIN·1": [
+     144,
+     156
+    ],
+    "ON·1": [
+     157,
+     202
+    ],
+    "WHERE": [
+     203,
+     225
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM alumnos AS a",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nacimiento",
+       "tipo": "date",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "telefono",
+       "tipo": "text",
+       "origen": "alumnos"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@gmail.com",
+       "612345678"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@outlook.es",
+       "622 345 678"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@gmail.com",
+       "+34 699 112 233"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@gmail",
+       "934567890"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@xtec.cat",
+       "61234567"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@gmail.com",
+       "655-443-322"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@outlook.es",
+       null
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "JOIN",
+     "consulta": "SELECT *, n.alumno_id = a.id AND n.asignatura_id = 1 AS \"__on\" FROM alumnos AS a CROSS JOIN notas AS n",
+     "join": 1,
+     "tabla": "notas AS n",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nacimiento",
+       "tipo": "date",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "telefono",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer",
+       "origen": "notas"
+      },
+      {
+       "nombre": "asignatura_id",
+       "tipo": "integer",
+       "origen": "notas"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)",
+       "origen": "notas"
+      },
+      {
+       "nombre": "__on",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@gmail.com",
+       "612345678",
+       "2",
+       "1",
+       "6.0",
+       "f"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@outlook.es",
+       "622 345 678",
+       "2",
+       "1",
+       "6.0",
+       "t"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@gmail.com",
+       "+34 699 112 233",
+       "2",
+       "1",
+       "6.0",
+       "f"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@gmail",
+       "934567890",
+       "2",
+       "1",
+       "6.0",
+       "f"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@xtec.cat",
+       "61234567",
+       "2",
+       "1",
+       "6.0",
+       "f"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@gmail.com",
+       "655-443-322",
+       "2",
+       "1",
+       "6.0",
+       "f"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900",
+       "2",
+       "1",
+       "6.0",
+       "f"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@outlook.es",
+       null,
+       "2",
+       "1",
+       "6.0",
+       "f"
+      ],
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@gmail.com",
+       "612345678",
+       "3",
+       "1",
+       "9.2",
+       "f"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@outlook.es",
+       "622 345 678",
+       "3",
+       "1",
+       "9.2",
+       "f"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@gmail.com",
+       "+34 699 112 233",
+       "3",
+       "1",
+       "9.2",
+       "t"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@gmail",
+       "934567890",
+       "3",
+       "1",
+       "9.2",
+       "f"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@xtec.cat",
+       "61234567",
+       "3",
+       "1",
+       "9.2",
+       "f"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@gmail.com",
+       "655-443-322",
+       "3",
+       "1",
+       "9.2",
+       "f"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900",
+       "3",
+       "1",
+       "9.2",
+       "f"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@outlook.es",
+       null,
+       "3",
+       "1",
+       "9.2",
+       "f"
+      ],
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@gmail.com",
+       "612345678",
+       "4",
+       "1",
+       "4.8",
+       "f"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@outlook.es",
+       "622 345 678",
+       "4",
+       "1",
+       "4.8",
+       "f"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@gmail.com",
+       "+34 699 112 233",
+       "4",
+       "1",
+       "4.8",
+       "f"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@gmail",
+       "934567890",
+       "4",
+       "1",
+       "4.8",
+       "t"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@xtec.cat",
+       "61234567",
+       "4",
+       "1",
+       "4.8",
+       "f"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@gmail.com",
+       "655-443-322",
+       "4",
+       "1",
+       "4.8",
+       "f"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900",
+       "4",
+       "1",
+       "4.8",
+       "f"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@outlook.es",
+       null,
+       "4",
+       "1",
+       "4.8",
+       "f"
+      ],
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@gmail.com",
+       "612345678",
+       "5",
+       "1",
+       "7.1",
+       "f"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@outlook.es",
+       "622 345 678",
+       "5",
+       "1",
+       "7.1",
+       "f"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@gmail.com",
+       "+34 699 112 233",
+       "5",
+       "1",
+       "7.1",
+       "f"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@gmail",
+       "934567890",
+       "5",
+       "1",
+       "7.1",
+       "f"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@xtec.cat",
+       "61234567",
+       "5",
+       "1",
+       "7.1",
+       "t"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@gmail.com",
+       "655-443-322",
+       "5",
+       "1",
+       "7.1",
+       "f"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900",
+       "5",
+       "1",
+       "7.1",
+       "f"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@outlook.es",
+       null,
+       "5",
+       "1",
+       "7.1",
+       "f"
+      ],
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@gmail.com",
+       "612345678",
+       "6",
+       "1",
+       "5.5",
+       "f"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@outlook.es",
+       "622 345 678",
+       "6",
+       "1",
+       "5.5",
+       "f"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@gmail.com",
+       "+34 699 112 233",
+       "6",
+       "1",
+       "5.5",
+       "f"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@gmail",
+       "934567890",
+       "6",
+       "1",
+       "5.5",
+       "f"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@xtec.cat",
+       "61234567",
+       "6",
+       "1",
+       "5.5",
+       "f"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@gmail.com",
+       "655-443-322",
+       "6",
+       "1",
+       "5.5",
+       "t"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900",
+       "6",
+       "1",
+       "5.5",
+       "f"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@outlook.es",
+       null,
+       "6",
+       "1",
+       "5.5",
+       "f"
+      ],
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@gmail.com",
+       "612345678",
+       "8",
+       "1",
+       "6.7",
+       "f"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@outlook.es",
+       "622 345 678",
+       "8",
+       "1",
+       "6.7",
+       "f"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@gmail.com",
+       "+34 699 112 233",
+       "8",
+       "1",
+       "6.7",
+       "f"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@gmail",
+       "934567890",
+       "8",
+       "1",
+       "6.7",
+       "f"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@xtec.cat",
+       "61234567",
+       "8",
+       "1",
+       "6.7",
+       "f"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@gmail.com",
+       "655-443-322",
+       "8",
+       "1",
+       "6.7",
+       "f"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900",
+       "8",
+       "1",
+       "6.7",
+       "f"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@outlook.es",
+       null,
+       "8",
+       "1",
+       "6.7",
+       "t"
+      ],
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@gmail.com",
+       "612345678",
+       "1",
+       "2",
+       "7.9",
+       "f"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@outlook.es",
+       "622 345 678",
+       "1",
+       "2",
+       "7.9",
+       "f"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@gmail.com",
+       "+34 699 112 233",
+       "1",
+       "2",
+       "7.9",
+       "f"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@gmail",
+       "934567890",
+       "1",
+       "2",
+       "7.9",
+       "f"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@xtec.cat",
+       "61234567",
+       "1",
+       "2",
+       "7.9",
+       "f"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@gmail.com",
+       "655-443-322",
+       "1",
+       "2",
+       "7.9",
+       "f"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900",
+       "1",
+       "2",
+       "7.9",
+       "f"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@outlook.es",
+       null,
+       "1",
+       "2",
+       "7.9",
+       "f"
+      ],
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@gmail.com",
+       "612345678",
+       "3",
+       "2",
+       "8.8",
+       "f"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@outlook.es",
+       "622 345 678",
+       "3",
+       "2",
+       "8.8",
+       "f"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@gmail.com",
+       "+34 699 112 233",
+       "3",
+       "2",
+       "8.8",
+       "f"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@gmail",
+       "934567890",
+       "3",
+       "2",
+       "8.8",
+       "f"
+      ]
+     ],
+     "total": 136,
+     "recuentos": {
+      "__on": {
+       "t": 7,
+       "f": 129,
+       "nulo": 0
+      }
+     }
+    },
+    {
+     "etapa": "ON",
+     "consulta": "SELECT *, a.nota <> n.nota AS \"__where\" FROM alumnos AS a JOIN notas AS n ON n.alumno_id = a.id AND n.asignatura_id = 1",
+     "join": 1,
+     "tabla": "notas AS n",
+     "cruzado": false,
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nacimiento",
+       "tipo": "date",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "telefono",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer",
+       "origen": "notas"
+      },
+      {
+       "nombre": "asignatura_id",
+       "tipo": "integer",
+       "origen": "notas"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)",
+       "origen": "notas"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@gmail.com",
+       "612345678",
+       "1",
+       "1",
+       "9.0",
+       "t"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@outlook.es",
+       "622 345 678",
+       "2",
+       "1",
+       "6.0",
+       "f"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@gmail.com",
+       "+34 699 112 233",
+       "3",
+       "1",
+       "9.2",
+       "f"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@gmail",
+       "934567890",
+       "4",
+       "1",
+       "4.8",
+       "f"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@xtec.cat",
+       "61234567",
+       "5",
+       "1",
+       "7.1",
+       "f"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@gmail.com",
+       "655-443-322",
+       "6",
+       "1",
+       "5.5",
+       "f"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@outlook.es",
+       null,
+       "8",
+       "1",
+       "6.7",
+       "f"
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM alumnos AS a JOIN notas AS n ON n.alumno_id = a.id AND n.asignatura_id = 1 WHERE a.nota <> n.nota",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "nacimiento",
+       "tipo": "date",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "telefono",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer",
+       "origen": "notas"
+      },
+      {
+       "nombre": "asignatura_id",
+       "tipo": "integer",
+       "origen": "notas"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)",
+       "origen": "notas"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@gmail.com",
+       "612345678",
+       "1",
+       "1",
+       "9.0"
+      ]
+     ],
+     "total": 1
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT a.nombre, a.nota AS en_alumnos, n.nota AS en_notas FROM alumnos AS a JOIN notas AS n ON n.alumno_id = a.id AND n.asignatura_id = 1 WHERE a.nota <> n.nota",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "en_alumnos",
+       "tipo": "numeric(3,1)",
+       "origen": "alumnos"
+      },
+      {
+       "nombre": "en_notas",
+       "tipo": "numeric(3,1)",
+       "origen": "notas"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "8.5",
+       "9.0"
+      ]
+     ],
+     "total": 1
+    }
+   ]
+  }
+ ]
+}

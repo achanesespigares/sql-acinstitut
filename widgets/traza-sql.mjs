@@ -557,9 +557,14 @@ function dibuja(el, C, D) {
     const n = p.filas_afectadas;
     const de = (k, s, pl) => k + " " + (k === 1 ? s : pl);
     if (p.error && paso.fase !== "antes") return "PostgreSQL rechaza la instrucción: " + esc(p.error.mensaje) + ". No cambia nada" + (tabla ? " en " + tabla : "") + ", y psql escribe el error." +
-      (/is violated by some row/.test(p.error.mensaje) ? " Una regla no se puede añadir si alguna fila de la tabla ya la incumple: PostgreSQL las mira todas antes de aceptarla." : "");
+      (/is violated by some row/.test(p.error.mensaje) ? " Una regla no se puede añadir si alguna fila de la tabla ya la incumple: PostgreSQL las mira todas antes de aceptarla." :
+       /generation expression is not immutable/.test(p.error.mensaje) ? " Una columna calculada tiene que dar siempre lo mismo para la misma fila, y esta expresión depende de algo que cambia, como el día de hoy." : "");
     switch (p.tipo) {
       case "create": {
+        // CREATE TABLE … AS SELECT …: la tabla nace con el resultado de la consulta
+        if (/^SELECT \d+$/.test(p.estado || "") && p.despues)
+          return codigo("CREATE TABLE … AS") + " guarda el resultado de la consulta como una tabla nueva, " + tabla + ": " + filas(p.despues.total) + " y " + cols(p.despues.columnas.length) +
+            ". Desde ahora es una tabla más: si cambian las tablas de las que sale, ella no se entera. psql escribe " + codigo(p.estado) + ", las filas que ha guardado.";
         // CREATE INDEX nombre ON tabla (columnas): no hay tabla que enseñar
         const ix = T.slice(p.inicio, p.fin).match(/CREATE\s+(UNIQUE\s+)?INDEX\s+(\w+)\s+ON\s+(\w+)\s*\(([\s\S]*)\)/i);
         if (p.estado === "CREATE INDEX" && ix)
@@ -590,8 +595,22 @@ function dibuja(el, C, D) {
           return codigo(textoDe(p, "WHERE")) + ": primero se buscan las filas que hay que " + verbo + ", como en un SELECT. La condición es verdadera en " +
             si + " de " + p.antes.total + "." + (nulos ? " Donde da NULL, la fila no se toca: NULL no es verdadero." : "");
         }
-        if (p.tipo === "update")
-          return codigo(textoDe(p, "SET")) + ": cambia " + (n === 1 ? "esa fila" : "esas " + filas(n)) + ". En color, lo que ha cambiado; las demás filas siguen igual. psql escribe " + codigo(p.estado) + ".";
+        if (p.tipo === "update") {
+          // columnas que cambian sin estar en el SET: las calculadas (GENERATED), capítulo 21
+          const set = textoDe(p, "SET"), puestas = (set.match(/(\w+)\s*=/g) || []).map(x => x.replace(/\s*=$/, ""));
+          // se comparan los valores de cada columna en las filas tocadas, antes y después (sin depender del orden)
+          const iWa = p.antes ? p.antes.columnas.findIndex(c => c.nombre === "__where") : -1;
+          const iNu = p.despues ? p.despues.columnas.findIndex(c => c.nombre === "__nueva") : -1, solas = new Set();
+          if (iWa >= 0 && iNu >= 0) {
+            const antes = p.antes.filas.filter(f => f[iWa] === "t"), desp = p.despues.filas.filter(f => f[iNu] === "t");
+            const lista = (fs, j) => fs.map(f => String(f[j])).sort().join("|");
+            p.despues.columnas.forEach((c, j) => {
+              if (!c.nombre.startsWith("__") && !puestas.includes(c.nombre) && lista(antes, j) !== lista(desp, j)) solas.add(c.nombre); });
+          }
+          return codigo(set) + ": cambia " + (n === 1 ? "esa fila" : "esas " + filas(n)) + ". En color, lo que ha cambiado; las demás filas siguen igual." +
+            (solas.size ? " Y cambia también " + [...solas].map(codigo).join(" y ") + ", que el " + codigo("SET") + " no nombra: " + (solas.size === 1 ? "es una columna calculada, y" : "son columnas calculadas, y") + " PostgreSQL la vuelve a calcular con la fila nueva." : "") +
+            " psql escribe " + codigo(p.estado) + ".";
+        }
         const quedan = p.despues ? p.despues.total : 0;
         const iNu = p.despues ? p.despues.columnas.findIndex(c => c.nombre === "__nueva") : -1;
         const otras = iNu >= 0 ? p.despues.filas.filter(f => f[iNu] === "t").length : 0;
@@ -619,6 +638,12 @@ function dibuja(el, C, D) {
           return codigo("ALTER TABLE") + " le pone" + en + " una clave foránea" + (m[1] ? ", " + codigo(m[1]) : "") + ". Comprueba que las filas que ya hay la cumplen; no cambia ninguna." +
             (que ? " Con " + codigo("ON DELETE " + acc.toUpperCase()) + ", lo que hará al borrar una fila señalada es " + que + "." : "") + " psql escribe " + codigo(p.estado || "ALTER TABLE") + ".";
         }
+        if ((m = ins.match(/\bADD COLUMN (\w+) [^;]*?\bGENERATED ALWAYS AS\b/i)))
+          return codigo("ALTER TABLE") + " le añade" + en + " la columna " + codigo(m[1]) + ", <b>calculada</b>: PostgreSQL la saca de las otras columnas de la misma fila, y nadie puede escribirla a mano. " +
+            (/\bSTORED\b/i.test(ins) ? "Con " + codigo("STORED") + ", la calcula al guardar cada fila y la guarda." : "Sin " + codigo("STORED") + ", es virtual: no se guarda, se calcula cada vez que se lee.") +
+            " psql escribe " + codigo(p.estado || "ALTER TABLE") + ".";
+        if ((m = ins.match(/\bDROP COLUMN (\w+)/i)))
+          return codigo("ALTER TABLE") + " le quita" + en + " la columna " + codigo(m[1]) + ", con todos sus valores. Las filas siguen ahí, con una columna menos. psql escribe " + codigo(p.estado || "ALTER TABLE") + ".";
         if ((m = ins.match(/\bDROP CONSTRAINT (\w+)/i)))
           return codigo("ALTER TABLE") + " le quita" + en + " la regla " + codigo(m[1]) + ". No cambia ninguna fila: desde ahora, esa regla ya no se mira. psql escribe " + codigo(p.estado || "ALTER TABLE") + ".";
         if ((m = ins.match(/\bVALIDATE CONSTRAINT (\w+)/i)))

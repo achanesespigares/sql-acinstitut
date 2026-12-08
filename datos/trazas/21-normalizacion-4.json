@@ -1,0 +1,396 @@
+{
+ "codigo": "CREATE TABLE tutorias (alumno text PRIMARY KEY, dias text);\nINSERT INTO tutorias VALUES\n  ('Lucía', 'lunes, jueves'), ('Marc', 'martes'),\n  ('Aisha', 'lunes, miércoles, viernes'), ('Pau', 'juves');\nSELECT alumno FROM tutorias\nWHERE dias LIKE '%jueves%';\nSELECT dia, count(*) AS alumnos\nFROM (SELECT string_to_table(dias, ', ') AS dia FROM tutorias) AS t\nGROUP BY dia\nORDER BY dia;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 58,
+   "salida": "CREATE TABLE\n",
+   "tipo": "create",
+   "tramos": {},
+   "tabla": "tutorias",
+   "filas_afectadas": -1,
+   "estado": "CREATE TABLE",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "alumno",
+      "tipo": "text"
+     },
+     {
+      "nombre": "dias",
+      "tipo": "text"
+     }
+    ],
+    "filas": [],
+    "total": 0
+   }
+  },
+  {
+   "inicio": 60,
+   "fin": 196,
+   "salida": "INSERT 0 4\n",
+   "tipo": "insert",
+   "tramos": {
+    "VALUES": [
+     81,
+     196
+    ]
+   },
+   "tabla": "tutorias",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "alumno",
+      "tipo": "text"
+     },
+     {
+      "nombre": "dias",
+      "tipo": "text"
+     }
+    ],
+    "filas": [],
+    "total": 0
+   },
+   "filas_afectadas": 4,
+   "estado": "INSERT 0 4",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "alumno",
+      "tipo": "text"
+     },
+     {
+      "nombre": "dias",
+      "tipo": "text"
+     },
+     {
+      "nombre": "__nueva",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "Aisha",
+      "lunes, miércoles, viernes",
+      "t"
+     ],
+     [
+      "Lucía",
+      "lunes, jueves",
+      "t"
+     ],
+     [
+      "Marc",
+      "martes",
+      "t"
+     ],
+     [
+      "Pau",
+      "juves",
+      "t"
+     ]
+    ],
+    "total": 4
+   }
+  },
+  {
+   "inicio": 198,
+   "fin": 252,
+   "salida": " alumno \n--------\n Lucía\n(1 row)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     198,
+     211
+    ],
+    "FROM": [
+     212,
+     225
+    ],
+    "WHERE": [
+     226,
+     252
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, dias LIKE '%jueves%' AS \"__where\" FROM tutorias",
+     "columnas": [
+      {
+       "nombre": "alumno",
+       "tipo": "text"
+      },
+      {
+       "nombre": "dias",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "lunes, jueves",
+       "t"
+      ],
+      [
+       "Marc",
+       "martes",
+       "f"
+      ],
+      [
+       "Aisha",
+       "lunes, miércoles, viernes",
+       "f"
+      ],
+      [
+       "Pau",
+       "juves",
+       "f"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM tutorias WHERE dias LIKE '%jueves%'",
+     "columnas": [
+      {
+       "nombre": "alumno",
+       "tipo": "text"
+      },
+      {
+       "nombre": "dias",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "lunes, jueves"
+      ]
+     ],
+     "total": 1
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT alumno FROM tutorias WHERE dias LIKE '%jueves%'",
+     "columnas": [
+      {
+       "nombre": "alumno",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía"
+      ]
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "inicio": 254,
+   "fin": 379,
+   "salida": "    dia    | alumnos \n-----------+---------\n jueves    |       1\n juves     |       1\n lunes     |       2\n martes    |       1\n miércoles |       1\n viernes   |       1\n(6 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     254,
+     285
+    ],
+    "FROM": [
+     286,
+     353
+    ],
+    "GROUP BY": [
+     354,
+     366
+    ],
+    "ORDER BY": [
+     367,
+     379
+    ]
+   },
+   "agrega": true,
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM (SELECT STRING_TO_TABLE(dias, ', ') AS dia FROM tutorias) AS t",
+     "columnas": [
+      {
+       "nombre": "dia",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "lunes"
+      ],
+      [
+       "jueves"
+      ],
+      [
+       "martes"
+      ],
+      [
+       "lunes"
+      ],
+      [
+       "miércoles"
+      ],
+      [
+       "viernes"
+      ],
+      [
+       "juves"
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "GROUP BY",
+     "consulta": "SELECT *, DENSE_RANK() OVER (ORDER BY dia) AS \"__grupo\" FROM (SELECT STRING_TO_TABLE(dias, ', ') AS dia FROM tutorias) AS t ORDER BY dia",
+     "columnas": [
+      {
+       "nombre": "dia",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__grupo",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "jueves",
+       "1"
+      ],
+      [
+       "juves",
+       "2"
+      ],
+      [
+       "lunes",
+       "3"
+      ],
+      [
+       "lunes",
+       "3"
+      ],
+      [
+       "martes",
+       "4"
+      ],
+      [
+       "miércoles",
+       "5"
+      ],
+      [
+       "viernes",
+       "6"
+      ]
+     ],
+     "total": 7,
+     "claves": [
+      "dia"
+     ]
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT dia, COUNT(*) AS alumnos FROM (SELECT STRING_TO_TABLE(dias, ', ') AS dia FROM tutorias) AS t GROUP BY dia",
+     "columnas": [
+      {
+       "nombre": "dia",
+       "tipo": "text"
+      },
+      {
+       "nombre": "alumnos",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "martes",
+       "1"
+      ],
+      [
+       "lunes",
+       "2"
+      ],
+      [
+       "viernes",
+       "1"
+      ],
+      [
+       "juves",
+       "1"
+      ],
+      [
+       "jueves",
+       "1"
+      ],
+      [
+       "miércoles",
+       "1"
+      ]
+     ],
+     "total": 6
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT dia, COUNT(*) AS alumnos FROM (SELECT STRING_TO_TABLE(dias, ', ') AS dia FROM tutorias) AS t GROUP BY dia ORDER BY dia",
+     "columnas": [
+      {
+       "nombre": "dia",
+       "tipo": "text"
+      },
+      {
+       "nombre": "alumnos",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "jueves",
+       "1"
+      ],
+      [
+       "juves",
+       "1"
+      ],
+      [
+       "lunes",
+       "2"
+      ],
+      [
+       "martes",
+       "1"
+      ],
+      [
+       "miércoles",
+       "1"
+      ],
+      [
+       "viernes",
+       "1"
+      ]
+     ],
+     "total": 6
+    }
+   ],
+   "subconsultas": [
+    {
+     "inicio": 291,
+     "fin": 348,
+     "tipo": "tabla",
+     "correlacionada": false
+    }
+   ]
+  }
+ ]
+}

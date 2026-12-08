@@ -1,0 +1,1062 @@
+{
+ "codigo": "SELECT nombre, nacimiento, edad,\n       date_part('year', age(DATE '2027-03-15', nacimiento)) AS el_15_de_marzo\nFROM alumnos;\nALTER TABLE alumnos ADD COLUMN edad_hoy integer\nGENERATED ALWAYS AS (date_part('year', age(nacimiento)));\nALTER TABLE notas ADD COLUMN aprobado boolean\nGENERATED ALWAYS AS (nota >= 5);\nUPDATE notas SET nota = 5.0\nWHERE alumno_id = 6 AND asignatura_id = 2;\nSELECT * FROM notas WHERE alumno_id = 6;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 124,
+   "salida": " nombre | nacimiento | edad | el_15_de_marzo \n--------+------------+------+----------------\n Lucía  | 2009-03-12 |   17 |             18\n Marc   | 2008-05-30 |   18 |             18\n Aisha  | 2009-01-05 |   17 |             18\n Pau    | 2007-02-14 |   19 |             20\n Elena  | 2008-02-29 |   18 |             19\n Hugo   | 2008-12-20 |   17 |             18\n Nora   | 2008-04-03 |   18 |             18\n Iker   | 2006-06-18 |   20 |             20\n(8 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     111
+    ],
+    "FROM": [
+     112,
+     124
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "ciudad",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "nacimiento",
+       "tipo": "date"
+      },
+      {
+       "nombre": "correo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "telefono",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@gmail.com",
+       "612345678"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@outlook.es",
+       "622 345 678"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@gmail.com",
+       "+34 699 112 233"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@gmail",
+       "934567890"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@xtec.cat",
+       "61234567"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@gmail.com",
+       "655-443-322"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@outlook.es",
+       null
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT nombre, nacimiento, edad, DATE_PART('year', AGE(CAST('2027-03-15' AS DATE), nacimiento)) AS el_15_de_marzo FROM alumnos",
+     "columnas": [
+      {
+       "nombre": "nombre",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nacimiento",
+       "tipo": "date"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "el_15_de_marzo",
+       "tipo": "double precision"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "2009-03-12",
+       "17",
+       "18"
+      ],
+      [
+       "Marc",
+       "2008-05-30",
+       "18",
+       "18"
+      ],
+      [
+       "Aisha",
+       "2009-01-05",
+       "17",
+       "18"
+      ],
+      [
+       "Pau",
+       "2007-02-14",
+       "19",
+       "20"
+      ],
+      [
+       "Elena",
+       "2008-02-29",
+       "18",
+       "19"
+      ],
+      [
+       "Hugo",
+       "2008-12-20",
+       "17",
+       "18"
+      ],
+      [
+       "Nora",
+       "2008-04-03",
+       "18",
+       "18"
+      ],
+      [
+       "Iker",
+       "2006-06-18",
+       "20",
+       "20"
+      ]
+     ],
+     "total": 8
+    }
+   ]
+  },
+  {
+   "inicio": 126,
+   "fin": 230,
+   "salida": "ERROR:  generation expression is not immutable\n",
+   "tipo": "alter",
+   "tramos": {},
+   "tabla": "alumnos",
+   "error": {
+    "mensaje": "generation expression is not immutable"
+   },
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nombre",
+      "tipo": "text"
+     },
+     {
+      "nombre": "edad",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "ciudad",
+      "tipo": "text"
+     },
+     {
+      "nombre": "grupo",
+      "tipo": "text"
+     },
+     {
+      "nombre": "nota",
+      "tipo": "numeric(3,1)"
+     },
+     {
+      "nombre": "nacimiento",
+      "tipo": "date"
+     },
+     {
+      "nombre": "correo",
+      "tipo": "text"
+     },
+     {
+      "nombre": "telefono",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Lucía",
+      "17",
+      "Barcelona",
+      "2A",
+      "8.5",
+      "2009-03-12",
+      "lucia.martin@gmail.com",
+      "612345678"
+     ],
+     [
+      "2",
+      "Marc",
+      "18",
+      "Badalona",
+      "2A",
+      "6.0",
+      "2008-05-30",
+      "marc.puig@outlook.es",
+      "622 345 678"
+     ],
+     [
+      "3",
+      "Aisha",
+      "17",
+      "Barcelona",
+      "2B",
+      "9.2",
+      "2009-01-05",
+      "aisha.benali@gmail.com",
+      "+34 699 112 233"
+     ],
+     [
+      "4",
+      "Pau",
+      "19",
+      "Sabadell",
+      "2B",
+      "4.8",
+      "2007-02-14",
+      "pau.serra@gmail",
+      "934567890"
+     ],
+     [
+      "5",
+      "Elena",
+      "18",
+      null,
+      "2A",
+      "7.1",
+      "2008-02-29",
+      "elena.ruiz@xtec.cat",
+      "61234567"
+     ],
+     [
+      "6",
+      "Hugo",
+      "17",
+      "Terrassa",
+      "2B",
+      "5.5",
+      "2008-12-20",
+      "hugo.lopez@gmail.com",
+      "655-443-322"
+     ],
+     [
+      "7",
+      "Nora",
+      "18",
+      "Barcelona",
+      "2A",
+      null,
+      "2008-04-03",
+      null,
+      "677889900"
+     ],
+     [
+      "8",
+      "Iker",
+      "20",
+      "Badalona",
+      "2B",
+      "6.7",
+      "2006-06-18",
+      "iker.sanz@@outlook.es",
+      null
+     ]
+    ],
+    "total": 8
+   }
+  },
+  {
+   "inicio": 232,
+   "fin": 309,
+   "salida": "ALTER TABLE\n",
+   "tipo": "alter",
+   "tramos": {},
+   "tabla": "notas",
+   "filas_afectadas": -1,
+   "estado": "ALTER TABLE",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "alumno_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "asignatura_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nota",
+      "tipo": "numeric(3,1)"
+     },
+     {
+      "nombre": "aprobado",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "1",
+      "8.5",
+      "t"
+     ],
+     [
+      "1",
+      "2",
+      "7.9",
+      "t"
+     ],
+     [
+      "2",
+      "1",
+      "6.0",
+      "t"
+     ],
+     [
+      "2",
+      "3",
+      "5.2",
+      "t"
+     ],
+     [
+      "3",
+      "1",
+      "9.2",
+      "t"
+     ],
+     [
+      "3",
+      "2",
+      "8.8",
+      "t"
+     ],
+     [
+      "3",
+      "3",
+      "9.5",
+      "t"
+     ],
+     [
+      "4",
+      "1",
+      "4.8",
+      "f"
+     ],
+     [
+      "4",
+      "2",
+      "5.6",
+      "t"
+     ],
+     [
+      "5",
+      "1",
+      "7.1",
+      "t"
+     ],
+     [
+      "5",
+      "3",
+      "6.8",
+      "t"
+     ],
+     [
+      "6",
+      "1",
+      "5.5",
+      "t"
+     ],
+     [
+      "6",
+      "2",
+      "4.5",
+      "f"
+     ],
+     [
+      "7",
+      "2",
+      "6.4",
+      "t"
+     ],
+     [
+      "7",
+      "3",
+      "8.1",
+      "t"
+     ],
+     [
+      "8",
+      "1",
+      "6.7",
+      "t"
+     ],
+     [
+      "8",
+      "2",
+      "7.0",
+      "t"
+     ]
+    ],
+    "total": 17
+   }
+  },
+  {
+   "inicio": 311,
+   "fin": 380,
+   "salida": "UPDATE 1\n",
+   "tipo": "update",
+   "tramos": {
+    "SET": [
+     324,
+     338
+    ],
+    "WHERE": [
+     339,
+     380
+    ]
+   },
+   "tabla": "notas",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "alumno_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "asignatura_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nota",
+      "tipo": "numeric(3,1)"
+     },
+     {
+      "nombre": "aprobado",
+      "tipo": "boolean"
+     },
+     {
+      "nombre": "__where",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "1",
+      "8.5",
+      "t",
+      "f"
+     ],
+     [
+      "1",
+      "2",
+      "7.9",
+      "t",
+      "f"
+     ],
+     [
+      "2",
+      "1",
+      "6.0",
+      "t",
+      "f"
+     ],
+     [
+      "2",
+      "3",
+      "5.2",
+      "t",
+      "f"
+     ],
+     [
+      "3",
+      "1",
+      "9.2",
+      "t",
+      "f"
+     ],
+     [
+      "3",
+      "2",
+      "8.8",
+      "t",
+      "f"
+     ],
+     [
+      "3",
+      "3",
+      "9.5",
+      "t",
+      "f"
+     ],
+     [
+      "4",
+      "1",
+      "4.8",
+      "f",
+      "f"
+     ],
+     [
+      "4",
+      "2",
+      "5.6",
+      "t",
+      "f"
+     ],
+     [
+      "5",
+      "1",
+      "7.1",
+      "t",
+      "f"
+     ],
+     [
+      "5",
+      "3",
+      "6.8",
+      "t",
+      "f"
+     ],
+     [
+      "6",
+      "1",
+      "5.5",
+      "t",
+      "f"
+     ],
+     [
+      "6",
+      "2",
+      "4.5",
+      "f",
+      "t"
+     ],
+     [
+      "7",
+      "2",
+      "6.4",
+      "t",
+      "f"
+     ],
+     [
+      "7",
+      "3",
+      "8.1",
+      "t",
+      "f"
+     ],
+     [
+      "8",
+      "1",
+      "6.7",
+      "t",
+      "f"
+     ],
+     [
+      "8",
+      "2",
+      "7.0",
+      "t",
+      "f"
+     ]
+    ],
+    "total": 17
+   },
+   "con_where": true,
+   "filas_afectadas": 1,
+   "estado": "UPDATE 1",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "alumno_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "asignatura_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nota",
+      "tipo": "numeric(3,1)"
+     },
+     {
+      "nombre": "aprobado",
+      "tipo": "boolean"
+     },
+     {
+      "nombre": "__nueva",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "1",
+      "8.5",
+      "t",
+      "f"
+     ],
+     [
+      "1",
+      "2",
+      "7.9",
+      "t",
+      "f"
+     ],
+     [
+      "2",
+      "1",
+      "6.0",
+      "t",
+      "f"
+     ],
+     [
+      "2",
+      "3",
+      "5.2",
+      "t",
+      "f"
+     ],
+     [
+      "3",
+      "1",
+      "9.2",
+      "t",
+      "f"
+     ],
+     [
+      "3",
+      "2",
+      "8.8",
+      "t",
+      "f"
+     ],
+     [
+      "3",
+      "3",
+      "9.5",
+      "t",
+      "f"
+     ],
+     [
+      "4",
+      "1",
+      "4.8",
+      "f",
+      "f"
+     ],
+     [
+      "4",
+      "2",
+      "5.6",
+      "t",
+      "f"
+     ],
+     [
+      "5",
+      "1",
+      "7.1",
+      "t",
+      "f"
+     ],
+     [
+      "5",
+      "3",
+      "6.8",
+      "t",
+      "f"
+     ],
+     [
+      "6",
+      "1",
+      "5.5",
+      "t",
+      "f"
+     ],
+     [
+      "6",
+      "2",
+      "5.0",
+      "t",
+      "t"
+     ],
+     [
+      "7",
+      "2",
+      "6.4",
+      "t",
+      "f"
+     ],
+     [
+      "7",
+      "3",
+      "8.1",
+      "t",
+      "f"
+     ],
+     [
+      "8",
+      "1",
+      "6.7",
+      "t",
+      "f"
+     ],
+     [
+      "8",
+      "2",
+      "7.0",
+      "t",
+      "f"
+     ]
+    ],
+    "total": 17
+   }
+  },
+  {
+   "inicio": 382,
+   "fin": 421,
+   "salida": " alumno_id | asignatura_id | nota | aprobado \n-----------+---------------+------+----------\n         6 |             1 |  5.5 | t\n         6 |             2 |  5.0 | t\n(2 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     382,
+     390
+    ],
+    "FROM": [
+     391,
+     401
+    ],
+    "WHERE": [
+     402,
+     421
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, alumno_id = 6 AS \"__where\" FROM notas",
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "asignatura_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "aprobado",
+       "tipo": "boolean"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "1",
+       "8.5",
+       "t",
+       "f"
+      ],
+      [
+       "2",
+       "1",
+       "6.0",
+       "t",
+       "f"
+      ],
+      [
+       "3",
+       "1",
+       "9.2",
+       "t",
+       "f"
+      ],
+      [
+       "4",
+       "1",
+       "4.8",
+       "f",
+       "f"
+      ],
+      [
+       "5",
+       "1",
+       "7.1",
+       "t",
+       "f"
+      ],
+      [
+       "6",
+       "1",
+       "5.5",
+       "t",
+       "t"
+      ],
+      [
+       "8",
+       "1",
+       "6.7",
+       "t",
+       "f"
+      ],
+      [
+       "1",
+       "2",
+       "7.9",
+       "t",
+       "f"
+      ],
+      [
+       "3",
+       "2",
+       "8.8",
+       "t",
+       "f"
+      ],
+      [
+       "4",
+       "2",
+       "5.6",
+       "t",
+       "f"
+      ],
+      [
+       "7",
+       "2",
+       "6.4",
+       "t",
+       "f"
+      ],
+      [
+       "8",
+       "2",
+       "7.0",
+       "t",
+       "f"
+      ],
+      [
+       "2",
+       "3",
+       "5.2",
+       "t",
+       "f"
+      ],
+      [
+       "3",
+       "3",
+       "9.5",
+       "t",
+       "f"
+      ],
+      [
+       "5",
+       "3",
+       "6.8",
+       "t",
+       "f"
+      ],
+      [
+       "7",
+       "3",
+       "8.1",
+       "t",
+       "f"
+      ],
+      [
+       "6",
+       "2",
+       "5.0",
+       "t",
+       "t"
+      ]
+     ],
+     "total": 17
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM notas WHERE alumno_id = 6",
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "asignatura_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "aprobado",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "6",
+       "1",
+       "5.5",
+       "t"
+      ],
+      [
+       "6",
+       "2",
+       "5.0",
+       "t"
+      ]
+     ],
+     "total": 2
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT * FROM notas WHERE alumno_id = 6",
+     "columnas": [
+      {
+       "nombre": "alumno_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "asignatura_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "aprobado",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "6",
+       "1",
+       "5.5",
+       "t"
+      ],
+      [
+       "6",
+       "2",
+       "5.0",
+       "t"
+      ]
+     ],
+     "total": 2
+    }
+   ]
+  }
+ ]
+}

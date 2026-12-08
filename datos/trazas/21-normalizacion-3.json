@@ -1,0 +1,1272 @@
+{
+ "codigo": "CREATE TABLE hoja AS\nSELECT a.nombre AS alumno, a.grupo, g.turno,\n       s.nombre AS asignatura, s.horas, n.nota\nFROM notas n\nJOIN alumnos a ON a.id = n.alumno_id\nJOIN asignaturas s ON s.id = n.asignatura_id\nJOIN grupos g ON g.nombre = a.grupo;\nCREATE TABLE p_asignaturas AS\nSELECT DISTINCT asignatura, horas FROM hoja;\nCREATE TABLE p_alumnos AS\nSELECT DISTINCT alumno, grupo FROM hoja;\nCREATE TABLE p_grupos AS\nSELECT DISTINCT grupo, turno FROM hoja;\nCREATE TABLE p_notas AS\nSELECT alumno, asignatura, nota FROM hoja;\nSELECT n.alumno, a.grupo, g.turno, n.asignatura, s.horas, n.nota\nFROM p_notas n\nJOIN p_alumnos a ON a.alumno = n.alumno\nJOIN p_grupos g ON g.grupo = a.grupo\nJOIN p_asignaturas s ON s.asignatura = n.asignatura\nEXCEPT\nSELECT * FROM hoja;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 243,
+   "salida": "SELECT 17\n",
+   "tipo": "create",
+   "tramos": {
+    "SELECT": [
+     21,
+     112
+    ],
+    "FROM": [
+     113,
+     125
+    ],
+    "JOIN·1": [
+     126,
+     140
+    ],
+    "ON·1": [
+     141,
+     162
+    ],
+    "JOIN·2": [
+     163,
+     181
+    ],
+    "ON·2": [
+     182,
+     207
+    ],
+    "JOIN·3": [
+     208,
+     221
+    ],
+    "ON·3": [
+     222,
+     243
+    ]
+   },
+   "tabla": "hoja",
+   "filas_afectadas": 17,
+   "estado": "SELECT 17",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "alumno",
+      "tipo": "text"
+     },
+     {
+      "nombre": "grupo",
+      "tipo": "text"
+     },
+     {
+      "nombre": "turno",
+      "tipo": "text"
+     },
+     {
+      "nombre": "asignatura",
+      "tipo": "text"
+     },
+     {
+      "nombre": "horas",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nota",
+      "tipo": "numeric(3,1)"
+     }
+    ],
+    "filas": [
+     [
+      "Aisha",
+      "2B",
+      "mañana",
+      "Química",
+      "3",
+      "9.5"
+     ],
+     [
+      "Aisha",
+      "2B",
+      "mañana",
+      "Física",
+      "3",
+      "8.8"
+     ],
+     [
+      "Aisha",
+      "2B",
+      "mañana",
+      "Matemáticas",
+      "4",
+      "9.2"
+     ],
+     [
+      "Elena",
+      "2A",
+      "mañana",
+      "Matemáticas",
+      "4",
+      "7.1"
+     ],
+     [
+      "Elena",
+      "2A",
+      "mañana",
+      "Química",
+      "3",
+      "6.8"
+     ],
+     [
+      "Hugo",
+      "2B",
+      "mañana",
+      "Matemáticas",
+      "4",
+      "5.5"
+     ],
+     [
+      "Hugo",
+      "2B",
+      "mañana",
+      "Física",
+      "3",
+      "4.5"
+     ],
+     [
+      "Iker",
+      "2B",
+      "mañana",
+      "Matemáticas",
+      "4",
+      "6.7"
+     ],
+     [
+      "Iker",
+      "2B",
+      "mañana",
+      "Física",
+      "3",
+      "7.0"
+     ],
+     [
+      "Lucía",
+      "2A",
+      "mañana",
+      "Matemáticas",
+      "4",
+      "8.5"
+     ],
+     [
+      "Lucía",
+      "2A",
+      "mañana",
+      "Física",
+      "3",
+      "7.9"
+     ],
+     [
+      "Marc",
+      "2A",
+      "mañana",
+      "Química",
+      "3",
+      "5.2"
+     ],
+     [
+      "Marc",
+      "2A",
+      "mañana",
+      "Matemáticas",
+      "4",
+      "6.0"
+     ],
+     [
+      "Nora",
+      "2A",
+      "mañana",
+      "Física",
+      "3",
+      "6.4"
+     ],
+     [
+      "Nora",
+      "2A",
+      "mañana",
+      "Química",
+      "3",
+      "8.1"
+     ],
+     [
+      "Pau",
+      "2B",
+      "mañana",
+      "Física",
+      "3",
+      "5.6"
+     ],
+     [
+      "Pau",
+      "2B",
+      "mañana",
+      "Matemáticas",
+      "4",
+      "4.8"
+     ]
+    ],
+    "total": 17
+   }
+  },
+  {
+   "inicio": 245,
+   "fin": 318,
+   "salida": "SELECT 3\n",
+   "tipo": "create",
+   "tramos": {
+    "SELECT": [
+     275,
+     308
+    ],
+    "FROM": [
+     309,
+     318
+    ]
+   },
+   "tabla": "p_asignaturas",
+   "filas_afectadas": 3,
+   "estado": "SELECT 3",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "asignatura",
+      "tipo": "text"
+     },
+     {
+      "nombre": "horas",
+      "tipo": "integer"
+     }
+    ],
+    "filas": [
+     [
+      "Física",
+      "3"
+     ],
+     [
+      "Matemáticas",
+      "4"
+     ],
+     [
+      "Química",
+      "3"
+     ]
+    ],
+    "total": 3
+   }
+  },
+  {
+   "inicio": 320,
+   "fin": 385,
+   "salida": "SELECT 8\n",
+   "tipo": "create",
+   "tramos": {
+    "SELECT": [
+     346,
+     375
+    ],
+    "FROM": [
+     376,
+     385
+    ]
+   },
+   "tabla": "p_alumnos",
+   "filas_afectadas": 8,
+   "estado": "SELECT 8",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "alumno",
+      "tipo": "text"
+     },
+     {
+      "nombre": "grupo",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Aisha",
+      "2B"
+     ],
+     [
+      "Elena",
+      "2A"
+     ],
+     [
+      "Hugo",
+      "2B"
+     ],
+     [
+      "Iker",
+      "2B"
+     ],
+     [
+      "Lucía",
+      "2A"
+     ],
+     [
+      "Marc",
+      "2A"
+     ],
+     [
+      "Nora",
+      "2A"
+     ],
+     [
+      "Pau",
+      "2B"
+     ]
+    ],
+    "total": 8
+   }
+  },
+  {
+   "inicio": 387,
+   "fin": 450,
+   "salida": "SELECT 2\n",
+   "tipo": "create",
+   "tramos": {
+    "SELECT": [
+     412,
+     440
+    ],
+    "FROM": [
+     441,
+     450
+    ]
+   },
+   "tabla": "p_grupos",
+   "filas_afectadas": 2,
+   "estado": "SELECT 2",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "grupo",
+      "tipo": "text"
+     },
+     {
+      "nombre": "turno",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "2A",
+      "mañana"
+     ],
+     [
+      "2B",
+      "mañana"
+     ]
+    ],
+    "total": 2
+   }
+  },
+  {
+   "inicio": 452,
+   "fin": 517,
+   "salida": "SELECT 17\n",
+   "tipo": "create",
+   "tramos": {
+    "SELECT": [
+     476,
+     507
+    ],
+    "FROM": [
+     508,
+     517
+    ]
+   },
+   "tabla": "p_notas",
+   "filas_afectadas": 17,
+   "estado": "SELECT 17",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "alumno",
+      "tipo": "text"
+     },
+     {
+      "nombre": "asignatura",
+      "tipo": "text"
+     },
+     {
+      "nombre": "nota",
+      "tipo": "numeric(3,1)"
+     }
+    ],
+    "filas": [
+     [
+      "Aisha",
+      "Química",
+      "9.5"
+     ],
+     [
+      "Aisha",
+      "Física",
+      "8.8"
+     ],
+     [
+      "Aisha",
+      "Matemáticas",
+      "9.2"
+     ],
+     [
+      "Elena",
+      "Matemáticas",
+      "7.1"
+     ],
+     [
+      "Elena",
+      "Química",
+      "6.8"
+     ],
+     [
+      "Hugo",
+      "Matemáticas",
+      "5.5"
+     ],
+     [
+      "Hugo",
+      "Física",
+      "4.5"
+     ],
+     [
+      "Iker",
+      "Matemáticas",
+      "6.7"
+     ],
+     [
+      "Iker",
+      "Física",
+      "7.0"
+     ],
+     [
+      "Lucía",
+      "Matemáticas",
+      "8.5"
+     ],
+     [
+      "Lucía",
+      "Física",
+      "7.9"
+     ],
+     [
+      "Marc",
+      "Química",
+      "5.2"
+     ],
+     [
+      "Marc",
+      "Matemáticas",
+      "6.0"
+     ],
+     [
+      "Nora",
+      "Física",
+      "6.4"
+     ],
+     [
+      "Nora",
+      "Química",
+      "8.1"
+     ],
+     [
+      "Pau",
+      "Física",
+      "5.6"
+     ],
+     [
+      "Pau",
+      "Matemáticas",
+      "4.8"
+     ]
+    ],
+    "total": 17
+   }
+  },
+  {
+   "inicio": 519,
+   "fin": 753,
+   "salida": " alumno | grupo | turno | asignatura | horas | nota \n--------+-------+-------+------------+-------+------\n(0 rows)\n\n",
+   "tipo": "select",
+   "conjunto": true,
+   "tramos": {
+    "CONSULTA·1": [
+     519,
+     727
+    ],
+    "OP·1": [
+     728,
+     734
+    ],
+    "CONSULTA·2": [
+     735,
+     753
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "CONSULTA",
+     "consulta": "SELECT n.alumno, a.grupo, g.turno, n.asignatura, s.horas, n.nota FROM p_notas AS n JOIN p_alumnos AS a ON a.alumno = n.alumno JOIN p_grupos AS g ON g.grupo = a.grupo JOIN p_asignaturas AS s ON s.asignatura = n.asignatura",
+     "rama": 1,
+     "columnas": [
+      {
+       "nombre": "alumno",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "turno",
+       "tipo": "text"
+      },
+      {
+       "nombre": "asignatura",
+       "tipo": "text"
+      },
+      {
+       "nombre": "horas",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "2B",
+       "mañana",
+       "Matemáticas",
+       "4",
+       "9.2"
+      ],
+      [
+       "Aisha",
+       "2B",
+       "mañana",
+       "Física",
+       "3",
+       "8.8"
+      ],
+      [
+       "Aisha",
+       "2B",
+       "mañana",
+       "Química",
+       "3",
+       "9.5"
+      ],
+      [
+       "Elena",
+       "2A",
+       "mañana",
+       "Matemáticas",
+       "4",
+       "7.1"
+      ],
+      [
+       "Elena",
+       "2A",
+       "mañana",
+       "Química",
+       "3",
+       "6.8"
+      ],
+      [
+       "Hugo",
+       "2B",
+       "mañana",
+       "Matemáticas",
+       "4",
+       "5.5"
+      ],
+      [
+       "Hugo",
+       "2B",
+       "mañana",
+       "Física",
+       "3",
+       "4.5"
+      ],
+      [
+       "Iker",
+       "2B",
+       "mañana",
+       "Matemáticas",
+       "4",
+       "6.7"
+      ],
+      [
+       "Iker",
+       "2B",
+       "mañana",
+       "Física",
+       "3",
+       "7.0"
+      ],
+      [
+       "Lucía",
+       "2A",
+       "mañana",
+       "Matemáticas",
+       "4",
+       "8.5"
+      ],
+      [
+       "Lucía",
+       "2A",
+       "mañana",
+       "Física",
+       "3",
+       "7.9"
+      ],
+      [
+       "Marc",
+       "2A",
+       "mañana",
+       "Matemáticas",
+       "4",
+       "6.0"
+      ],
+      [
+       "Marc",
+       "2A",
+       "mañana",
+       "Química",
+       "3",
+       "5.2"
+      ],
+      [
+       "Nora",
+       "2A",
+       "mañana",
+       "Química",
+       "3",
+       "8.1"
+      ],
+      [
+       "Nora",
+       "2A",
+       "mañana",
+       "Física",
+       "3",
+       "6.4"
+      ],
+      [
+       "Pau",
+       "2B",
+       "mañana",
+       "Física",
+       "3",
+       "5.6"
+      ],
+      [
+       "Pau",
+       "2B",
+       "mañana",
+       "Matemáticas",
+       "4",
+       "4.8"
+      ]
+     ],
+     "total": 17
+    },
+    {
+     "etapa": "CONSULTA",
+     "consulta": "SELECT * FROM hoja",
+     "rama": 2,
+     "columnas": [
+      {
+       "nombre": "alumno",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "turno",
+       "tipo": "text"
+      },
+      {
+       "nombre": "asignatura",
+       "tipo": "text"
+      },
+      {
+       "nombre": "horas",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "2A",
+       "mañana",
+       "Matemáticas",
+       "4",
+       "8.5"
+      ],
+      [
+       "Marc",
+       "2A",
+       "mañana",
+       "Matemáticas",
+       "4",
+       "6.0"
+      ],
+      [
+       "Aisha",
+       "2B",
+       "mañana",
+       "Matemáticas",
+       "4",
+       "9.2"
+      ],
+      [
+       "Pau",
+       "2B",
+       "mañana",
+       "Matemáticas",
+       "4",
+       "4.8"
+      ],
+      [
+       "Elena",
+       "2A",
+       "mañana",
+       "Matemáticas",
+       "4",
+       "7.1"
+      ],
+      [
+       "Hugo",
+       "2B",
+       "mañana",
+       "Matemáticas",
+       "4",
+       "5.5"
+      ],
+      [
+       "Iker",
+       "2B",
+       "mañana",
+       "Matemáticas",
+       "4",
+       "6.7"
+      ],
+      [
+       "Lucía",
+       "2A",
+       "mañana",
+       "Física",
+       "3",
+       "7.9"
+      ],
+      [
+       "Aisha",
+       "2B",
+       "mañana",
+       "Física",
+       "3",
+       "8.8"
+      ],
+      [
+       "Pau",
+       "2B",
+       "mañana",
+       "Física",
+       "3",
+       "5.6"
+      ],
+      [
+       "Hugo",
+       "2B",
+       "mañana",
+       "Física",
+       "3",
+       "4.5"
+      ],
+      [
+       "Nora",
+       "2A",
+       "mañana",
+       "Física",
+       "3",
+       "6.4"
+      ],
+      [
+       "Iker",
+       "2B",
+       "mañana",
+       "Física",
+       "3",
+       "7.0"
+      ],
+      [
+       "Marc",
+       "2A",
+       "mañana",
+       "Química",
+       "3",
+       "5.2"
+      ],
+      [
+       "Aisha",
+       "2B",
+       "mañana",
+       "Química",
+       "3",
+       "9.5"
+      ],
+      [
+       "Elena",
+       "2A",
+       "mañana",
+       "Química",
+       "3",
+       "6.8"
+      ],
+      [
+       "Nora",
+       "2A",
+       "mañana",
+       "Química",
+       "3",
+       "8.1"
+      ]
+     ],
+     "total": 17
+    },
+    {
+     "etapa": "CONJUNTO",
+     "consulta": "SELECT q.*, 1 AS \"__de\" FROM (SELECT n.alumno, a.grupo, g.turno, n.asignatura, s.horas, n.nota FROM p_notas AS n JOIN p_alumnos AS a ON a.alumno = n.alumno JOIN p_grupos AS g ON g.grupo = a.grupo JOIN p_asignaturas AS s ON s.asignatura = n.asignatura) AS q UNION ALL SELECT q.*, 2 AS \"__de\" FROM (SELECT * FROM hoja) AS q",
+     "op": "EXCEPT",
+     "ramas": 2,
+     "columnas": [
+      {
+       "nombre": "alumno",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "turno",
+       "tipo": "text"
+      },
+      {
+       "nombre": "asignatura",
+       "tipo": "text"
+      },
+      {
+       "nombre": "horas",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "__de",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__queda",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "2B",
+       "mañana",
+       "Matemáticas",
+       "4",
+       "9.2",
+       "1",
+       "f"
+      ],
+      [
+       "Aisha",
+       "2B",
+       "mañana",
+       "Física",
+       "3",
+       "8.8",
+       "1",
+       "f"
+      ],
+      [
+       "Aisha",
+       "2B",
+       "mañana",
+       "Química",
+       "3",
+       "9.5",
+       "1",
+       "f"
+      ],
+      [
+       "Elena",
+       "2A",
+       "mañana",
+       "Matemáticas",
+       "4",
+       "7.1",
+       "1",
+       "f"
+      ],
+      [
+       "Elena",
+       "2A",
+       "mañana",
+       "Química",
+       "3",
+       "6.8",
+       "1",
+       "f"
+      ],
+      [
+       "Hugo",
+       "2B",
+       "mañana",
+       "Matemáticas",
+       "4",
+       "5.5",
+       "1",
+       "f"
+      ],
+      [
+       "Hugo",
+       "2B",
+       "mañana",
+       "Física",
+       "3",
+       "4.5",
+       "1",
+       "f"
+      ],
+      [
+       "Iker",
+       "2B",
+       "mañana",
+       "Matemáticas",
+       "4",
+       "6.7",
+       "1",
+       "f"
+      ],
+      [
+       "Iker",
+       "2B",
+       "mañana",
+       "Física",
+       "3",
+       "7.0",
+       "1",
+       "f"
+      ],
+      [
+       "Lucía",
+       "2A",
+       "mañana",
+       "Matemáticas",
+       "4",
+       "8.5",
+       "1",
+       "f"
+      ],
+      [
+       "Lucía",
+       "2A",
+       "mañana",
+       "Física",
+       "3",
+       "7.9",
+       "1",
+       "f"
+      ],
+      [
+       "Marc",
+       "2A",
+       "mañana",
+       "Matemáticas",
+       "4",
+       "6.0",
+       "1",
+       "f"
+      ],
+      [
+       "Marc",
+       "2A",
+       "mañana",
+       "Química",
+       "3",
+       "5.2",
+       "1",
+       "f"
+      ],
+      [
+       "Nora",
+       "2A",
+       "mañana",
+       "Química",
+       "3",
+       "8.1",
+       "1",
+       "f"
+      ],
+      [
+       "Nora",
+       "2A",
+       "mañana",
+       "Física",
+       "3",
+       "6.4",
+       "1",
+       "f"
+      ],
+      [
+       "Pau",
+       "2B",
+       "mañana",
+       "Física",
+       "3",
+       "5.6",
+       "1",
+       "f"
+      ],
+      [
+       "Pau",
+       "2B",
+       "mañana",
+       "Matemáticas",
+       "4",
+       "4.8",
+       "1",
+       "f"
+      ],
+      [
+       "Lucía",
+       "2A",
+       "mañana",
+       "Matemáticas",
+       "4",
+       "8.5",
+       "2",
+       "f"
+      ],
+      [
+       "Marc",
+       "2A",
+       "mañana",
+       "Matemáticas",
+       "4",
+       "6.0",
+       "2",
+       "f"
+      ],
+      [
+       "Aisha",
+       "2B",
+       "mañana",
+       "Matemáticas",
+       "4",
+       "9.2",
+       "2",
+       "f"
+      ],
+      [
+       "Pau",
+       "2B",
+       "mañana",
+       "Matemáticas",
+       "4",
+       "4.8",
+       "2",
+       "f"
+      ],
+      [
+       "Elena",
+       "2A",
+       "mañana",
+       "Matemáticas",
+       "4",
+       "7.1",
+       "2",
+       "f"
+      ],
+      [
+       "Hugo",
+       "2B",
+       "mañana",
+       "Matemáticas",
+       "4",
+       "5.5",
+       "2",
+       "f"
+      ],
+      [
+       "Iker",
+       "2B",
+       "mañana",
+       "Matemáticas",
+       "4",
+       "6.7",
+       "2",
+       "f"
+      ],
+      [
+       "Lucía",
+       "2A",
+       "mañana",
+       "Física",
+       "3",
+       "7.9",
+       "2",
+       "f"
+      ],
+      [
+       "Aisha",
+       "2B",
+       "mañana",
+       "Física",
+       "3",
+       "8.8",
+       "2",
+       "f"
+      ],
+      [
+       "Pau",
+       "2B",
+       "mañana",
+       "Física",
+       "3",
+       "5.6",
+       "2",
+       "f"
+      ],
+      [
+       "Hugo",
+       "2B",
+       "mañana",
+       "Física",
+       "3",
+       "4.5",
+       "2",
+       "f"
+      ],
+      [
+       "Nora",
+       "2A",
+       "mañana",
+       "Física",
+       "3",
+       "6.4",
+       "2",
+       "f"
+      ],
+      [
+       "Iker",
+       "2B",
+       "mañana",
+       "Física",
+       "3",
+       "7.0",
+       "2",
+       "f"
+      ],
+      [
+       "Marc",
+       "2A",
+       "mañana",
+       "Química",
+       "3",
+       "5.2",
+       "2",
+       "f"
+      ],
+      [
+       "Aisha",
+       "2B",
+       "mañana",
+       "Química",
+       "3",
+       "9.5",
+       "2",
+       "f"
+      ],
+      [
+       "Elena",
+       "2A",
+       "mañana",
+       "Química",
+       "3",
+       "6.8",
+       "2",
+       "f"
+      ],
+      [
+       "Nora",
+       "2A",
+       "mañana",
+       "Química",
+       "3",
+       "8.1",
+       "2",
+       "f"
+      ]
+     ],
+     "total": 34,
+     "quedan": 0
+    },
+    {
+     "etapa": "RESULTADO",
+     "consulta": "SELECT n.alumno, a.grupo, g.turno, n.asignatura, s.horas, n.nota FROM p_notas AS n JOIN p_alumnos AS a ON a.alumno = n.alumno JOIN p_grupos AS g ON g.grupo = a.grupo JOIN p_asignaturas AS s ON s.asignatura = n.asignatura EXCEPT SELECT * FROM hoja",
+     "op": "EXCEPT",
+     "columnas": [
+      {
+       "nombre": "alumno",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "turno",
+       "tipo": "text"
+      },
+      {
+       "nombre": "asignatura",
+       "tipo": "text"
+      },
+      {
+       "nombre": "horas",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "nota",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [],
+     "total": 0
+    }
+   ]
+  }
+ ]
+}
