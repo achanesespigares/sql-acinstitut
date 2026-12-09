@@ -1,0 +1,132 @@
+{
+ "lenguaje": "python",
+ "codigo": "import psycopg\n\ncambio = \"UPDATE notas SET nota = %s WHERE alumno_id = 6 AND asignatura_id = 2\"\nmira = \"SELECT nota FROM notas WHERE alumno_id = 6 AND asignatura_id = 2\"\n\ncon = psycopg.connect(\"dbname=academia\")\ncon.execute(cambio, (5.0,))\ncon.close()\ncon = psycopg.connect(\"dbname=academia\")\nprint(con.execute(mira).fetchone())\nwith con:\n    con.execute(cambio, (5.0,))\ncon = psycopg.connect(\"dbname=academia\")\nprint(con.execute(mira).fetchone())\n",
+ "pasos": [
+  {
+   "lineas": [
+    3,
+    3
+   ],
+   "envios": [],
+   "salida": ""
+  },
+  {
+   "lineas": [
+    4,
+    4
+   ],
+   "envios": [],
+   "salida": ""
+  },
+  {
+   "lineas": [
+    6,
+    6
+   ],
+   "envios": [],
+   "salida": ""
+  },
+  {
+   "lineas": [
+    7,
+    7
+   ],
+   "envios": [
+    {
+     "sql": "BEGIN"
+    },
+    {
+     "sql": "UPDATE notas SET nota = $1 WHERE alumno_id = 6 AND asignatura_id = 2",
+     "preparada": "<unnamed>",
+     "parametros": [
+      [
+       "$1",
+       "'5'"
+      ]
+     ],
+     "respuesta": "UPDATE 1"
+    }
+   ],
+   "salida": ""
+  },
+  {
+   "lineas": [
+    8,
+    8
+   ],
+   "envios": [],
+   "salida": ""
+  },
+  {
+   "lineas": [
+    9,
+    9
+   ],
+   "envios": [],
+   "salida": ""
+  },
+  {
+   "lineas": [
+    10,
+    10
+   ],
+   "envios": [
+    {
+     "sql": "BEGIN"
+    },
+    {
+     "sql": "SELECT nota FROM notas WHERE alumno_id = 6 AND asignatura_id = 2",
+     "respuesta": "SELECT 1"
+    }
+   ],
+   "salida": "(Decimal('4.5'),)\n"
+  },
+  {
+   "lineas": [
+    11,
+    12
+   ],
+   "envios": [
+    {
+     "sql": "UPDATE notas SET nota = $1 WHERE alumno_id = 6 AND asignatura_id = 2",
+     "preparada": "<unnamed>",
+     "parametros": [
+      [
+       "$1",
+       "'5'"
+      ]
+     ],
+     "respuesta": "UPDATE 1"
+    },
+    {
+     "sql": "COMMIT"
+    }
+   ],
+   "salida": ""
+  },
+  {
+   "lineas": [
+    13,
+    13
+   ],
+   "envios": [],
+   "salida": ""
+  },
+  {
+   "lineas": [
+    14,
+    14
+   ],
+   "envios": [
+    {
+     "sql": "BEGIN"
+    },
+    {
+     "sql": "SELECT nota FROM notas WHERE alumno_id = 6 AND asignatura_id = 2",
+     "respuesta": "SELECT 1"
+    }
+   ],
+   "salida": "(Decimal('5.0'),)\n"
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "lenguaje": "python",
+ "codigo": "import psycopg\n\ncon = psycopg.connect(\"dbname=academia\")\n\ndef notas_de(nombre):\n    consulta = f\"SELECT nombre, nota FROM alumnos WHERE nombre = '{nombre}'\"\n    return con.execute(consulta).fetchall()\n\nprint(notas_de(\"Aisha\"))\nprint(len(notas_de(\"x' OR 'x' = 'x\")))\nprint(notas_de(\"O'Brien\"))\n",
+ "pasos": [
+  {
+   "lineas": [
+    3,
+    3
+   ],
+   "envios": [],
+   "salida": ""
+  },
+  {
+   "lineas": [
+    5,
+    7
+   ],
+   "envios": [],
+   "salida": ""
+  },
+  {
+   "lineas": [
+    9,
+    9
+   ],
+   "envios": [
+    {
+     "sql": "BEGIN"
+    },
+    {
+     "sql": "SELECT nombre, nota FROM alumnos WHERE nombre = 'Aisha'",
+     "respuesta": "SELECT 1"
+    }
+   ],
+   "salida": "[('Aisha', Decimal('9.2'))]\n"
+  },
+  {
+   "lineas": [
+    10,
+    10
+   ],
+   "envios": [
+    {
+     "sql": "SELECT nombre, nota FROM alumnos WHERE nombre = 'x' OR 'x' = 'x'",
+     "respuesta": "SELECT 8"
+    }
+   ],
+   "salida": "8\n"
+  },
+  {
+   "lineas": [
+    11,
+    11
+   ],
+   "error": {
+    "tipo": "psycopg.errors.SyntaxError",
+    "mensaje": "syntax error at or near \"Brien\"",
+    "linea": 7
+   },
+   "envios": [
+    {
+     "sql": "SELECT nombre, nota FROM alumnos WHERE nombre = 'O'Brien'",
+     "rechazada": true,
+     "error": "syntax error at or near \"Brien\""
+    }
+   ],
+   "salida": "Traceback (most recent call last):\n  File \"24-python-r-2.py\", line 11, in <module>\n    print(notas_de(\"O'Brien\"))\n  File \"24-python-r-2.py\", line 7, in notas_de\n    return con.execute(consulta).fetchall()\npsycopg.errors.SyntaxError: syntax error at or near \"Brien\"\nLINE 1: SELECT nombre, nota FROM alumnos WHERE nombre = 'O'Brien'\n                                                           ^\n"
+  }
+ ]
+}

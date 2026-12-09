@@ -1,0 +1,54 @@
+{
+ "lenguaje": "python",
+ "codigo": "import psycopg\n\ncon = psycopg.connect(\"dbname=academia\")\nfilas = con.execute(\n    \"SELECT nombre, nota FROM alumnos WHERE grupo = '2A' ORDER BY id\"\n).fetchall()\nprint(filas)\nfor nombre, nota in filas:\n    print(nombre, nota)\ncon.close()\n",
+ "pasos": [
+  {
+   "lineas": [
+    3,
+    3
+   ],
+   "envios": [],
+   "salida": ""
+  },
+  {
+   "lineas": [
+    4,
+    6
+   ],
+   "envios": [
+    {
+     "sql": "BEGIN"
+    },
+    {
+     "sql": "SELECT nombre, nota FROM alumnos WHERE grupo = '2A' ORDER BY id",
+     "respuesta": "SELECT 4"
+    }
+   ],
+   "salida": ""
+  },
+  {
+   "lineas": [
+    7,
+    7
+   ],
+   "envios": [],
+   "salida": "[('Lucía', Decimal('8.5')), ('Marc', Decimal('6.0')), ('Elena', Decimal('7.1')), ('Nora', None)]\n"
+  },
+  {
+   "lineas": [
+    8,
+    9
+   ],
+   "envios": [],
+   "salida": "Lucía 8.5\nMarc 6.0\nElena 7.1\nNora None\n"
+  },
+  {
+   "lineas": [
+    10,
+    10
+   ],
+   "envios": [],
+   "salida": ""
+  }
+ ]
+}

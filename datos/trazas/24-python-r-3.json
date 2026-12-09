@@ -1,0 +1,117 @@
+{
+ "lenguaje": "python",
+ "codigo": "import psycopg\n\ncon = psycopg.connect(\"dbname=academia\")\n\ndef notas_de(nombre):\n    consulta = \"SELECT nombre, nota FROM alumnos WHERE nombre = %s\"\n    return con.execute(consulta, (nombre,)).fetchall()\n\nprint(notas_de(\"Aisha\"))\nprint(notas_de(\"x' OR 'x' = 'x\"))\nprint(notas_de(\"O'Brien\"))\naprobados = con.execute(\n    \"SELECT nombre FROM alumnos WHERE grupo = %s AND nota >= %s\",\n    (\"2A\", 7),\n).fetchall()\nprint(aprobados)\n",
+ "pasos": [
+  {
+   "lineas": [
+    3,
+    3
+   ],
+   "envios": [],
+   "salida": ""
+  },
+  {
+   "lineas": [
+    5,
+    7
+   ],
+   "envios": [],
+   "salida": ""
+  },
+  {
+   "lineas": [
+    9,
+    9
+   ],
+   "envios": [
+    {
+     "sql": "BEGIN"
+    },
+    {
+     "sql": "SELECT nombre, nota FROM alumnos WHERE nombre = $1",
+     "preparada": "<unnamed>",
+     "parametros": [
+      [
+       "$1",
+       "'Aisha'"
+      ]
+     ],
+     "respuesta": "SELECT 1"
+    }
+   ],
+   "salida": "[('Aisha', Decimal('9.2'))]\n"
+  },
+  {
+   "lineas": [
+    10,
+    10
+   ],
+   "envios": [
+    {
+     "sql": "SELECT nombre, nota FROM alumnos WHERE nombre = $1",
+     "preparada": "<unnamed>",
+     "parametros": [
+      [
+       "$1",
+       "'x'' OR ''x'' = ''x'"
+      ]
+     ],
+     "respuesta": "SELECT 0"
+    }
+   ],
+   "salida": "[]\n"
+  },
+  {
+   "lineas": [
+    11,
+    11
+   ],
+   "envios": [
+    {
+     "sql": "SELECT nombre, nota FROM alumnos WHERE nombre = $1",
+     "preparada": "<unnamed>",
+     "parametros": [
+      [
+       "$1",
+       "'O''Brien'"
+      ]
+     ],
+     "respuesta": "SELECT 0"
+    }
+   ],
+   "salida": "[]\n"
+  },
+  {
+   "lineas": [
+    12,
+    15
+   ],
+   "envios": [
+    {
+     "sql": "SELECT nombre FROM alumnos WHERE grupo = $1 AND nota >= $2",
+     "preparada": "<unnamed>",
+     "parametros": [
+      [
+       "$1",
+       "'2A'"
+      ],
+      [
+       "$2",
+       "'7'"
+      ]
+     ],
+     "respuesta": "SELECT 2"
+    }
+   ],
+   "salida": ""
+  },
+  {
+   "lineas": [
+    16,
+    16
+   ],
+   "envios": [],
+   "salida": "[('Lucía',), ('Elena',)]\n"
+  }
+ ]
+}

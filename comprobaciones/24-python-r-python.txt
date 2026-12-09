@@ -1,0 +1,3 @@
+psql:40: ERROR:  syntax error at or near "psycopg"
+LINE 1: psycopg 3.3.10 · prepare_threshold 5 · autocommit False
+        ^

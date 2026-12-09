@@ -1,7 +1,7 @@
 # Comprobación con PostgreSQL de verdad. En cada push, GitHub instala PostgreSQL 19 y:
 #   1. saca de los capítulos los programas con visualizador (herramientas/extraer.py),
-#   2. los traza en PostgreSQL (herramientas/trazar.py) y ejecuta las comprobaciones de cada
-#      capítulo (herramientas/comprobar.py),
+#   2. los traza en PostgreSQL (herramientas/trazar.py; los de Python y R del capítulo 24,
+#      herramientas/conexion.py) y ejecuta las comprobaciones de cada capítulo (herramientas/comprobar.py),
 #   3. falla si las trazas o las comprobaciones no coinciden con las guardadas en el repositorio.
 # Lo que genera PostgreSQL queda como artefacto «postgres» del trabajo, para guardarlo si cambia.
 # PostgreSQL 19 es la misma versión mayor que lleva PGlite 0.6, el PostgreSQL del laboratorio.
@@ -24,6 +24,15 @@ jobs:
           python-version: "3.13"
       - name: Instalar las bibliotecas de Python (versiones fijadas)
         run: pip install "psycopg[binary]==3.3.10" "sqlglot==30.38.0"
+      # R, para los programas del capítulo 24 (DBI y RPostgres, binarios de Posit de una fecha fija)
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: release
+          use-public-rspm: true
+      - name: Instalar DBI y RPostgres
+        run: |
+          Rscript -e 'options(repos = c(CRAN = "https://p3m.dev/cran/__linux__/noble/2026-12-08")); install.packages(c("DBI", "RPostgres", "jsonlite"))'
+          Rscript -e 'cat("R", as.character(getRversion()), "· DBI", as.character(packageVersion("DBI")), "· RPostgres", as.character(packageVersion("RPostgres")), "\n")'
       - name: Sacar los programas de los capítulos
         run: |
           python3 herramientas/extraer.py
@@ -46,6 +55,7 @@ jobs:
       - name: Trazar y comprobar con PostgreSQL
         run: |
           python3 herramientas/trazar.py
+          python3 herramientas/conexion.py
           python3 herramientas/comprobar.py
       - uses: actions/upload-artifact@v4
         if: always()

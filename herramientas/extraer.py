@@ -8,7 +8,9 @@ Cada visualizador del libro es un bloque
     ```
 
 y su programa es el bloque de código SQL que tiene justo encima. Este script escribe ese
-programa en programas/01-select-1.sql, con el mismo nombre que la traza. Después,
+programa en programas/01-select-1.sql, con el mismo nombre que la traza. Los visualizadores de
+conexion-sql.mjs (capítulo 24) llevan encima un programa de Python o de R: va a NOMBRE.py o NOMBRE.R,
+y lo traza herramientas/conexion.py. Después,
 herramientas/trazar.py ejecuta cada programa en PostgreSQL y escribe la traza.
 
 Uso:  python3 herramientas/extraer.py [capitulos/*.md]
@@ -19,7 +21,8 @@ import re
 import sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-BLOQUE = re.compile(r"^(`{3,})\s*(sql|\{anywidget\}\s*\S*(?:traza|sesiones)-sql\.mjs)\s*$")
+BLOQUE = re.compile(r"^(`{3,})\s*(sql|python|r|\{anywidget\}\s*\S*(?:traza|sesiones|conexion)-sql\.mjs)\s*$")
+EXTENSION = {"sql": ".sql", "python": ".py", "r": ".R"}
 
 
 def bloques(texto):
@@ -33,7 +36,7 @@ def bloques(texto):
         valla, clase, j = m.group(1), m.group(2), i + 1
         while j < len(lineas) and lineas[j].strip() != valla:
             j += 1
-        out.append(("widget" if "anywidget" in clase else "codigo", "\n".join(lineas[i + 1:j])))
+        out.append(("widget" if "anywidget" in clase else clase, "\n".join(lineas[i + 1:j])))
         i = j + 1
     return out
 
@@ -45,8 +48,8 @@ def main(archivos):
     for ruta in archivos:
         previo = None
         for clase, contenido in bloques(pathlib.Path(ruta).read_text(encoding="utf-8")):
-            if clase == "codigo":
-                previo = contenido
+            if clase != "widget":
+                previo, lengua = contenido, clase
                 continue
             datos = json.loads(contenido or "{}")
             if "archivo" not in datos:
@@ -54,7 +57,7 @@ def main(archivos):
             if previo is None:
                 sys.exit(f"{ruta}: el visualizador {datos['archivo']} no tiene un programa encima")
             nombre = pathlib.Path(datos["archivo"]).stem
-            (destino / f"{nombre}.sql").write_text(previo.rstrip("\n") + "\n", encoding="utf-8")
+            (destino / f"{nombre}{EXTENSION[lengua]}").write_text(previo.rstrip("\n") + "\n", encoding="utf-8")
             escritos.append(nombre)
             previo = None
     print("Programas:", ", ".join(escritos) if escritos else "ninguno")

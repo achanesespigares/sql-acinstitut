@@ -1,0 +1,3 @@
+psql:61: ERROR:  syntax error at or near "asignatura"
+LINE 1: asignatura  | nota 
+        ^

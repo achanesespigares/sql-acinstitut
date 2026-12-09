@@ -26,7 +26,9 @@ def main(archivos):
             print("Comprobación:", ruta.stem)
             continue
         base_limpia(capitulo_de(ruta))
-        r = subprocess.run(["psql", "-X", "-q", "-d", BD, "-f", str(ruta)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        # las del capítulo 24 son también programas de Python y de R, que se conectan a la base de datos «libro»
+        orden = {".py": ["python3", str(ruta)], ".R": ["Rscript", str(ruta)]}.get(ruta.suffix, ["psql", "-X", "-q", "-d", BD, "-f", str(ruta)])
+        r = subprocess.run(orden, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                            text=True, env={**os.environ, "PGCLIENTENCODING": "UTF8", "LC_ALL": "C.UTF-8"})
         salida = r.stdout.replace(str(ruta) + ":", "")
         ruta.with_suffix(".txt").write_text(salida, encoding="utf-8")
@@ -34,4 +36,4 @@ def main(archivos):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or sorted(str(p) for p in (RAIZ / "comprobaciones").glob("*.sql")))
+    main(sys.argv[1:] or sorted(str(p) for p in (RAIZ / "comprobaciones").glob("*") if p.suffix in (".sql", ".py", ".R")))
