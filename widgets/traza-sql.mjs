@@ -690,9 +690,18 @@ function dibuja(el, C, D) {
             (/ON\s+DELETE\s+SET\s+NULL/i.test(T) ? ": con " + codigo("ON DELETE SET NULL") + ", poner NULL" : "") + ". psql no lo cuenta: " : " psql escribe ") + codigo(p.estado) + ".";
       }
       case "explain":
-        if (/^\s*EXPLAIN\s*\([^)]*\bANALYZE\b/i.test(T.slice(p.inicio, p.fin)))
+        if (/^\s*EXPLAIN\s*\([^)]*\bANALYZE\b/i.test(T.slice(p.inicio, p.fin))) {
+          // las vueltas del paso que más se repite: lo primero que hay que mirar (capítulo 25)
+          const vueltas = Math.max(1, ...[...(p.salida || "").matchAll(/loops=(\d+)/g)].map(m => +m[1]));
+          const cuenta = vueltas > 1 ? " Aquí, el paso que más se repite se hace " + (vueltas >= 10000 ? String(vueltas).replace(/\B(?=(\d{3})+(?!\d))/g, " ") : String(vueltas)) + " veces (" + codigo("loops=" + vueltas) + ")." :
+            " Aquí, cada paso se hace una sola vez (" + codigo("loops=1") + ").";
+          const antes = D.pasos.some(x => x.tipo === "explain" && x.inicio < p.inicio && /^\s*EXPLAIN\s*\([^)]*\bANALYZE\b/i.test(T.slice(x.inicio, x.fin)));
+          if (antes) return "Otra vez " + codigo("EXPLAIN ANALYZE") + ": ejecuta la consulta y escribe su plan con lo que pasó de verdad." + cuenta;
           return "Con " + codigo("ANALYZE") + ", " + codigo("EXPLAIN") + " sí ejecuta la consulta, y en cada paso del plan escribe lo que pasó de verdad: " + codigo("actual rows") +
-            " son las filas que salieron de ese paso, y " + codigo("loops") + " cuántas veces se hizo. psql lo escribe debajo, y se lee de las líneas más metidas hacia fuera.";
+            " son las filas que salieron de ese paso, y " + codigo("loops") + " cuántas veces se hizo. psql lo escribe debajo, y se lee de las líneas más metidas hacia fuera." + cuenta +
+            (/\bCOSTS\s+OFF\b/i.test(T.slice(p.inicio, p.fin)) ? "" : " Sin " + codigo("COSTS OFF") + ", cada paso lleva además lo que el planificador esperaba antes de empezar: " +
+              codigo("cost") + ", su cálculo del coste, y " + codigo("rows") + ", las filas que creía que saldrían. Se compara con " + codigo("actual rows") + ".");
+        }
         return "<code>EXPLAIN</code> no ejecuta la consulta: enseña su <b>plan</b>, el camino que va a seguir PostgreSQL para encontrar las filas. psql lo escribe debajo, y se lee de las líneas más metidas hacia fuera." +
           (p.vistas ? " En el plan no sale " + p.vistas.map(codigo).join(" ni ") + ": es una vista, y PostgreSQL la cambia por su consulta antes de planear. Por eso salen las tablas de las que lee." : "");
       case "alter": {
@@ -729,10 +738,30 @@ function dibuja(el, C, D) {
             ". Si nadie lo pide, se sigue mirando en cada instrucción. psql escribe " + codigo(p.estado || "ALTER TABLE") + ".";
         return "<code>ALTER TABLE</code> cambia cómo es la tabla" + (tabla ? " " + tabla : "") + ": sus columnas o sus reglas. No toca ninguna fila. psql escribe " + codigo(p.estado || "ALTER TABLE") + ".";
       }
+      case "set":
       case "command": {
         const m = T.slice(p.inicio, p.fin).replace(/\s+/g, " ").match(/^\s*SET CONSTRAINTS (.+?) DEFERRED/i);
         if (m) return codigo("SET CONSTRAINTS") + " aplaza la regla " + codigo(m[1]) + " en esta transacción: no se mirará en cada instrucción, sino al " + codigo("COMMIT") + ". psql escribe " + codigo(p.estado || "SET CONSTRAINTS") + ".";
+        const ins = T.slice(p.inicio, p.fin).replace(/\s+/g, " ");
+        let c;
+        if ((c = ins.match(/^\s*CREATE STATISTICS (\w+) \((\w+)\) ON (.+?) FROM (\w+)/i)))
+          return codigo("CREATE STATISTICS") + " le pide a PostgreSQL una estadística más sobre " + codigo(c[4]) + ", " + codigo(c[1]) + ": cuánto depende una columna de la otra entre " +
+            c[3].split(/\s*,\s*/).map(codigo).join(" y ") + ". Todavía no ha medido nada: lo medirá el próximo " + codigo("ANALYZE") + ". psql escribe " + codigo(p.estado || "CREATE STATISTICS") + ".";
+        if ((c = ins.match(/^\s*SET (\w+) (?:=|TO) '?([^';]+)'?/i)))
+          return codigo("SET") + " cambia un ajuste del servidor, solo para esta sesión: " + codigo(c[1]) + " pasa a valer " + codigo(c[2]) + "." +
+            (/^work_mem$/i.test(c[1]) ? " " + codigo("work_mem") + " es la memoria que puede usar cada paso que ordena o prepara una tabla hash; si no le basta, usa el disco. Por defecto son 4MB." : "") +
+            " psql escribe " + codigo(p.estado || "SET") + ".";
+        if ((c = ins.match(/^\s*RESET (\w+)/i)))
+          return codigo("RESET") + " devuelve " + codigo(c[1]) + " a su valor de siempre. psql escribe " + codigo(p.estado || "RESET") + ".";
         break;
+      }
+      case "analyze": {
+        const ins = T.slice(p.inicio, p.fin).replace(/\s+/g, " ");
+        const t = (ins.match(/^\s*ANALYZE (\w+)/i) || [])[1];
+        const ext = t && new RegExp("CREATE STATISTICS \\w+ \\(\\w+\\) ON [^;]*? FROM " + t + "\\b", "i").test(T.slice(0, p.inicio).replace(/\s+/g, " "));
+        return codigo("ANALYZE") + " mira las filas de " + (t ? codigo(t) : "la base de datos") + " y guarda sus <b>estadísticas</b>: cuántas filas hay, cuántos valores distintos tiene cada columna, cuáles se repiten más. " +
+          "Con ellas, el planificador calcula cuántas filas saldrán de cada paso. No cambia ninguna fila." +
+          (ext ? " Esta vez mide también la estadística que se le pidió con " + codigo("CREATE STATISTICS") + "." : "") + " psql escribe " + codigo(p.estado || "ANALYZE") + ".";
       }
       case "transaction": return "<code>BEGIN</code> abre una transacción: desde aquí, los cambios son provisionales hasta un <code>COMMIT</code>, que los guarda, o un <code>ROLLBACK</code>, que los deshace.";
       case "rollback": return "<code>ROLLBACK</code> deshace todo lo hecho desde el <code>BEGIN</code>, como si no hubiera pasado nada.";

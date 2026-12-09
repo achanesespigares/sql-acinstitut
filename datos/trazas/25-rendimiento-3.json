@@ -1,0 +1,114 @@
+{
+ "codigo": "EXPLAIN (ANALYZE, COSTS OFF, TIMING OFF, SUMMARY OFF, BUFFERS OFF)\nSELECT count(*) FROM historico h\nWHERE h.curso = 2025\n  AND h.nota > (SELECT avg(nota) FROM historico h2\n                WHERE h2.alumno = h.alumno);\nEXPLAIN (ANALYZE, COSTS OFF, TIMING OFF, SUMMARY OFF, BUFFERS OFF)\nSELECT count(*) FROM historico h\nJOIN (SELECT alumno, avg(nota) AS media\n      FROM historico GROUP BY alumno) m ON m.alumno = h.alumno\nWHERE h.curso = 2025 AND h.nota > m.media;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 215,
+   "salida": "                                 QUERY PLAN                                 \n----------------------------------------------------------------------------\n Aggregate (actual rows=1.00 loops=1)\n   ->  Seq Scan on historico h (actual rows=473.00 loops=1)\n         Filter: ((curso = 2025) AND (nota > (SubPlan expr_1)))\n         Rows Removed by Filter: 19527\n         SubPlan expr_1\n           ->  Aggregate (actual rows=1.00 loops=1000)\n                 ->  Seq Scan on historico h2 (actual rows=5.00 loops=1000)\n                       Filter: (alumno = h.alumno)\n                       Rows Removed by Filter: 19995\n(9 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 9,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Aggregate (actual rows=1.00 loops=1)"
+     ],
+     [
+      "  ->  Seq Scan on historico h (actual rows=473.00 loops=1)"
+     ],
+     [
+      "        Filter: ((curso = 2025) AND (nota > (SubPlan expr_1)))"
+     ],
+     [
+      "        Rows Removed by Filter: 19527"
+     ],
+     [
+      "        SubPlan expr_1"
+     ],
+     [
+      "          ->  Aggregate (actual rows=1.00 loops=1000)"
+     ],
+     [
+      "                ->  Seq Scan on historico h2 (actual rows=5.00 loops=1000)"
+     ],
+     [
+      "                      Filter: (alumno = h.alumno)"
+     ],
+     [
+      "                      Rows Removed by Filter: 19995"
+     ]
+    ],
+    "total": 9
+   }
+  },
+  {
+   "inicio": 217,
+   "fin": 461,
+   "salida": "                                  QUERY PLAN                                  \n------------------------------------------------------------------------------\n Aggregate (actual rows=1.00 loops=1)\n   ->  Hash Join (actual rows=473.00 loops=1)\n         Hash Cond: (h.alumno = historico.alumno)\n         Join Filter: (h.nota > (avg(historico.nota)))\n         Rows Removed by Join Filter: 527\n         ->  Seq Scan on historico h (actual rows=1000.00 loops=1)\n               Filter: (curso = 2025)\n               Rows Removed by Filter: 19000\n         ->  Hash (actual rows=4000.00 loops=1)\n               Buckets: 4096  Batches: 1  Memory Usage: 231kB\n               ->  HashAggregate (actual rows=4000.00 loops=1)\n                     Group Key: historico.alumno\n                     Batches: 1  Memory Usage: 1681kB\n                     ->  Seq Scan on historico (actual rows=20000.00 loops=1)\n(14 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 14,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Aggregate (actual rows=1.00 loops=1)"
+     ],
+     [
+      "  ->  Hash Join (actual rows=473.00 loops=1)"
+     ],
+     [
+      "        Hash Cond: (h.alumno = historico.alumno)"
+     ],
+     [
+      "        Join Filter: (h.nota > (avg(historico.nota)))"
+     ],
+     [
+      "        Rows Removed by Join Filter: 527"
+     ],
+     [
+      "        ->  Seq Scan on historico h (actual rows=1000.00 loops=1)"
+     ],
+     [
+      "              Filter: (curso = 2025)"
+     ],
+     [
+      "              Rows Removed by Filter: 19000"
+     ],
+     [
+      "        ->  Hash (actual rows=4000.00 loops=1)"
+     ],
+     [
+      "              Buckets: 4096  Batches: 1  Memory Usage: 231kB"
+     ],
+     [
+      "              ->  HashAggregate (actual rows=4000.00 loops=1)"
+     ],
+     [
+      "                    Group Key: historico.alumno"
+     ],
+     [
+      "                    Batches: 1  Memory Usage: 1681kB"
+     ],
+     [
+      "                    ->  Seq Scan on historico (actual rows=20000.00 loops=1)"
+     ]
+    ],
+    "total": 14
+   }
+  }
+ ]
+}

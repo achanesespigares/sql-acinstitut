@@ -1,0 +1,618 @@
+{
+ "codigo": "EXPLAIN (ANALYZE, COSTS OFF, TIMING OFF, SUMMARY OFF, BUFFERS OFF)\nSELECT count(*) FROM historico\nWHERE alumno NOT IN (SELECT alumno FROM historico WHERE nota >= 9);\nCREATE TABLE copia AS SELECT * FROM historico;\nANALYZE copia;\nEXPLAIN (ANALYZE, COSTS OFF, TIMING OFF, SUMMARY OFF, BUFFERS OFF)\nSELECT count(*) FROM copia\nWHERE alumno NOT IN (SELECT alumno FROM copia WHERE nota >= 9);\nEXPLAIN (ANALYZE, COSTS OFF, TIMING OFF, SUMMARY OFF, BUFFERS OFF)\nSELECT count(*) FROM copia c\nWHERE NOT EXISTS (SELECT 1 FROM copia d\n                  WHERE d.nota >= 9 AND d.alumno = c.alumno);\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 164,
+   "salida": "                                    QUERY PLAN                                     \n-----------------------------------------------------------------------------------\n Aggregate (actual rows=1.00 loops=1)\n   ->  Hash Anti Join (actual rows=9505.00 loops=1)\n         Hash Cond: (historico.alumno = historico_1.alumno)\n         ->  Seq Scan on historico (actual rows=20000.00 loops=1)\n         ->  Hash (actual rows=2178.00 loops=1)\n               Buckets: 4096  Batches: 1  Memory Usage: 126kB\n               ->  Seq Scan on historico historico_1 (actual rows=2178.00 loops=1)\n                     Filter: (nota >= '9'::numeric)\n                     Rows Removed by Filter: 17822\n(9 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 9,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Aggregate (actual rows=1.00 loops=1)"
+     ],
+     [
+      "  ->  Hash Anti Join (actual rows=9505.00 loops=1)"
+     ],
+     [
+      "        Hash Cond: (historico.alumno = historico_1.alumno)"
+     ],
+     [
+      "        ->  Seq Scan on historico (actual rows=20000.00 loops=1)"
+     ],
+     [
+      "        ->  Hash (actual rows=2178.00 loops=1)"
+     ],
+     [
+      "              Buckets: 4096  Batches: 1  Memory Usage: 126kB"
+     ],
+     [
+      "              ->  Seq Scan on historico historico_1 (actual rows=2178.00 loops=1)"
+     ],
+     [
+      "                    Filter: (nota >= '9'::numeric)"
+     ],
+     [
+      "                    Rows Removed by Filter: 17822"
+     ]
+    ],
+    "total": 9
+   }
+  },
+  {
+   "inicio": 166,
+   "fin": 211,
+   "salida": "SELECT 20000\n",
+   "tipo": "create",
+   "tramos": {
+    "SELECT": [
+     188,
+     196
+    ],
+    "FROM": [
+     197,
+     211
+    ]
+   },
+   "tabla": "copia",
+   "filas_afectadas": 20000,
+   "estado": "SELECT 20000",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "alumno",
+      "tipo": "text"
+     },
+     {
+      "nombre": "curso",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "asignatura_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "nota",
+      "tipo": "numeric(3,1)"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Alumno 0001",
+      "2006",
+      "1",
+      "3.7"
+     ],
+     [
+      "2",
+      "Alumno 0001",
+      "2006",
+      "2",
+      "7.4"
+     ],
+     [
+      "3",
+      "Alumno 0001",
+      "2006",
+      "3",
+      "1.0"
+     ],
+     [
+      "4",
+      "Alumno 0001",
+      "2006",
+      "1",
+      "4.7"
+     ],
+     [
+      "5",
+      "Alumno 0001",
+      "2006",
+      "2",
+      "8.4"
+     ],
+     [
+      "6",
+      "Alumno 0002",
+      "2006",
+      "3",
+      "2.0"
+     ],
+     [
+      "7",
+      "Alumno 0002",
+      "2006",
+      "1",
+      "5.7"
+     ],
+     [
+      "8",
+      "Alumno 0002",
+      "2006",
+      "2",
+      "9.4"
+     ],
+     [
+      "9",
+      "Alumno 0002",
+      "2006",
+      "3",
+      "3.0"
+     ],
+     [
+      "10",
+      "Alumno 0002",
+      "2006",
+      "1",
+      "6.7"
+     ],
+     [
+      "11",
+      "Alumno 0003",
+      "2006",
+      "2",
+      "0.3"
+     ],
+     [
+      "12",
+      "Alumno 0003",
+      "2006",
+      "3",
+      "4.0"
+     ],
+     [
+      "13",
+      "Alumno 0003",
+      "2006",
+      "1",
+      "7.7"
+     ],
+     [
+      "14",
+      "Alumno 0003",
+      "2006",
+      "2",
+      "1.3"
+     ],
+     [
+      "15",
+      "Alumno 0003",
+      "2006",
+      "3",
+      "5.0"
+     ],
+     [
+      "16",
+      "Alumno 0004",
+      "2006",
+      "1",
+      "8.7"
+     ],
+     [
+      "17",
+      "Alumno 0004",
+      "2006",
+      "2",
+      "2.3"
+     ],
+     [
+      "18",
+      "Alumno 0004",
+      "2006",
+      "3",
+      "6.0"
+     ],
+     [
+      "19",
+      "Alumno 0004",
+      "2006",
+      "1",
+      "9.7"
+     ],
+     [
+      "20",
+      "Alumno 0004",
+      "2006",
+      "2",
+      "3.3"
+     ],
+     [
+      "21",
+      "Alumno 0005",
+      "2006",
+      "3",
+      "7.0"
+     ],
+     [
+      "22",
+      "Alumno 0005",
+      "2006",
+      "1",
+      "0.6"
+     ],
+     [
+      "23",
+      "Alumno 0005",
+      "2006",
+      "2",
+      "4.3"
+     ],
+     [
+      "24",
+      "Alumno 0005",
+      "2006",
+      "3",
+      "8.0"
+     ],
+     [
+      "25",
+      "Alumno 0005",
+      "2006",
+      "1",
+      "1.6"
+     ],
+     [
+      "26",
+      "Alumno 0006",
+      "2006",
+      "2",
+      "5.3"
+     ],
+     [
+      "27",
+      "Alumno 0006",
+      "2006",
+      "3",
+      "9.0"
+     ],
+     [
+      "28",
+      "Alumno 0006",
+      "2006",
+      "1",
+      "2.6"
+     ],
+     [
+      "29",
+      "Alumno 0006",
+      "2006",
+      "2",
+      "6.3"
+     ],
+     [
+      "30",
+      "Alumno 0006",
+      "2006",
+      "3",
+      "10.0"
+     ],
+     [
+      "31",
+      "Alumno 0007",
+      "2006",
+      "1",
+      "3.6"
+     ],
+     [
+      "32",
+      "Alumno 0007",
+      "2006",
+      "2",
+      "7.3"
+     ],
+     [
+      "33",
+      "Alumno 0007",
+      "2006",
+      "3",
+      "0.9"
+     ],
+     [
+      "34",
+      "Alumno 0007",
+      "2006",
+      "1",
+      "4.6"
+     ],
+     [
+      "35",
+      "Alumno 0007",
+      "2006",
+      "2",
+      "8.3"
+     ],
+     [
+      "36",
+      "Alumno 0008",
+      "2006",
+      "3",
+      "1.9"
+     ],
+     [
+      "37",
+      "Alumno 0008",
+      "2006",
+      "1",
+      "5.6"
+     ],
+     [
+      "38",
+      "Alumno 0008",
+      "2006",
+      "2",
+      "9.3"
+     ],
+     [
+      "39",
+      "Alumno 0008",
+      "2006",
+      "3",
+      "2.9"
+     ],
+     [
+      "40",
+      "Alumno 0008",
+      "2006",
+      "1",
+      "6.6"
+     ],
+     [
+      "41",
+      "Alumno 0009",
+      "2006",
+      "2",
+      "0.2"
+     ],
+     [
+      "42",
+      "Alumno 0009",
+      "2006",
+      "3",
+      "3.9"
+     ],
+     [
+      "43",
+      "Alumno 0009",
+      "2006",
+      "1",
+      "7.6"
+     ],
+     [
+      "44",
+      "Alumno 0009",
+      "2006",
+      "2",
+      "1.2"
+     ],
+     [
+      "45",
+      "Alumno 0009",
+      "2006",
+      "3",
+      "4.9"
+     ],
+     [
+      "46",
+      "Alumno 0010",
+      "2006",
+      "1",
+      "8.6"
+     ],
+     [
+      "47",
+      "Alumno 0010",
+      "2006",
+      "2",
+      "2.2"
+     ],
+     [
+      "48",
+      "Alumno 0010",
+      "2006",
+      "3",
+      "5.9"
+     ],
+     [
+      "49",
+      "Alumno 0010",
+      "2006",
+      "1",
+      "9.6"
+     ],
+     [
+      "50",
+      "Alumno 0010",
+      "2006",
+      "2",
+      "3.2"
+     ],
+     [
+      "51",
+      "Alumno 0011",
+      "2006",
+      "3",
+      "6.9"
+     ],
+     [
+      "52",
+      "Alumno 0011",
+      "2006",
+      "1",
+      "0.5"
+     ],
+     [
+      "53",
+      "Alumno 0011",
+      "2006",
+      "2",
+      "4.2"
+     ],
+     [
+      "54",
+      "Alumno 0011",
+      "2006",
+      "3",
+      "7.9"
+     ],
+     [
+      "55",
+      "Alumno 0011",
+      "2006",
+      "1",
+      "1.5"
+     ],
+     [
+      "56",
+      "Alumno 0012",
+      "2006",
+      "2",
+      "5.2"
+     ],
+     [
+      "57",
+      "Alumno 0012",
+      "2006",
+      "3",
+      "8.9"
+     ],
+     [
+      "58",
+      "Alumno 0012",
+      "2006",
+      "1",
+      "2.5"
+     ],
+     [
+      "59",
+      "Alumno 0012",
+      "2006",
+      "2",
+      "6.2"
+     ],
+     [
+      "60",
+      "Alumno 0012",
+      "2006",
+      "3",
+      "9.9"
+     ]
+    ],
+    "total": 20000
+   }
+  },
+  {
+   "inicio": 213,
+   "fin": 226,
+   "salida": "ANALYZE\n",
+   "tipo": "analyze",
+   "tramos": {},
+   "filas_afectadas": -1,
+   "estado": "ANALYZE"
+  },
+  {
+   "inicio": 228,
+   "fin": 384,
+   "salida": "                              QUERY PLAN                               \n-----------------------------------------------------------------------\n Aggregate (actual rows=1.00 loops=1)\n   ->  Seq Scan on copia (actual rows=9505.00 loops=1)\n         Filter: (NOT (ANY (alumno = (hashed SubPlan any_1).col1)))\n         Rows Removed by Filter: 10495\n         SubPlan any_1\n           ->  Seq Scan on copia copia_1 (actual rows=2178.00 loops=1)\n                 Filter: (nota >= '9'::numeric)\n                 Rows Removed by Filter: 17822\n(8 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 8,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Aggregate (actual rows=1.00 loops=1)"
+     ],
+     [
+      "  ->  Seq Scan on copia (actual rows=9505.00 loops=1)"
+     ],
+     [
+      "        Filter: (NOT (ANY (alumno = (hashed SubPlan any_1).col1)))"
+     ],
+     [
+      "        Rows Removed by Filter: 10495"
+     ],
+     [
+      "        SubPlan any_1"
+     ],
+     [
+      "          ->  Seq Scan on copia copia_1 (actual rows=2178.00 loops=1)"
+     ],
+     [
+      "                Filter: (nota >= '9'::numeric)"
+     ],
+     [
+      "                Rows Removed by Filter: 17822"
+     ]
+    ],
+    "total": 8
+   }
+  },
+  {
+   "inicio": 386,
+   "fin": 582,
+   "salida": "                             QUERY PLAN                              \n---------------------------------------------------------------------\n Aggregate (actual rows=1.00 loops=1)\n   ->  Hash Anti Join (actual rows=9505.00 loops=1)\n         Hash Cond: (c.alumno = d.alumno)\n         ->  Seq Scan on copia c (actual rows=20000.00 loops=1)\n         ->  Hash (actual rows=2178.00 loops=1)\n               Buckets: 4096  Batches: 1  Memory Usage: 126kB\n               ->  Seq Scan on copia d (actual rows=2178.00 loops=1)\n                     Filter: (nota >= '9'::numeric)\n                     Rows Removed by Filter: 17822\n(9 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 9,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Aggregate (actual rows=1.00 loops=1)"
+     ],
+     [
+      "  ->  Hash Anti Join (actual rows=9505.00 loops=1)"
+     ],
+     [
+      "        Hash Cond: (c.alumno = d.alumno)"
+     ],
+     [
+      "        ->  Seq Scan on copia c (actual rows=20000.00 loops=1)"
+     ],
+     [
+      "        ->  Hash (actual rows=2178.00 loops=1)"
+     ],
+     [
+      "              Buckets: 4096  Batches: 1  Memory Usage: 126kB"
+     ],
+     [
+      "              ->  Seq Scan on copia d (actual rows=2178.00 loops=1)"
+     ],
+     [
+      "                    Filter: (nota >= '9'::numeric)"
+     ],
+     [
+      "                    Rows Removed by Filter: 17822"
+     ]
+    ],
+    "total": 9
+   }
+  }
+ ]
+}

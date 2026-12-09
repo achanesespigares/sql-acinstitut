@@ -1,0 +1,12 @@
+EXPLAIN (ANALYZE, COSTS OFF, TIMING OFF, SUMMARY OFF, BUFFERS OFF)
+SELECT count(*) FROM historico
+WHERE alumno NOT IN (SELECT alumno FROM historico WHERE nota >= 9);
+CREATE TABLE copia AS SELECT * FROM historico;
+ANALYZE copia;
+EXPLAIN (ANALYZE, COSTS OFF, TIMING OFF, SUMMARY OFF, BUFFERS OFF)
+SELECT count(*) FROM copia
+WHERE alumno NOT IN (SELECT alumno FROM copia WHERE nota >= 9);
+EXPLAIN (ANALYZE, COSTS OFF, TIMING OFF, SUMMARY OFF, BUFFERS OFF)
+SELECT count(*) FROM copia c
+WHERE NOT EXISTS (SELECT 1 FROM copia d
+                  WHERE d.nota >= 9 AND d.alumno = c.alumno);

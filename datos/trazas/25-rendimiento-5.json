@@ -1,0 +1,66 @@
+{
+ "codigo": "EXPLAIN (ANALYZE, COSTS OFF, TIMING OFF, SUMMARY OFF, BUFFERS OFF)\nSELECT id, alumno, nota FROM historico\nORDER BY id LIMIT 10 OFFSET 19990;\nEXPLAIN (ANALYZE, COSTS OFF, TIMING OFF, SUMMARY OFF, BUFFERS OFF)\nSELECT id, alumno, nota FROM historico\nWHERE id > 19990\nORDER BY id LIMIT 10;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 139,
+   "salida": "                                    QUERY PLAN                                     \n-----------------------------------------------------------------------------------\n Limit (actual rows=10.00 loops=1)\n   ->  Index Scan using historico_pkey on historico (actual rows=20000.00 loops=1)\n         Index Searches: 1\n(3 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 3,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Limit (actual rows=10.00 loops=1)"
+     ],
+     [
+      "  ->  Index Scan using historico_pkey on historico (actual rows=20000.00 loops=1)"
+     ],
+     [
+      "        Index Searches: 1"
+     ]
+    ],
+    "total": 3
+   }
+  },
+  {
+   "inicio": 141,
+   "fin": 284,
+   "salida": "                                   QUERY PLAN                                   \n--------------------------------------------------------------------------------\n Limit (actual rows=10.00 loops=1)\n   ->  Index Scan using historico_pkey on historico (actual rows=10.00 loops=1)\n         Index Cond: (id > 19990)\n         Index Searches: 1\n(4 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 4,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Limit (actual rows=10.00 loops=1)"
+     ],
+     [
+      "  ->  Index Scan using historico_pkey on historico (actual rows=10.00 loops=1)"
+     ],
+     [
+      "        Index Cond: (id > 19990)"
+     ],
+     [
+      "        Index Searches: 1"
+     ]
+    ],
+    "total": 4
+   }
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "codigo": "CREATE INDEX historico_alumno_idx ON historico (alumno);\nEXPLAIN (ANALYZE, COSTS OFF, TIMING OFF, SUMMARY OFF, BUFFERS OFF)\nSELECT a.alumno,\n       (SELECT round(avg(h.nota), 2) FROM historico h\n        WHERE h.alumno = a.alumno) AS media\nFROM (SELECT DISTINCT alumno FROM historico) a;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 55,
+   "salida": "CREATE INDEX\n",
+   "tipo": "create",
+   "tramos": {},
+   "filas_afectadas": -1,
+   "estado": "CREATE INDEX"
+  },
+  {
+   "inicio": 57,
+   "fin": 285,
+   "salida": "                                            QUERY PLAN                                            \n--------------------------------------------------------------------------------------------------\n Subquery Scan on a (actual rows=4000.00 loops=1)\n   ->  HashAggregate (actual rows=4000.00 loops=1)\n         Group Key: historico.alumno\n         Batches: 1  Memory Usage: 281kB\n         ->  Seq Scan on historico (actual rows=20000.00 loops=1)\n   SubPlan expr_1\n     ->  Aggregate (actual rows=1.00 loops=4000)\n           ->  Index Scan using historico_alumno_idx on historico h (actual rows=5.00 loops=4000)\n                 Index Cond: (alumno = a.alumno)\n                 Index Searches: 4000\n(10 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 10,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Subquery Scan on a (actual rows=4000.00 loops=1)"
+     ],
+     [
+      "  ->  HashAggregate (actual rows=4000.00 loops=1)"
+     ],
+     [
+      "        Group Key: historico.alumno"
+     ],
+     [
+      "        Batches: 1  Memory Usage: 281kB"
+     ],
+     [
+      "        ->  Seq Scan on historico (actual rows=20000.00 loops=1)"
+     ],
+     [
+      "  SubPlan expr_1"
+     ],
+     [
+      "    ->  Aggregate (actual rows=1.00 loops=4000)"
+     ],
+     [
+      "          ->  Index Scan using historico_alumno_idx on historico h (actual rows=5.00 loops=4000)"
+     ],
+     [
+      "                Index Cond: (alumno = a.alumno)"
+     ],
+     [
+      "                Index Searches: 4000"
+     ]
+    ],
+    "total": 10
+   }
+  }
+ ]
+}

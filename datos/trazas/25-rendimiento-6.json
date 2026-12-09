@@ -1,0 +1,86 @@
+{
+ "codigo": "EXPLAIN (ANALYZE, TIMING OFF, SUMMARY OFF, BUFFERS OFF)\nSELECT * FROM historico WHERE alumno = 'Alumno 0042' AND curso = 2006;\nCREATE STATISTICS historico_alumno_curso (dependencies)\nON alumno, curso FROM historico;\nANALYZE historico;\nEXPLAIN (ANALYZE, TIMING OFF, SUMMARY OFF, BUFFERS OFF)\nSELECT * FROM historico WHERE alumno = 'Alumno 0042' AND curso = 2006;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 125,
+   "salida": "                                      QUERY PLAN                                       \n---------------------------------------------------------------------------------------\n Seq Scan on historico  (cost=0.00..448.00 rows=1 width=30) (actual rows=5.00 loops=1)\n   Filter: ((alumno = 'Alumno 0042'::text) AND (curso = 2006))\n   Rows Removed by Filter: 19995\n(3 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 3,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Seq Scan on historico  (cost=0.00..448.00 rows=1 width=30) (actual rows=5.00 loops=1)"
+     ],
+     [
+      "  Filter: ((alumno = 'Alumno 0042'::text) AND (curso = 2006))"
+     ],
+     [
+      "  Rows Removed by Filter: 19995"
+     ]
+    ],
+    "total": 3
+   }
+  },
+  {
+   "inicio": 127,
+   "fin": 214,
+   "salida": "CREATE STATISTICS\n",
+   "tipo": "command",
+   "tramos": {
+    "FROM": [
+     200,
+     214
+    ]
+   },
+   "filas_afectadas": -1,
+   "estado": "CREATE STATISTICS"
+  },
+  {
+   "inicio": 216,
+   "fin": 233,
+   "salida": "ANALYZE\n",
+   "tipo": "analyze",
+   "tramos": {},
+   "filas_afectadas": -1,
+   "estado": "ANALYZE"
+  },
+  {
+   "inicio": 235,
+   "fin": 360,
+   "salida": "                                      QUERY PLAN                                       \n---------------------------------------------------------------------------------------\n Seq Scan on historico  (cost=0.00..448.00 rows=5 width=30) (actual rows=5.00 loops=1)\n   Filter: ((alumno = 'Alumno 0042'::text) AND (curso = 2006))\n   Rows Removed by Filter: 19995\n(3 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 3,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Seq Scan on historico  (cost=0.00..448.00 rows=5 width=30) (actual rows=5.00 loops=1)"
+     ],
+     [
+      "  Filter: ((alumno = 'Alumno 0042'::text) AND (curso = 2006))"
+     ],
+     [
+      "  Rows Removed by Filter: 19995"
+     ]
+    ],
+    "total": 3
+   }
+  }
+ ]
+}

@@ -1,0 +1,318 @@
+ alumnos 
+---------
+    4000
+(1 row)
+
+ diferencias 
+-------------
+           0
+(1 row)
+
+ filas_miradas 
+---------------
+      80000000
+(1 row)
+
+ notas_2025 
+------------
+       1000
+(1 row)
+
+ count 
+-------
+   473
+(1 row)
+
+ count 
+-------
+   473
+(1 row)
+
+                        QUERY PLAN                        
+----------------------------------------------------------
+ Aggregate
+   ->  Hash Join
+         Hash Cond: (h.alumno = d.alumno)
+         ->  Seq Scan on historico h
+         ->  Hash
+               ->  HashAggregate
+                     Group Key: d.alumno
+                     ->  Seq Scan on historico d
+                           Filter: (nota = '10'::numeric)
+(9 rows)
+
+                                      QUERY PLAN                                       
+---------------------------------------------------------------------------------------
+ Seq Scan on historico  (cost=0.00..498.00 rows=1 width=30)
+   Filter: ((alumno = 'Alumno 0042'::text) AND (curso = 2006) AND (asignatura_id = 1))
+(2 rows)
+
+   tabla   | attnotnull 
+-----------+------------
+ historico | t
+ copia     | f
+(2 rows)
+
+ con_un_9 
+----------
+     2099
+(1 row)
+
+ count 
+-------
+  9505
+(1 row)
+
+ count 
+-------
+  9505
+(1 row)
+
+ count 
+-------
+  9505
+(1 row)
+
+ work_mem 
+----------
+ 4MB
+(1 row)
+
+  id   |   alumno    | nota 
+-------+-------------+------
+ 19991 | Alumno 3999 |  4.4
+ 19992 | Alumno 3999 |  8.1
+ 19993 | Alumno 3999 |  1.7
+ 19994 | Alumno 3999 |  5.4
+ 19995 | Alumno 3999 |  9.1
+ 19996 | Alumno 4000 |  2.7
+ 19997 | Alumno 4000 |  6.4
+ 19998 | Alumno 4000 |  0.0
+ 19999 | Alumno 4000 |  3.7
+ 20000 | Alumno 4000 |  7.4
+(10 rows)
+
+  id   |   alumno    | nota 
+-------+-------------+------
+ 19991 | Alumno 3999 |  4.4
+ 19992 | Alumno 3999 |  8.1
+ 19993 | Alumno 3999 |  1.7
+ 19994 | Alumno 3999 |  5.4
+ 19995 | Alumno 3999 |  9.1
+ 19996 | Alumno 4000 |  2.7
+ 19997 | Alumno 4000 |  6.4
+ 19998 | Alumno 4000 |  0.0
+ 19999 | Alumno 4000 |  3.7
+ 20000 | Alumno 4000 |  7.4
+(10 rows)
+
+   alumno    | curso | count 
+-------------+-------+-------
+ Alumno 0042 |  2006 |     5
+(1 row)
+
+ alumnos_en_dos_cursos 
+-----------------------
+                     0
+(1 row)
+
+ attname | n_distinct 
+---------+------------
+ alumno  |       -0.2
+ curso   |         20
+(2 rows)
+
+ relpages | reltuples 
+----------+-----------
+      148 |     20000
+(1 row)
+
+ seq_page_cost 
+---------------
+ 1
+(1 row)
+
+ cpu_tuple_cost 
+----------------
+ 0.01
+(1 row)
+
+ cpu_operator_cost 
+-------------------
+ 0.0025
+(1 row)
+
+    statistics_name     |                        dependencies                        
+------------------------+------------------------------------------------------------
+ historico_alumno_curso | [{"attributes": [2], "dependency": 3, "degree": 1.000000}]
+(1 row)
+
+                                  QUERY PLAN                                  
+------------------------------------------------------------------------------
+ Aggregate (actual rows=1.00 loops=1)
+   ->  Subquery Scan on x (actual rows=473.00 loops=1)
+         Filter: ((x.nota > x.media) AND (x.curso = 2025))
+         Rows Removed by Filter: 19527
+         ->  WindowAgg (actual rows=20000.00 loops=1)
+               Window: w1 AS (PARTITION BY historico.alumno)
+               Storage: Memory  Maximum Storage: 17kB
+               ->  Sort (actual rows=20000.00 loops=1)
+                     Sort Key: historico.alumno
+                     Sort Method: quicksort  Memory: 1550kB
+                     ->  Seq Scan on historico (actual rows=20000.00 loops=1)
+(11 rows)
+
+ count 
+-------
+   473
+(1 row)
+
+                                       QUERY PLAN                                       
+----------------------------------------------------------------------------------------
+ Aggregate (actual rows=1.00 loops=1)
+   ->  Hash Join (actual rows=990.00 loops=1)
+         Hash Cond: (historico.alumno = historico_1.alumno)
+         ->  Seq Scan on historico (actual rows=20000.00 loops=1)
+         ->  Hash (actual rows=198.00 loops=1)
+               Buckets: 1024  Batches: 1  Memory Usage: 17kB
+               ->  HashAggregate (actual rows=198.00 loops=1)
+                     Group Key: historico_1.alumno
+                     Batches: 1  Memory Usage: 32kB
+                     ->  Seq Scan on historico historico_1 (actual rows=198.00 loops=1)
+                           Filter: (nota = '10'::numeric)
+                           Rows Removed by Filter: 19802
+(12 rows)
+
+ dieces | alumnos 
+--------+---------
+    198 |     198
+(1 row)
+
+                            QUERY PLAN                            
+------------------------------------------------------------------
+ Seq Scan on alumnos (actual rows=0.00 loops=1)
+   Filter: (NOT (ANY (ciudad = (hashed SubPlan any_1).col1)))
+   Rows Removed by Filter: 8
+   SubPlan any_1
+     ->  Seq Scan on alumnos alumnos_1 (actual rows=4.00 loops=1)
+           Filter: (grupo = '2A'::text)
+           Rows Removed by Filter: 4
+(7 rows)
+
+                          QUERY PLAN                          
+--------------------------------------------------------------
+ Hash Anti Join (actual rows=3.00 loops=1)
+   Hash Cond: (a.ciudad = b.ciudad)
+   ->  Seq Scan on alumnos a (actual rows=8.00 loops=1)
+   ->  Hash (actual rows=3.00 loops=1)
+         Buckets: 1024  Batches: 1  Memory Usage: 9kB
+         ->  Seq Scan on alumnos b (actual rows=4.00 loops=1)
+               Filter: (grupo = '2A'::text)
+               Rows Removed by Filter: 4
+(8 rows)
+
+ nombre |  ciudad  | grupo 
+--------+----------+-------
+ Pau    | Sabadell | 2B
+ Elena  |          | 2A
+ Hugo   | Terrassa | 2B
+(3 rows)
+
+                                  QUERY PLAN                                  
+------------------------------------------------------------------------------
+ Limit (actual rows=10.00 loops=1)
+   ->  Result (actual rows=10.00 loops=1)
+         ->  Sort (actual rows=10.00 loops=1)
+               Sort Key: historico.alumno
+               Sort Method: top-N heapsort  Memory: 25kB
+               ->  HashAggregate (actual rows=4000.00 loops=1)
+                     Group Key: historico.alumno
+                     Batches: 1  Memory Usage: 281kB
+                     ->  Seq Scan on historico (actual rows=20000.00 loops=1)
+         SubPlan expr_1
+           ->  Aggregate (actual rows=1.00 loops=10)
+                 ->  Seq Scan on historico h (actual rows=5.00 loops=10)
+                       Filter: (alumno = historico.alumno)
+                       Rows Removed by Filter: 19995
+(14 rows)
+
+                                    QUERY PLAN                                     
+-----------------------------------------------------------------------------------
+ Limit (actual rows=20.00 loops=1)
+   ->  Index Scan using historico_pkey on historico (actual rows=10020.00 loops=1)
+         Index Searches: 1
+(3 rows)
+
+                                   QUERY PLAN                                   
+--------------------------------------------------------------------------------
+ Limit (actual rows=20.00 loops=1)
+   ->  Index Scan using historico_pkey on historico (actual rows=20.00 loops=1)
+         Index Cond: (id > 10000)
+         Index Searches: 1
+(4 rows)
+
+  min  |  max  
+-------+-------
+ 10001 | 10020
+(1 row)
+
+                                               QUERY PLAN                                                
+---------------------------------------------------------------------------------------------------------
+ Aggregate (actual rows=1.00 loops=1)
+   ->  Seq Scan on historico h (actual rows=473.00 loops=1)
+         Filter: ((curso = 2025) AND (nota > (SubPlan expr_1)))
+         Rows Removed by Filter: 19527
+         SubPlan expr_1
+           ->  Aggregate (actual rows=1.00 loops=1000)
+                 ->  Index Scan using historico_alumno_idx on historico h2 (actual rows=5.00 loops=1000)
+                       Index Cond: (alumno = h.alumno)
+                       Index Searches: 1000
+(9 rows)
+
+                            QUERY PLAN                            
+------------------------------------------------------------------
+ GroupAggregate (actual rows=4000.00 loops=1)
+   Group Key: alumno
+   ->  Sort (actual rows=20000.00 loops=1)
+         Sort Key: alumno
+         Sort Method: external merge  Disk: 584kB
+         ->  Seq Scan on historico (actual rows=20000.00 loops=1)
+(6 rows)
+
+                                 QUERY PLAN                                  
+-----------------------------------------------------------------------------
+ Aggregate (actual rows=1.00 loops=1)
+   ->  Seq Scan on copia (actual rows=3590.00 loops=1)
+         Filter: (NOT (ANY (alumno = (SubPlan any_1).col1)))
+         Rows Removed by Filter: 16410
+         SubPlan any_1
+           ->  Materialize (actual rows=2452.54 loops=20000)
+                 Storage: Disk  Maximum Storage: 90kB
+                 ->  Seq Scan on copia copia_1 (actual rows=4158.00 loops=1)
+                       Filter: (nota >= '8'::numeric)
+                       Rows Removed by Filter: 15842
+(10 rows)
+
+                                QUERY PLAN                                 
+---------------------------------------------------------------------------
+ Aggregate (actual rows=1.00 loops=1)
+   ->  Hash Anti Join (actual rows=3590.00 loops=1)
+         Hash Cond: (copia.alumno = copia_1.alumno)
+         ->  Seq Scan on copia (actual rows=20000.00 loops=1)
+         ->  Hash (actual rows=4158.00 loops=1)
+               Buckets: 4096  Batches: 4  Memory Usage: 76kB
+               ->  Seq Scan on copia copia_1 (actual rows=4158.00 loops=1)
+                     Filter: (nota >= '8'::numeric)
+                     Rows Removed by Filter: 15842
+(9 rows)
+
+ notas_8 | alumnos_8 
+---------+-----------
+    4158 |      3282
+(1 row)
+
+ alumnos_sin_8 
+---------------
+           718
+(1 row)
+

@@ -1,0 +1,16 @@
+apartado 1 · SubPlan frente a GROUP BY · las mismas filas: True · 4000 filas
+~ 2200.5 ms frente a 5.8 ms · la primera tarda 380.3 veces lo que la segunda
+capítulo 24 · bucle de Python sin índice · 4000 consultas
+~ 3061 ms
+apartado 3 · SubPlan frente a JOIN · las mismas filas: True · 1 filas
+~ 542.9 ms frente a 5.9 ms · la primera tarda 92.4 veces lo que la segunda
+apartado 2 · SubPlan con índice frente a GROUP BY · las mismas filas: True · 4000 filas
+~ 11.1 ms frente a 5.5 ms · la primera tarda 2.0 veces lo que la segunda
+capítulo 24 · bucle de Python con índice · 4000 consultas
+~ 257 ms
+ejercicio 6 · SubPlan con índice frente a JOIN · las mismas filas: True · 1 filas
+~ 2.3 ms frente a 5.2 ms · la primera tarda 0.5 veces lo que la segunda
+apartado 5 · OFFSET frente a WHERE id > · las mismas filas: True · 10 filas
+~ 1.7 ms frente a 0.1 ms · la primera tarda 15.5 veces lo que la segunda
+ejercicio 8 · NOT IN fila a fila frente a anti join · las mismas filas: True · 1 filas
+~ 2066.9 ms frente a 5.0 ms · la primera tarda 415.0 veces lo que la segunda
