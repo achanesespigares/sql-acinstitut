@@ -39,6 +39,12 @@ jobs:
           # las trazas de los visualizadores
           mkdir -p _build/html/datos
           cp -r datos/. _build/html/datos/
+      - name: Empaquetar los proyectos
+        run: |
+          # cada carpeta de datos/proyectos/, también como .zip para descargarla entera
+          cd _build/html/datos/proyectos
+          for d in */; do zip -qr "${d%/}.zip" "$d"; done
+          ls -la
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./_build/html

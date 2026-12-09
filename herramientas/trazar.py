@@ -60,13 +60,41 @@ def capitulo_de(ruta):
     return int(m.group(1)) if m else 99
 
 
+# Los proyectos traen sus propios datos, grandes: el capítulo del proyecto los carga como lo hace el
+# proyecto (sus archivos 1-cargar.sql y 2-limpiar.sql), además de la base de datos de siempre.
+PROYECTOS = {26: RAIZ / "datos" / "proyectos" / "quart-eso"}
+GRANDE = False          # con los datos de un proyecto, las tablas de las etapas no se traen enteras
+
+
+def carga_proyecto(c, carpeta):
+    """Ejecuta 1-cargar.sql y 2-limpiar.sql del proyecto. El \\copy de psql se hace con COPY … FROM STDIN."""
+    import gzip
+    for nombre in ("1-cargar.sql", "2-limpiar.sql"):
+        texto = (carpeta / nombre).read_text(encoding="utf-8")
+        partes = re.split(r"^(\\copy .*)$", texto, flags=re.M)
+        for parte in partes:
+            m = re.match(r"\\copy (\w+) FROM PROGRAM 'gzip -dc ([^']+)' WITH \((.*)\)$", parte)
+            if m:
+                with c.cursor().copy(f"COPY {m.group(1)} FROM STDIN WITH ({m.group(3)})") as copia, \
+                        gzip.open(carpeta / m.group(2), "rb") as f:
+                    while trozo := f.read(1 << 20):
+                        copia.write(trozo)
+            elif parte.strip():
+                c.execute(parte)
+    c.execute("ANALYZE")
+
+
 def base_limpia(capitulo=99):
+    global GRANDE
     with psycopg.connect(dbname="postgres", autocommit=True) as c:
         c.execute(f"DROP DATABASE IF EXISTS {BD} WITH (FORCE)")
         c.execute(f"CREATE DATABASE {BD} TEMPLATE template0 ENCODING 'UTF8' LC_COLLATE 'C' LC_CTYPE 'C.UTF-8'")
     with psycopg.connect(dbname=BD, autocommit=True) as c:
         for f in datos_de(capitulo):
             c.execute(f.read_text(encoding="utf-8"))
+        GRANDE = capitulo in PROYECTOS
+        if GRANDE:
+            carga_proyecto(c, PROYECTOS[capitulo])
 
 
 def conecta():
@@ -75,6 +103,9 @@ def conecta():
     oids = [r[0] for r in c.execute("SELECT oid FROM pg_type WHERE typtype IN ('b', 'e', 'r', 'm', 'd') OR typcategory = 'A'")]
     for oid in oids:
         c.adapters.register_loader(oid, TextLoader)
+    if GRANDE:
+        # sin procesos en paralelo, las filas salen siempre en el mismo orden
+        c.execute("SET max_parallel_workers_per_gather = 0")
     return c
 
 
@@ -633,6 +664,8 @@ def etapas(e):
 
 
 def tabla(c, consulta, origen=False, todas=False):
+    if GRANDE and not todas:
+        return tabla_grande(c, consulta, origen)
     cur = c.execute(consulta)
     filas = cur.fetchall()
     res = cur.pgresult
@@ -655,6 +688,31 @@ def tabla(c, consulta, origen=False, todas=False):
             if col["nombre"] in ("__where", "__on"):
                 v = [f[i] for f in filas]
                 out.setdefault("recuentos", {})[col["nombre"]] = {"t": v.count("t"), "f": v.count("f"), "nulo": v.count(None)}
+    return out
+
+
+def tabla_grande(c, consulta, origen=False):
+    """Como tabla(), para los datos de un proyecto: las primeras filas y el total, con un cursor en el
+    servidor, sin traer a Python casi un millón de filas."""
+    with c.transaction(), c.cursor(name="__etapa") as cur:
+        cur.execute(consulta)
+        filas = cur.fetchmany(MAX_FILAS)
+        res, desc = cur.pgresult, cur.description
+        total = len(filas) + int(c.execute('MOVE FORWARD ALL FROM "__etapa"').statusmessage.split()[1])
+    tipos = [c.execute("SELECT format_type(%s, %s)", (res.ftype(i), res.fmod(i) if res.fmod(i) >= 0 else None)).fetchone()[0]
+             for i in range(res.nfields)]
+    cols = [{"nombre": d.name, "tipo": t} for d, t in zip(desc, tipos)]
+    if origen:
+        for i, col in enumerate(cols):
+            oid = res.ftable(i)
+            if oid:
+                col["origen"] = c.execute("SELECT relname FROM pg_class WHERE oid = %s", (oid,)).fetchone()[0]
+    out = {"columnas": cols, "filas": [list(f) for f in filas], "total": total}
+    if total > MAX_FILAS:
+        for col in cols:
+            if col["nombre"] in ("__where", "__on"):
+                n = dict(c.execute(f'SELECT "{col["nombre"]}", count(*) FROM ({consulta}) AS __q GROUP BY 1').fetchall())
+                out.setdefault("recuentos", {})[col["nombre"]] = {"t": int(n.get("t", 0)), "f": int(n.get("f", 0)), "nulo": int(n.get(None, 0))}
     return out
 
 
@@ -807,6 +865,9 @@ def traza(ruta):
                         if nombre == "GROUP BY":
                             # las claves del GROUP BY, para que el visualizador encuentre sus columnas
                             etapa["claves"] = [k.sql(dialect="postgres") for k in arbol.args["group"].expressions]
+                            if GRANDE and etapa["total"] > MAX_FILAS:
+                                # con los datos de un proyecto, la traza no lleva todas las filas: cuántos grupos hay
+                                etapa["grupos"] = int(c.execute(f'SELECT max("__grupo") FROM ({consulta}) AS __q').fetchone()[0])
                         paso["etapas"].append(etapa)
                     except psycopg.Error as err:
                         # la etapa en la que PostgreSQL se para: el error es el de la consulta entera

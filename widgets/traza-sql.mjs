@@ -137,7 +137,9 @@ const nombreEtapa = e => e.etapa === "JOIN" ? "JOIN " + nombreTabla(e.tabla) : e
 const nombreTabla = s => s.startsWith("(") ? ((s.match(/\)\s+AS\s+(\w+)/i) || [])[1] || "subconsulta") : s.split(" ")[0];
 const NUMERICOS = /^(integer|bigint|smallint|numeric|real|double precision)/;
 
-const filas = n => n + (n === 1 ? " fila" : " filas");
+// los números grandes, con espacio entre los millares, como en el texto (20 000)
+const num = n => typeof n === "number" && n >= 10000 ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f") : String(n);
+const filas = n => num(n) + (n === 1 ? " fila" : " filas");
 const cols = n => n + (n === 1 ? " columna" : " columnas");
 
 function render({ model, el }) {
@@ -332,8 +334,8 @@ function dibuja(el, C, D) {
         e.etapa === "VENTANA" ? "Las filas, cada una con su ventana" + (e.ventanas > 1 ? " (" + e.ventana + " de " + e.ventanas + ")" : "") :
         e.etapa === "WITH" ? "Resultado de WITH " + e.nombre : e.etapa === "VUELTA" ? e.nombre + (e.vuelta ? " después de la vuelta " + e.vuelta : ": la vuelta 0") :
         "Tabla después de " + nombre;
-    q(".tq-tabla-tam").textContent = iH >= 0 ? e.total + " grupos" : filas(e.total) + " × " + cols(vis.length);
-    pie.textContent = e.total > e.filas.length ? "Se ven las " + e.filas.length + " primeras de " + e.total + " filas." : "";
+    q(".tq-tabla-tam").textContent = iH >= 0 ? num(e.total) + " grupos" : filas(e.total) + " × " + cols(vis.length);
+    pie.textContent = e.total > e.filas.length ? "Se ven las " + e.filas.length + " primeras de " + num(e.total) + " filas." : "";
     if (e.etapa === "VENTANA") { etapaVentana = e; pie.textContent = cuentaVentana(e, elegida); } else etapaVentana = null;
     pie.style.display = pie.textContent ? "" : "none";
   }
@@ -366,9 +368,9 @@ function dibuja(el, C, D) {
       const v = e.filas.map(f => f[i]);
       const r = e.recuentos && e.recuentos[nombre];   // con todas las filas, aunque no se vean todas
       const n = x => r ? r[x === null ? "nulo" : x] : v.filter(y => y === x).length;
-      const pl = (x, s, p) => x + " " + (x === 1 ? s : p);
+      const pl = (x, s, p) => num(x) + " " + (x === 1 ? s : p);
       return " Al lado de cada fila, lo que vale para ella " + quien + ": " + pl(n("t"), "verdadera", "verdaderas") + ", " + pl(n("f"), "falsa", "falsas") +
-        (n(null) ? " y " + n(null) + " NULL (no se sabe)" : "") + ".";
+        (n(null) ? " y " + num(n(null)) + " NULL (no se sabe)" : "") + ".";
     };
     const multi = p.etapas.some(x => x.etapa === "JOIN" || x.etapa === "ON");
     // las subconsultas correlacionadas que hay dentro de una cláusula: se calculan una vez por fila
@@ -498,7 +500,7 @@ function dibuja(el, C, D) {
       }
       case "WHERE": {
         const antes = previa ? previa.total : e.total;
-        t = codigo(textoDe(p, "WHERE")) + ": se queda solo con las filas en las que la condición es <b>verdadera</b>: " + e.total + " de " + antes + ".";
+        t = codigo(textoDe(p, "WHERE")) + ": se queda solo con las filas en las que la condición es <b>verdadera</b>: " + num(e.total) + " de " + num(antes) + ".";
         if (previa) {
           const iW = previa.columnas.findIndex(c => c.nombre === "__where");
           const nulos = previa.filas.filter(f => f[iW] === null).length;
@@ -508,7 +510,7 @@ function dibuja(el, C, D) {
       }
       case "GROUP BY": {
         const iG = e.columnas.findIndex(c => c.nombre === "__grupo");
-        const g = new Set(e.filas.map(f => f[iG])).size;
+        const g = e.grupos || new Set(e.filas.map(f => f[iG])).size;
         t = e.total === 0
           ? codigo(textoDe(p, "GROUP BY")) + ": no queda ninguna fila que repartir. Sin filas no hay grupos, y sin grupos no habrá ninguna fila."
           : codigo(textoDe(p, "GROUP BY")) + ": reparte las " + filas(e.total) + " en " + (g === 1 ? "un solo grupo" : g + " grupos") + ", uno por cada valor distinto. A partir de aquí, cada grupo será una sola fila.";

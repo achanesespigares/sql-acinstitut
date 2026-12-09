@@ -1,0 +1,1514 @@
+{
+ "codigo": "EXPLAIN (COSTS OFF)\nSELECT * FROM resultados WHERE alumno = '2285799624';\nCREATE INDEX resultados_alumno_idx ON resultados (alumno);\nEXPLAIN (COSTS OFF)\nSELECT * FROM resultados WHERE alumno = '2285799624';\nSELECT fila, prueba, edad, catalan, castellano, ingles, mates, ciencias\nFROM resultados\nWHERE alumno = '2285799624'\nORDER BY prueba, fila;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 72,
+   "salida": "                  QUERY PLAN                   \n-----------------------------------------------\n Gather\n   Workers Planned: 2\n   ->  Parallel Seq Scan on resultados\n         Filter: (alumno = '2285799624'::text)\n(4 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 2,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Seq Scan on resultados"
+     ],
+     [
+      "  Filter: (alumno = '2285799624'::text)"
+     ]
+    ],
+    "total": 2
+   }
+  },
+  {
+   "inicio": 74,
+   "fin": 131,
+   "salida": "CREATE INDEX\n",
+   "tipo": "create",
+   "tramos": {},
+   "filas_afectadas": -1,
+   "estado": "CREATE INDEX"
+  },
+  {
+   "inicio": 133,
+   "fin": 205,
+   "salida": "                      QUERY PLAN                      \n------------------------------------------------------\n Index Scan using resultados_alumno_idx on resultados\n   Index Cond: (alumno = '2285799624'::text)\n(2 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 2,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Index Scan using resultados_alumno_idx on resultados"
+     ],
+     [
+      "  Index Cond: (alumno = '2285799624'::text)"
+     ]
+    ],
+    "total": 2
+   }
+  },
+  {
+   "inicio": 207,
+   "fin": 344,
+   "salida": "  fila  | prueba | edad | catalan | castellano | ingles | mates | ciencias \n--------+--------+------+---------+------------+--------+-------+----------\n 635204 |   2019 |   17 |   91.45 |            |        |       |         \n 652279 |   2019 |   17 |         |      91.45 |   69.6 | 79.43 |     83.5\n 710627 |   2020 |   18 |   86.35 |      90.69 |   62.6 | 67.78 |         \n(3 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     207,
+     278
+    ],
+    "FROM": [
+     279,
+     294
+    ],
+    "WHERE": [
+     295,
+     322
+    ],
+    "ORDER BY": [
+     323,
+     344
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, alumno = '2285799624' AS \"__where\" FROM resultados",
+     "columnas": [
+      {
+       "nombre": "fila",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "prueba",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "alumno",
+       "tipo": "text"
+      },
+      {
+       "nombre": "genero",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nacimiento",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "mes",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "centro",
+       "tipo": "text"
+      },
+      {
+       "nombre": "area",
+       "tipo": "text"
+      },
+      {
+       "nombre": "habitat",
+       "tipo": "text"
+      },
+      {
+       "nombre": "catalan",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "castellano",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "ingles",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "mates",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "ciencias",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "2012",
+       null,
+       "chica",
+       "1996",
+       "10",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "85.33",
+       "94.96",
+       "90",
+       "82.6",
+       null,
+       null
+      ],
+      [
+       "2",
+       "2012",
+       null,
+       "chico",
+       "1996",
+       "9",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "68.25",
+       "67.4",
+       null,
+       "52.5",
+       null,
+       null
+      ],
+      [
+       "3",
+       "2012",
+       null,
+       "chico",
+       "1996",
+       "10",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "69.76",
+       "72.94",
+       "74.78",
+       "47.3",
+       null,
+       null
+      ],
+      [
+       "4",
+       "2012",
+       null,
+       "chico",
+       "1996",
+       "11",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "88.35",
+       "91.48",
+       "92",
+       "91.8",
+       null,
+       null
+      ],
+      [
+       "5",
+       "2012",
+       null,
+       "chica",
+       "1996",
+       "3",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "90.35",
+       "94.17",
+       "92",
+       "96",
+       null,
+       null
+      ],
+      [
+       "6",
+       "2012",
+       null,
+       "chico",
+       "1996",
+       "7",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "92.4",
+       "91.04",
+       "92.44",
+       "82.5",
+       null,
+       null
+      ],
+      [
+       "7",
+       "2012",
+       null,
+       "chica",
+       "1995",
+       "5",
+       "17",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "80.3",
+       "72.88",
+       "62.44",
+       "41.5",
+       null,
+       null
+      ],
+      [
+       "8",
+       "2012",
+       null,
+       "chico",
+       "1995",
+       "1",
+       "17",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "82.84",
+       "86.44",
+       "66.44",
+       "84.8",
+       null,
+       null
+      ],
+      [
+       "9",
+       "2012",
+       null,
+       "chica",
+       "1996",
+       "1",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "72.79",
+       "90.69",
+       "61.89",
+       "45.7",
+       null,
+       null
+      ],
+      [
+       "10",
+       "2012",
+       null,
+       "chica",
+       "1995",
+       "7",
+       "17",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "81.28",
+       "68.1",
+       "85.33",
+       "34.9",
+       null,
+       null
+      ],
+      [
+       "11",
+       "2012",
+       null,
+       "chico",
+       "1996",
+       "8",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "84.3",
+       "88.63",
+       "91.67",
+       "86.7",
+       null,
+       null
+      ],
+      [
+       "12",
+       "2012",
+       null,
+       "chica",
+       "1995",
+       "7",
+       "17",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "79.81",
+       "73.73",
+       "55.11",
+       "21.8",
+       null,
+       null
+      ],
+      [
+       "13",
+       "2012",
+       null,
+       "chica",
+       "1996",
+       "2",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "74.35",
+       "76.69",
+       "89.89",
+       "48.2",
+       null,
+       null
+      ],
+      [
+       "14",
+       "2012",
+       null,
+       "chica",
+       "1996",
+       "1",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "83.33",
+       "80.6",
+       "90.11",
+       "74.8",
+       null,
+       null
+      ],
+      [
+       "15",
+       "2012",
+       null,
+       "chica",
+       "1996",
+       "7",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "64.25",
+       "46.08",
+       "61.56",
+       "26.5",
+       null,
+       null
+      ],
+      [
+       "16",
+       "2012",
+       null,
+       "chico",
+       "1996",
+       "1",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "82.3",
+       "69.58",
+       "77.11",
+       null,
+       null,
+       null
+      ],
+      [
+       "17",
+       "2012",
+       null,
+       "chica",
+       "1995",
+       "8",
+       "17",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "63.71",
+       null,
+       null,
+       "59.6",
+       null,
+       null
+      ],
+      [
+       "18",
+       "2012",
+       null,
+       "chica",
+       "1996",
+       "4",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "85.81",
+       "96.17",
+       "95",
+       "82.1",
+       null,
+       null
+      ],
+      [
+       "19",
+       "2012",
+       null,
+       "chica",
+       "1996",
+       "10",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "86.84",
+       "86.79",
+       "88",
+       "75.3",
+       null,
+       null
+      ],
+      [
+       "20",
+       "2012",
+       null,
+       "chica",
+       "1996",
+       "1",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "78.25",
+       "80.54",
+       "92.33",
+       "77.1",
+       null,
+       null
+      ],
+      [
+       "21",
+       "2012",
+       null,
+       "chica",
+       "1996",
+       "3",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "84.4",
+       "81.31",
+       "91",
+       "64.4",
+       null,
+       null
+      ],
+      [
+       "22",
+       "2012",
+       null,
+       "chico",
+       "1996",
+       "2",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "89.38",
+       "92.69",
+       "83.33",
+       "84.8",
+       null,
+       null
+      ],
+      [
+       "23",
+       "2012",
+       null,
+       "chico",
+       "1996",
+       "2",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "74.79",
+       "88",
+       "78.67",
+       "83",
+       null,
+       null
+      ],
+      [
+       "24",
+       "2012",
+       null,
+       "chica",
+       "1996",
+       "5",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "78.3",
+       "67.67",
+       null,
+       "34",
+       null,
+       null
+      ],
+      [
+       "25",
+       "2012",
+       null,
+       "chica",
+       "1996",
+       "9",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "73.76",
+       "90.19",
+       "100",
+       "69.7",
+       null,
+       null
+      ],
+      [
+       "26",
+       "2012",
+       null,
+       "chico",
+       "1994",
+       "3",
+       "18",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "76.3",
+       "83.23",
+       "82.78",
+       "71.5",
+       null,
+       null
+      ],
+      [
+       "27",
+       "2012",
+       null,
+       "chico",
+       "1996",
+       "5",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "93.86",
+       "91.48",
+       "88.33",
+       "88.3",
+       null,
+       null
+      ],
+      [
+       "28",
+       "2012",
+       null,
+       "chica",
+       "1996",
+       "3",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "72.25",
+       "79.4",
+       "87.33",
+       "75.2",
+       null,
+       null
+      ],
+      [
+       "29",
+       "2012",
+       null,
+       "chico",
+       "1996",
+       "2",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "91.38",
+       "85.23",
+       "98.33",
+       "88.6",
+       null,
+       null
+      ],
+      [
+       "30",
+       "2012",
+       null,
+       "chica",
+       "1996",
+       "3",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "94.4",
+       "96.52",
+       "93",
+       "100",
+       null,
+       null
+      ],
+      [
+       "31",
+       "2012",
+       null,
+       "chico",
+       "1996",
+       "10",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "80.79",
+       "94.96",
+       "78.67",
+       "86.1",
+       null,
+       null
+      ],
+      [
+       "32",
+       "2012",
+       null,
+       "chico",
+       "1994",
+       "11",
+       "18",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "68.74",
+       "64.35",
+       "47.22",
+       "69.6",
+       null,
+       null
+      ],
+      [
+       "33",
+       "2012",
+       null,
+       "chico",
+       "1996",
+       "9",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "82.3",
+       "82.46",
+       "85.22",
+       "77.6",
+       null,
+       null
+      ],
+      [
+       "34",
+       "2012",
+       null,
+       "chica",
+       "1996",
+       "8",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "89.86",
+       "93.4",
+       "96.44",
+       "89.2",
+       null,
+       null
+      ],
+      [
+       "35",
+       "2012",
+       null,
+       "chica",
+       "1996",
+       "4",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "94.4",
+       "88",
+       "95.33",
+       "98",
+       null,
+       null
+      ],
+      [
+       "36",
+       "2012",
+       null,
+       "chico",
+       "1996",
+       "3",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "79.81",
+       "84.79",
+       "96.67",
+       "85.1",
+       null,
+       null
+      ],
+      [
+       "37",
+       "2012",
+       null,
+       "chico",
+       "1996",
+       "8",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "66.74",
+       "65.98",
+       "69.67",
+       "50.6",
+       null,
+       null
+      ],
+      [
+       "38",
+       "2012",
+       null,
+       "chico",
+       "1995",
+       "11",
+       "17",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "73.28",
+       "64.71",
+       "81.78",
+       "86.3",
+       null,
+       null
+      ],
+      [
+       "39",
+       "2012",
+       null,
+       "chico",
+       "1996",
+       "3",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "86.84",
+       "78.98",
+       "82.78",
+       "84",
+       null,
+       null
+      ],
+      [
+       "40",
+       "2012",
+       null,
+       "chico",
+       "1996",
+       "11",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "86.84",
+       "94.6",
+       "97.78",
+       "97.5",
+       null,
+       null
+      ],
+      [
+       "41",
+       "2012",
+       null,
+       "chica",
+       "1996",
+       "1",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "84.3",
+       "86.35",
+       "69.44",
+       "62.5",
+       null,
+       null
+      ],
+      [
+       "42",
+       "2012",
+       null,
+       "chico",
+       "1996",
+       "2",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "83.33",
+       "84.79",
+       "100",
+       "94",
+       null,
+       null
+      ],
+      [
+       "43",
+       "2012",
+       null,
+       "chica",
+       "1995",
+       "6",
+       "17",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "83.81",
+       "68.52",
+       "72.78",
+       "50.4",
+       null,
+       null
+      ],
+      [
+       "44",
+       "2012",
+       null,
+       "chica",
+       "1996",
+       "7",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "83.81",
+       "89.21",
+       "97",
+       "95",
+       null,
+       null
+      ],
+      [
+       "45",
+       "2012",
+       null,
+       "chico",
+       "1996",
+       "9",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "88.35",
+       "87.5",
+       "98.67",
+       "100",
+       null,
+       null
+      ],
+      [
+       "46",
+       "2012",
+       null,
+       "chico",
+       "1995",
+       "5",
+       "17",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "88.35",
+       "93.4",
+       "79.56",
+       "49.7",
+       null,
+       null
+      ],
+      [
+       "47",
+       "2012",
+       null,
+       "chico",
+       "1996",
+       "8",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "83.33",
+       "85.15",
+       "82.67",
+       "82.5",
+       null,
+       null
+      ],
+      [
+       "48",
+       "2012",
+       null,
+       "chico",
+       "1996",
+       "5",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "86.84",
+       "88.27",
+       "93.67",
+       "86.8",
+       null,
+       null
+      ],
+      [
+       "49",
+       "2012",
+       null,
+       "chico",
+       "1996",
+       "6",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "78.79",
+       "96.88",
+       "100",
+       "89.5",
+       null,
+       null
+      ],
+      [
+       "50",
+       "2012",
+       null,
+       "chico",
+       "1996",
+       "1",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "86.35",
+       "92.69",
+       "93.44",
+       "67.4",
+       null,
+       null
+      ],
+      [
+       "51",
+       "2012",
+       null,
+       "chica",
+       "1996",
+       "12",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "96.4",
+       "94.6",
+       "96.44",
+       "99.5",
+       null,
+       null
+      ],
+      [
+       "52",
+       "2012",
+       null,
+       "chico",
+       "1996",
+       "2",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "81.81",
+       "77.92",
+       "88.44",
+       "66.5",
+       null,
+       null
+      ],
+      [
+       "53",
+       "2012",
+       null,
+       "chica",
+       "1996",
+       "4",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "92.89",
+       "94.08",
+       "95",
+       "90.3",
+       null,
+       null
+      ],
+      [
+       "54",
+       "2012",
+       null,
+       "chico",
+       "1996",
+       "12",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "75.76",
+       "83.31",
+       "70.11",
+       "79.6",
+       null,
+       null
+      ],
+      [
+       "55",
+       "2012",
+       null,
+       "chica",
+       "1996",
+       "3",
+       "16",
+       "Privada",
+       "Maresme - Vallès Oriental",
+       "De 10001 a 100000",
+       "83.33",
+       "87.15",
+       "82.56",
+       "84.1",
+       null,
+       null
+      ],
+      [
+       "56",
+       "2012",
+       null,
+       "chico",
+       "1996",
+       "4",
+       "16",
+       "Privada",
+       "Catalunya Central",
+       "Fins a 10000",
+       "73.76",
+       "70.08",
+       "61.33",
+       "70",
+       null,
+       null
+      ],
+      [
+       "57",
+       "2012",
+       null,
+       "chico",
+       "1996",
+       "5",
+       "16",
+       "Privada",
+       "Catalunya Central",
+       "Fins a 10000",
+       "63.76",
+       "60.79",
+       "61.67",
+       "68.2",
+       null,
+       null
+      ],
+      [
+       "58",
+       "2012",
+       null,
+       "chico",
+       "1996",
+       "10",
+       "16",
+       "Privada",
+       "Catalunya Central",
+       "Fins a 10000",
+       "91.86",
+       "89.92",
+       "86.78",
+       "98.5",
+       null,
+       null
+      ],
+      [
+       "59",
+       "2012",
+       null,
+       "chica",
+       "1994",
+       "8",
+       "18",
+       "Privada",
+       "Catalunya Central",
+       "Fins a 10000",
+       "82.84",
+       "81.73",
+       "53.33",
+       "25.8",
+       null,
+       null
+      ],
+      [
+       "60",
+       "2012",
+       null,
+       "chica",
+       "1996",
+       "3",
+       "16",
+       "Privada",
+       "Catalunya Central",
+       "Fins a 10000",
+       "81.86",
+       "89.21",
+       "92.67",
+       "90.5",
+       null,
+       null
+      ]
+     ],
+     "total": 928134,
+     "recuentos": {
+      "__where": {
+       "t": 3,
+       "f": 693222,
+       "nulo": 234909
+      }
+     }
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM resultados WHERE alumno = '2285799624'",
+     "columnas": [
+      {
+       "nombre": "fila",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "prueba",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "alumno",
+       "tipo": "text"
+      },
+      {
+       "nombre": "genero",
+       "tipo": "text"
+      },
+      {
+       "nombre": "nacimiento",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "mes",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "centro",
+       "tipo": "text"
+      },
+      {
+       "nombre": "area",
+       "tipo": "text"
+      },
+      {
+       "nombre": "habitat",
+       "tipo": "text"
+      },
+      {
+       "nombre": "catalan",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "castellano",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "ingles",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "mates",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "ciencias",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "635204",
+       "2019",
+       "2285799624",
+       "chico",
+       "2002",
+       "11",
+       "17",
+       "Privada",
+       "Tarragona",
+       "Més de 100000",
+       "91.45",
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "652279",
+       "2019",
+       "2285799624",
+       "chico",
+       "2002",
+       "11",
+       "17",
+       "Pública",
+       "Lleida",
+       "Fins a 10000",
+       null,
+       "91.45",
+       "69.6",
+       "79.43",
+       "83.5"
+      ],
+      [
+       "710627",
+       "2020",
+       "2285799624",
+       "chico",
+       "2002",
+       "11",
+       "18",
+       "Pública",
+       "Terres de l'Ebre",
+       "Fins a 10000",
+       "86.35",
+       "90.69",
+       "62.6",
+       "67.78",
+       null
+      ]
+     ],
+     "total": 3
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT fila, prueba, edad, catalan, castellano, ingles, mates, ciencias FROM resultados WHERE alumno = '2285799624'",
+     "columnas": [
+      {
+       "nombre": "fila",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "prueba",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "catalan",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "castellano",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "ingles",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "mates",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "ciencias",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "635204",
+       "2019",
+       "17",
+       "91.45",
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "652279",
+       "2019",
+       "17",
+       null,
+       "91.45",
+       "69.6",
+       "79.43",
+       "83.5"
+      ],
+      [
+       "710627",
+       "2020",
+       "18",
+       "86.35",
+       "90.69",
+       "62.6",
+       "67.78",
+       null
+      ]
+     ],
+     "total": 3
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT fila, prueba, edad, catalan, castellano, ingles, mates, ciencias FROM resultados WHERE alumno = '2285799624' ORDER BY prueba, fila",
+     "columnas": [
+      {
+       "nombre": "fila",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "prueba",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "edad",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "catalan",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "castellano",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "ingles",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "mates",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "ciencias",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "635204",
+       "2019",
+       "17",
+       "91.45",
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "652279",
+       "2019",
+       "17",
+       null,
+       "91.45",
+       "69.6",
+       "79.43",
+       "83.5"
+      ],
+      [
+       "710627",
+       "2020",
+       "18",
+       "86.35",
+       "90.69",
+       "62.6",
+       "67.78",
+       null
+      ]
+     ],
+     "total": 3
+    }
+   ]
+  }
+ ]
+}
