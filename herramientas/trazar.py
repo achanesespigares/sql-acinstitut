@@ -60,16 +60,22 @@ def capitulo_de(ruta):
     return int(m.group(1)) if m else 99
 
 
-# Los proyectos traen sus propios datos, grandes: el capítulo del proyecto los carga como lo hace el
-# proyecto (sus archivos 1-cargar.sql y 2-limpiar.sql), además de la base de datos de siempre.
-PROYECTOS = {26: RAIZ / "datos" / "proyectos" / "quart-eso"}
-GRANDE = False          # con los datos de un proyecto, las tablas de las etapas no se traen enteras
+# Los proyectos traen sus propios datos: el capítulo del proyecto los carga como lo hace el proyecto,
+# con sus primeros archivos. El proyecto 1 (26) trae datos grandes, además de la base de datos de siempre;
+# el proyecto 2 (27) es una base de datos nueva, con tablas que se llaman como las del libro: empieza vacía.
+PROYECTOS = {
+    26: {"carpeta": RAIZ / "datos" / "proyectos" / "quart-eso",
+         "archivos": ("1-cargar.sql", "2-limpiar.sql"), "grande": True, "vacia": False},
+    27: {"carpeta": RAIZ / "datos" / "proyectos" / "academia",
+         "archivos": ("1-tablas.sql", "2-datos.sql"), "grande": False, "vacia": True},
+}
+GRANDE = False          # con los datos de un proyecto grande, las tablas de las etapas no se traen enteras
 
 
-def carga_proyecto(c, carpeta):
-    """Ejecuta 1-cargar.sql y 2-limpiar.sql del proyecto. El \\copy de psql se hace con COPY … FROM STDIN."""
+def carga_proyecto(c, carpeta, archivos):
+    """Ejecuta los primeros archivos del proyecto. El \\copy de psql se hace con COPY … FROM STDIN."""
     import gzip
-    for nombre in ("1-cargar.sql", "2-limpiar.sql"):
+    for nombre in archivos:
         texto = (carpeta / nombre).read_text(encoding="utf-8")
         partes = re.split(r"^(\\copy .*)$", texto, flags=re.M)
         for parte in partes:
@@ -89,12 +95,14 @@ def base_limpia(capitulo=99):
     with psycopg.connect(dbname="postgres", autocommit=True) as c:
         c.execute(f"DROP DATABASE IF EXISTS {BD} WITH (FORCE)")
         c.execute(f"CREATE DATABASE {BD} TEMPLATE template0 ENCODING 'UTF8' LC_COLLATE 'C' LC_CTYPE 'C.UTF-8'")
+    proyecto = PROYECTOS.get(capitulo)
     with psycopg.connect(dbname=BD, autocommit=True) as c:
-        for f in datos_de(capitulo):
-            c.execute(f.read_text(encoding="utf-8"))
-        GRANDE = capitulo in PROYECTOS
-        if GRANDE:
-            carga_proyecto(c, PROYECTOS[capitulo])
+        if not (proyecto and proyecto["vacia"]):
+            for f in datos_de(capitulo):
+                c.execute(f.read_text(encoding="utf-8"))
+        GRANDE = bool(proyecto and proyecto["grande"])
+        if proyecto:
+            carga_proyecto(c, proyecto["carpeta"], proyecto["archivos"])
 
 
 def conecta():
@@ -724,6 +732,8 @@ def existe(c, nombre):
 def objetos(c, sql):
     """Las vistas y las funciones propias (las que ha creado el programa) que usa una instrucción (capítulo 22)."""
     out = {}
+    if c.info.transaction_status == psycopg.pq.TransactionStatus.INERROR:
+        return out      # una transacción rota (capítulo 27): no se puede preguntar nada hasta el ROLLBACK
     vistas = {r[0] for r in c.execute("SELECT relname FROM pg_class WHERE relkind IN ('v', 'm') AND relnamespace = 'public'::regnamespace")}
     usadas = [n for n in dict.fromkeys(m.group(2) for m in re.finditer(r"\b(FROM|JOIN|INTO|UPDATE)\s+(\w+)", sql, re.I)) if n in vistas]
     if usadas:

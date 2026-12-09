@@ -1,0 +1,1718 @@
+{
+ "codigo": "SELECT * FROM horario WHERE dia = 4 ORDER BY franja, grupo;\nINSERT INTO horario VALUES ('2B', 'Física', 2, 4, 2, 'Aula 2');\nINSERT INTO horario VALUES ('2B', 'Química', 2, 5, 2, 'Laboratorio');\nINSERT INTO horario VALUES ('2B', 'Química', 3, 4, 2, 'Laboratorio');\nINSERT INTO horario VALUES ('2B', 'Química', 3, 5, 2, 'Laboratorio');\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 58,
+   "salida": " grupo | asignatura  | profesor | dia | franja |    aula     \n-------+-------------+----------+-----+--------+-------------\n 2A    | Física      |        2 |   4 |      1 | Aula 1\n 2B    | Matemáticas |        1 |   4 |      1 | Aula 2\n 2A    | Química     |        2 |   4 |      2 | Laboratorio\n 2A    | Inglés      |        3 |   4 |      3 | Aula 1\n 2B    | Física      |        2 |   4 |      3 | Aula 2\n(5 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     8
+    ],
+    "FROM": [
+     9,
+     21
+    ],
+    "WHERE": [
+     22,
+     35
+    ],
+    "ORDER BY": [
+     36,
+     58
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, dia = 4 AS \"__where\" FROM horario",
+     "columnas": [
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "asignatura",
+       "tipo": "text"
+      },
+      {
+       "nombre": "profesor",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "dia",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "franja",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "aula",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "Matemáticas",
+       "1",
+       "1",
+       "1",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "2A",
+       "Física",
+       "2",
+       "1",
+       "2",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "2A",
+       "Química",
+       "2",
+       "1",
+       "3",
+       "Laboratorio",
+       "f"
+      ],
+      [
+       "2A",
+       "Matemáticas",
+       "1",
+       "2",
+       "1",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "2A",
+       "Inglés",
+       "3",
+       "2",
+       "2",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "2A",
+       "Física",
+       "2",
+       "2",
+       "3",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "2A",
+       "Química",
+       "2",
+       "3",
+       "1",
+       "Laboratorio",
+       "f"
+      ],
+      [
+       "2A",
+       "Matemáticas",
+       "1",
+       "3",
+       "2",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "2A",
+       "Física",
+       "2",
+       "4",
+       "1",
+       "Aula 1",
+       "t"
+      ],
+      [
+       "2A",
+       "Química",
+       "2",
+       "4",
+       "2",
+       "Laboratorio",
+       "t"
+      ],
+      [
+       "2A",
+       "Inglés",
+       "3",
+       "4",
+       "3",
+       "Aula 1",
+       "t"
+      ],
+      [
+       "2A",
+       "Matemáticas",
+       "1",
+       "5",
+       "1",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "2B",
+       "Física",
+       "2",
+       "1",
+       "1",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "2B",
+       "Matemáticas",
+       "1",
+       "1",
+       "2",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "2B",
+       "Inglés",
+       "3",
+       "1",
+       "3",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "2B",
+       "Química",
+       "3",
+       "2",
+       "1",
+       "Laboratorio",
+       "f"
+      ],
+      [
+       "2B",
+       "Matemáticas",
+       "1",
+       "2",
+       "2",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "2B",
+       "Inglés",
+       "3",
+       "2",
+       "3",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "2B",
+       "Matemáticas",
+       "1",
+       "3",
+       "1",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "2B",
+       "Física",
+       "2",
+       "3",
+       "2",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "2B",
+       "Química",
+       "3",
+       "3",
+       "3",
+       "Laboratorio",
+       "f"
+      ],
+      [
+       "2B",
+       "Matemáticas",
+       "1",
+       "4",
+       "1",
+       "Aula 2",
+       "t"
+      ],
+      [
+       "2B",
+       "Física",
+       "2",
+       "4",
+       "3",
+       "Aula 2",
+       "t"
+      ],
+      [
+       "2B",
+       "Química",
+       "3",
+       "5",
+       "1",
+       "Laboratorio",
+       "f"
+      ]
+     ],
+     "total": 24
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM horario WHERE dia = 4",
+     "columnas": [
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "asignatura",
+       "tipo": "text"
+      },
+      {
+       "nombre": "profesor",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "dia",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "franja",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "aula",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "Física",
+       "2",
+       "4",
+       "1",
+       "Aula 1"
+      ],
+      [
+       "2A",
+       "Química",
+       "2",
+       "4",
+       "2",
+       "Laboratorio"
+      ],
+      [
+       "2A",
+       "Inglés",
+       "3",
+       "4",
+       "3",
+       "Aula 1"
+      ],
+      [
+       "2B",
+       "Matemáticas",
+       "1",
+       "4",
+       "1",
+       "Aula 2"
+      ],
+      [
+       "2B",
+       "Física",
+       "2",
+       "4",
+       "3",
+       "Aula 2"
+      ]
+     ],
+     "total": 5
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT * FROM horario WHERE dia = 4",
+     "columnas": [
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "asignatura",
+       "tipo": "text"
+      },
+      {
+       "nombre": "profesor",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "dia",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "franja",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "aula",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "Física",
+       "2",
+       "4",
+       "1",
+       "Aula 1"
+      ],
+      [
+       "2A",
+       "Química",
+       "2",
+       "4",
+       "2",
+       "Laboratorio"
+      ],
+      [
+       "2A",
+       "Inglés",
+       "3",
+       "4",
+       "3",
+       "Aula 1"
+      ],
+      [
+       "2B",
+       "Matemáticas",
+       "1",
+       "4",
+       "1",
+       "Aula 2"
+      ],
+      [
+       "2B",
+       "Física",
+       "2",
+       "4",
+       "3",
+       "Aula 2"
+      ]
+     ],
+     "total": 5
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT * FROM horario WHERE dia = 4 ORDER BY franja, grupo",
+     "columnas": [
+      {
+       "nombre": "grupo",
+       "tipo": "text"
+      },
+      {
+       "nombre": "asignatura",
+       "tipo": "text"
+      },
+      {
+       "nombre": "profesor",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "dia",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "franja",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "aula",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "Física",
+       "2",
+       "4",
+       "1",
+       "Aula 1"
+      ],
+      [
+       "2B",
+       "Matemáticas",
+       "1",
+       "4",
+       "1",
+       "Aula 2"
+      ],
+      [
+       "2A",
+       "Química",
+       "2",
+       "4",
+       "2",
+       "Laboratorio"
+      ],
+      [
+       "2A",
+       "Inglés",
+       "3",
+       "4",
+       "3",
+       "Aula 1"
+      ],
+      [
+       "2B",
+       "Física",
+       "2",
+       "4",
+       "3",
+       "Aula 2"
+      ]
+     ],
+     "total": 5
+    }
+   ]
+  },
+  {
+   "inicio": 60,
+   "fin": 122,
+   "salida": "ERROR:  duplicate key value violates unique constraint \"horario_profesor\"\nDETAIL:  Key (profesor, dia, franja)=(2, 4, 2) already exists.\n",
+   "tipo": "insert",
+   "tramos": {
+    "VALUES": [
+     80,
+     122
+    ]
+   },
+   "tabla": "horario",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "grupo",
+      "tipo": "text"
+     },
+     {
+      "nombre": "asignatura",
+      "tipo": "text"
+     },
+     {
+      "nombre": "profesor",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "dia",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "franja",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "aula",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "2A",
+      "Matemáticas",
+      "1",
+      "1",
+      "1",
+      "Aula 1"
+     ],
+     [
+      "2A",
+      "Física",
+      "2",
+      "1",
+      "2",
+      "Aula 1"
+     ],
+     [
+      "2A",
+      "Química",
+      "2",
+      "1",
+      "3",
+      "Laboratorio"
+     ],
+     [
+      "2A",
+      "Matemáticas",
+      "1",
+      "2",
+      "1",
+      "Aula 1"
+     ],
+     [
+      "2A",
+      "Inglés",
+      "3",
+      "2",
+      "2",
+      "Aula 1"
+     ],
+     [
+      "2A",
+      "Física",
+      "2",
+      "2",
+      "3",
+      "Aula 1"
+     ],
+     [
+      "2A",
+      "Química",
+      "2",
+      "3",
+      "1",
+      "Laboratorio"
+     ],
+     [
+      "2A",
+      "Matemáticas",
+      "1",
+      "3",
+      "2",
+      "Aula 1"
+     ],
+     [
+      "2A",
+      "Física",
+      "2",
+      "4",
+      "1",
+      "Aula 1"
+     ],
+     [
+      "2A",
+      "Química",
+      "2",
+      "4",
+      "2",
+      "Laboratorio"
+     ],
+     [
+      "2A",
+      "Inglés",
+      "3",
+      "4",
+      "3",
+      "Aula 1"
+     ],
+     [
+      "2A",
+      "Matemáticas",
+      "1",
+      "5",
+      "1",
+      "Aula 1"
+     ],
+     [
+      "2B",
+      "Física",
+      "2",
+      "1",
+      "1",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Matemáticas",
+      "1",
+      "1",
+      "2",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Inglés",
+      "3",
+      "1",
+      "3",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Química",
+      "3",
+      "2",
+      "1",
+      "Laboratorio"
+     ],
+     [
+      "2B",
+      "Matemáticas",
+      "1",
+      "2",
+      "2",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Inglés",
+      "3",
+      "2",
+      "3",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Matemáticas",
+      "1",
+      "3",
+      "1",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Física",
+      "2",
+      "3",
+      "2",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Química",
+      "3",
+      "3",
+      "3",
+      "Laboratorio"
+     ],
+     [
+      "2B",
+      "Matemáticas",
+      "1",
+      "4",
+      "1",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Física",
+      "2",
+      "4",
+      "3",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Química",
+      "3",
+      "5",
+      "1",
+      "Laboratorio"
+     ]
+    ],
+    "total": 24
+   },
+   "error": {
+    "mensaje": "duplicate key value violates unique constraint \"horario_profesor\""
+   }
+  },
+  {
+   "inicio": 124,
+   "fin": 192,
+   "salida": "ERROR:  insert or update on table \"horario\" violates foreign key constraint \"horario_clase\"\nDETAIL:  Key (grupo, asignatura, profesor)=(2B, Química, 2) is not present in table \"clases\".\n",
+   "tipo": "insert",
+   "tramos": {
+    "VALUES": [
+     144,
+     192
+    ]
+   },
+   "tabla": "horario",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "grupo",
+      "tipo": "text"
+     },
+     {
+      "nombre": "asignatura",
+      "tipo": "text"
+     },
+     {
+      "nombre": "profesor",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "dia",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "franja",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "aula",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "2A",
+      "Matemáticas",
+      "1",
+      "1",
+      "1",
+      "Aula 1"
+     ],
+     [
+      "2A",
+      "Física",
+      "2",
+      "1",
+      "2",
+      "Aula 1"
+     ],
+     [
+      "2A",
+      "Química",
+      "2",
+      "1",
+      "3",
+      "Laboratorio"
+     ],
+     [
+      "2A",
+      "Matemáticas",
+      "1",
+      "2",
+      "1",
+      "Aula 1"
+     ],
+     [
+      "2A",
+      "Inglés",
+      "3",
+      "2",
+      "2",
+      "Aula 1"
+     ],
+     [
+      "2A",
+      "Física",
+      "2",
+      "2",
+      "3",
+      "Aula 1"
+     ],
+     [
+      "2A",
+      "Química",
+      "2",
+      "3",
+      "1",
+      "Laboratorio"
+     ],
+     [
+      "2A",
+      "Matemáticas",
+      "1",
+      "3",
+      "2",
+      "Aula 1"
+     ],
+     [
+      "2A",
+      "Física",
+      "2",
+      "4",
+      "1",
+      "Aula 1"
+     ],
+     [
+      "2A",
+      "Química",
+      "2",
+      "4",
+      "2",
+      "Laboratorio"
+     ],
+     [
+      "2A",
+      "Inglés",
+      "3",
+      "4",
+      "3",
+      "Aula 1"
+     ],
+     [
+      "2A",
+      "Matemáticas",
+      "1",
+      "5",
+      "1",
+      "Aula 1"
+     ],
+     [
+      "2B",
+      "Física",
+      "2",
+      "1",
+      "1",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Matemáticas",
+      "1",
+      "1",
+      "2",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Inglés",
+      "3",
+      "1",
+      "3",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Química",
+      "3",
+      "2",
+      "1",
+      "Laboratorio"
+     ],
+     [
+      "2B",
+      "Matemáticas",
+      "1",
+      "2",
+      "2",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Inglés",
+      "3",
+      "2",
+      "3",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Matemáticas",
+      "1",
+      "3",
+      "1",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Física",
+      "2",
+      "3",
+      "2",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Química",
+      "3",
+      "3",
+      "3",
+      "Laboratorio"
+     ],
+     [
+      "2B",
+      "Matemáticas",
+      "1",
+      "4",
+      "1",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Física",
+      "2",
+      "4",
+      "3",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Química",
+      "3",
+      "5",
+      "1",
+      "Laboratorio"
+     ]
+    ],
+    "total": 24
+   },
+   "error": {
+    "mensaje": "insert or update on table \"horario\" violates foreign key constraint \"horario_clase\""
+   }
+  },
+  {
+   "inicio": 194,
+   "fin": 262,
+   "salida": "ERROR:  duplicate key value violates unique constraint \"horario_aula\"\nDETAIL:  Key (aula, dia, franja)=(Laboratorio, 4, 2) already exists.\n",
+   "tipo": "insert",
+   "tramos": {
+    "VALUES": [
+     214,
+     262
+    ]
+   },
+   "tabla": "horario",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "grupo",
+      "tipo": "text"
+     },
+     {
+      "nombre": "asignatura",
+      "tipo": "text"
+     },
+     {
+      "nombre": "profesor",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "dia",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "franja",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "aula",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "2A",
+      "Matemáticas",
+      "1",
+      "1",
+      "1",
+      "Aula 1"
+     ],
+     [
+      "2A",
+      "Física",
+      "2",
+      "1",
+      "2",
+      "Aula 1"
+     ],
+     [
+      "2A",
+      "Química",
+      "2",
+      "1",
+      "3",
+      "Laboratorio"
+     ],
+     [
+      "2A",
+      "Matemáticas",
+      "1",
+      "2",
+      "1",
+      "Aula 1"
+     ],
+     [
+      "2A",
+      "Inglés",
+      "3",
+      "2",
+      "2",
+      "Aula 1"
+     ],
+     [
+      "2A",
+      "Física",
+      "2",
+      "2",
+      "3",
+      "Aula 1"
+     ],
+     [
+      "2A",
+      "Química",
+      "2",
+      "3",
+      "1",
+      "Laboratorio"
+     ],
+     [
+      "2A",
+      "Matemáticas",
+      "1",
+      "3",
+      "2",
+      "Aula 1"
+     ],
+     [
+      "2A",
+      "Física",
+      "2",
+      "4",
+      "1",
+      "Aula 1"
+     ],
+     [
+      "2A",
+      "Química",
+      "2",
+      "4",
+      "2",
+      "Laboratorio"
+     ],
+     [
+      "2A",
+      "Inglés",
+      "3",
+      "4",
+      "3",
+      "Aula 1"
+     ],
+     [
+      "2A",
+      "Matemáticas",
+      "1",
+      "5",
+      "1",
+      "Aula 1"
+     ],
+     [
+      "2B",
+      "Física",
+      "2",
+      "1",
+      "1",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Matemáticas",
+      "1",
+      "1",
+      "2",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Inglés",
+      "3",
+      "1",
+      "3",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Química",
+      "3",
+      "2",
+      "1",
+      "Laboratorio"
+     ],
+     [
+      "2B",
+      "Matemáticas",
+      "1",
+      "2",
+      "2",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Inglés",
+      "3",
+      "2",
+      "3",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Matemáticas",
+      "1",
+      "3",
+      "1",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Física",
+      "2",
+      "3",
+      "2",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Química",
+      "3",
+      "3",
+      "3",
+      "Laboratorio"
+     ],
+     [
+      "2B",
+      "Matemáticas",
+      "1",
+      "4",
+      "1",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Física",
+      "2",
+      "4",
+      "3",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Química",
+      "3",
+      "5",
+      "1",
+      "Laboratorio"
+     ]
+    ],
+    "total": 24
+   },
+   "error": {
+    "mensaje": "duplicate key value violates unique constraint \"horario_aula\""
+   }
+  },
+  {
+   "inicio": 264,
+   "fin": 332,
+   "salida": "INSERT 0 1\n",
+   "tipo": "insert",
+   "tramos": {
+    "VALUES": [
+     284,
+     332
+    ]
+   },
+   "tabla": "horario",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "grupo",
+      "tipo": "text"
+     },
+     {
+      "nombre": "asignatura",
+      "tipo": "text"
+     },
+     {
+      "nombre": "profesor",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "dia",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "franja",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "aula",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "2A",
+      "Matemáticas",
+      "1",
+      "1",
+      "1",
+      "Aula 1"
+     ],
+     [
+      "2A",
+      "Física",
+      "2",
+      "1",
+      "2",
+      "Aula 1"
+     ],
+     [
+      "2A",
+      "Química",
+      "2",
+      "1",
+      "3",
+      "Laboratorio"
+     ],
+     [
+      "2A",
+      "Matemáticas",
+      "1",
+      "2",
+      "1",
+      "Aula 1"
+     ],
+     [
+      "2A",
+      "Inglés",
+      "3",
+      "2",
+      "2",
+      "Aula 1"
+     ],
+     [
+      "2A",
+      "Física",
+      "2",
+      "2",
+      "3",
+      "Aula 1"
+     ],
+     [
+      "2A",
+      "Química",
+      "2",
+      "3",
+      "1",
+      "Laboratorio"
+     ],
+     [
+      "2A",
+      "Matemáticas",
+      "1",
+      "3",
+      "2",
+      "Aula 1"
+     ],
+     [
+      "2A",
+      "Física",
+      "2",
+      "4",
+      "1",
+      "Aula 1"
+     ],
+     [
+      "2A",
+      "Química",
+      "2",
+      "4",
+      "2",
+      "Laboratorio"
+     ],
+     [
+      "2A",
+      "Inglés",
+      "3",
+      "4",
+      "3",
+      "Aula 1"
+     ],
+     [
+      "2A",
+      "Matemáticas",
+      "1",
+      "5",
+      "1",
+      "Aula 1"
+     ],
+     [
+      "2B",
+      "Física",
+      "2",
+      "1",
+      "1",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Matemáticas",
+      "1",
+      "1",
+      "2",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Inglés",
+      "3",
+      "1",
+      "3",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Química",
+      "3",
+      "2",
+      "1",
+      "Laboratorio"
+     ],
+     [
+      "2B",
+      "Matemáticas",
+      "1",
+      "2",
+      "2",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Inglés",
+      "3",
+      "2",
+      "3",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Matemáticas",
+      "1",
+      "3",
+      "1",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Física",
+      "2",
+      "3",
+      "2",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Química",
+      "3",
+      "3",
+      "3",
+      "Laboratorio"
+     ],
+     [
+      "2B",
+      "Matemáticas",
+      "1",
+      "4",
+      "1",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Física",
+      "2",
+      "4",
+      "3",
+      "Aula 2"
+     ],
+     [
+      "2B",
+      "Química",
+      "3",
+      "5",
+      "1",
+      "Laboratorio"
+     ]
+    ],
+    "total": 24
+   },
+   "filas_afectadas": 1,
+   "estado": "INSERT 0 1",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "grupo",
+      "tipo": "text"
+     },
+     {
+      "nombre": "asignatura",
+      "tipo": "text"
+     },
+     {
+      "nombre": "profesor",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "dia",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "franja",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "aula",
+      "tipo": "text"
+     },
+     {
+      "nombre": "__nueva",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "2A",
+      "Matemáticas",
+      "1",
+      "1",
+      "1",
+      "Aula 1",
+      "f"
+     ],
+     [
+      "2A",
+      "Física",
+      "2",
+      "1",
+      "2",
+      "Aula 1",
+      "f"
+     ],
+     [
+      "2A",
+      "Química",
+      "2",
+      "1",
+      "3",
+      "Laboratorio",
+      "f"
+     ],
+     [
+      "2A",
+      "Matemáticas",
+      "1",
+      "2",
+      "1",
+      "Aula 1",
+      "f"
+     ],
+     [
+      "2A",
+      "Inglés",
+      "3",
+      "2",
+      "2",
+      "Aula 1",
+      "f"
+     ],
+     [
+      "2A",
+      "Física",
+      "2",
+      "2",
+      "3",
+      "Aula 1",
+      "f"
+     ],
+     [
+      "2A",
+      "Química",
+      "2",
+      "3",
+      "1",
+      "Laboratorio",
+      "f"
+     ],
+     [
+      "2A",
+      "Matemáticas",
+      "1",
+      "3",
+      "2",
+      "Aula 1",
+      "f"
+     ],
+     [
+      "2A",
+      "Física",
+      "2",
+      "4",
+      "1",
+      "Aula 1",
+      "f"
+     ],
+     [
+      "2A",
+      "Química",
+      "2",
+      "4",
+      "2",
+      "Laboratorio",
+      "f"
+     ],
+     [
+      "2A",
+      "Inglés",
+      "3",
+      "4",
+      "3",
+      "Aula 1",
+      "f"
+     ],
+     [
+      "2A",
+      "Matemáticas",
+      "1",
+      "5",
+      "1",
+      "Aula 1",
+      "f"
+     ],
+     [
+      "2B",
+      "Física",
+      "2",
+      "1",
+      "1",
+      "Aula 2",
+      "f"
+     ],
+     [
+      "2B",
+      "Matemáticas",
+      "1",
+      "1",
+      "2",
+      "Aula 2",
+      "f"
+     ],
+     [
+      "2B",
+      "Inglés",
+      "3",
+      "1",
+      "3",
+      "Aula 2",
+      "f"
+     ],
+     [
+      "2B",
+      "Química",
+      "3",
+      "2",
+      "1",
+      "Laboratorio",
+      "f"
+     ],
+     [
+      "2B",
+      "Matemáticas",
+      "1",
+      "2",
+      "2",
+      "Aula 2",
+      "f"
+     ],
+     [
+      "2B",
+      "Inglés",
+      "3",
+      "2",
+      "3",
+      "Aula 2",
+      "f"
+     ],
+     [
+      "2B",
+      "Matemáticas",
+      "1",
+      "3",
+      "1",
+      "Aula 2",
+      "f"
+     ],
+     [
+      "2B",
+      "Física",
+      "2",
+      "3",
+      "2",
+      "Aula 2",
+      "f"
+     ],
+     [
+      "2B",
+      "Química",
+      "3",
+      "3",
+      "3",
+      "Laboratorio",
+      "f"
+     ],
+     [
+      "2B",
+      "Matemáticas",
+      "1",
+      "4",
+      "1",
+      "Aula 2",
+      "f"
+     ],
+     [
+      "2B",
+      "Física",
+      "2",
+      "4",
+      "3",
+      "Aula 2",
+      "f"
+     ],
+     [
+      "2B",
+      "Química",
+      "3",
+      "5",
+      "1",
+      "Laboratorio",
+      "f"
+     ],
+     [
+      "2B",
+      "Química",
+      "3",
+      "5",
+      "2",
+      "Laboratorio",
+      "t"
+     ]
+    ],
+    "total": 25
+   }
+  }
+ ]
+}

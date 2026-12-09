@@ -1,0 +1,2747 @@
+{
+ "codigo": "SELECT f.franja, f.inicio,\n       max(h.asignatura) FILTER (WHERE h.dia = 1) AS lunes,\n       max(h.asignatura) FILTER (WHERE h.dia = 2) AS martes,\n       max(h.asignatura) FILTER (WHERE h.dia = 3) AS miercoles,\n       max(h.asignatura) FILTER (WHERE h.dia = 4) AS jueves,\n       max(h.asignatura) FILTER (WHERE h.dia = 5) AS viernes\nFROM franjas f\nLEFT JOIN horario h ON h.franja = f.franja AND h.grupo = '2A'\nGROUP BY f.franja, f.inicio\nORDER BY f.franja;\nSELECT f.franja, f.inicio,\n       max(h.asignatura || ' ' || h.grupo) FILTER (WHERE h.dia = 1) AS lunes,\n       max(h.asignatura || ' ' || h.grupo) FILTER (WHERE h.dia = 2) AS martes,\n       max(h.asignatura || ' ' || h.grupo) FILTER (WHERE h.dia = 3) AS miercoles,\n       max(h.asignatura || ' ' || h.grupo) FILTER (WHERE h.dia = 4) AS jueves,\n       max(h.asignatura || ' ' || h.grupo) FILTER (WHERE h.dia = 5) AS viernes\nFROM franjas f\nLEFT JOIN horario h ON h.franja = f.franja AND h.profesor = 2\nGROUP BY f.franja, f.inicio\nORDER BY f.franja;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 456,
+   "salida": " franja |  inicio  |    lunes    |   martes    |  miercoles  | jueves  |   viernes   \n--------+----------+-------------+-------------+-------------+---------+-------------\n      1 | 09:00:00 | Matemáticas | Matemáticas | Química     | Física  | Matemáticas\n      2 | 10:00:00 | Física      | Inglés      | Matemáticas | Química | \n      3 | 11:30:00 | Química     | Física      |             | Inglés  | \n(3 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     333
+    ],
+    "FROM": [
+     334,
+     348
+    ],
+    "JOIN·1": [
+     349,
+     368
+    ],
+    "ON·1": [
+     369,
+     410
+    ],
+    "GROUP BY": [
+     411,
+     438
+    ],
+    "ORDER BY": [
+     439,
+     456
+    ]
+   },
+   "agrega": true,
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM franjas AS f",
+     "columnas": [
+      {
+       "nombre": "franja",
+       "tipo": "integer",
+       "origen": "franjas"
+      },
+      {
+       "nombre": "inicio",
+       "tipo": "time without time zone",
+       "origen": "franjas"
+      },
+      {
+       "nombre": "fin",
+       "tipo": "time without time zone",
+       "origen": "franjas"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "09:00:00",
+       "10:00:00"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00"
+      ]
+     ],
+     "total": 3
+    },
+    {
+     "etapa": "JOIN",
+     "consulta": "SELECT *, h.franja = f.franja AND h.grupo = '2A' AS \"__on\" FROM franjas AS f CROSS JOIN horario AS h",
+     "join": 1,
+     "tabla": "horario AS h",
+     "lado": "LEFT",
+     "columnas": [
+      {
+       "nombre": "franja",
+       "tipo": "integer",
+       "origen": "franjas"
+      },
+      {
+       "nombre": "inicio",
+       "tipo": "time without time zone",
+       "origen": "franjas"
+      },
+      {
+       "nombre": "fin",
+       "tipo": "time without time zone",
+       "origen": "franjas"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text",
+       "origen": "horario"
+      },
+      {
+       "nombre": "asignatura",
+       "tipo": "text",
+       "origen": "horario"
+      },
+      {
+       "nombre": "profesor",
+       "tipo": "integer",
+       "origen": "horario"
+      },
+      {
+       "nombre": "dia",
+       "tipo": "integer",
+       "origen": "horario"
+      },
+      {
+       "nombre": "franja",
+       "tipo": "integer",
+       "origen": "horario"
+      },
+      {
+       "nombre": "aula",
+       "tipo": "text",
+       "origen": "horario"
+      },
+      {
+       "nombre": "__on",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Matemáticas",
+       "1",
+       "1",
+       "1",
+       "Aula 1",
+       "t"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Matemáticas",
+       "1",
+       "1",
+       "1",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Matemáticas",
+       "1",
+       "1",
+       "1",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Física",
+       "2",
+       "1",
+       "2",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Física",
+       "2",
+       "1",
+       "2",
+       "Aula 1",
+       "t"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Física",
+       "2",
+       "1",
+       "2",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Química",
+       "2",
+       "1",
+       "3",
+       "Laboratorio",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Química",
+       "2",
+       "1",
+       "3",
+       "Laboratorio",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Química",
+       "2",
+       "1",
+       "3",
+       "Laboratorio",
+       "t"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Matemáticas",
+       "1",
+       "2",
+       "1",
+       "Aula 1",
+       "t"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Matemáticas",
+       "1",
+       "2",
+       "1",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Matemáticas",
+       "1",
+       "2",
+       "1",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Inglés",
+       "3",
+       "2",
+       "2",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Inglés",
+       "3",
+       "2",
+       "2",
+       "Aula 1",
+       "t"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Inglés",
+       "3",
+       "2",
+       "2",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Física",
+       "2",
+       "2",
+       "3",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Física",
+       "2",
+       "2",
+       "3",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Física",
+       "2",
+       "2",
+       "3",
+       "Aula 1",
+       "t"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Química",
+       "2",
+       "3",
+       "1",
+       "Laboratorio",
+       "t"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Química",
+       "2",
+       "3",
+       "1",
+       "Laboratorio",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Química",
+       "2",
+       "3",
+       "1",
+       "Laboratorio",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Matemáticas",
+       "1",
+       "3",
+       "2",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Matemáticas",
+       "1",
+       "3",
+       "2",
+       "Aula 1",
+       "t"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Matemáticas",
+       "1",
+       "3",
+       "2",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Física",
+       "2",
+       "4",
+       "1",
+       "Aula 1",
+       "t"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Física",
+       "2",
+       "4",
+       "1",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Física",
+       "2",
+       "4",
+       "1",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Química",
+       "2",
+       "4",
+       "2",
+       "Laboratorio",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Química",
+       "2",
+       "4",
+       "2",
+       "Laboratorio",
+       "t"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Química",
+       "2",
+       "4",
+       "2",
+       "Laboratorio",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Inglés",
+       "3",
+       "4",
+       "3",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Inglés",
+       "3",
+       "4",
+       "3",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Inglés",
+       "3",
+       "4",
+       "3",
+       "Aula 1",
+       "t"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Matemáticas",
+       "1",
+       "5",
+       "1",
+       "Aula 1",
+       "t"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Matemáticas",
+       "1",
+       "5",
+       "1",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Matemáticas",
+       "1",
+       "5",
+       "1",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "Física",
+       "2",
+       "1",
+       "1",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "Física",
+       "2",
+       "1",
+       "1",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "Física",
+       "2",
+       "1",
+       "1",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "Matemáticas",
+       "1",
+       "1",
+       "2",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "Matemáticas",
+       "1",
+       "1",
+       "2",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "Matemáticas",
+       "1",
+       "1",
+       "2",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "Inglés",
+       "3",
+       "1",
+       "3",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "Inglés",
+       "3",
+       "1",
+       "3",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "Inglés",
+       "3",
+       "1",
+       "3",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "Química",
+       "3",
+       "2",
+       "1",
+       "Laboratorio",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "Química",
+       "3",
+       "2",
+       "1",
+       "Laboratorio",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "Química",
+       "3",
+       "2",
+       "1",
+       "Laboratorio",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "Matemáticas",
+       "1",
+       "2",
+       "2",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "Matemáticas",
+       "1",
+       "2",
+       "2",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "Matemáticas",
+       "1",
+       "2",
+       "2",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "Inglés",
+       "3",
+       "2",
+       "3",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "Inglés",
+       "3",
+       "2",
+       "3",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "Inglés",
+       "3",
+       "2",
+       "3",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "Matemáticas",
+       "1",
+       "3",
+       "1",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "Matemáticas",
+       "1",
+       "3",
+       "1",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "Matemáticas",
+       "1",
+       "3",
+       "1",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "Física",
+       "2",
+       "3",
+       "2",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "Física",
+       "2",
+       "3",
+       "2",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "Física",
+       "2",
+       "3",
+       "2",
+       "Aula 2",
+       "f"
+      ]
+     ],
+     "total": 72,
+     "recuentos": {
+      "__on": {
+       "t": 12,
+       "f": 60,
+       "nulo": 0
+      }
+     }
+    },
+    {
+     "etapa": "ON",
+     "consulta": "SELECT * FROM franjas AS f LEFT JOIN horario AS h ON h.franja = f.franja AND h.grupo = '2A'",
+     "join": 1,
+     "tabla": "horario AS h",
+     "lado": "LEFT",
+     "cruzado": false,
+     "columnas": [
+      {
+       "nombre": "franja",
+       "tipo": "integer",
+       "origen": "franjas"
+      },
+      {
+       "nombre": "inicio",
+       "tipo": "time without time zone",
+       "origen": "franjas"
+      },
+      {
+       "nombre": "fin",
+       "tipo": "time without time zone",
+       "origen": "franjas"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text",
+       "origen": "horario"
+      },
+      {
+       "nombre": "asignatura",
+       "tipo": "text",
+       "origen": "horario"
+      },
+      {
+       "nombre": "profesor",
+       "tipo": "integer",
+       "origen": "horario"
+      },
+      {
+       "nombre": "dia",
+       "tipo": "integer",
+       "origen": "horario"
+      },
+      {
+       "nombre": "franja",
+       "tipo": "integer",
+       "origen": "horario"
+      },
+      {
+       "nombre": "aula",
+       "tipo": "text",
+       "origen": "horario"
+      },
+      {
+       "nombre": "__sin_pareja",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Matemáticas",
+       "1",
+       "1",
+       "1",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Física",
+       "2",
+       "1",
+       "2",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Química",
+       "2",
+       "1",
+       "3",
+       "Laboratorio",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Matemáticas",
+       "1",
+       "2",
+       "1",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Inglés",
+       "3",
+       "2",
+       "2",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Física",
+       "2",
+       "2",
+       "3",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Química",
+       "2",
+       "3",
+       "1",
+       "Laboratorio",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Matemáticas",
+       "1",
+       "3",
+       "2",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Física",
+       "2",
+       "4",
+       "1",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Química",
+       "2",
+       "4",
+       "2",
+       "Laboratorio",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Inglés",
+       "3",
+       "4",
+       "3",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Matemáticas",
+       "1",
+       "5",
+       "1",
+       "Aula 1",
+       "f"
+      ]
+     ],
+     "total": 12,
+     "sin_pareja": 0
+    },
+    {
+     "etapa": "GROUP BY",
+     "consulta": "SELECT *, DENSE_RANK() OVER (ORDER BY f.franja, f.inicio) AS \"__grupo\" FROM franjas AS f LEFT JOIN horario AS h ON h.franja = f.franja AND h.grupo = '2A' ORDER BY f.franja, f.inicio",
+     "columnas": [
+      {
+       "nombre": "franja",
+       "tipo": "integer",
+       "origen": "franjas"
+      },
+      {
+       "nombre": "inicio",
+       "tipo": "time without time zone",
+       "origen": "franjas"
+      },
+      {
+       "nombre": "fin",
+       "tipo": "time without time zone",
+       "origen": "franjas"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text",
+       "origen": "horario"
+      },
+      {
+       "nombre": "asignatura",
+       "tipo": "text",
+       "origen": "horario"
+      },
+      {
+       "nombre": "profesor",
+       "tipo": "integer",
+       "origen": "horario"
+      },
+      {
+       "nombre": "dia",
+       "tipo": "integer",
+       "origen": "horario"
+      },
+      {
+       "nombre": "franja",
+       "tipo": "integer",
+       "origen": "horario"
+      },
+      {
+       "nombre": "aula",
+       "tipo": "text",
+       "origen": "horario"
+      },
+      {
+       "nombre": "__grupo",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Matemáticas",
+       "1",
+       "5",
+       "1",
+       "Aula 1",
+       "1"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Matemáticas",
+       "1",
+       "2",
+       "1",
+       "Aula 1",
+       "1"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Química",
+       "2",
+       "3",
+       "1",
+       "Laboratorio",
+       "1"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Física",
+       "2",
+       "4",
+       "1",
+       "Aula 1",
+       "1"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Matemáticas",
+       "1",
+       "1",
+       "1",
+       "Aula 1",
+       "1"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Física",
+       "2",
+       "1",
+       "2",
+       "Aula 1",
+       "2"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Química",
+       "2",
+       "4",
+       "2",
+       "Laboratorio",
+       "2"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Matemáticas",
+       "1",
+       "3",
+       "2",
+       "Aula 1",
+       "2"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Inglés",
+       "3",
+       "2",
+       "2",
+       "Aula 1",
+       "2"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Química",
+       "2",
+       "1",
+       "3",
+       "Laboratorio",
+       "3"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Inglés",
+       "3",
+       "4",
+       "3",
+       "Aula 1",
+       "3"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Física",
+       "2",
+       "2",
+       "3",
+       "Aula 1",
+       "3"
+      ]
+     ],
+     "total": 12,
+     "claves": [
+      "f.franja",
+      "f.inicio"
+     ]
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT f.franja, f.inicio, MAX(h.asignatura) FILTER(WHERE h.dia = 1) AS lunes, MAX(h.asignatura) FILTER(WHERE h.dia = 2) AS martes, MAX(h.asignatura) FILTER(WHERE h.dia = 3) AS miercoles, MAX(h.asignatura) FILTER(WHERE h.dia = 4) AS jueves, MAX(h.asignatura) FILTER(WHERE h.dia = 5) AS viernes FROM franjas AS f LEFT JOIN horario AS h ON h.franja = f.franja AND h.grupo = '2A' GROUP BY f.franja, f.inicio",
+     "columnas": [
+      {
+       "nombre": "franja",
+       "tipo": "integer",
+       "origen": "franjas"
+      },
+      {
+       "nombre": "inicio",
+       "tipo": "time without time zone",
+       "origen": "franjas"
+      },
+      {
+       "nombre": "lunes",
+       "tipo": "text"
+      },
+      {
+       "nombre": "martes",
+       "tipo": "text"
+      },
+      {
+       "nombre": "miercoles",
+       "tipo": "text"
+      },
+      {
+       "nombre": "jueves",
+       "tipo": "text"
+      },
+      {
+       "nombre": "viernes",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "09:00:00",
+       "Matemáticas",
+       "Matemáticas",
+       "Química",
+       "Física",
+       "Matemáticas"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "Química",
+       "Física",
+       null,
+       "Inglés",
+       null
+      ],
+      [
+       "2",
+       "10:00:00",
+       "Física",
+       "Inglés",
+       "Matemáticas",
+       "Química",
+       null
+      ]
+     ],
+     "total": 3
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT f.franja, f.inicio, MAX(h.asignatura) FILTER(WHERE h.dia = 1) AS lunes, MAX(h.asignatura) FILTER(WHERE h.dia = 2) AS martes, MAX(h.asignatura) FILTER(WHERE h.dia = 3) AS miercoles, MAX(h.asignatura) FILTER(WHERE h.dia = 4) AS jueves, MAX(h.asignatura) FILTER(WHERE h.dia = 5) AS viernes FROM franjas AS f LEFT JOIN horario AS h ON h.franja = f.franja AND h.grupo = '2A' GROUP BY f.franja, f.inicio ORDER BY f.franja",
+     "columnas": [
+      {
+       "nombre": "franja",
+       "tipo": "integer",
+       "origen": "franjas"
+      },
+      {
+       "nombre": "inicio",
+       "tipo": "time without time zone",
+       "origen": "franjas"
+      },
+      {
+       "nombre": "lunes",
+       "tipo": "text"
+      },
+      {
+       "nombre": "martes",
+       "tipo": "text"
+      },
+      {
+       "nombre": "miercoles",
+       "tipo": "text"
+      },
+      {
+       "nombre": "jueves",
+       "tipo": "text"
+      },
+      {
+       "nombre": "viernes",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "09:00:00",
+       "Matemáticas",
+       "Matemáticas",
+       "Química",
+       "Física",
+       "Matemáticas"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "Física",
+       "Inglés",
+       "Matemáticas",
+       "Química",
+       null
+      ],
+      [
+       "3",
+       "11:30:00",
+       "Química",
+       "Física",
+       null,
+       "Inglés",
+       null
+      ]
+     ],
+     "total": 3
+    }
+   ]
+  },
+  {
+   "inicio": 458,
+   "fin": 1004,
+   "salida": " franja |  inicio  |   lunes    |  martes   | miercoles  |   jueves   | viernes \n--------+----------+------------+-----------+------------+------------+---------\n      1 | 09:00:00 | Física 2B  |           | Química 2A | Física 2A  | \n      2 | 10:00:00 | Física 2A  |           | Física 2B  | Química 2A | \n      3 | 11:30:00 | Química 2A | Física 2A |            | Física 2B  | \n(3 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     458,
+     881
+    ],
+    "FROM": [
+     882,
+     896
+    ],
+    "JOIN·1": [
+     897,
+     916
+    ],
+    "ON·1": [
+     917,
+     958
+    ],
+    "GROUP BY": [
+     959,
+     986
+    ],
+    "ORDER BY": [
+     987,
+     1004
+    ]
+   },
+   "agrega": true,
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM franjas AS f",
+     "columnas": [
+      {
+       "nombre": "franja",
+       "tipo": "integer",
+       "origen": "franjas"
+      },
+      {
+       "nombre": "inicio",
+       "tipo": "time without time zone",
+       "origen": "franjas"
+      },
+      {
+       "nombre": "fin",
+       "tipo": "time without time zone",
+       "origen": "franjas"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "09:00:00",
+       "10:00:00"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00"
+      ]
+     ],
+     "total": 3
+    },
+    {
+     "etapa": "JOIN",
+     "consulta": "SELECT *, h.franja = f.franja AND h.profesor = 2 AS \"__on\" FROM franjas AS f CROSS JOIN horario AS h",
+     "join": 1,
+     "tabla": "horario AS h",
+     "lado": "LEFT",
+     "columnas": [
+      {
+       "nombre": "franja",
+       "tipo": "integer",
+       "origen": "franjas"
+      },
+      {
+       "nombre": "inicio",
+       "tipo": "time without time zone",
+       "origen": "franjas"
+      },
+      {
+       "nombre": "fin",
+       "tipo": "time without time zone",
+       "origen": "franjas"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text",
+       "origen": "horario"
+      },
+      {
+       "nombre": "asignatura",
+       "tipo": "text",
+       "origen": "horario"
+      },
+      {
+       "nombre": "profesor",
+       "tipo": "integer",
+       "origen": "horario"
+      },
+      {
+       "nombre": "dia",
+       "tipo": "integer",
+       "origen": "horario"
+      },
+      {
+       "nombre": "franja",
+       "tipo": "integer",
+       "origen": "horario"
+      },
+      {
+       "nombre": "aula",
+       "tipo": "text",
+       "origen": "horario"
+      },
+      {
+       "nombre": "__on",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Matemáticas",
+       "1",
+       "1",
+       "1",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Matemáticas",
+       "1",
+       "1",
+       "1",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Matemáticas",
+       "1",
+       "1",
+       "1",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Física",
+       "2",
+       "1",
+       "2",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Física",
+       "2",
+       "1",
+       "2",
+       "Aula 1",
+       "t"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Física",
+       "2",
+       "1",
+       "2",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Química",
+       "2",
+       "1",
+       "3",
+       "Laboratorio",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Química",
+       "2",
+       "1",
+       "3",
+       "Laboratorio",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Química",
+       "2",
+       "1",
+       "3",
+       "Laboratorio",
+       "t"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Matemáticas",
+       "1",
+       "2",
+       "1",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Matemáticas",
+       "1",
+       "2",
+       "1",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Matemáticas",
+       "1",
+       "2",
+       "1",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Inglés",
+       "3",
+       "2",
+       "2",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Inglés",
+       "3",
+       "2",
+       "2",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Inglés",
+       "3",
+       "2",
+       "2",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Física",
+       "2",
+       "2",
+       "3",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Física",
+       "2",
+       "2",
+       "3",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Física",
+       "2",
+       "2",
+       "3",
+       "Aula 1",
+       "t"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Química",
+       "2",
+       "3",
+       "1",
+       "Laboratorio",
+       "t"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Química",
+       "2",
+       "3",
+       "1",
+       "Laboratorio",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Química",
+       "2",
+       "3",
+       "1",
+       "Laboratorio",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Matemáticas",
+       "1",
+       "3",
+       "2",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Matemáticas",
+       "1",
+       "3",
+       "2",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Matemáticas",
+       "1",
+       "3",
+       "2",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Física",
+       "2",
+       "4",
+       "1",
+       "Aula 1",
+       "t"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Física",
+       "2",
+       "4",
+       "1",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Física",
+       "2",
+       "4",
+       "1",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Química",
+       "2",
+       "4",
+       "2",
+       "Laboratorio",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Química",
+       "2",
+       "4",
+       "2",
+       "Laboratorio",
+       "t"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Química",
+       "2",
+       "4",
+       "2",
+       "Laboratorio",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Inglés",
+       "3",
+       "4",
+       "3",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Inglés",
+       "3",
+       "4",
+       "3",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Inglés",
+       "3",
+       "4",
+       "3",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Matemáticas",
+       "1",
+       "5",
+       "1",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Matemáticas",
+       "1",
+       "5",
+       "1",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Matemáticas",
+       "1",
+       "5",
+       "1",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "Física",
+       "2",
+       "1",
+       "1",
+       "Aula 2",
+       "t"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "Física",
+       "2",
+       "1",
+       "1",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "Física",
+       "2",
+       "1",
+       "1",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "Matemáticas",
+       "1",
+       "1",
+       "2",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "Matemáticas",
+       "1",
+       "1",
+       "2",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "Matemáticas",
+       "1",
+       "1",
+       "2",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "Inglés",
+       "3",
+       "1",
+       "3",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "Inglés",
+       "3",
+       "1",
+       "3",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "Inglés",
+       "3",
+       "1",
+       "3",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "Química",
+       "3",
+       "2",
+       "1",
+       "Laboratorio",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "Química",
+       "3",
+       "2",
+       "1",
+       "Laboratorio",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "Química",
+       "3",
+       "2",
+       "1",
+       "Laboratorio",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "Matemáticas",
+       "1",
+       "2",
+       "2",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "Matemáticas",
+       "1",
+       "2",
+       "2",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "Matemáticas",
+       "1",
+       "2",
+       "2",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "Inglés",
+       "3",
+       "2",
+       "3",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "Inglés",
+       "3",
+       "2",
+       "3",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "Inglés",
+       "3",
+       "2",
+       "3",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "Matemáticas",
+       "1",
+       "3",
+       "1",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "Matemáticas",
+       "1",
+       "3",
+       "1",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "Matemáticas",
+       "1",
+       "3",
+       "1",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "Física",
+       "2",
+       "3",
+       "2",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "Física",
+       "2",
+       "3",
+       "2",
+       "Aula 2",
+       "t"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "Física",
+       "2",
+       "3",
+       "2",
+       "Aula 2",
+       "f"
+      ]
+     ],
+     "total": 72,
+     "recuentos": {
+      "__on": {
+       "t": 9,
+       "f": 63,
+       "nulo": 0
+      }
+     }
+    },
+    {
+     "etapa": "ON",
+     "consulta": "SELECT * FROM franjas AS f LEFT JOIN horario AS h ON h.franja = f.franja AND h.profesor = 2",
+     "join": 1,
+     "tabla": "horario AS h",
+     "lado": "LEFT",
+     "cruzado": false,
+     "columnas": [
+      {
+       "nombre": "franja",
+       "tipo": "integer",
+       "origen": "franjas"
+      },
+      {
+       "nombre": "inicio",
+       "tipo": "time without time zone",
+       "origen": "franjas"
+      },
+      {
+       "nombre": "fin",
+       "tipo": "time without time zone",
+       "origen": "franjas"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text",
+       "origen": "horario"
+      },
+      {
+       "nombre": "asignatura",
+       "tipo": "text",
+       "origen": "horario"
+      },
+      {
+       "nombre": "profesor",
+       "tipo": "integer",
+       "origen": "horario"
+      },
+      {
+       "nombre": "dia",
+       "tipo": "integer",
+       "origen": "horario"
+      },
+      {
+       "nombre": "franja",
+       "tipo": "integer",
+       "origen": "horario"
+      },
+      {
+       "nombre": "aula",
+       "tipo": "text",
+       "origen": "horario"
+      },
+      {
+       "nombre": "__sin_pareja",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Física",
+       "2",
+       "1",
+       "2",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Química",
+       "2",
+       "1",
+       "3",
+       "Laboratorio",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Física",
+       "2",
+       "2",
+       "3",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Química",
+       "2",
+       "3",
+       "1",
+       "Laboratorio",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Física",
+       "2",
+       "4",
+       "1",
+       "Aula 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Química",
+       "2",
+       "4",
+       "2",
+       "Laboratorio",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "Física",
+       "2",
+       "1",
+       "1",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "Física",
+       "2",
+       "3",
+       "2",
+       "Aula 2",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "Física",
+       "2",
+       "4",
+       "3",
+       "Aula 2",
+       "f"
+      ]
+     ],
+     "total": 9,
+     "sin_pareja": 0
+    },
+    {
+     "etapa": "GROUP BY",
+     "consulta": "SELECT *, DENSE_RANK() OVER (ORDER BY f.franja, f.inicio) AS \"__grupo\" FROM franjas AS f LEFT JOIN horario AS h ON h.franja = f.franja AND h.profesor = 2 ORDER BY f.franja, f.inicio",
+     "columnas": [
+      {
+       "nombre": "franja",
+       "tipo": "integer",
+       "origen": "franjas"
+      },
+      {
+       "nombre": "inicio",
+       "tipo": "time without time zone",
+       "origen": "franjas"
+      },
+      {
+       "nombre": "fin",
+       "tipo": "time without time zone",
+       "origen": "franjas"
+      },
+      {
+       "nombre": "grupo",
+       "tipo": "text",
+       "origen": "horario"
+      },
+      {
+       "nombre": "asignatura",
+       "tipo": "text",
+       "origen": "horario"
+      },
+      {
+       "nombre": "profesor",
+       "tipo": "integer",
+       "origen": "horario"
+      },
+      {
+       "nombre": "dia",
+       "tipo": "integer",
+       "origen": "horario"
+      },
+      {
+       "nombre": "franja",
+       "tipo": "integer",
+       "origen": "horario"
+      },
+      {
+       "nombre": "aula",
+       "tipo": "text",
+       "origen": "horario"
+      },
+      {
+       "nombre": "__grupo",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Química",
+       "2",
+       "3",
+       "1",
+       "Laboratorio",
+       "1"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "Física",
+       "2",
+       "1",
+       "1",
+       "Aula 2",
+       "1"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Física",
+       "2",
+       "4",
+       "1",
+       "Aula 1",
+       "1"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Física",
+       "2",
+       "1",
+       "2",
+       "Aula 1",
+       "2"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Química",
+       "2",
+       "4",
+       "2",
+       "Laboratorio",
+       "2"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "Física",
+       "2",
+       "3",
+       "2",
+       "Aula 2",
+       "2"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Química",
+       "2",
+       "1",
+       "3",
+       "Laboratorio",
+       "3"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Física",
+       "2",
+       "2",
+       "3",
+       "Aula 1",
+       "3"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "Física",
+       "2",
+       "4",
+       "3",
+       "Aula 2",
+       "3"
+      ]
+     ],
+     "total": 9,
+     "claves": [
+      "f.franja",
+      "f.inicio"
+     ]
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT f.franja, f.inicio, MAX(h.asignatura || ' ' || h.grupo) FILTER(WHERE h.dia = 1) AS lunes, MAX(h.asignatura || ' ' || h.grupo) FILTER(WHERE h.dia = 2) AS martes, MAX(h.asignatura || ' ' || h.grupo) FILTER(WHERE h.dia = 3) AS miercoles, MAX(h.asignatura || ' ' || h.grupo) FILTER(WHERE h.dia = 4) AS jueves, MAX(h.asignatura || ' ' || h.grupo) FILTER(WHERE h.dia = 5) AS viernes FROM franjas AS f LEFT JOIN horario AS h ON h.franja = f.franja AND h.profesor = 2 GROUP BY f.franja, f.inicio",
+     "columnas": [
+      {
+       "nombre": "franja",
+       "tipo": "integer",
+       "origen": "franjas"
+      },
+      {
+       "nombre": "inicio",
+       "tipo": "time without time zone",
+       "origen": "franjas"
+      },
+      {
+       "nombre": "lunes",
+       "tipo": "text"
+      },
+      {
+       "nombre": "martes",
+       "tipo": "text"
+      },
+      {
+       "nombre": "miercoles",
+       "tipo": "text"
+      },
+      {
+       "nombre": "jueves",
+       "tipo": "text"
+      },
+      {
+       "nombre": "viernes",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "09:00:00",
+       "Física 2B",
+       null,
+       "Química 2A",
+       "Física 2A",
+       null
+      ],
+      [
+       "3",
+       "11:30:00",
+       "Química 2A",
+       "Física 2A",
+       null,
+       "Física 2B",
+       null
+      ],
+      [
+       "2",
+       "10:00:00",
+       "Física 2A",
+       null,
+       "Física 2B",
+       "Química 2A",
+       null
+      ]
+     ],
+     "total": 3
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT f.franja, f.inicio, MAX(h.asignatura || ' ' || h.grupo) FILTER(WHERE h.dia = 1) AS lunes, MAX(h.asignatura || ' ' || h.grupo) FILTER(WHERE h.dia = 2) AS martes, MAX(h.asignatura || ' ' || h.grupo) FILTER(WHERE h.dia = 3) AS miercoles, MAX(h.asignatura || ' ' || h.grupo) FILTER(WHERE h.dia = 4) AS jueves, MAX(h.asignatura || ' ' || h.grupo) FILTER(WHERE h.dia = 5) AS viernes FROM franjas AS f LEFT JOIN horario AS h ON h.franja = f.franja AND h.profesor = 2 GROUP BY f.franja, f.inicio ORDER BY f.franja",
+     "columnas": [
+      {
+       "nombre": "franja",
+       "tipo": "integer",
+       "origen": "franjas"
+      },
+      {
+       "nombre": "inicio",
+       "tipo": "time without time zone",
+       "origen": "franjas"
+      },
+      {
+       "nombre": "lunes",
+       "tipo": "text"
+      },
+      {
+       "nombre": "martes",
+       "tipo": "text"
+      },
+      {
+       "nombre": "miercoles",
+       "tipo": "text"
+      },
+      {
+       "nombre": "jueves",
+       "tipo": "text"
+      },
+      {
+       "nombre": "viernes",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "09:00:00",
+       "Física 2B",
+       null,
+       "Química 2A",
+       "Física 2A",
+       null
+      ],
+      [
+       "2",
+       "10:00:00",
+       "Física 2A",
+       null,
+       "Física 2B",
+       "Química 2A",
+       null
+      ],
+      [
+       "3",
+       "11:30:00",
+       "Química 2A",
+       "Física 2A",
+       null,
+       "Física 2B",
+       null
+      ]
+     ],
+     "total": 3
+    }
+   ]
+  }
+ ]
+}

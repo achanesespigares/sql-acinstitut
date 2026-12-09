@@ -601,7 +601,13 @@ function dibuja(el, C, D) {
           ": si es falsa o NULL, el bloque se para con un error. " + (asserts === 1 ? "Se cumple" : "Se cumplen todas") + ", así que no pasa nada: psql escribe solo " + codigo("DO") + ". <b>La prueba pasa.</b>";
       return intro + "Termina sin error, y psql escribe " + codigo("DO") + ".";
     }
+    // ¿hay una transacción abierta? (la última de BEGIN, COMMIT o ROLLBACK antes de este paso es un BEGIN)
+    const previas = D.pasos.filter(x => x.inicio < p.inicio && ["transaction", "commit", "rollback"].includes(x.tipo));
+    const abierta = previas.length > 0 && previas[previas.length - 1].tipo === "transaction";
+    const desde = abierta ? previas[previas.length - 1].inicio : null;
     if (p.error && paso.fase !== "antes") return "PostgreSQL rechaza la instrucción: " + esc(p.error.mensaje) + ". No cambia nada" + (tabla ? " en " + tabla : "") + ", y psql escribe el error." +
+      (abierta ? " Como hay una transacción abierta, queda <b>rota</b>: PostgreSQL no hará nada más en ella hasta un " + codigo("ROLLBACK") + "." : "") +
+      (/violates exclusion constraint/.test(p.error.mensaje) ? " Es una restricción de <b>exclusión</b>: no deja guardar una fila que choque con otra que ya está. Una clave con " + codigo("WITHOUT OVERLAPS") + " es una de ellas: la misma clave con dos rangos que se solapan, choca." : "") +
       (/is violated by some row/.test(p.error.mensaje) ? " Una regla no se puede añadir si alguna fila de la tabla ya la incumple: PostgreSQL las mira todas antes de aceptarla." :
        /generation expression is not immutable/.test(p.error.mensaje) ? " Una columna calculada tiene que dar siempre lo mismo para la misma fila, y esta expresión depende de algo que cambia, como el día de hoy." :
        /violates check option for view/.test(p.error.mensaje) ? " La vista se creó con " + codigo("WITH CHECK OPTION") + ": no deja guardar a través de ella una fila que ella misma no vería, porque no cumple su WHERE." :
@@ -766,7 +772,15 @@ function dibuja(el, C, D) {
           (ext ? " Esta vez mide también la estadística que se le pidió con " + codigo("CREATE STATISTICS") + "." : "") + " psql escribe " + codigo(p.estado || "ANALYZE") + ".";
       }
       case "transaction": return "<code>BEGIN</code> abre una transacción: desde aquí, los cambios son provisionales hasta un <code>COMMIT</code>, que los guarda, o un <code>ROLLBACK</code>, que los deshace.";
-      case "rollback": return "<code>ROLLBACK</code> deshace todo lo hecho desde el <code>BEGIN</code>, como si no hubiera pasado nada.";
+      case "rollback": {
+        // los ALTER y CREATE de dentro también se deshacen (capítulo 27); y una transacción rota solo admite ROLLBACK
+        const dentro = D.pasos.filter(x => x.inicio > (desde ?? -1) && x.inicio < p.inicio);
+        const cambia = dentro.some(x => (x.tipo === "alter" || x.tipo === "create") && !x.error);
+        const rota = dentro.some(x => x.error);
+        return "<code>ROLLBACK</code> deshace todo lo hecho desde el <code>BEGIN</code>, como si no hubiera pasado nada." +
+          (cambia ? " También los cambios en las tablas: en PostgreSQL, un " + codigo("ALTER TABLE") + " o un " + codigo("CREATE") + " van dentro de la transacción, como un " + codigo("INSERT") + "." : "") +
+          (rota ? " Con una transacción rota, es lo único que se puede hacer." : "");
+      }
       case "commit": return "<code>COMMIT</code> guarda para siempre todo lo hecho desde el <code>BEGIN</code>." +
         (/\bSET\s+CONSTRAINTS\b[^;]*\bDEFERRED\b/i.test(T) && !p.error ? " Antes, mira las reglas aplazadas con la base de datos tal como queda: ahora se cumplen." : "");
     }

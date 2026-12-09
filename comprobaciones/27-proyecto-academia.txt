@@ -1,0 +1,313 @@
+   relname   | filas 
+-------------+-------
+ alumnos     |     8
+ asignaturas |     4
+ aulas       |     3
+ clases      |     8
+ examenes    |    12
+ franjas     |     3
+ grupos      |     2
+ horario     |    24
+ matriculas  |     9
+ notas       |    46
+ profesores  |     3
+(11 rows)
+
+    tabla    |               conname                | contype 
+-------------+--------------------------------------+---------
+ alumnos     | alumnos_correo_key                   | u
+ alumnos     | alumnos_pkey                         | p
+ alumnos     | correo_valido                        | c
+ profesores  | correo_valido                        | c
+ profesores  | profesores_correo_key                | u
+ profesores  | profesores_pkey                      | p
+ asignaturas | asignaturas_horas_check              | c
+ asignaturas | asignaturas_pkey                     | p
+ aulas       | aulas_pkey                           | p
+ aulas       | aulas_plazas_check                   | c
+ grupos      | grupos_pkey                          | p
+ grupos      | grupos_plazas_check                  | c
+ clases      | clases_asignatura_fkey               | f
+ clases      | clases_grupo_asignatura_profesor_key | u
+ clases      | clases_grupo_fkey                    | f
+ clases      | clases_pkey                          | p
+ clases      | clases_profesor_fkey                 | f
+ franjas     | franjas_check                        | c
+ franjas     | franjas_pkey                         | p
+ horario     | horario_aula                         | u
+ horario     | horario_aula_fkey                    | f
+ horario     | horario_clase                        | f
+ horario     | horario_dia_check                    | c
+ horario     | horario_franja_fkey                  | f
+ horario     | horario_grupo                        | p
+ horario     | horario_profesor                     | u
+ matriculas  | matriculas_alumno_fkey               | f
+ matriculas  | matriculas_grupo_fkey                | f
+ matriculas  | matriculas_vigencia_check            | c
+ matriculas  | un_grupo_a_la_vez                    | p
+ examenes    | examenes_grupo_asignatura_fkey       | f
+ examenes    | examenes_peso_check                  | c
+ examenes    | examenes_pkey                        | p
+ notas       | notas_alumno_fkey                    | f
+ notas       | notas_examen_fkey                    | f
+ notas       | notas_nota_check                     | c
+ notas       | notas_pkey                           | p
+(37 rows)
+
+ grupo | asignatura | profesor | dia | franja |  aula  
+-------+------------+----------+-----+--------+--------
+ 2A    | Física     |        2 |   1 |      2 | Aula 1
+(1 row)
+
+ franja | grupo | asignatura  | nombre |    aula     
+--------+-------+-------------+--------+-------------
+      1 | 2A    | Física      | Jordi  | Aula 1
+      1 | 2B    | Matemáticas | Marta  | Aula 2
+      2 | 2A    | Química     | Jordi  | Laboratorio
+      3 | 2A    | Inglés      | Laia   | Aula 1
+      3 | 2B    | Física      | Jordi  | Aula 2
+(5 rows)
+
+psql:datos/proyectos/academia/4-pruebas.sql:45: ERROR:  una clase con más o menos horas que su asignatura
+CONTEXT:  PL/pgSQL function inline_code_block line 16 at ASSERT
+ el_10 | el_11 | abierto | sin_final 
+-------+-------+---------+-----------
+ t     | f     | t       | t
+(1 row)
+
+psql:29: NOTICE:  drop cascades to constraint un_grupo_a_la_vez on table matriculas
+psql:30: ERROR:  data type integer has no default operator class for access method "gist"
+HINT:  You must specify an operator class for the index or define a default operator class for the data type.
+      indice       | amname 
+-------------------+--------
+ un_grupo_a_la_vez | gist
+(1 row)
+
+psql:36: ERROR:  new row for relation "matriculas" violates check constraint "matriculas_vigencia_check"
+DETAIL:  Failing row contains (1, 2B, empty).
+ nombre | asignatura | pesos 
+--------+------------+-------
+(0 rows)
+
+ alumno | asignatura  | examenes | con_nota | media 
+--------+-------------+----------+----------+-------
+ Aisha  | Física      |        2 |        2 |  8.90
+ Aisha  | Inglés      |        1 |        1 |  8.40
+ Aisha  | Matemáticas |        2 |        2 |  9.44
+ Aisha  | Química     |        1 |        1 |  9.50
+ Elena  | Física      |        2 |        2 |  6.75
+ Elena  | Inglés      |        1 |        1 |  9.10
+ Elena  | Matemáticas |        2 |        2 |  7.34
+ Elena  | Química     |        1 |        1 |  6.80
+ Hugo   | Física      |        2 |        2 |  4.80
+ Hugo   | Inglés      |        1 |        1 |  6.90
+ Hugo   | Matemáticas |        2 |        2 |  5.80
+ Hugo   | Química     |        1 |        1 |  5.80
+ Iker   | Física      |        2 |        2 |  6.80
+ Iker   | Inglés      |        1 |        1 |  7.30
+ Iker   | Matemáticas |        2 |        2 |  6.88
+ Iker   | Química     |        1 |        1 |  6.20
+ Lucía  | Física      |        2 |        2 |  8.05
+ Lucía  | Inglés      |        1 |        1 |  8.80
+ Lucía  | Matemáticas |        2 |        2 |  8.80
+ Lucía  | Química     |        1 |        1 |  7.40
+ Marc   | Física      |        2 |        2 |  4.80
+ Marc   | Inglés      |        1 |        1 |  6.50
+ Marc   | Matemáticas |        2 |        2 |  5.70
+ Marc   | Química     |        1 |        1 |  5.20
+ Nora   | Física      |        2 |        2 |  6.80
+ Nora   | Inglés      |        1 |        1 |  7.70
+ Nora   | Matemáticas |        2 |        1 |  6.80
+ Nora   | Química     |        1 |        1 |  8.10
+ Pau    | Física      |        2 |        2 |  5.10
+ Pau    | Inglés      |        1 |        0 |      
+ Pau    | Matemáticas |        2 |        2 |  5.16
+ Pau    | Química     |        1 |        1 |  3.90
+(32 rows)
+
+ id | grupo | asignatura  |    dia     | peso | nota 
+----+-------+-------------+------------+------+------
+  7 | 2B    | Matemáticas | 2026-11-12 | 0.40 |  5.5
+  9 | 2B    | Física      | 2026-11-19 | 0.50 |  4.5
+ 12 | 2B    | Inglés      | 2026-12-14 | 1.00 |  6.9
+ 11 | 2B    | Química     | 2026-12-15 | 1.00 |  5.8
+  4 | 2A    | Física      | 2027-01-26 | 0.50 |  5.1
+  2 | 2A    | Matemáticas | 2027-01-27 | 0.60 |  6.0
+(6 rows)
+
+ grupo | franja |  inicio  |    lunes    |   martes    |  miercoles  |   jueves    |   viernes   
+-------+--------+----------+-------------+-------------+-------------+-------------+-------------
+ 2A    |      1 | 09:00:00 | Matemáticas | Matemáticas | Química     | Física      | Matemáticas
+ 2A    |      2 | 10:00:00 | Física      | Inglés      | Matemáticas | Química     | 
+ 2A    |      3 | 11:30:00 | Química     | Física      |             | Inglés      | 
+ 2B    |      1 | 09:00:00 | Física      | Química     | Matemáticas | Matemáticas | Química
+ 2B    |      2 | 10:00:00 | Matemáticas | Matemáticas | Física      |             | 
+ 2B    |      3 | 11:30:00 | Inglés      | Inglés      | Química     | Física      | 
+(6 rows)
+
+ asignatura  | count 
+-------------+-------
+ Física      |     3
+ Inglés      |     2
+ Matemáticas |     4
+ Química     |     3
+(4 rows)
+
+ horas_jordi 
+-------------
+           9
+(1 row)
+
+ sin_clase 
+-----------
+         6
+(1 row)
+
+psql:datos/proyectos/academia/4-pruebas.sql:45: ERROR:  unos pesos que suman más de 1
+CONTEXT:  PL/pgSQL function inline_code_block line 11 at ASSERT
+psql:datos/proyectos/academia/4-pruebas.sql:45: ERROR:  un grupo que no cabe en su aula
+CONTEXT:  PL/pgSQL function inline_code_block line 31 at ASSERT
+psql:datos/proyectos/academia/4-pruebas.sql:45: ERROR:  un examen en un día sin clase de su asignatura
+CONTEXT:  PL/pgSQL function inline_code_block line 37 at ASSERT
+psql:77: ERROR:  CREATE DATABASE cannot run inside a transaction block
+psql:81: ERROR:  cannot drop columns from view
+ examen | alumno | nota | presentado 
+--------+--------+------+------------
+      1 |      7 |      | f
+     12 |      4 |      | f
+(2 rows)
+
+ alumno | asignatura  | examenes | con_nota | media | no_presentado 
+--------+-------------+----------+----------+-------+---------------
+ Nora   | Física      |        2 |        2 |  6.80 |             0
+ Nora   | Inglés      |        1 |        1 |  7.70 |             0
+ Nora   | Matemáticas |        2 |        1 |  4.08 |             1
+ Nora   | Química     |        1 |        1 |  8.10 |             0
+ Pau    | Inglés      |        1 |        0 |  0.00 |             1
+(5 rows)
+
+ alumno | count |        string_agg         
+--------+-------+---------------------------
+ Hugo   |     1 | Física 4.80
+ Marc   |     1 | Física 4.80
+ Nora   |     1 | Matemáticas 4.08
+ Pau    |     2 | Inglés 0.00, Química 3.90
+(4 rows)
+
+psql:110: ERROR:  new row for relation "notas" violates check constraint "nota_o_no_presentado"
+DETAIL:  Failing row contains (3, 6, 5.0, f).
+psql:116: ERROR:  duplicate key value violates unique constraint "horario_profesor"
+DETAIL:  Key (profesor, dia, franja)=(3, 2, 3) already exists.
+CONTEXT:  SQL statement "UPDATE ONLY "public"."horario" SET "grupo" = $1, "asignatura" = $2, "profesor" = $3 WHERE $4 OPERATOR(pg_catalog.=) "grupo" AND $5 OPERATOR(pg_catalog.=) "asignatura" AND $6 OPERATOR(pg_catalog.=) "profesor""
+psql:134: NOTICE:  2A Física con 1: choca; 2A Física con 3: choca; 2A Química con 1: choca; 2A Química con 3: choca; 2B Física con 1: choca; 2B Física con 3: choca; 
+ id 
+----
+  4
+(1 row)
+
+ grupo | asignatura | profesor | dia | franja |  aula  
+-------+------------+----------+-----+--------+--------
+ 2A    | Física     |        4 |   1 |      2 | Aula 1
+ 2A    | Física     |        4 |   2 |      3 | Aula 1
+ 2A    | Física     |        4 |   4 |      1 | Aula 1
+(3 rows)
+
+ horas_jordi 
+-------------
+           6
+(1 row)
+
+ nombre | plazas | alumnos | libres 
+--------+--------+---------+--------
+ 2A     |      5 |       5 |      0
+ 2B     |      5 |       3 |      2
+(2 rows)
+
+ nombre | horas | grupos 
+--------+-------+--------
+ Jordi  |     9 |      2
+ Laia   |     7 |      2
+ Marta  |     8 |      2
+(3 rows)
+
+ alumno | count |  string_agg  
+--------+-------+--------------
+ Hugo   |     1 | Física 4.80
+ Marc   |     1 | Física 4.80
+ Pau    |     1 | Química 3.90
+(3 rows)
+
+ alumno | asignatura | examenes | con_nota | media 
+--------+------------+----------+----------+-------
+ Pau    | Inglés     |        1 |        0 |      
+(1 row)
+
+psql:152: ERROR:  new row for relation "alumnos" violates check constraint "correo_valido"
+DETAIL:  Failing row contains (9, Sara, 2009-07-21, sara.gil@gmail).
+psql:datos/proyectos/academia/4-pruebas.sql:45: ERROR:  un grupo con más alumnos que plazas
+CONTEXT:  PL/pgSQL function inline_code_block line 24 at ASSERT
+ nombre 
+--------
+ Aisha
+ Iker
+ Pau
+ Sara
+(4 rows)
+
+ dia | franja |  inicio  
+-----+--------+----------
+   1 |      1 | 09:00:00
+   1 |      2 | 10:00:00
+   2 |      2 | 10:00:00
+   2 |      3 | 11:30:00
+   3 |      2 | 10:00:00
+   4 |      1 | 09:00:00
+   4 |      3 | 11:30:00
+   5 |      2 | 10:00:00
+   5 |      3 | 11:30:00
+(9 rows)
+
+ asignatura | grupo | count 
+------------+-------+-------
+ Química    | 2A    |     3
+ Química    | 2B    |     3
+(2 rows)
+
+ examen | alumno | grupo |    dia     |         cuando          
+--------+--------+-------+------------+-------------------------
+      2 |      6 | 2A    | 2027-01-27 | [2027-01-27,2027-01-28)
+(1 row)
+
+psql:183: ERROR:  insert or update on table "notas" violates foreign key constraint "notas_alumno_grupo_cuando_fkey"
+DETAIL:  Key (alumno, grupo, cuando)=(6, 2B, [2027-01-28,2027-01-29)) is not present in table "matriculas".
+psql:186: ERROR:  insert or update on table "notas" violates foreign key constraint "notas_examen_grupo_dia_fkey"
+DETAIL:  Key (examen, grupo, dia)=(8, 2A, 2027-01-28) is not present in table "examenes".
+psql:192: ERROR:  unsupported ON DELETE action for foreign key constraint using PERIOD
+   tabla    |            conname             
+------------+--------------------------------
+ clases     | clases_asignatura_fkey
+ clases     | clases_profesor_fkey
+ horario    | horario_clase
+ horario    | horario_franja_fkey
+ matriculas | matriculas_grupo_fkey
+ examenes   | examenes_grupo_asignatura_fkey
+ notas      | notas_alumno_fkey
+(7 rows)
+
+ claves_foraneas 
+-----------------
+              11
+(1 row)
+
+psql:207: NOTICE:  database "academia_prueba" does not exist, skipping
+ notas 
+-------
+    46
+(1 row)
+
+ alumno | asignatura  | media | no_presentado 
+--------+-------------+-------+---------------
+ Nora   | Matemáticas |  4.08 |             1
+ Pau    | Inglés      |  0.00 |             1
+(2 rows)
+

@@ -1,0 +1,1240 @@
+{
+ "codigo": "CREATE VIEW boletin AS\nSELECT a.nombre AS alumno, e.asignatura,\n       count(*) AS examenes,\n       count(n.nota) AS con_nota,\n       round(sum(n.nota * e.peso) / sum(e.peso) FILTER (WHERE n.nota IS NOT NULL), 2) AS media\nFROM alumnos a\nJOIN matriculas m ON m.alumno = a.id\nJOIN examenes e ON e.grupo = m.grupo AND m.vigencia @> e.dia\nLEFT JOIN notas n ON n.examen = e.id AND n.alumno = a.id\nGROUP BY a.nombre, e.asignatura;\nSELECT * FROM boletin WHERE alumno = 'Hugo' ORDER BY asignatura;\nSELECT * FROM boletin WHERE con_nota < examenes ORDER BY alumno;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 423,
+   "salida": "CREATE VIEW\n",
+   "tipo": "create",
+   "tramos": {
+    "SELECT": [
+     23,
+     221
+    ],
+    "FROM": [
+     222,
+     236
+    ],
+    "JOIN·1": [
+     237,
+     254
+    ],
+    "ON·1": [
+     255,
+     273
+    ],
+    "JOIN·2": [
+     274,
+     289
+    ],
+    "ON·2": [
+     290,
+     334
+    ],
+    "JOIN·3": [
+     335,
+     352
+    ],
+    "ON·3": [
+     353,
+     391
+    ],
+    "GROUP BY": [
+     392,
+     423
+    ]
+   },
+   "crea_vista": true,
+   "tabla": "boletin",
+   "filas_afectadas": -1,
+   "estado": "CREATE VIEW",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "alumno",
+      "tipo": "text"
+     },
+     {
+      "nombre": "asignatura",
+      "tipo": "text"
+     },
+     {
+      "nombre": "examenes",
+      "tipo": "bigint"
+     },
+     {
+      "nombre": "con_nota",
+      "tipo": "bigint"
+     },
+     {
+      "nombre": "media",
+      "tipo": "numeric"
+     }
+    ],
+    "filas": [
+     [
+      "Aisha",
+      "Física",
+      "2",
+      "2",
+      "8.90"
+     ],
+     [
+      "Aisha",
+      "Inglés",
+      "1",
+      "1",
+      "8.40"
+     ],
+     [
+      "Aisha",
+      "Matemáticas",
+      "2",
+      "2",
+      "9.44"
+     ],
+     [
+      "Aisha",
+      "Química",
+      "1",
+      "1",
+      "9.50"
+     ],
+     [
+      "Elena",
+      "Física",
+      "2",
+      "2",
+      "6.75"
+     ],
+     [
+      "Elena",
+      "Inglés",
+      "1",
+      "1",
+      "9.10"
+     ],
+     [
+      "Elena",
+      "Matemáticas",
+      "2",
+      "2",
+      "7.34"
+     ],
+     [
+      "Elena",
+      "Química",
+      "1",
+      "1",
+      "6.80"
+     ],
+     [
+      "Hugo",
+      "Física",
+      "2",
+      "2",
+      "4.80"
+     ],
+     [
+      "Hugo",
+      "Inglés",
+      "1",
+      "1",
+      "6.90"
+     ],
+     [
+      "Hugo",
+      "Matemáticas",
+      "2",
+      "2",
+      "5.80"
+     ],
+     [
+      "Hugo",
+      "Química",
+      "1",
+      "1",
+      "5.80"
+     ],
+     [
+      "Iker",
+      "Física",
+      "2",
+      "2",
+      "6.80"
+     ],
+     [
+      "Iker",
+      "Inglés",
+      "1",
+      "1",
+      "7.30"
+     ],
+     [
+      "Iker",
+      "Matemáticas",
+      "2",
+      "2",
+      "6.88"
+     ],
+     [
+      "Iker",
+      "Química",
+      "1",
+      "1",
+      "6.20"
+     ],
+     [
+      "Lucía",
+      "Física",
+      "2",
+      "2",
+      "8.05"
+     ],
+     [
+      "Lucía",
+      "Inglés",
+      "1",
+      "1",
+      "8.80"
+     ],
+     [
+      "Lucía",
+      "Matemáticas",
+      "2",
+      "2",
+      "8.80"
+     ],
+     [
+      "Lucía",
+      "Química",
+      "1",
+      "1",
+      "7.40"
+     ],
+     [
+      "Marc",
+      "Física",
+      "2",
+      "2",
+      "4.80"
+     ],
+     [
+      "Marc",
+      "Inglés",
+      "1",
+      "1",
+      "6.50"
+     ],
+     [
+      "Marc",
+      "Matemáticas",
+      "2",
+      "2",
+      "5.70"
+     ],
+     [
+      "Marc",
+      "Química",
+      "1",
+      "1",
+      "5.20"
+     ],
+     [
+      "Nora",
+      "Física",
+      "2",
+      "2",
+      "6.80"
+     ],
+     [
+      "Nora",
+      "Inglés",
+      "1",
+      "1",
+      "7.70"
+     ],
+     [
+      "Nora",
+      "Matemáticas",
+      "2",
+      "1",
+      "6.80"
+     ],
+     [
+      "Nora",
+      "Química",
+      "1",
+      "1",
+      "8.10"
+     ],
+     [
+      "Pau",
+      "Física",
+      "2",
+      "2",
+      "5.10"
+     ],
+     [
+      "Pau",
+      "Inglés",
+      "1",
+      "0",
+      null
+     ],
+     [
+      "Pau",
+      "Matemáticas",
+      "2",
+      "2",
+      "5.16"
+     ],
+     [
+      "Pau",
+      "Química",
+      "1",
+      "1",
+      "3.90"
+     ]
+    ],
+    "total": 32
+   }
+  },
+  {
+   "inicio": 425,
+   "fin": 488,
+   "salida": " alumno | asignatura  | examenes | con_nota | media \n--------+-------------+----------+----------+-------\n Hugo   | Física      |        2 |        2 |  4.80\n Hugo   | Inglés      |        1 |        1 |  6.90\n Hugo   | Matemáticas |        2 |        2 |  5.80\n Hugo   | Química     |        1 |        1 |  5.80\n(4 rows)\n\n",
+   "vistas": [
+    "boletin"
+   ],
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     425,
+     433
+    ],
+    "FROM": [
+     434,
+     446
+    ],
+    "WHERE": [
+     447,
+     468
+    ],
+    "ORDER BY": [
+     469,
+     488
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, alumno = 'Hugo' AS \"__where\" FROM boletin",
+     "columnas": [
+      {
+       "nombre": "alumno",
+       "tipo": "text"
+      },
+      {
+       "nombre": "asignatura",
+       "tipo": "text"
+      },
+      {
+       "nombre": "examenes",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "con_nota",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "media",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "Física",
+       "2",
+       "2",
+       "8.90",
+       "f"
+      ],
+      [
+       "Aisha",
+       "Inglés",
+       "1",
+       "1",
+       "8.40",
+       "f"
+      ],
+      [
+       "Aisha",
+       "Matemáticas",
+       "2",
+       "2",
+       "9.44",
+       "f"
+      ],
+      [
+       "Aisha",
+       "Química",
+       "1",
+       "1",
+       "9.50",
+       "f"
+      ],
+      [
+       "Elena",
+       "Física",
+       "2",
+       "2",
+       "6.75",
+       "f"
+      ],
+      [
+       "Elena",
+       "Inglés",
+       "1",
+       "1",
+       "9.10",
+       "f"
+      ],
+      [
+       "Elena",
+       "Matemáticas",
+       "2",
+       "2",
+       "7.34",
+       "f"
+      ],
+      [
+       "Elena",
+       "Química",
+       "1",
+       "1",
+       "6.80",
+       "f"
+      ],
+      [
+       "Hugo",
+       "Física",
+       "2",
+       "2",
+       "4.80",
+       "t"
+      ],
+      [
+       "Hugo",
+       "Inglés",
+       "1",
+       "1",
+       "6.90",
+       "t"
+      ],
+      [
+       "Hugo",
+       "Matemáticas",
+       "2",
+       "2",
+       "5.80",
+       "t"
+      ],
+      [
+       "Hugo",
+       "Química",
+       "1",
+       "1",
+       "5.80",
+       "t"
+      ],
+      [
+       "Iker",
+       "Física",
+       "2",
+       "2",
+       "6.80",
+       "f"
+      ],
+      [
+       "Iker",
+       "Inglés",
+       "1",
+       "1",
+       "7.30",
+       "f"
+      ],
+      [
+       "Iker",
+       "Matemáticas",
+       "2",
+       "2",
+       "6.88",
+       "f"
+      ],
+      [
+       "Iker",
+       "Química",
+       "1",
+       "1",
+       "6.20",
+       "f"
+      ],
+      [
+       "Lucía",
+       "Física",
+       "2",
+       "2",
+       "8.05",
+       "f"
+      ],
+      [
+       "Lucía",
+       "Inglés",
+       "1",
+       "1",
+       "8.80",
+       "f"
+      ],
+      [
+       "Lucía",
+       "Matemáticas",
+       "2",
+       "2",
+       "8.80",
+       "f"
+      ],
+      [
+       "Lucía",
+       "Química",
+       "1",
+       "1",
+       "7.40",
+       "f"
+      ],
+      [
+       "Marc",
+       "Física",
+       "2",
+       "2",
+       "4.80",
+       "f"
+      ],
+      [
+       "Marc",
+       "Inglés",
+       "1",
+       "1",
+       "6.50",
+       "f"
+      ],
+      [
+       "Marc",
+       "Matemáticas",
+       "2",
+       "2",
+       "5.70",
+       "f"
+      ],
+      [
+       "Marc",
+       "Química",
+       "1",
+       "1",
+       "5.20",
+       "f"
+      ],
+      [
+       "Nora",
+       "Física",
+       "2",
+       "2",
+       "6.80",
+       "f"
+      ],
+      [
+       "Nora",
+       "Inglés",
+       "1",
+       "1",
+       "7.70",
+       "f"
+      ],
+      [
+       "Nora",
+       "Matemáticas",
+       "2",
+       "1",
+       "6.80",
+       "f"
+      ],
+      [
+       "Nora",
+       "Química",
+       "1",
+       "1",
+       "8.10",
+       "f"
+      ],
+      [
+       "Pau",
+       "Física",
+       "2",
+       "2",
+       "5.10",
+       "f"
+      ],
+      [
+       "Pau",
+       "Inglés",
+       "1",
+       "0",
+       null,
+       "f"
+      ],
+      [
+       "Pau",
+       "Matemáticas",
+       "2",
+       "2",
+       "5.16",
+       "f"
+      ],
+      [
+       "Pau",
+       "Química",
+       "1",
+       "1",
+       "3.90",
+       "f"
+      ]
+     ],
+     "total": 32
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM boletin WHERE alumno = 'Hugo'",
+     "columnas": [
+      {
+       "nombre": "alumno",
+       "tipo": "text"
+      },
+      {
+       "nombre": "asignatura",
+       "tipo": "text"
+      },
+      {
+       "nombre": "examenes",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "con_nota",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "media",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "Hugo",
+       "Física",
+       "2",
+       "2",
+       "4.80"
+      ],
+      [
+       "Hugo",
+       "Inglés",
+       "1",
+       "1",
+       "6.90"
+      ],
+      [
+       "Hugo",
+       "Matemáticas",
+       "2",
+       "2",
+       "5.80"
+      ],
+      [
+       "Hugo",
+       "Química",
+       "1",
+       "1",
+       "5.80"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT * FROM boletin WHERE alumno = 'Hugo'",
+     "columnas": [
+      {
+       "nombre": "alumno",
+       "tipo": "text"
+      },
+      {
+       "nombre": "asignatura",
+       "tipo": "text"
+      },
+      {
+       "nombre": "examenes",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "con_nota",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "media",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "Hugo",
+       "Física",
+       "2",
+       "2",
+       "4.80"
+      ],
+      [
+       "Hugo",
+       "Inglés",
+       "1",
+       "1",
+       "6.90"
+      ],
+      [
+       "Hugo",
+       "Matemáticas",
+       "2",
+       "2",
+       "5.80"
+      ],
+      [
+       "Hugo",
+       "Química",
+       "1",
+       "1",
+       "5.80"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT * FROM boletin WHERE alumno = 'Hugo' ORDER BY asignatura",
+     "columnas": [
+      {
+       "nombre": "alumno",
+       "tipo": "text"
+      },
+      {
+       "nombre": "asignatura",
+       "tipo": "text"
+      },
+      {
+       "nombre": "examenes",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "con_nota",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "media",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "Hugo",
+       "Física",
+       "2",
+       "2",
+       "4.80"
+      ],
+      [
+       "Hugo",
+       "Inglés",
+       "1",
+       "1",
+       "6.90"
+      ],
+      [
+       "Hugo",
+       "Matemáticas",
+       "2",
+       "2",
+       "5.80"
+      ],
+      [
+       "Hugo",
+       "Química",
+       "1",
+       "1",
+       "5.80"
+      ]
+     ],
+     "total": 4
+    }
+   ]
+  },
+  {
+   "inicio": 490,
+   "fin": 553,
+   "salida": " alumno | asignatura  | examenes | con_nota | media \n--------+-------------+----------+----------+-------\n Nora   | Matemáticas |        2 |        1 |  6.80\n Pau    | Inglés      |        1 |        0 |      \n(2 rows)\n\n",
+   "vistas": [
+    "boletin"
+   ],
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     490,
+     498
+    ],
+    "FROM": [
+     499,
+     511
+    ],
+    "WHERE": [
+     512,
+     537
+    ],
+    "ORDER BY": [
+     538,
+     553
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, con_nota < examenes AS \"__where\" FROM boletin",
+     "columnas": [
+      {
+       "nombre": "alumno",
+       "tipo": "text"
+      },
+      {
+       "nombre": "asignatura",
+       "tipo": "text"
+      },
+      {
+       "nombre": "examenes",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "con_nota",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "media",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "Física",
+       "2",
+       "2",
+       "8.90",
+       "f"
+      ],
+      [
+       "Aisha",
+       "Inglés",
+       "1",
+       "1",
+       "8.40",
+       "f"
+      ],
+      [
+       "Aisha",
+       "Matemáticas",
+       "2",
+       "2",
+       "9.44",
+       "f"
+      ],
+      [
+       "Aisha",
+       "Química",
+       "1",
+       "1",
+       "9.50",
+       "f"
+      ],
+      [
+       "Elena",
+       "Física",
+       "2",
+       "2",
+       "6.75",
+       "f"
+      ],
+      [
+       "Elena",
+       "Inglés",
+       "1",
+       "1",
+       "9.10",
+       "f"
+      ],
+      [
+       "Elena",
+       "Matemáticas",
+       "2",
+       "2",
+       "7.34",
+       "f"
+      ],
+      [
+       "Elena",
+       "Química",
+       "1",
+       "1",
+       "6.80",
+       "f"
+      ],
+      [
+       "Hugo",
+       "Física",
+       "2",
+       "2",
+       "4.80",
+       "f"
+      ],
+      [
+       "Hugo",
+       "Inglés",
+       "1",
+       "1",
+       "6.90",
+       "f"
+      ],
+      [
+       "Hugo",
+       "Matemáticas",
+       "2",
+       "2",
+       "5.80",
+       "f"
+      ],
+      [
+       "Hugo",
+       "Química",
+       "1",
+       "1",
+       "5.80",
+       "f"
+      ],
+      [
+       "Iker",
+       "Física",
+       "2",
+       "2",
+       "6.80",
+       "f"
+      ],
+      [
+       "Iker",
+       "Inglés",
+       "1",
+       "1",
+       "7.30",
+       "f"
+      ],
+      [
+       "Iker",
+       "Matemáticas",
+       "2",
+       "2",
+       "6.88",
+       "f"
+      ],
+      [
+       "Iker",
+       "Química",
+       "1",
+       "1",
+       "6.20",
+       "f"
+      ],
+      [
+       "Lucía",
+       "Física",
+       "2",
+       "2",
+       "8.05",
+       "f"
+      ],
+      [
+       "Lucía",
+       "Inglés",
+       "1",
+       "1",
+       "8.80",
+       "f"
+      ],
+      [
+       "Lucía",
+       "Matemáticas",
+       "2",
+       "2",
+       "8.80",
+       "f"
+      ],
+      [
+       "Lucía",
+       "Química",
+       "1",
+       "1",
+       "7.40",
+       "f"
+      ],
+      [
+       "Marc",
+       "Física",
+       "2",
+       "2",
+       "4.80",
+       "f"
+      ],
+      [
+       "Marc",
+       "Inglés",
+       "1",
+       "1",
+       "6.50",
+       "f"
+      ],
+      [
+       "Marc",
+       "Matemáticas",
+       "2",
+       "2",
+       "5.70",
+       "f"
+      ],
+      [
+       "Marc",
+       "Química",
+       "1",
+       "1",
+       "5.20",
+       "f"
+      ],
+      [
+       "Nora",
+       "Física",
+       "2",
+       "2",
+       "6.80",
+       "f"
+      ],
+      [
+       "Nora",
+       "Inglés",
+       "1",
+       "1",
+       "7.70",
+       "f"
+      ],
+      [
+       "Nora",
+       "Matemáticas",
+       "2",
+       "1",
+       "6.80",
+       "t"
+      ],
+      [
+       "Nora",
+       "Química",
+       "1",
+       "1",
+       "8.10",
+       "f"
+      ],
+      [
+       "Pau",
+       "Física",
+       "2",
+       "2",
+       "5.10",
+       "f"
+      ],
+      [
+       "Pau",
+       "Inglés",
+       "1",
+       "0",
+       null,
+       "t"
+      ],
+      [
+       "Pau",
+       "Matemáticas",
+       "2",
+       "2",
+       "5.16",
+       "f"
+      ],
+      [
+       "Pau",
+       "Química",
+       "1",
+       "1",
+       "3.90",
+       "f"
+      ]
+     ],
+     "total": 32
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM boletin WHERE con_nota < examenes",
+     "columnas": [
+      {
+       "nombre": "alumno",
+       "tipo": "text"
+      },
+      {
+       "nombre": "asignatura",
+       "tipo": "text"
+      },
+      {
+       "nombre": "examenes",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "con_nota",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "media",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "Nora",
+       "Matemáticas",
+       "2",
+       "1",
+       "6.80"
+      ],
+      [
+       "Pau",
+       "Inglés",
+       "1",
+       "0",
+       null
+      ]
+     ],
+     "total": 2
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT * FROM boletin WHERE con_nota < examenes",
+     "columnas": [
+      {
+       "nombre": "alumno",
+       "tipo": "text"
+      },
+      {
+       "nombre": "asignatura",
+       "tipo": "text"
+      },
+      {
+       "nombre": "examenes",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "con_nota",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "media",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "Nora",
+       "Matemáticas",
+       "2",
+       "1",
+       "6.80"
+      ],
+      [
+       "Pau",
+       "Inglés",
+       "1",
+       "0",
+       null
+      ]
+     ],
+     "total": 2
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT * FROM boletin WHERE con_nota < examenes ORDER BY alumno",
+     "columnas": [
+      {
+       "nombre": "alumno",
+       "tipo": "text"
+      },
+      {
+       "nombre": "asignatura",
+       "tipo": "text"
+      },
+      {
+       "nombre": "examenes",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "con_nota",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "media",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "Nora",
+       "Matemáticas",
+       "2",
+       "1",
+       "6.80"
+      ],
+      [
+       "Pau",
+       "Inglés",
+       "1",
+       "0",
+       null
+      ]
+     ],
+     "total": 2
+    }
+   ]
+  }
+ ]
+}
