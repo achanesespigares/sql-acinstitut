@@ -1,3 +1,61 @@
-psql:61: ERROR:  syntax error at or near "asignatura"
-LINE 1: asignatura  | nota 
-        ^
+ asignatura  | nota 
+-------------+------
+ Matemáticas |  9.2
+ Física      |  8.8
+ Química     |  9.5
+(3 rows)
+
+ asignatura | nota 
+------------+------
+(0 rows)
+
+ asignatura | nota 
+------------+------
+(0 rows)
+
+       name       | parameter_types 
+------------------+-----------------
+ notas_de_alguien | {text}
+(1 row)
+
+              con_s              |               con_l                
+---------------------------------+------------------------------------
+ SELECT * FROM notas_de(O'Brien) | SELECT * FROM notas_de('O''Brien')
+(1 row)
+
+               con_l_inyeccion                
+----------------------------------------------
+ SELECT * FROM notas_de('x'' OR ''x'' = ''x')
+(1 row)
+
+psql:20: NOTICE:  con %L: 0 filas
+psql:21: NOTICE:  con USING: 0 filas
+             a              |              b               |                       c                        
+----------------------------+------------------------------+------------------------------------------------
+ SELECT count(*) FROM notas | SELECT count(*) FROM "Notas" | SELECT count(*) FROM "notas; DROP TABLE notas"
+(1 row)
+
+psql:25: ERROR:  relation "Notas" does not exist
+LINE 1: SELECT count(*) FROM "Notas";
+                             ^
+  literal   | nombre  
+------------+---------
+ 'O''Brien' | "Notas"
+(1 row)
+
+ nombre 
+--------
+ Lucía
+ Marc
+ Elena
+ Nora
+(4 rows)
+
+ nombre 
+--------
+ Lucía
+ Elena
+ Marc
+ Nora
+(4 rows)
+

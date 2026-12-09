@@ -1,3 +1,40 @@
-psql:40: ERROR:  syntax error at or near "psycopg"
-LINE 1: psycopg 3.3.10 · prepare_threshold 5 · autocommit False
-        ^
+psycopg 3.3.10 · prepare_threshold 5 · autocommit False
+[('Lucía', Decimal('8.5'), 'Barcelona'), ('Marc', Decimal('6.0'), 'Badalona'), ('Elena', Decimal('7.1'), None), ('Nora', None, 'Barcelona')]
+(Decimal('6.9176470588235294'), 17)
+(datetime.datetime(2027, 3, 25, 9, 0, tzinfo=zoneinfo.ZoneInfo(key='Europe/Madrid')),)
+-- tipos
+   statement: BEGIN
+   statement: SELECT nombre, nota, ciudad FROM alumnos WHERE grupo = '2A' ORDER BY id
+   statement: SELECT avg(nota), count(*) FROM notas
+   statement: SELECT inicio FROM examenes WHERE id = 7
+-- 5.0
+   execute <unnamed>: SELECT $1::numeric AS x | Parameters: $1 = '5'
+[('Lucía',), ('Marc',), ('Elena',), ('Nora',)]
+SELECT nombre FROM alumnos WHERE grupo = '2A' ORDER BY "nota" DESC NULLS LAST
+[('Lucía',), ('Elena',), ('Marc',), ('Nora',)]
+-- ORDER BY
+   execute <unnamed>: SELECT nombre FROM alumnos WHERE grupo = '2A' ORDER BY $1 | Parameters: $1 = 'nota'
+   statement: SELECT nombre FROM alumnos WHERE grupo = '2A' ORDER BY "nota" DESC NULLS LAST
+[(7, 1, datetime.datetime(2027, 3, 25, 9, 0, tzinfo=zoneinfo.ZoneInfo(key='Europe/Madrid'))), (9, 2, datetime.datetime(2027, 4, 20, 9, 0, tzinfo=zoneinfo.ZoneInfo(key='Europe/Madrid')))]
+-- fecha
+   execute <unnamed>: SELECT id, asignatura_id, inicio FROM examenes WHERE grupo = $1 AND inicio >= $2 ORDER BY inicio | Parameters: $1 = '2A', $2 = '2027-01-01'
+-- seis veces
+   execute <unnamed>: SELECT nombre FROM alumnos WHERE id = $1 | Parameters: $1 = '1'
+   execute <unnamed>: SELECT nombre FROM alumnos WHERE id = $1 | Parameters: $1 = '2'
+   execute <unnamed>: SELECT nombre FROM alumnos WHERE id = $1 | Parameters: $1 = '3'
+   execute <unnamed>: SELECT nombre FROM alumnos WHERE id = $1 | Parameters: $1 = '4'
+   execute <unnamed>: SELECT nombre FROM alumnos WHERE id = $1 | Parameters: $1 = '5'
+   execute _pg3_0: SELECT nombre FROM alumnos WHERE id = $1 | Parameters: $1 = '6'
+ProgrammingError · only '%s', '%b', '%t' are allowed as placeholders, got '%a'
+[('Lucía',), ('Elena',), ('Nora',)]
+[('Lucía',), ('Elena',), ('Nora',)]
+-- LIKE
+   execute <unnamed>: SELECT nombre FROM alumnos WHERE nombre LIKE '%a' AND grupo = $1 | Parameters: $1 = '2A'
+   execute <unnamed>: SELECT nombre FROM alumnos WHERE nombre LIKE $1 AND grupo = $2 | Parameters: $1 = '%a', $2 = '2A'
+SELECT 0 [] · True DELETE 17
+notas que quedan: 0
+SyntaxError · cannot insert multiple commands into a prepared statement
+[] · notas: 17
+alumnos 4000 · en el bucle llegan 4000 instrucciones · de una vez llegan 1
+mismas medias: True
+~ bucle 2.450 s · una consulta 0.007 s · 374 veces más

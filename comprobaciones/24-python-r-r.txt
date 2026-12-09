@@ -1,3 +1,31 @@
-psql:31: ERROR:  syntax error at or near "DBI"
-LINE 1: DBI 1.4.0 · RPostgres 1.5.0 
-        ^
+DBI 1.4.0 · RPostgres 1.5.0 
+   execute <unnamed>: SHOW TimeZone 
+  TimeZone
+1      UTC
+   execute <unnamed>: SELECT avg(nota) AS media, count(*) AS notas FROM notas 
+'data.frame':	1 obs. of  2 variables:
+ $ media: num 6.92
+ $ notas:integer64 17 
+   execute <unnamed>: SELECT id, inicio FROM examenes WHERE grupo = $1 AND inicio >= $2 ORDER BY inicio
+DETAIL:  Parameters: $1 = '2A', $2 = '2027-01-01 00:00:00+00' 
+  id              inicio
+1  7 2027-03-25 08:00:00
+2  9 2027-04-20 07:00:00
+'data.frame':	2 obs. of  2 variables:
+ $ id    : int  7 9
+ $ inicio: POSIXct, format: "2027-03-25 08:00:00" "2027-04-20 07:00:00"
+   execute <unnamed>: BEGIN 
+   execute <unnamed>: UPDATE notas SET nota = $1 WHERE alumno_id = $2 AND asignatura_id = $3
+DETAIL:  Parameters: $1 = '5', $2 = '6', $3 = '2' 
+[1] 1
+   execute <unnamed>: ROLLBACK 
+   execute <unnamed>: SELECT nota FROM notas WHERE alumno_id = 6 AND asignatura_id = 2 
+  nota
+1  4.5
+   execute <unnamed>: UPDATE notas SET nota = $1 WHERE alumno_id = $2 AND asignatura_id = $3
+DETAIL:  Parameters: $1 = '5', $2 = '6', $3 = '2' 
+[1] 1
+  nota
+1    5
+<SQL> 'O''Brien'
+<SQL> "Notas"
