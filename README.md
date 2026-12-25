@@ -1,5 +1,7 @@
 # Mirar y ver · SQL · cómo piensa tu código
 
+[![DOI](https://zenodo.org/badge/github/1488385547.svg)](https://doi.org/10.5281/zenodo.25642292)
+
 Aprender SQL viendo cómo se ejecuta cada consulta, etapa a etapa y con la tabla a la vista. Es el séptimo libro de la colección, después de los de Python, R, Julia, SageMath, Lean 4 y MATLAB. Está hecho con Jupyter Book 2 (motor MyST) y se publica en GitHub Pages, en https://sql.antonychanes.com.
 
 ## Las dos rutas
@@ -38,6 +40,12 @@ python3 herramientas/extraer.py        # programas de los capítulos
 python3 herramientas/trazar.py         # trazas (variables PGHOST, PGPORT, PGUSER)
 python3 herramientas/comprobar.py      # comprobaciones
 ```
+
+## Cómo citarlo
+
+Chanes Espigares, A. (2026). *Mirar y ver · SQL · cómo piensa tu código* (versión 0.1.0). AC Institut. <https://doi.org/10.5281/zenodo.25642293>
+
+Ese DOI lleva siempre a la 0.1.0. Para recomendar el libro en general, usa <https://doi.org/10.5281/zenodo.25642292>, que lleva a la última versión.
 
 ## Licencia
 
