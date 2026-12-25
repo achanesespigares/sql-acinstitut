@@ -431,7 +431,7 @@ A partir de aquí, el camino es tuyo. Puedes ampliar la academia con los ejercic
 
 Los ejercicios se hacen con la base de datos del proyecto, después de `todo.sql`. Los que cambian datos, mejor dentro de `BEGIN` … `ROLLBACK`, para dejarla como estaba.
 
-1. **Una baja.** Jordi se pone enfermo. ¿Puede Laia darle Física al 2A? Pruébalo cambiando el profesor en `clases`. ¿Qué pasa en `horario`? ¿Y si se contrata a un profesor nuevo, Pol (`pol@academia.cat`)?
+1. **Una baja.** Jordi se pone enfermo. ¿Puede Laia darle Física al 2A? Pruébalo cambiando el profesor en `clases`. ¿Qué pasa en `horario`? ¿Y si se contrata a un profesor nuevo, Pol (`pol@academia.test`)?
 
 2. **Plazas libres.** El 1 de febrero de 2027, ¿cuántos alumnos tiene cada grupo y cuántas plazas le quedan?
 
@@ -439,7 +439,7 @@ Los ejercicios se hacen con la base de datos del proyecto, después de `todo.sql
 
 4. **Suspensos.** Con el boletín, los alumnos con alguna media por debajo de 5, cuántas y cuáles. ¿Sale Pau por el Inglés?
 
-5. **Llega Sara.** Sara (nacida el 21 de julio de 2009, `sara.gil@gmail.com`) se matricula el 1 de febrero de 2027. Antes, prueba a darla de alta con el correo `sara.gil@gmail`. ¿En qué grupo cabe? Matricúlala en el 2A y pasa las pruebas; después, en el 2B.
+5. **Llega Sara.** Sara (nacida el 21 de julio de 2009, `sara.gil@aula.test`) se matricula el 1 de febrero de 2027. Antes, prueba a darla de alta con el correo `sara.gil@aula`. ¿En qué grupo cabe? Matricúlala en el 2A y pasa las pruebas; después, en el 2B.
 
 6. **El laboratorio libre.** ¿En qué días y franjas está libre el Laboratorio? Pista: todas las casillas de la semana son `generate_series(1, 5)` por `franjas`.
 
@@ -452,11 +452,11 @@ Los ejercicios se hacen con la base de datos del proyecto, después de `todo.sql
 
 ## Solucionario
 
-1. `UPDATE clases SET profesor = 3 WHERE grupo = '2A' AND asignatura = 'Física';` falla: **`duplicate key value violates unique constraint "horario_profesor"`**, con `Key (profesor, dia, franja)=(3, 2, 3)`. El `ON UPDATE CASCADE` intenta cambiar el profesor en las tres horas de Física del 2A, y el martes a las 11:30 Laia ya está con Inglés en el 2B. El `CONTEXT` del error enseña el `UPDATE` que hace PostgreSQL en `horario`. Como falla, no cambia nada: ni `clases` ni `horario`. Con Pol, `INSERT INTO profesores (nombre, correo) VALUES ('Pol', 'pol@academia.cat')` le da el **4**, y el `UPDATE` con `profesor = 4` da `UPDATE 1`; en `horario`, las **3** horas de Física del 2A pasan a Pol solas. Con el horario de este proyecto, ni Laia ni Marta pueden sustituir a Jordi en ninguna de sus clases: siempre choca alguna hora (comprobado).
+1. `UPDATE clases SET profesor = 3 WHERE grupo = '2A' AND asignatura = 'Física';` falla: **`duplicate key value violates unique constraint "horario_profesor"`**, con `Key (profesor, dia, franja)=(3, 2, 3)`. El `ON UPDATE CASCADE` intenta cambiar el profesor en las tres horas de Física del 2A, y el martes a las 11:30 Laia ya está con Inglés en el 2B. El `CONTEXT` del error enseña el `UPDATE` que hace PostgreSQL en `horario`. Como falla, no cambia nada: ni `clases` ni `horario`. Con Pol, `INSERT INTO profesores (nombre, correo) VALUES ('Pol', 'pol@academia.test')` le da el **4**, y el `UPDATE` con `profesor = 4` da `UPDATE 1`; en `horario`, las **3** horas de Física del 2A pasan a Pol solas. Con el horario de este proyecto, ni Laia ni Marta pueden sustituir a Jordi en ninguna de sus clases: siempre choca alguna hora (comprobado).
 2. 2A, **5** alumnos y **0** plazas libres; 2B, **3** alumnos y **2** libres. `SELECT g.nombre, g.plazas, count(m.alumno) AS alumnos, g.plazas - count(m.alumno) AS libres FROM grupos g LEFT JOIN matriculas m ON m.grupo = g.nombre AND m.vigencia @> DATE '2027-02-01' GROUP BY g.nombre, g.plazas ORDER BY g.nombre;`. La fecha va en el `ON`, no en el `WHERE`, para no perder un grupo vacío (capítulo 8).
 3. Jordi **9** horas, Laia **7**, Marta **8**, los tres en **2** grupos: `SELECT p.nombre, count(*) AS horas, count(DISTINCT h.grupo) AS grupos FROM profesores p JOIN horario h ON h.profesor = p.id GROUP BY p.nombre ORDER BY p.nombre;`. Suman 24, las 12 horas de cada grupo.
 4. **Hugo**, Física 4,80; **Marc**, Física 4,80, y **Pau**, Química 3,90; cada uno, una: `SELECT alumno, count(*), string_agg(asignatura, ', ') FROM boletin WHERE media < 5 GROUP BY alumno ORDER BY alumno;`. Pau **no sale por el Inglés**: su media es `NULL`, y `NULL < 5` no es verdadero (capítulo 2). Con el cambio del apartado 7, sí saldría, con 0,00, y también Nora, con 4,08 en Matemáticas.
-5. Con `sara.gil@gmail`, **`new row for relation "alumnos" violates check constraint "correo_valido"`**: le falta el `.com`, como al correo de Pau del capítulo 14. Con el correo bueno, entra. Matriculada en el 2A con `INSERT INTO matriculas VALUES ((SELECT id FROM alumnos WHERE nombre = 'Sara'), '2A', '[2027-02-01,)');`, la matrícula entra, pero la prueba falla: **`un grupo con más alumnos que plazas`**, porque el 2A tiene 5 plazas y ya 5 alumnos. En el 2B, las pruebas pasan, y el 2B son Aisha, Iker, Pau y Sara. Las plazas no son una restricción porque hay que contar filas de `matriculas`.
+5. Con `sara.gil@aula`, **`new row for relation "alumnos" violates check constraint "correo_valido"`**: le falta el `.test`, como al correo de Pau del capítulo 14. Con el correo bueno, entra. Matriculada en el 2A con `INSERT INTO matriculas VALUES ((SELECT id FROM alumnos WHERE nombre = 'Sara'), '2A', '[2027-02-01,)');`, la matrícula entra, pero la prueba falla: **`un grupo con más alumnos que plazas`**, porque el 2A tiene 5 plazas y ya 5 alumnos. En el 2B, las pruebas pasan, y el 2B son Aisha, Iker, Pau y Sara. Las plazas no son una restricción porque hay que contar filas de `matriculas`.
 6. **9** casillas: el lunes a las 9:00 y a las 10:00, el martes a las 10:00 y a las 11:30, el miércoles a las 10:00, el jueves a las 9:00 y a las 11:30, y el viernes a las 10:00 y a las 11:30. `SELECT d.dia, f.franja FROM generate_series(1, 5) AS d(dia) CROSS JOIN franjas f WHERE NOT EXISTS (SELECT 1 FROM horario h WHERE h.aula = 'Laboratorio' AND h.dia = d.dia AND h.franja = f.franja) ORDER BY d.dia, f.franja;`. Son 15 casillas y el Laboratorio tiene 6 clases: 3 de Química de cada grupo.
 
 ::::{div}

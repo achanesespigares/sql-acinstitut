@@ -139,11 +139,11 @@ ALTER TABLE alumnos ADD CONSTRAINT correo_valido
 CHECK (correo ~ '^[a-z0-9._]+@[a-z0-9-]+(\.[a-z0-9-]+)+$');
 ALTER TABLE alumnos ADD CONSTRAINT correo_valido
 CHECK (correo ~ '^[a-z0-9._]+@[a-z0-9-]+(\.[a-z0-9-]+)+$') NOT VALID;
-UPDATE alumnos SET correo = 'pau.serra@gmail'
+UPDATE alumnos SET correo = 'pau.serra@aula'
 WHERE id = 4;
-UPDATE alumnos SET correo = 'pau.serra@gmail.com'
+UPDATE alumnos SET correo = 'pau.serra@aula.test'
 WHERE id = 4;
-UPDATE alumnos SET correo = 'iker.sanz@outlook.es'
+UPDATE alumnos SET correo = 'iker.sanz@buzon.test'
 WHERE id = 8;
 ALTER TABLE alumnos VALIDATE CONSTRAINT correo_valido;
 ```
@@ -154,7 +154,7 @@ ALTER TABLE alumnos VALIDATE CONSTRAINT correo_valido;
 
 Paso a paso:
 
-1. El `SELECT` encuentra a los dos de siempre: Pau (`pau.serra@gmail`) e Iker (`iker.sanz@@outlook.es`). Nora no sale: su correo es NULL, y el `NOT` de NULL sigue siendo NULL.
+1. El `SELECT` encuentra a los dos de siempre: Pau (`pau.serra@aula`) e Iker (`iker.sanz@@buzon.test`). Nora no sale: su correo es NULL, y el `NOT` de NULL sigue siendo NULL.
 2. El primer `ALTER TABLE` falla: **`check constraint "correo_valido" of relation "alumnos" is violated by some row`**. Una regla no se puede añadir si la tabla ya la incumple.
 3. Con **`NOT VALID`**, sí: PostgreSQL no mira las filas que ya hay, pero desde ahora mira **todas las que se guarden**.
 4. Por eso el primer `UPDATE` falla: vuelve a escribir el correo de Pau mal, y esa fila nueva sí se comprueba.
@@ -288,7 +288,7 @@ Cada ejercicio empieza con la base de datos del capítulo. Para no tener que vol
 1. `new row for relation "asignaturas" violates check constraint "asignaturas_horas_check"`. Sin nombre, PostgreSQL lo forma con la tabla, la columna y `check`, como hacía con `_fkey` y `_key` (capítulo 6).
 2. Se añade: en Números, `NULL <> 1` da NULL, y el NULL pasa. El `UPDATE` falla con `violates check constraint "previo_distinto"` (si la llamaste así), con la fila `(3, Ecuaciones, 3)`.
 3. No la cumplen **Marc** (`622 345 678`), **Aisha** (`+34 699 112 233`), **Elena** (`61234567`, ocho cifras) y **Hugo** (`655-443-322`). Iker no sale, porque su teléfono es NULL. La regla no se puede añadir: `check constraint "telefono_nueve" of relation "alumnos" is violated by some row`. Habría que limpiar antes los teléfonos, como en el capítulo 14, o añadirla con `NOT VALID`.
-4. Los dos alumnos sin correo entran: con ellos y Nora, hay 3 sin correo. Para `UNIQUE`, dos NULL no son iguales. El de Lucía no entra: `duplicate key value violates unique constraint "alumnos_correo_key"`, con `Key (correo)=(lucia.martin@gmail.com) already exists`. Con **`NULLS NOT DISTINCT`**, que existe desde PostgreSQL 15 ([notas de la versión 15](https://www.postgresql.org/docs/release/15.0/)), los NULL cuentan como iguales: el alumno sin correo choca con Nora, `Key (correo)=(null) already exists`.
+4. Los dos alumnos sin correo entran: con ellos y Nora, hay 3 sin correo. Para `UNIQUE`, dos NULL no son iguales. El de Lucía no entra: `duplicate key value violates unique constraint "alumnos_correo_key"`, con `Key (correo)=(lucia.martin@aula.test) already exists`. Con **`NULLS NOT DISTINCT`**, que existe desde PostgreSQL 15 ([notas de la versión 15](https://www.postgresql.org/docs/release/15.0/)), los NULL cuentan como iguales: el alumno sin correo choca con Nora, `Key (correo)=(null) already exists`.
 5. Queda **1**, Números. Al borrar Fracciones se borran Ecuaciones y Probabilidad, que la señalan, y después lo que señala a esas, y así hasta el final: la cascada sigue la cadena entera del capítulo 11. psql solo cuenta la fila que se pidió borrar.
 6. Falla: `null value in column "grupo" of relation "examenes" violates not-null constraint`. `SET NULL` intenta dejar el examen 10 sin grupo, pero en el capítulo 13 la columna `grupo` se creó `NOT NULL`. La documentación lo avisa: estas acciones no se saltan las demás reglas de la tabla. El `CONTEXT` del error enseña el `UPDATE` que PostgreSQL hace por dentro: `UPDATE ONLY "public"."examenes" SET "grupo" = NULL …`.
 

@@ -24,7 +24,7 @@ BEGIN;
 ALTER TABLE alumnos ADD UNIQUE (correo);
 INSERT INTO alumnos (id, nombre, edad, grupo) VALUES (9, 'Sara', 17, '2B'), (10, 'Bruno', 18, '2B');
 SELECT count(*) FILTER (WHERE correo IS NULL) AS sin_correo FROM alumnos;
-INSERT INTO alumnos (id, nombre, edad, grupo, correo) VALUES (11, 'Laia', 16, '2A', 'lucia.martin@gmail.com');
+INSERT INTO alumnos (id, nombre, edad, grupo, correo) VALUES (11, 'Laia', 16, '2A', 'lucia.martin@aula.test');
 ROLLBACK;
 BEGIN;
 ALTER TABLE alumnos ADD CONSTRAINT correo_unico UNIQUE NULLS NOT DISTINCT (correo);

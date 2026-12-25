@@ -258,12 +258,12 @@ Con los datos limpios, ya se pueden hacer preguntas. Pero hasta ahora, la única
 1. `SELECT count(DISTINCT nombre) AS antes, count(DISTINCT initcap(regexp_replace(trim(nombre), '\s+', ' ', 'g'))) AS despues FROM preinscripciones;` da **6** antes (las dos filas de Bruno ya eran iguales) y **5** después: `  Sara Gil` y `sara gil` pasan a ser el mismo nombre.
 2. `SELECT count(*) FILTER (WHERE nota = '') AS vacias, count(*) FILTER (WHERE nota IS NULL) AS nulas FROM preinscripciones;` da **1** vacía (la de Laia) y **0** `NULL`: el archivo no trae `NULL`, trae textos vacíos.
 3. `SELECT fila, edad, CASE WHEN pg_input_is_valid(trim(edad), 'integer') THEN trim(edad)::integer END AS edad_limpia FROM preinscripciones ORDER BY fila;` Solo la fila 3, la de Laia, con `dieciséis`, queda en `NULL`. La de la fila 6, ` 18`, da 18: el espacio se quita con `trim`, y además la conversión a `integer` acepta espacios al principio y al final.
-4. `SELECT lower(trim(correo)) AS correo, count(*) AS veces FROM preinscripciones GROUP BY lower(trim(correo)) HAVING count(*) > 1 ORDER BY correo;` da `bruno.vidal@gmail.com` 2 y `sara.gil@gmail.com` 2.
+4. `SELECT lower(trim(correo)) AS correo, count(*) AS veces FROM preinscripciones GROUP BY lower(trim(correo)) HAVING count(*) > 1 ORDER BY correo;` da `bruno.vidal@aula.test` 2 y `sara.gil@aula.test` 2.
 5. Basta con `ORDER BY correo, fila` (sin `DESC`): salen las filas 1 (Sara), 2 (Bruno), 3, 4 y 6.
 6. `SELECT round(avg(CASE WHEN pg_input_is_valid(replace(trim(nota), ',', '.'), 'numeric') THEN replace(trim(nota), ',', '.')::numeric END), 2) AS media FROM preinscripciones;` da **7.52**, la media de 5 notas (7.5, 6.8, 7.5, 9 y 6.8): `avg` se salta los dos `NULL`. Pero Sara y Bruno cuentan dos veces; con las 3 personas que tienen nota en `inscritos`, la media es 7.77.
 
 ::::{div}
 :class: afondo
 7. Con `DMY`, `'01/12/2026'::date` da **2026-12-01**, y `'30/11/2026'::date` ya no falla: 2026-11-30. Pero `'2026-11-30'` sigue funcionando igual, y una fecha de un archivo con el mes primero se leería mal sin avisar. Cambiar el ajuste cambia cómo se leen **todas** las fechas de la sesión; `to_date` dice el formato de cada una, y una fecha con otra forma da error o `NULL`, que se ve.
-8. Falla con `duplicate key value violates unique constraint "inscritos_pkey"` (`Key (correo)=(bruno.vidal@gmail.com) already exists`): con el orden de la fila 7 a la 1, el primero que choca es Bruno, en la fila 2. Y no entra **ninguna** fila: el `INSERT` es una sola instrucción, y si falla en una fila, se deshace entero.
+8. Falla con `duplicate key value violates unique constraint "inscritos_pkey"` (`Key (correo)=(bruno.vidal@aula.test) already exists`): con el orden de la fila 7 a la 1, el primero que choca es Bruno, en la fila 2. Y no entra **ninguna** fila: el `INSERT` es una sola instrucción, y si falla en una fila, se deshace entero.
 ::::

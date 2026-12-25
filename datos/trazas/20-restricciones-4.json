@@ -1,10 +1,10 @@
 {
- "codigo": "SELECT id, nombre, correo FROM alumnos\nWHERE NOT (correo ~ '^[a-z0-9._]+@[a-z0-9-]+(\\.[a-z0-9-]+)+$');\nALTER TABLE alumnos ADD CONSTRAINT correo_valido\nCHECK (correo ~ '^[a-z0-9._]+@[a-z0-9-]+(\\.[a-z0-9-]+)+$');\nALTER TABLE alumnos ADD CONSTRAINT correo_valido\nCHECK (correo ~ '^[a-z0-9._]+@[a-z0-9-]+(\\.[a-z0-9-]+)+$') NOT VALID;\nUPDATE alumnos SET correo = 'pau.serra@gmail'\nWHERE id = 4;\nUPDATE alumnos SET correo = 'pau.serra@gmail.com'\nWHERE id = 4;\nUPDATE alumnos SET correo = 'iker.sanz@outlook.es'\nWHERE id = 8;\nALTER TABLE alumnos VALIDATE CONSTRAINT correo_valido;\n",
+ "codigo": "SELECT id, nombre, correo FROM alumnos\nWHERE NOT (correo ~ '^[a-z0-9._]+@[a-z0-9-]+(\\.[a-z0-9-]+)+$');\nALTER TABLE alumnos ADD CONSTRAINT correo_valido\nCHECK (correo ~ '^[a-z0-9._]+@[a-z0-9-]+(\\.[a-z0-9-]+)+$');\nALTER TABLE alumnos ADD CONSTRAINT correo_valido\nCHECK (correo ~ '^[a-z0-9._]+@[a-z0-9-]+(\\.[a-z0-9-]+)+$') NOT VALID;\nUPDATE alumnos SET correo = 'pau.serra@aula'\nWHERE id = 4;\nUPDATE alumnos SET correo = 'pau.serra@aula.test'\nWHERE id = 4;\nUPDATE alumnos SET correo = 'iker.sanz@buzon.test'\nWHERE id = 8;\nALTER TABLE alumnos VALIDATE CONSTRAINT correo_valido;\n",
  "pasos": [
   {
    "inicio": 0,
    "fin": 101,
-   "salida": " id | nombre |        correo         \n----+--------+-----------------------\n  4 | Pau    | pau.serra@gmail\n  8 | Iker   | iker.sanz@@outlook.es\n(2 rows)\n\n",
+   "salida": " id | nombre |        correo         \n----+--------+-----------------------\n  4 | Pau    | pau.serra@aula\n  8 | Iker   | iker.sanz@@buzon.test\n(2 rows)\n\n",
    "tipo": "select",
    "tramos": {
     "SELECT": [
@@ -75,7 +75,7 @@
        "2A",
        "8.5",
        "2009-03-12",
-       "lucia.martin@gmail.com",
+       "lucia.martin@aula.test",
        "612345678",
        "f"
       ],
@@ -87,7 +87,7 @@
        "2A",
        "6.0",
        "2008-05-30",
-       "marc.puig@outlook.es",
+       "marc.puig@buzon.test",
        "622 345 678",
        "f"
       ],
@@ -99,7 +99,7 @@
        "2B",
        "9.2",
        "2009-01-05",
-       "aisha.benali@gmail.com",
+       "aisha.benali@aula.test",
        "+34 699 112 233",
        "f"
       ],
@@ -111,7 +111,7 @@
        "2B",
        "4.8",
        "2007-02-14",
-       "pau.serra@gmail",
+       "pau.serra@aula",
        "934567890",
        "t"
       ],
@@ -123,7 +123,7 @@
        "2A",
        "7.1",
        "2008-02-29",
-       "elena.ruiz@xtec.cat",
+       "elena.ruiz@edu.test",
        "61234567",
        "f"
       ],
@@ -135,7 +135,7 @@
        "2B",
        "5.5",
        "2008-12-20",
-       "hugo.lopez@gmail.com",
+       "hugo.lopez@aula.test",
        "655-443-322",
        "f"
       ],
@@ -159,7 +159,7 @@
        "2B",
        "6.7",
        "2006-06-18",
-       "iker.sanz@@outlook.es",
+       "iker.sanz@@buzon.test",
        null,
        "t"
       ]
@@ -216,7 +216,7 @@
        "2B",
        "4.8",
        "2007-02-14",
-       "pau.serra@gmail",
+       "pau.serra@aula",
        "934567890"
       ],
       [
@@ -227,7 +227,7 @@
        "2B",
        "6.7",
        "2006-06-18",
-       "iker.sanz@@outlook.es",
+       "iker.sanz@@buzon.test",
        null
       ]
      ],
@@ -254,12 +254,12 @@
       [
        "4",
        "Pau",
-       "pau.serra@gmail"
+       "pau.serra@aula"
       ],
       [
        "8",
        "Iker",
-       "iker.sanz@@outlook.es"
+       "iker.sanz@@buzon.test"
       ]
      ],
      "total": 2
@@ -324,7 +324,7 @@
       "2A",
       "8.5",
       "2009-03-12",
-      "lucia.martin@gmail.com",
+      "lucia.martin@aula.test",
       "612345678"
      ],
      [
@@ -335,7 +335,7 @@
       "2A",
       "6.0",
       "2008-05-30",
-      "marc.puig@outlook.es",
+      "marc.puig@buzon.test",
       "622 345 678"
      ],
      [
@@ -346,7 +346,7 @@
       "2B",
       "9.2",
       "2009-01-05",
-      "aisha.benali@gmail.com",
+      "aisha.benali@aula.test",
       "+34 699 112 233"
      ],
      [
@@ -357,7 +357,7 @@
       "2B",
       "4.8",
       "2007-02-14",
-      "pau.serra@gmail",
+      "pau.serra@aula",
       "934567890"
      ],
      [
@@ -368,7 +368,7 @@
       "2A",
       "7.1",
       "2008-02-29",
-      "elena.ruiz@xtec.cat",
+      "elena.ruiz@edu.test",
       "61234567"
      ],
      [
@@ -379,7 +379,7 @@
       "2B",
       "5.5",
       "2008-12-20",
-      "hugo.lopez@gmail.com",
+      "hugo.lopez@aula.test",
       "655-443-322"
      ],
      [
@@ -401,7 +401,7 @@
       "2B",
       "6.7",
       "2006-06-18",
-      "iker.sanz@@outlook.es",
+      "iker.sanz@@buzon.test",
       null
      ]
     ],
@@ -465,7 +465,7 @@
       "2A",
       "8.5",
       "2009-03-12",
-      "lucia.martin@gmail.com",
+      "lucia.martin@aula.test",
       "612345678"
      ],
      [
@@ -476,7 +476,7 @@
       "2A",
       "6.0",
       "2008-05-30",
-      "marc.puig@outlook.es",
+      "marc.puig@buzon.test",
       "622 345 678"
      ],
      [
@@ -487,7 +487,7 @@
       "2B",
       "9.2",
       "2009-01-05",
-      "aisha.benali@gmail.com",
+      "aisha.benali@aula.test",
       "+34 699 112 233"
      ],
      [
@@ -498,7 +498,7 @@
       "2B",
       "4.8",
       "2007-02-14",
-      "pau.serra@gmail",
+      "pau.serra@aula",
       "934567890"
      ],
      [
@@ -509,7 +509,7 @@
       "2A",
       "7.1",
       "2008-02-29",
-      "elena.ruiz@xtec.cat",
+      "elena.ruiz@edu.test",
       "61234567"
      ],
      [
@@ -520,7 +520,7 @@
       "2B",
       "5.5",
       "2008-12-20",
-      "hugo.lopez@gmail.com",
+      "hugo.lopez@aula.test",
       "655-443-322"
      ],
      [
@@ -542,7 +542,7 @@
       "2B",
       "6.7",
       "2006-06-18",
-      "iker.sanz@@outlook.es",
+      "iker.sanz@@buzon.test",
       null
      ]
     ],
@@ -551,17 +551,17 @@
   },
   {
    "inicio": 331,
-   "fin": 389,
-   "salida": "ERROR:  new row for relation \"alumnos\" violates check constraint \"correo_valido\"\nDETAIL:  Failing row contains (4, Pau, 19, Sabadell, 2B, 4.8, 2007-02-14, pau.serra@gmail, 934567890).\n",
+   "fin": 388,
+   "salida": "ERROR:  new row for relation \"alumnos\" violates check constraint \"correo_valido\"\nDETAIL:  Failing row contains (4, Pau, 19, Sabadell, 2B, 4.8, 2007-02-14, pau.serra@aula, 934567890).\n",
    "tipo": "update",
    "tramos": {
     "SET": [
      346,
-     376
+     375
     ],
     "WHERE": [
-     377,
-     389
+     376,
+     388
     ]
    },
    "tabla": "alumnos",
@@ -617,7 +617,7 @@
       "2A",
       "8.5",
       "2009-03-12",
-      "lucia.martin@gmail.com",
+      "lucia.martin@aula.test",
       "612345678",
       "f"
      ],
@@ -629,7 +629,7 @@
       "2A",
       "6.0",
       "2008-05-30",
-      "marc.puig@outlook.es",
+      "marc.puig@buzon.test",
       "622 345 678",
       "f"
      ],
@@ -641,7 +641,7 @@
       "2B",
       "9.2",
       "2009-01-05",
-      "aisha.benali@gmail.com",
+      "aisha.benali@aula.test",
       "+34 699 112 233",
       "f"
      ],
@@ -653,7 +653,7 @@
       "2B",
       "4.8",
       "2007-02-14",
-      "pau.serra@gmail",
+      "pau.serra@aula",
       "934567890",
       "t"
      ],
@@ -665,7 +665,7 @@
       "2A",
       "7.1",
       "2008-02-29",
-      "elena.ruiz@xtec.cat",
+      "elena.ruiz@edu.test",
       "61234567",
       "f"
      ],
@@ -677,7 +677,7 @@
       "2B",
       "5.5",
       "2008-12-20",
-      "hugo.lopez@gmail.com",
+      "hugo.lopez@aula.test",
       "655-443-322",
       "f"
      ],
@@ -701,7 +701,7 @@
       "2B",
       "6.7",
       "2006-06-18",
-      "iker.sanz@@outlook.es",
+      "iker.sanz@@buzon.test",
       null,
       "f"
      ]
@@ -714,18 +714,18 @@
    }
   },
   {
-   "inicio": 391,
-   "fin": 453,
+   "inicio": 390,
+   "fin": 452,
    "salida": "UPDATE 1\n",
    "tipo": "update",
    "tramos": {
     "SET": [
-     406,
-     440
+     405,
+     439
     ],
     "WHERE": [
-     441,
-     453
+     440,
+     452
     ]
    },
    "tabla": "alumnos",
@@ -781,7 +781,7 @@
       "2A",
       "8.5",
       "2009-03-12",
-      "lucia.martin@gmail.com",
+      "lucia.martin@aula.test",
       "612345678",
       "f"
      ],
@@ -793,7 +793,7 @@
       "2A",
       "6.0",
       "2008-05-30",
-      "marc.puig@outlook.es",
+      "marc.puig@buzon.test",
       "622 345 678",
       "f"
      ],
@@ -805,7 +805,7 @@
       "2B",
       "9.2",
       "2009-01-05",
-      "aisha.benali@gmail.com",
+      "aisha.benali@aula.test",
       "+34 699 112 233",
       "f"
      ],
@@ -817,7 +817,7 @@
       "2B",
       "4.8",
       "2007-02-14",
-      "pau.serra@gmail",
+      "pau.serra@aula",
       "934567890",
       "t"
      ],
@@ -829,7 +829,7 @@
       "2A",
       "7.1",
       "2008-02-29",
-      "elena.ruiz@xtec.cat",
+      "elena.ruiz@edu.test",
       "61234567",
       "f"
      ],
@@ -841,7 +841,7 @@
       "2B",
       "5.5",
       "2008-12-20",
-      "hugo.lopez@gmail.com",
+      "hugo.lopez@aula.test",
       "655-443-322",
       "f"
      ],
@@ -865,7 +865,7 @@
       "2B",
       "6.7",
       "2006-06-18",
-      "iker.sanz@@outlook.es",
+      "iker.sanz@@buzon.test",
       null,
       "f"
      ]
@@ -927,7 +927,7 @@
       "2A",
       "8.5",
       "2009-03-12",
-      "lucia.martin@gmail.com",
+      "lucia.martin@aula.test",
       "612345678",
       "f"
      ],
@@ -939,7 +939,7 @@
       "2A",
       "6.0",
       "2008-05-30",
-      "marc.puig@outlook.es",
+      "marc.puig@buzon.test",
       "622 345 678",
       "f"
      ],
@@ -951,7 +951,7 @@
       "2B",
       "9.2",
       "2009-01-05",
-      "aisha.benali@gmail.com",
+      "aisha.benali@aula.test",
       "+34 699 112 233",
       "f"
      ],
@@ -963,7 +963,7 @@
       "2B",
       "4.8",
       "2007-02-14",
-      "pau.serra@gmail.com",
+      "pau.serra@aula.test",
       "934567890",
       "t"
      ],
@@ -975,7 +975,7 @@
       "2A",
       "7.1",
       "2008-02-29",
-      "elena.ruiz@xtec.cat",
+      "elena.ruiz@edu.test",
       "61234567",
       "f"
      ],
@@ -987,7 +987,7 @@
       "2B",
       "5.5",
       "2008-12-20",
-      "hugo.lopez@gmail.com",
+      "hugo.lopez@aula.test",
       "655-443-322",
       "f"
      ],
@@ -1011,7 +1011,7 @@
       "2B",
       "6.7",
       "2006-06-18",
-      "iker.sanz@@outlook.es",
+      "iker.sanz@@buzon.test",
       null,
       "f"
      ]
@@ -1020,18 +1020,18 @@
    }
   },
   {
-   "inicio": 455,
-   "fin": 518,
+   "inicio": 454,
+   "fin": 517,
    "salida": "UPDATE 1\n",
    "tipo": "update",
    "tramos": {
     "SET": [
-     470,
-     505
+     469,
+     504
     ],
     "WHERE": [
-     506,
-     518
+     505,
+     517
     ]
    },
    "tabla": "alumnos",
@@ -1087,7 +1087,7 @@
       "2A",
       "8.5",
       "2009-03-12",
-      "lucia.martin@gmail.com",
+      "lucia.martin@aula.test",
       "612345678",
       "f"
      ],
@@ -1099,7 +1099,7 @@
       "2A",
       "6.0",
       "2008-05-30",
-      "marc.puig@outlook.es",
+      "marc.puig@buzon.test",
       "622 345 678",
       "f"
      ],
@@ -1111,7 +1111,7 @@
       "2B",
       "9.2",
       "2009-01-05",
-      "aisha.benali@gmail.com",
+      "aisha.benali@aula.test",
       "+34 699 112 233",
       "f"
      ],
@@ -1123,7 +1123,7 @@
       "2B",
       "4.8",
       "2007-02-14",
-      "pau.serra@gmail.com",
+      "pau.serra@aula.test",
       "934567890",
       "f"
      ],
@@ -1135,7 +1135,7 @@
       "2A",
       "7.1",
       "2008-02-29",
-      "elena.ruiz@xtec.cat",
+      "elena.ruiz@edu.test",
       "61234567",
       "f"
      ],
@@ -1147,7 +1147,7 @@
       "2B",
       "5.5",
       "2008-12-20",
-      "hugo.lopez@gmail.com",
+      "hugo.lopez@aula.test",
       "655-443-322",
       "f"
      ],
@@ -1171,7 +1171,7 @@
       "2B",
       "6.7",
       "2006-06-18",
-      "iker.sanz@@outlook.es",
+      "iker.sanz@@buzon.test",
       null,
       "t"
      ]
@@ -1233,7 +1233,7 @@
       "2A",
       "8.5",
       "2009-03-12",
-      "lucia.martin@gmail.com",
+      "lucia.martin@aula.test",
       "612345678",
       "f"
      ],
@@ -1245,7 +1245,7 @@
       "2A",
       "6.0",
       "2008-05-30",
-      "marc.puig@outlook.es",
+      "marc.puig@buzon.test",
       "622 345 678",
       "f"
      ],
@@ -1257,7 +1257,7 @@
       "2B",
       "9.2",
       "2009-01-05",
-      "aisha.benali@gmail.com",
+      "aisha.benali@aula.test",
       "+34 699 112 233",
       "f"
      ],
@@ -1269,7 +1269,7 @@
       "2B",
       "4.8",
       "2007-02-14",
-      "pau.serra@gmail.com",
+      "pau.serra@aula.test",
       "934567890",
       "f"
      ],
@@ -1281,7 +1281,7 @@
       "2A",
       "7.1",
       "2008-02-29",
-      "elena.ruiz@xtec.cat",
+      "elena.ruiz@edu.test",
       "61234567",
       "f"
      ],
@@ -1293,7 +1293,7 @@
       "2B",
       "5.5",
       "2008-12-20",
-      "hugo.lopez@gmail.com",
+      "hugo.lopez@aula.test",
       "655-443-322",
       "f"
      ],
@@ -1317,7 +1317,7 @@
       "2B",
       "6.7",
       "2006-06-18",
-      "iker.sanz@outlook.es",
+      "iker.sanz@buzon.test",
       null,
       "t"
      ]
@@ -1326,8 +1326,8 @@
    }
   },
   {
-   "inicio": 520,
-   "fin": 573,
+   "inicio": 519,
+   "fin": 572,
    "salida": "ALTER TABLE\n",
    "tipo": "alter",
    "tramos": {},
@@ -1382,7 +1382,7 @@
       "2A",
       "8.5",
       "2009-03-12",
-      "lucia.martin@gmail.com",
+      "lucia.martin@aula.test",
       "612345678"
      ],
      [
@@ -1393,7 +1393,7 @@
       "2A",
       "6.0",
       "2008-05-30",
-      "marc.puig@outlook.es",
+      "marc.puig@buzon.test",
       "622 345 678"
      ],
      [
@@ -1404,7 +1404,7 @@
       "2B",
       "9.2",
       "2009-01-05",
-      "aisha.benali@gmail.com",
+      "aisha.benali@aula.test",
       "+34 699 112 233"
      ],
      [
@@ -1415,7 +1415,7 @@
       "2B",
       "4.8",
       "2007-02-14",
-      "pau.serra@gmail.com",
+      "pau.serra@aula.test",
       "934567890"
      ],
      [
@@ -1426,7 +1426,7 @@
       "2A",
       "7.1",
       "2008-02-29",
-      "elena.ruiz@xtec.cat",
+      "elena.ruiz@edu.test",
       "61234567"
      ],
      [
@@ -1437,7 +1437,7 @@
       "2B",
       "5.5",
       "2008-12-20",
-      "hugo.lopez@gmail.com",
+      "hugo.lopez@aula.test",
       "655-443-322"
      ],
      [
@@ -1459,7 +1459,7 @@
       "2B",
       "6.7",
       "2006-06-18",
-      "iker.sanz@outlook.es",
+      "iker.sanz@buzon.test",
       null
      ]
     ],

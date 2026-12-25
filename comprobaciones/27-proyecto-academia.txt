@@ -243,7 +243,7 @@ psql:134: NOTICE:  2A Física con 1: choca; 2A Física con 3: choca; 2A Química
 (1 row)
 
 psql:152: ERROR:  new row for relation "alumnos" violates check constraint "correo_valido"
-DETAIL:  Failing row contains (9, Sara, 2009-07-21, sara.gil@gmail).
+DETAIL:  Failing row contains (9, Sara, 2009-07-21, sara.gil@aula).
 psql:datos/proyectos/academia/4-pruebas.sql:45: ERROR:  un grupo con más alumnos que plazas
 CONTEXT:  PL/pgSQL function inline_code_block line 24 at ASSERT
  nombre 

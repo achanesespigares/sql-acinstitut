@@ -17,10 +17,10 @@ CREATE TABLE preinscripciones (
 );
 
 INSERT INTO preinscripciones (fila, nombre, ciudad, edad, fecha, nota, correo) VALUES
-    (1, '  Sara Gil',    'barcelona',  '17',        '2026-11-30', '7,5', 'sara.gil@gmail.com'),
-    (2, 'Bruno Vidal',   'Badalona ',  '18',        '30/11/2026', '6.8', 'BRUNO.VIDAL@gmail.com'),
-    (3, 'Laia Font',     'BARCELONA',  'dieciséis', '01/12/2026', '',    'laia.font@xtec.cat'),
-    (4, 'Omar  Haddad',  'Sabadell',   '19',        '01.12.2026', 'NS',  'omar.haddad@gmail.com'),
-    (5, 'sara gil',      'Barcelona',  '17',        '2026-12-02', '7.5', ' Sara.Gil@gmail.com'),
-    (6, 'Júlia Roca',    '',           ' 18',       '2026-12-03', '9',   'julia.roca@outlook.es'),
-    (7, 'Bruno Vidal',   'Badalona',   '18',        '04/12/2026', '6,8', 'bruno.vidal@gmail.com');
+    (1, '  Sara Gil',    'barcelona',  '17',        '2026-11-30', '7,5', 'sara.gil@aula.test'),
+    (2, 'Bruno Vidal',   'Badalona ',  '18',        '30/11/2026', '6.8', 'BRUNO.VIDAL@aula.test'),
+    (3, 'Laia Font',     'BARCELONA',  'dieciséis', '01/12/2026', '',    'laia.font@edu.test'),
+    (4, 'Omar  Haddad',  'Sabadell',   '19',        '01.12.2026', 'NS',  'omar.haddad@aula.test'),
+    (5, 'sara gil',      'Barcelona',  '17',        '2026-12-02', '7.5', ' Sara.Gil@aula.test'),
+    (6, 'Júlia Roca',    '',           ' 18',       '2026-12-03', '9',   'julia.roca@buzon.test'),
+    (7, 'Bruno Vidal',   'Badalona',   '18',        '04/12/2026', '6,8', 'bruno.vidal@aula.test');

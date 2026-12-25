@@ -72,14 +72,14 @@
 
  nombre | con_split  | con_patron  
 --------+------------+-------------
- Aisha  | gmail.com  | gmail.com
- Elena  | xtec.cat   | xtec.cat
- Hugo   | gmail.com  | gmail.com
- Iker   |            | @outlook.es
- Lucía  | gmail.com  | gmail.com
- Marc   | outlook.es | outlook.es
+ Aisha  | aula.test  | aula.test
+ Elena  | edu.test   | edu.test
+ Hugo   | aula.test  | aula.test
+ Iker   |            | @buzon.test
+ Lucía  | aula.test  | aula.test
+ Marc   | buzon.test | buzon.test
  Nora   |            | 
- Pau    | gmail      | gmail
+ Pau    | aula       | aula
 (8 rows)
 
  nombre | empieza | sin_tildes 

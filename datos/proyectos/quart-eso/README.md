@@ -36,5 +36,10 @@ Windows, descomprímelo antes (con 7-Zip, por ejemplo) y cambia la línea del `\
 d'Educació i Formació Professional, en el portal de datos abiertos de Cataluña:
 https://analisi.transparenciacatalunya.cat/Educaci-/Avaluaci-de-quart-d-Educaci-Secund-ria-Obligat-ria/59vm-wwq7
 
+La copia del libro archivada en Zenodo y el .zip de cada versión en GitHub no llevan el archivo: hay una
+fila por alumno, y el sitio de esos datos es su portal. Para repetir el proyecto desde esa copia,
+descárgalo de ahí en CSV, comprímelo con `gzip` y guárdalo en `datos/` con el nombre de arriba. Si el
+portal ha añadido cursos después de diciembre de 2026, las cuentas darán otros números.
+
 Fuente: Generalitat de Catalunya. Los datos se reutilizan en las condiciones de la Llicència oberta
 d'ús d'informació – Catalunya. El archivo no se ha cambiado: solo se ha comprimido.

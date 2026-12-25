@@ -35,7 +35,7 @@ psql:20: ERROR:  check constraint "telefono_nueve" of relation "alumnos" is viol
 (1 row)
 
 psql:27: ERROR:  duplicate key value violates unique constraint "alumnos_correo_key"
-DETAIL:  Key (correo)=(lucia.martin@gmail.com) already exists.
+DETAIL:  Key (correo)=(lucia.martin@aula.test) already exists.
 psql:31: ERROR:  duplicate key value violates unique constraint "correo_unico"
 DETAIL:  Key (correo)=(null) already exists.
  id | nombre  | previo 

@@ -17,9 +17,9 @@ SELECT nombre, CASE WHEN c ~ '^[67][0-9]{8}$' THEN 'móvil' WHEN c ~ '^[89][0-9]
 SELECT nombre FROM alumnos WHERE length(nombre) >= 5 ORDER BY nombre;
 SELECT nombre FROM alumnos WHERE nombre ~ 'a$' ORDER BY nombre;
 SELECT nombre FROM alumnos WHERE nombre ~ 'a' ORDER BY nombre;
-SELECT count(*) FROM alumnos WHERE correo ~ '@gmail\.com$';
+SELECT count(*) FROM alumnos WHERE correo ~ '@aula\.test$';
 SELECT nombre, telefono FROM alumnos WHERE telefono ~ '[^0-9]' ORDER BY nombre;
 SELECT nombre, split_part(correo, '@', 2) AS con_split, substring(correo from '@(.*)$') AS con_patron FROM alumnos ORDER BY nombre;
 SELECT nombre, split_part(correo, '.', 1) = lower(nombre) AS empieza, split_part(correo, '.', 1) = translate(lower(nombre), 'áéíóú', 'aeiou') AS sin_tildes FROM alumnos ORDER BY nombre;
-SELECT 'pau@gmailxcom' ~ '@gmail.com$' AS sin_barra, 'pau@gmailxcom' ~ '@gmail\.com$' AS con_barra;
+SELECT 'pau@aulaxtest' ~ '@aula.test$' AS sin_barra, 'pau@aulaxtest' ~ '@aula\.test$' AS con_barra;
 SELECT nombre, regexp_count(nombre, '[aeiouáéíóú]', 1, 'i') AS vocales FROM alumnos ORDER BY vocales DESC, nombre;

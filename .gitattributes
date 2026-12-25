@@ -1,0 +1,3 @@
+# Los resultados, alumno por alumno, no van en las copias que hace git archive (el .zip de cada
+# versión y Zenodo). Se descargan de su fuente oficial: datos/proyectos/quart-eso/README.md lo explica.
+/datos/proyectos/quart-eso/datos/avaluacio-quart-eso.csv.gz export-ignore

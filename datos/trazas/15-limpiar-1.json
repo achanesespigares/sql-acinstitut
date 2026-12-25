@@ -4,7 +4,7 @@
   {
    "inicio": 0,
    "fin": 175,
-   "salida": " fila |     nombre     | largo |   ciudad    |         correo          \n------+----------------+-------+-------------+-------------------------\n    1 | [  Sara Gil]   |    10 | [barcelona] | [sara.gil@gmail.com]\n    2 | [Bruno Vidal]  |    11 | [Badalona ] | [BRUNO.VIDAL@gmail.com]\n    3 | [Laia Font]    |     9 | [BARCELONA] | [laia.font@xtec.cat]\n    4 | [Omar  Haddad] |    12 | [Sabadell]  | [omar.haddad@gmail.com]\n    5 | [sara gil]     |     8 | [Barcelona] | [ Sara.Gil@gmail.com]\n    6 | [Júlia Roca]   |    10 | []          | [julia.roca@outlook.es]\n    7 | [Bruno Vidal]  |    11 | [Badalona]  | [bruno.vidal@gmail.com]\n(7 rows)\n\n",
+   "salida": " fila |     nombre     | largo |   ciudad    |         correo          \n------+----------------+-------+-------------+-------------------------\n    1 | [  Sara Gil]   |    10 | [barcelona] | [sara.gil@aula.test]\n    2 | [Bruno Vidal]  |    11 | [Badalona ] | [BRUNO.VIDAL@aula.test]\n    3 | [Laia Font]    |     9 | [BARCELONA] | [laia.font@edu.test]\n    4 | [Omar  Haddad] |    12 | [Sabadell]  | [omar.haddad@aula.test]\n    5 | [sara gil]     |     8 | [Barcelona] | [ Sara.Gil@aula.test]\n    6 | [Júlia Roca]   |    10 | []          | [julia.roca@buzon.test]\n    7 | [Bruno Vidal]  |    11 | [Badalona]  | [bruno.vidal@aula.test]\n(7 rows)\n\n",
    "tipo": "select",
    "tramos": {
     "SELECT": [
@@ -62,7 +62,7 @@
        "17",
        "2026-11-30",
        "7,5",
-       "sara.gil@gmail.com"
+       "sara.gil@aula.test"
       ],
       [
        "2",
@@ -71,7 +71,7 @@
        "18",
        "30/11/2026",
        "6.8",
-       "BRUNO.VIDAL@gmail.com"
+       "BRUNO.VIDAL@aula.test"
       ],
       [
        "3",
@@ -80,7 +80,7 @@
        "dieciséis",
        "01/12/2026",
        "",
-       "laia.font@xtec.cat"
+       "laia.font@edu.test"
       ],
       [
        "4",
@@ -89,7 +89,7 @@
        "19",
        "01.12.2026",
        "NS",
-       "omar.haddad@gmail.com"
+       "omar.haddad@aula.test"
       ],
       [
        "5",
@@ -98,7 +98,7 @@
        "17",
        "2026-12-02",
        "7.5",
-       " Sara.Gil@gmail.com"
+       " Sara.Gil@aula.test"
       ],
       [
        "6",
@@ -107,7 +107,7 @@
        " 18",
        "2026-12-03",
        "9",
-       "julia.roca@outlook.es"
+       "julia.roca@buzon.test"
       ],
       [
        "7",
@@ -116,7 +116,7 @@
        "18",
        "04/12/2026",
        "6,8",
-       "bruno.vidal@gmail.com"
+       "bruno.vidal@aula.test"
       ]
      ],
      "total": 7
@@ -152,49 +152,49 @@
        "[  Sara Gil]",
        "10",
        "[barcelona]",
-       "[sara.gil@gmail.com]"
+       "[sara.gil@aula.test]"
       ],
       [
        "2",
        "[Bruno Vidal]",
        "11",
        "[Badalona ]",
-       "[BRUNO.VIDAL@gmail.com]"
+       "[BRUNO.VIDAL@aula.test]"
       ],
       [
        "3",
        "[Laia Font]",
        "9",
        "[BARCELONA]",
-       "[laia.font@xtec.cat]"
+       "[laia.font@edu.test]"
       ],
       [
        "4",
        "[Omar  Haddad]",
        "12",
        "[Sabadell]",
-       "[omar.haddad@gmail.com]"
+       "[omar.haddad@aula.test]"
       ],
       [
        "5",
        "[sara gil]",
        "8",
        "[Barcelona]",
-       "[ Sara.Gil@gmail.com]"
+       "[ Sara.Gil@aula.test]"
       ],
       [
        "6",
        "[Júlia Roca]",
        "10",
        "[]",
-       "[julia.roca@outlook.es]"
+       "[julia.roca@buzon.test]"
       ],
       [
        "7",
        "[Bruno Vidal]",
        "11",
        "[Badalona]",
-       "[bruno.vidal@gmail.com]"
+       "[bruno.vidal@aula.test]"
       ]
      ],
      "total": 7
@@ -230,49 +230,49 @@
        "[  Sara Gil]",
        "10",
        "[barcelona]",
-       "[sara.gil@gmail.com]"
+       "[sara.gil@aula.test]"
       ],
       [
        "2",
        "[Bruno Vidal]",
        "11",
        "[Badalona ]",
-       "[BRUNO.VIDAL@gmail.com]"
+       "[BRUNO.VIDAL@aula.test]"
       ],
       [
        "3",
        "[Laia Font]",
        "9",
        "[BARCELONA]",
-       "[laia.font@xtec.cat]"
+       "[laia.font@edu.test]"
       ],
       [
        "4",
        "[Omar  Haddad]",
        "12",
        "[Sabadell]",
-       "[omar.haddad@gmail.com]"
+       "[omar.haddad@aula.test]"
       ],
       [
        "5",
        "[sara gil]",
        "8",
        "[Barcelona]",
-       "[ Sara.Gil@gmail.com]"
+       "[ Sara.Gil@aula.test]"
       ],
       [
        "6",
        "[Júlia Roca]",
        "10",
        "[]",
-       "[julia.roca@outlook.es]"
+       "[julia.roca@buzon.test]"
       ],
       [
        "7",
        "[Bruno Vidal]",
        "11",
        "[Badalona]",
-       "[bruno.vidal@gmail.com]"
+       "[bruno.vidal@aula.test]"
       ]
      ],
      "total": 7

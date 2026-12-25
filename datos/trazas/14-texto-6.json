@@ -4,7 +4,7 @@
   {
    "inicio": 0,
    "fin": 173,
-   "salida": " nombre |         correo         |  codicioso   |   perezoso   \n--------+------------------------+--------------+--------------\n Aisha  | aisha.benali@gmail.com | aisha.benali | aisha.benali\n Hugo   | hugo.lopez@gmail.com   | hugo.lopez   | hugo.lopez\n Iker   | iker.sanz@@outlook.es  | iker.sanz@   | iker.sanz\n Pau    | pau.serra@gmail        | pau.serra    | pau.serra\n(4 rows)\n\n",
+   "salida": " nombre |         correo         |  codicioso   |   perezoso   \n--------+------------------------+--------------+--------------\n Aisha  | aisha.benali@aula.test | aisha.benali | aisha.benali\n Hugo   | hugo.lopez@aula.test   | hugo.lopez   | hugo.lopez\n Iker   | iker.sanz@@buzon.test  | iker.sanz@   | iker.sanz\n Pau    | pau.serra@aula         | pau.serra    | pau.serra\n(4 rows)\n\n",
    "tipo": "select",
    "tramos": {
     "SELECT": [
@@ -79,7 +79,7 @@
        "2A",
        "8.5",
        "2009-03-12",
-       "lucia.martin@gmail.com",
+       "lucia.martin@aula.test",
        "612345678",
        "f"
       ],
@@ -91,7 +91,7 @@
        "2A",
        "6.0",
        "2008-05-30",
-       "marc.puig@outlook.es",
+       "marc.puig@buzon.test",
        "622 345 678",
        "f"
       ],
@@ -103,7 +103,7 @@
        "2B",
        "9.2",
        "2009-01-05",
-       "aisha.benali@gmail.com",
+       "aisha.benali@aula.test",
        "+34 699 112 233",
        "t"
       ],
@@ -115,7 +115,7 @@
        "2B",
        "4.8",
        "2007-02-14",
-       "pau.serra@gmail",
+       "pau.serra@aula",
        "934567890",
        "t"
       ],
@@ -127,7 +127,7 @@
        "2A",
        "7.1",
        "2008-02-29",
-       "elena.ruiz@xtec.cat",
+       "elena.ruiz@edu.test",
        "61234567",
        "f"
       ],
@@ -139,7 +139,7 @@
        "2B",
        "5.5",
        "2008-12-20",
-       "hugo.lopez@gmail.com",
+       "hugo.lopez@aula.test",
        "655-443-322",
        "t"
       ],
@@ -163,7 +163,7 @@
        "2B",
        "6.7",
        "2006-06-18",
-       "iker.sanz@@outlook.es",
+       "iker.sanz@@buzon.test",
        null,
        "t"
       ]
@@ -220,7 +220,7 @@
        "2B",
        "9.2",
        "2009-01-05",
-       "aisha.benali@gmail.com",
+       "aisha.benali@aula.test",
        "+34 699 112 233"
       ],
       [
@@ -231,7 +231,7 @@
        "2B",
        "4.8",
        "2007-02-14",
-       "pau.serra@gmail",
+       "pau.serra@aula",
        "934567890"
       ],
       [
@@ -242,7 +242,7 @@
        "2B",
        "5.5",
        "2008-12-20",
-       "hugo.lopez@gmail.com",
+       "hugo.lopez@aula.test",
        "655-443-322"
       ],
       [
@@ -253,7 +253,7 @@
        "2B",
        "6.7",
        "2006-06-18",
-       "iker.sanz@@outlook.es",
+       "iker.sanz@@buzon.test",
        null
       ]
      ],
@@ -283,25 +283,25 @@
      "filas": [
       [
        "Aisha",
-       "aisha.benali@gmail.com",
+       "aisha.benali@aula.test",
        "aisha.benali",
        "aisha.benali"
       ],
       [
        "Pau",
-       "pau.serra@gmail",
+       "pau.serra@aula",
        "pau.serra",
        "pau.serra"
       ],
       [
        "Hugo",
-       "hugo.lopez@gmail.com",
+       "hugo.lopez@aula.test",
        "hugo.lopez",
        "hugo.lopez"
       ],
       [
        "Iker",
-       "iker.sanz@@outlook.es",
+       "iker.sanz@@buzon.test",
        "iker.sanz@",
        "iker.sanz"
       ]
@@ -332,25 +332,25 @@
      "filas": [
       [
        "Aisha",
-       "aisha.benali@gmail.com",
+       "aisha.benali@aula.test",
        "aisha.benali",
        "aisha.benali"
       ],
       [
        "Hugo",
-       "hugo.lopez@gmail.com",
+       "hugo.lopez@aula.test",
        "hugo.lopez",
        "hugo.lopez"
       ],
       [
        "Iker",
-       "iker.sanz@@outlook.es",
+       "iker.sanz@@buzon.test",
        "iker.sanz@",
        "iker.sanz"
       ],
       [
        "Pau",
-       "pau.serra@gmail",
+       "pau.serra@aula",
        "pau.serra",
        "pau.serra"
       ]
@@ -433,7 +433,7 @@
        "2A",
        "8.5",
        "2009-03-12",
-       "lucia.martin@gmail.com",
+       "lucia.martin@aula.test",
        "612345678",
        "t"
       ],
@@ -445,7 +445,7 @@
        "2A",
        "6.0",
        "2008-05-30",
-       "marc.puig@outlook.es",
+       "marc.puig@buzon.test",
        "622 345 678",
        "t"
       ],
@@ -457,7 +457,7 @@
        "2B",
        "9.2",
        "2009-01-05",
-       "aisha.benali@gmail.com",
+       "aisha.benali@aula.test",
        "+34 699 112 233",
        "f"
       ],
@@ -469,7 +469,7 @@
        "2B",
        "4.8",
        "2007-02-14",
-       "pau.serra@gmail",
+       "pau.serra@aula",
        "934567890",
        "f"
       ],
@@ -481,7 +481,7 @@
        "2A",
        "7.1",
        "2008-02-29",
-       "elena.ruiz@xtec.cat",
+       "elena.ruiz@edu.test",
        "61234567",
        "t"
       ],
@@ -493,7 +493,7 @@
        "2B",
        "5.5",
        "2008-12-20",
-       "hugo.lopez@gmail.com",
+       "hugo.lopez@aula.test",
        "655-443-322",
        "f"
       ],
@@ -517,7 +517,7 @@
        "2B",
        "6.7",
        "2006-06-18",
-       "iker.sanz@@outlook.es",
+       "iker.sanz@@buzon.test",
        null,
        "f"
       ]
@@ -574,7 +574,7 @@
        "2A",
        "8.5",
        "2009-03-12",
-       "lucia.martin@gmail.com",
+       "lucia.martin@aula.test",
        "612345678"
       ],
       [
@@ -585,7 +585,7 @@
        "2A",
        "6.0",
        "2008-05-30",
-       "marc.puig@outlook.es",
+       "marc.puig@buzon.test",
        "622 345 678"
       ],
       [
@@ -596,7 +596,7 @@
        "2A",
        "7.1",
        "2008-02-29",
-       "elena.ruiz@xtec.cat",
+       "elena.ruiz@edu.test",
        "61234567"
       ],
       [

@@ -34,17 +34,17 @@ LINE 1: SELECT DISTINCT ON (correo) correo FROM preinscripciones ORD...
 
         correo         | veces 
 -----------------------+-------
- bruno.vidal@gmail.com |     2
- sara.gil@gmail.com    |     2
+ bruno.vidal@aula.test |     2
+ sara.gil@aula.test    |     2
 (2 rows)
 
         correo         | fila 
 -----------------------+------
- bruno.vidal@gmail.com |    2
- julia.roca@outlook.es |    6
- laia.font@xtec.cat    |    3
- omar.haddad@gmail.com |    4
- sara.gil@gmail.com    |    1
+ bruno.vidal@aula.test |    2
+ julia.roca@buzon.test |    6
+ laia.font@edu.test    |    3
+ omar.haddad@aula.test |    4
+ sara.gil@aula.test    |    1
 (5 rows)
 
  media 
@@ -63,4 +63,4 @@ LINE 1: SELECT DISTINCT ON (correo) correo FROM preinscripciones ORD...
 (1 row)
 
 psql:21: ERROR:  duplicate key value violates unique constraint "inscritos_pkey"
-DETAIL:  Key (correo)=(bruno.vidal@gmail.com) already exists.
+DETAIL:  Key (correo)=(bruno.vidal@aula.test) already exists.

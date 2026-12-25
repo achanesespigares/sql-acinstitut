@@ -135,7 +135,7 @@ QUERY:   SELECT s.nombre, n.nota FROM notas n JOIN alumnos a ON a.id = n.alumno_
 CONTEXT:  SQL function "notas_de" during inlining
  id | nombre | edad |  ciudad   | grupo | nacimiento |         correo         | telefono  | nota 
 ----+--------+------+-----------+-------+------------+------------------------+-----------+------
-  1 | Lucía  |   17 | Barcelona | 2A    | 2009-03-12 | lucia.martin@gmail.com | 612345678 |  8.5
+  1 | Lucía  |   17 | Barcelona | 2A    | 2009-03-12 | lucia.martin@aula.test | 612345678 |  8.5
 (1 row)
 
                                QUERY PLAN                               

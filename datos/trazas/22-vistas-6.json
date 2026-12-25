@@ -53,7 +53,7 @@
       "Barcelona",
       "2A",
       "2009-03-12",
-      "lucia.martin@gmail.com",
+      "lucia.martin@aula.test",
       "612345678"
      ],
      [
@@ -63,7 +63,7 @@
       "Badalona",
       "2A",
       "2008-05-30",
-      "marc.puig@outlook.es",
+      "marc.puig@buzon.test",
       "622 345 678"
      ],
      [
@@ -73,7 +73,7 @@
       "Barcelona",
       "2B",
       "2009-01-05",
-      "aisha.benali@gmail.com",
+      "aisha.benali@aula.test",
       "+34 699 112 233"
      ],
      [
@@ -83,7 +83,7 @@
       "Sabadell",
       "2B",
       "2007-02-14",
-      "pau.serra@gmail",
+      "pau.serra@aula",
       "934567890"
      ],
      [
@@ -93,7 +93,7 @@
       null,
       "2A",
       "2008-02-29",
-      "elena.ruiz@xtec.cat",
+      "elena.ruiz@edu.test",
       "61234567"
      ],
      [
@@ -103,7 +103,7 @@
       "Terrassa",
       "2B",
       "2008-12-20",
-      "hugo.lopez@gmail.com",
+      "hugo.lopez@aula.test",
       "655-443-322"
      ],
      [
@@ -123,7 +123,7 @@
       "Badalona",
       "2B",
       "2006-06-18",
-      "iker.sanz@@outlook.es",
+      "iker.sanz@@buzon.test",
       null
      ]
     ],
@@ -182,7 +182,7 @@
       "Barcelona",
       "2A",
       "2009-03-12",
-      "lucia.martin@gmail.com",
+      "lucia.martin@aula.test",
       "612345678"
      ],
      [
@@ -192,7 +192,7 @@
       "Badalona",
       "2A",
       "2008-05-30",
-      "marc.puig@outlook.es",
+      "marc.puig@buzon.test",
       "622 345 678"
      ],
      [
@@ -202,7 +202,7 @@
       "Barcelona",
       "2B",
       "2009-01-05",
-      "aisha.benali@gmail.com",
+      "aisha.benali@aula.test",
       "+34 699 112 233"
      ],
      [
@@ -212,7 +212,7 @@
       "Sabadell",
       "2B",
       "2007-02-14",
-      "pau.serra@gmail",
+      "pau.serra@aula",
       "934567890"
      ],
      [
@@ -222,7 +222,7 @@
       null,
       "2A",
       "2008-02-29",
-      "elena.ruiz@xtec.cat",
+      "elena.ruiz@edu.test",
       "61234567"
      ],
      [
@@ -232,7 +232,7 @@
       "Terrassa",
       "2B",
       "2008-12-20",
-      "hugo.lopez@gmail.com",
+      "hugo.lopez@aula.test",
       "655-443-322"
      ],
      [
@@ -252,7 +252,7 @@
       "Badalona",
       "2B",
       "2006-06-18",
-      "iker.sanz@@outlook.es",
+      "iker.sanz@@buzon.test",
       null
      ]
     ],
@@ -333,7 +333,7 @@
       "Barcelona",
       "2A",
       "2009-03-12",
-      "lucia.martin@gmail.com",
+      "lucia.martin@aula.test",
       "612345678",
       "8.5"
      ],
@@ -344,7 +344,7 @@
       "Badalona",
       "2A",
       "2008-05-30",
-      "marc.puig@outlook.es",
+      "marc.puig@buzon.test",
       "622 345 678",
       "6.0"
      ],
@@ -355,7 +355,7 @@
       "Barcelona",
       "2B",
       "2009-01-05",
-      "aisha.benali@gmail.com",
+      "aisha.benali@aula.test",
       "+34 699 112 233",
       "9.2"
      ],
@@ -366,7 +366,7 @@
       "Sabadell",
       "2B",
       "2007-02-14",
-      "pau.serra@gmail",
+      "pau.serra@aula",
       "934567890",
       "4.8"
      ],
@@ -377,7 +377,7 @@
       null,
       "2A",
       "2008-02-29",
-      "elena.ruiz@xtec.cat",
+      "elena.ruiz@edu.test",
       "61234567",
       "7.1"
      ],
@@ -388,7 +388,7 @@
       "Terrassa",
       "2B",
       "2008-12-20",
-      "hugo.lopez@gmail.com",
+      "hugo.lopez@aula.test",
       "655-443-322",
       "5.5"
      ],
@@ -410,7 +410,7 @@
       "Badalona",
       "2B",
       "2006-06-18",
-      "iker.sanz@@outlook.es",
+      "iker.sanz@@buzon.test",
       null,
       "6.7"
      ]
@@ -494,7 +494,7 @@
        "Barcelona",
        "2A",
        "2009-03-12",
-       "lucia.martin@gmail.com",
+       "lucia.martin@aula.test",
        "612345678",
        "8.5",
        "t"
@@ -506,7 +506,7 @@
        "Badalona",
        "2A",
        "2008-05-30",
-       "marc.puig@outlook.es",
+       "marc.puig@buzon.test",
        "622 345 678",
        "6.0",
        "t"
@@ -518,7 +518,7 @@
        "Barcelona",
        "2B",
        "2009-01-05",
-       "aisha.benali@gmail.com",
+       "aisha.benali@aula.test",
        "+34 699 112 233",
        "9.2",
        "f"
@@ -530,7 +530,7 @@
        "Sabadell",
        "2B",
        "2007-02-14",
-       "pau.serra@gmail",
+       "pau.serra@aula",
        "934567890",
        "4.8",
        "f"
@@ -542,7 +542,7 @@
        null,
        "2A",
        "2008-02-29",
-       "elena.ruiz@xtec.cat",
+       "elena.ruiz@edu.test",
        "61234567",
        "7.1",
        "t"
@@ -554,7 +554,7 @@
        "Terrassa",
        "2B",
        "2008-12-20",
-       "hugo.lopez@gmail.com",
+       "hugo.lopez@aula.test",
        "655-443-322",
        "5.5",
        "f"
@@ -578,7 +578,7 @@
        "Badalona",
        "2B",
        "2006-06-18",
-       "iker.sanz@@outlook.es",
+       "iker.sanz@@buzon.test",
        null,
        "6.7",
        "f"
@@ -635,7 +635,7 @@
        "Barcelona",
        "2A",
        "2009-03-12",
-       "lucia.martin@gmail.com",
+       "lucia.martin@aula.test",
        "612345678",
        "8.5"
       ],
@@ -646,7 +646,7 @@
        "Badalona",
        "2A",
        "2008-05-30",
-       "marc.puig@outlook.es",
+       "marc.puig@buzon.test",
        "622 345 678",
        "6.0"
       ],
@@ -657,7 +657,7 @@
        null,
        "2A",
        "2008-02-29",
-       "elena.ruiz@xtec.cat",
+       "elena.ruiz@edu.test",
        "61234567",
        "7.1"
       ],

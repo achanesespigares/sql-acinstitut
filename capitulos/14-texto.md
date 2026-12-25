@@ -103,7 +103,7 @@ La segunda da 6 alumnos: Barcelona, Badalona y también **Sabadell**, que tiene 
 
 ### 3 · Correos bien escritos
 
-Un correo tiene un nombre (letras, cifras, puntos o guiones bajos), una arroba, y un dominio con al menos un punto: `gmail.com`, `xtec.cat`. Escrito como patrón:
+Un correo tiene un nombre (letras, cifras, puntos o guiones bajos), una arroba, y un dominio con al menos un punto: `aula.test`, `edu.test`. (Los de este libro acaban en `.test`, un final reservado para hacer pruebas: ninguno puede ser de nadie.) Escrito como patrón:
 
 ```text
 ^[a-z0-9._]+@[a-z0-9-]+(\.[a-z0-9-]+)+$
@@ -130,7 +130,7 @@ ORDER BY nombre;
 {"archivo":"datos/trazas/14-texto-3.json","config":{"etiqueta":"validar","idea":"Con ^ al principio y $ al final, el patrón tiene que describir el texto entero. Un NULL no cumple ni deja de cumplir.","titulo":"¿Está bien escrito?"}}
 ```
 
-Cinco correos cumplen. El de Pau, `pau.serra@gmail`, no: le falta el punto del dominio. El de Iker, `iker.sanz@@outlook.es`, tampoco: después de la primera `@` viene otra, que no está entre los caracteres permitidos. Como el patrón va de `^` a `$`, describe el correo **entero**, y una sola letra de más lo rompe.
+Cinco correos cumplen. El de Pau, `pau.serra@aula`, no: le falta el punto del dominio. El de Iker, `iker.sanz@@buzon.test`, tampoco: después de la primera `@` viene otra, que no está entre los caracteres permitidos. Como el patrón va de `^` a `$`, describe el correo **entero**, y una sola letra de más lo rompe.
 
 Con `!~` salen Iker y Pau, pero no Nora. Su correo es `NULL`: no se sabe si cumple, y `!~` también da `NULL`. Cinco más dos son siete, no ocho: la trampa del `NOT` del capítulo 2, otra vez.
 
@@ -151,7 +151,7 @@ ORDER BY alumnos DESC, dominio;
 {"archivo":"datos/trazas/14-texto-4.json","config":{"etiqueta":"split_part","idea":"split_part parte un texto por un separador. Un texto vacío no es NULL: es un texto sin ningún carácter, y tiene length 0.","titulo":"Los dominios"}}
 ```
 
-Gmail gana con 3. Pero hay dos filas que en la ventana de psql parecen vacías, y no son lo mismo. La de Iker es un texto **vacío**, `''`: su correo tiene dos arrobas seguidas, y el segundo trozo es lo que hay entre ellas, nada. La de Nora es **`NULL`**: no tiene correo, y no hay nada que partir. psql escribe las dos igual; el visualizador marca el `NULL` y escribe el vacío como `''`. Un texto vacío es un valor, con `length` 0; `NULL` es la falta de valor. Por eso forman dos grupos, y al ordenar, el vacío va el primero y el `NULL`, el último.
+`aula.test` gana con 3. Pero hay dos filas que en la ventana de psql parecen vacías, y no son lo mismo. La de Iker es un texto **vacío**, `''`: su correo tiene dos arrobas seguidas, y el segundo trozo es lo que hay entre ellas, nada. La de Nora es **`NULL`**: no tiene correo, y no hay nada que partir. psql escribe las dos igual; el visualizador marca el `NULL` y escribe el vacío como `''`. Un texto vacío es un valor, con `length` 0; `NULL` es la falta de valor. Por eso forman dos grupos, y al ordenar, el vacío va el primero y el `NULL`, el último.
 
 ### 5 · Limpiar los teléfonos
 
@@ -236,7 +236,7 @@ Dos diferencias. Cambiar todas las veces o solo la primera: en SQL lo decide la 
 
 ## La grieta
 
-Ya sabemos encontrar los datos mal escritos: el correo de Pau sin `.com`, el teléfono de Elena con 8 cifras. Pero aquí eran pocos, y cada alumno los escribió en una casilla de la tabla. Cuando los datos llegan de fuera, en un archivo de miles de filas, vienen con espacios de más, mayúsculas cambiadas, números guardados como texto, fechas escritas de tres maneras y filas repetidas. Antes de analizarlos, hay que limpiarlos sin perder nada por el camino. Es el capítulo 15, *Limpiar datos sucios*.
+Ya sabemos encontrar los datos mal escritos: el correo de Pau sin `.test`, el teléfono de Elena con 8 cifras. Pero aquí eran pocos, y cada alumno los escribió en una casilla de la tabla. Cuando los datos llegan de fuera, en un archivo de miles de filas, vienen con espacios de más, mayúsculas cambiadas, números guardados como texto, fechas escritas de tres maneras y filas repetidas. Antes de analizarlos, hay que limpiarlos sin perder nada por el camino. Es el capítulo 15, *Limpiar datos sucios*.
 
 ## Ejercicios
 
@@ -244,7 +244,7 @@ Ya sabemos encontrar los datos mal escritos: el correo de Pau sin `.com`, el tel
 
 2. **Las que acaban en a.** Con `~`, los nombres que acaban en «a». ¿Cuántos salen si se quita el `$`? ¿Por qué?
 
-3. **Gmail.** ¿Cuántos alumnos tienen un correo que acaba en `@gmail.com`? Cuidado con el punto.
+3. **Los del aula.** ¿Cuántos alumnos tienen un correo que acaba en `@aula.test`? Cuidado con el punto.
 
 4. **Algo más que cifras.** ¿Qué teléfonos tienen algún carácter que no es una cifra?
 
@@ -254,7 +254,7 @@ Ya sabemos encontrar los datos mal escritos: el correo de Pau sin `.com`, el tel
 
 ::::{div}
 :class: afondo
-7. **El punto que no es un punto.** ¿Qué da `'pau@gmailxcom' ~ '@gmail.com$'`? ¿Y con `\.`?
+7. **El punto que no es un punto.** ¿Qué da `'pau@aulaxtest' ~ '@aula.test$'`? ¿Y con `\.`?
 
 8. **Contar vocales.** Con `regexp_count(nombre, '[aeiouáéíóú]', 1, 'i')`, cuántas vocales tiene cada nombre. ¿Quiénes tienen más?
 ::::
@@ -263,13 +263,13 @@ Ya sabemos encontrar los datos mal escritos: el correo de Pau sin `.com`, el tel
 
 1. `SELECT nombre FROM alumnos WHERE length(nombre) >= 5 ORDER BY nombre;` da Aisha, Elena y Lucía. Las tres tienen 5.
 2. `SELECT nombre FROM alumnos WHERE nombre ~ 'a$' ORDER BY nombre;` da Aisha, Elena, Lucía y Nora, como el `LIKE '%a'` del capítulo 2. Sin el `$`, salen **6**: el patrón `a` se busca en cualquier sitio, y entran también Marc y Pau, que tienen una «a» en medio. Solo quedan fuera Hugo e Iker.
-3. `SELECT count(*) FROM alumnos WHERE correo ~ '@gmail\.com$';` da **3**: Lucía, Aisha y Hugo. El de Pau, `@gmail`, no acaba en `.com`.
+3. `SELECT count(*) FROM alumnos WHERE correo ~ '@aula\.test$';` da **3**: Lucía, Aisha y Hugo. El de Pau, `@aula`, no acaba en `.test`.
 4. `SELECT nombre, telefono FROM alumnos WHERE telefono ~ '[^0-9]' ORDER BY nombre;` da Aisha (`+` y espacios), Hugo (guiones) y Marc (espacios).
-5. `SELECT nombre, split_part(correo, '@', 2) AS con_split, substring(correo from '@(.*)$') AS con_patron FROM alumnos ORDER BY nombre;` Coinciden en todos menos en el de **Iker**: `split_part` da el texto vacío que hay entre las dos arrobas, y el patrón atrapa todo lo que va después de la primera, `@outlook.es`. Para Nora, los dos dan `NULL`.
+5. `SELECT nombre, split_part(correo, '@', 2) AS con_split, substring(correo from '@(.*)$') AS con_patron FROM alumnos ORDER BY nombre;` Coinciden en todos menos en el de **Iker**: `split_part` da el texto vacío que hay entre las dos arrobas, y el patrón atrapa todo lo que va después de la primera, `@buzon.test`. Para Nora, los dos dan `NULL`.
 6. `SELECT nombre, split_part(correo, '.', 1) = lower(nombre) AS empieza FROM alumnos ORDER BY nombre;` da verdadero para todos menos **Lucía**, que da falso: `lower('Lucía')` es `lucía`, con tilde, y su correo empieza por `lucia`. Nora da `NULL`. Se arregla quitando las tildes: `translate(lower(nombre), 'áéíóú', 'aeiou')`. Entonces todos dan verdadero, y Nora sigue en `NULL`.
 
 ::::{div}
 :class: afondo
-7. Verdadero: en un patrón, el `.` es un carácter cualquiera, y la «x» de `gmailxcom` encaja. Con `'@gmail\.com$'` da falso: `\.` es un punto de verdad. Por eso el patrón del ejercicio 3 lleva barra.
+7. Verdadero: en un patrón, el `.` es un carácter cualquiera, y la «x» de `aulaxtest` encaja. Con `'@aula\.test$'` da falso: `\.` es un punto de verdad. Por eso el patrón del ejercicio 3 lleva barra.
 8. `SELECT nombre, regexp_count(nombre, '[aeiouáéíóú]', 1, 'i') AS vocales FROM alumnos ORDER BY vocales DESC, nombre;` Aisha, Elena y Lucía tienen **3**; Hugo, Iker, Nora y Pau, 2; Marc, 1. La `'i'` hace que cuenten también las mayúsculas, como la «A» de Aisha y la «E» de Elena.
 ::::

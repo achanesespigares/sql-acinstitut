@@ -133,7 +133,7 @@ BEGIN
   RAISE NOTICE '%', out;
 END $$;
 BEGIN;
-INSERT INTO profesores (nombre, correo) VALUES ('Pol', 'pol@academia.cat') RETURNING id;
+INSERT INTO profesores (nombre, correo) VALUES ('Pol', 'pol@academia.test') RETURNING id;
 UPDATE clases SET profesor = 4 WHERE grupo = '2A' AND asignatura = 'Física';
 SELECT * FROM horario WHERE profesor = 4 ORDER BY dia, franja;
 SELECT count(*) AS horas_jordi FROM horario WHERE profesor = 2;
@@ -149,14 +149,14 @@ FROM profesores p JOIN horario h ON h.profesor = p.id GROUP BY p.nombre ORDER BY
 SELECT alumno, count(*), string_agg(asignatura || ' ' || media, ', ' ORDER BY asignatura) FROM boletin WHERE media < 5 GROUP BY alumno ORDER BY alumno;
 SELECT * FROM boletin WHERE alumno = 'Pau' AND asignatura = 'Inglés';
 -- 5 · llega Sara
-INSERT INTO alumnos (nombre, nacimiento, correo) VALUES ('Sara', '2009-07-21', 'sara.gil@gmail');
+INSERT INTO alumnos (nombre, nacimiento, correo) VALUES ('Sara', '2009-07-21', 'sara.gil@aula');
 BEGIN;
-INSERT INTO alumnos (nombre, nacimiento, correo) VALUES ('Sara', '2009-07-21', 'sara.gil@gmail.com');
+INSERT INTO alumnos (nombre, nacimiento, correo) VALUES ('Sara', '2009-07-21', 'sara.gil@aula.test');
 INSERT INTO matriculas VALUES ((SELECT id FROM alumnos WHERE nombre = 'Sara'), '2A', '[2027-02-01,)');
 \i datos/proyectos/academia/4-pruebas.sql
 ROLLBACK;
 BEGIN;
-INSERT INTO alumnos (nombre, nacimiento, correo) VALUES ('Sara', '2009-07-21', 'sara.gil@gmail.com');
+INSERT INTO alumnos (nombre, nacimiento, correo) VALUES ('Sara', '2009-07-21', 'sara.gil@aula.test');
 INSERT INTO matriculas VALUES ((SELECT id FROM alumnos WHERE nombre = 'Sara'), '2B', '[2027-02-01,)');
 \i datos/proyectos/academia/4-pruebas.sql
 SELECT a.nombre FROM matriculas m JOIN alumnos a ON a.id = m.alumno WHERE m.grupo = '2B' AND m.vigencia @> DATE '2027-02-01' ORDER BY a.nombre;

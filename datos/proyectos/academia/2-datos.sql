@@ -1,19 +1,19 @@
 -- Los datos de la academia, curso 2026-2027, tal como están el 1 de febrero de 2027.
 
 INSERT INTO alumnos (nombre, nacimiento, correo) VALUES
-  ('Lucía', '2009-03-12', 'lucia.martin@gmail.com'),   -- 1
-  ('Marc',  '2008-05-30', 'marc.puig@outlook.es'),     -- 2
-  ('Aisha', '2009-01-05', 'aisha.benali@gmail.com'),   -- 3
-  ('Pau',   '2007-02-14', 'pau.serra@gmail.com'),      -- 4
-  ('Elena', '2008-02-29', 'elena.ruiz@xtec.cat'),      -- 5
-  ('Hugo',  '2008-12-20', 'hugo.lopez@gmail.com'),     -- 6
+  ('Lucía', '2009-03-12', 'lucia.martin@aula.test'),   -- 1
+  ('Marc',  '2008-05-30', 'marc.puig@buzon.test'),     -- 2
+  ('Aisha', '2009-01-05', 'aisha.benali@aula.test'),   -- 3
+  ('Pau',   '2007-02-14', 'pau.serra@aula.test'),      -- 4
+  ('Elena', '2008-02-29', 'elena.ruiz@edu.test'),      -- 5
+  ('Hugo',  '2008-12-20', 'hugo.lopez@aula.test'),     -- 6
   ('Nora',  '2008-04-03', NULL),                       -- 7
-  ('Iker',  '2006-06-18', 'iker.sanz@outlook.es');     -- 8
+  ('Iker',  '2006-06-18', 'iker.sanz@buzon.test');     -- 8
 
 INSERT INTO profesores (nombre, correo) VALUES
-  ('Marta', 'marta@academia.cat'),                     -- 1
-  ('Jordi', 'jordi@academia.cat'),                     -- 2
-  ('Laia',  'laia@academia.cat');                      -- 3
+  ('Marta', 'marta@academia.test'),                    -- 1
+  ('Jordi', 'jordi@academia.test'),                    -- 2
+  ('Laia',  'laia@academia.test');                     -- 3
 
 INSERT INTO asignaturas VALUES
   ('Matemáticas', 4), ('Física', 3), ('Química', 3), ('Inglés', 2);

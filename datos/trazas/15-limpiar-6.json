@@ -90,31 +90,31 @@
     ],
     "filas": [
      [
-      "bruno.vidal@gmail.com",
+      "bruno.vidal@aula.test",
       "Bruno Vidal",
       "6.8",
       "t"
      ],
      [
-      "julia.roca@outlook.es",
+      "julia.roca@buzon.test",
       "Júlia Roca",
       "9.0",
       "t"
      ],
      [
-      "laia.font@xtec.cat",
+      "laia.font@edu.test",
       "Laia Font",
       null,
       "t"
      ],
      [
-      "omar.haddad@gmail.com",
+      "omar.haddad@aula.test",
       "Omar Haddad",
       null,
       "t"
      ],
      [
-      "sara.gil@gmail.com",
+      "sara.gil@aula.test",
       "Sara Gil",
       "7.5",
       "t"
@@ -126,7 +126,7 @@
   {
    "inicio": 458,
    "fin": 497,
-   "salida": "        correo         |   nombre    | nota \n-----------------------+-------------+------\n bruno.vidal@gmail.com | Bruno Vidal |  6.8\n julia.roca@outlook.es | Júlia Roca  |  9.0\n laia.font@xtec.cat    | Laia Font   |     \n omar.haddad@gmail.com | Omar Haddad |     \n sara.gil@gmail.com    | Sara Gil    |  7.5\n(5 rows)\n\n",
+   "salida": "        correo         |   nombre    | nota \n-----------------------+-------------+------\n bruno.vidal@aula.test | Bruno Vidal |  6.8\n julia.roca@buzon.test | Júlia Roca  |  9.0\n laia.font@edu.test    | Laia Font   |     \n omar.haddad@aula.test | Omar Haddad |     \n sara.gil@aula.test    | Sara Gil    |  7.5\n(5 rows)\n\n",
    "tipo": "select",
    "tramos": {
     "SELECT": [
@@ -162,27 +162,27 @@
      ],
      "filas": [
       [
-       "bruno.vidal@gmail.com",
+       "bruno.vidal@aula.test",
        "Bruno Vidal",
        "6.8"
       ],
       [
-       "julia.roca@outlook.es",
+       "julia.roca@buzon.test",
        "Júlia Roca",
        "9.0"
       ],
       [
-       "sara.gil@gmail.com",
+       "sara.gil@aula.test",
        "Sara Gil",
        "7.5"
       ],
       [
-       "omar.haddad@gmail.com",
+       "omar.haddad@aula.test",
        "Omar Haddad",
        null
       ],
       [
-       "laia.font@xtec.cat",
+       "laia.font@edu.test",
        "Laia Font",
        null
       ]
@@ -208,27 +208,27 @@
      ],
      "filas": [
       [
-       "bruno.vidal@gmail.com",
+       "bruno.vidal@aula.test",
        "Bruno Vidal",
        "6.8"
       ],
       [
-       "julia.roca@outlook.es",
+       "julia.roca@buzon.test",
        "Júlia Roca",
        "9.0"
       ],
       [
-       "sara.gil@gmail.com",
+       "sara.gil@aula.test",
        "Sara Gil",
        "7.5"
       ],
       [
-       "omar.haddad@gmail.com",
+       "omar.haddad@aula.test",
        "Omar Haddad",
        null
       ],
       [
-       "laia.font@xtec.cat",
+       "laia.font@edu.test",
        "Laia Font",
        null
       ]
@@ -254,27 +254,27 @@
      ],
      "filas": [
       [
-       "bruno.vidal@gmail.com",
+       "bruno.vidal@aula.test",
        "Bruno Vidal",
        "6.8"
       ],
       [
-       "julia.roca@outlook.es",
+       "julia.roca@buzon.test",
        "Júlia Roca",
        "9.0"
       ],
       [
-       "laia.font@xtec.cat",
+       "laia.font@edu.test",
        "Laia Font",
        null
       ],
       [
-       "omar.haddad@gmail.com",
+       "omar.haddad@aula.test",
        "Omar Haddad",
        null
       ],
       [
-       "sara.gil@gmail.com",
+       "sara.gil@aula.test",
        "Sara Gil",
        "7.5"
       ]
