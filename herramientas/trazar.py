@@ -69,6 +69,8 @@ PROYECTOS = {
     27: {"carpeta": RAIZ / "datos" / "proyectos" / "academia",
          "archivos": ("1-tablas.sql", "2-datos.sql"), "grande": False, "vacia": True},
 }
+# El código de cada alumno del proyecto 1 es de una persona de verdad: en las trazas sale tapado.
+TAPADAS, TAPA = {"CODI_ALUMNE", "alumno"}, "··········"
 GRANDE = False          # con los datos de un proyecto grande, las tablas de las etapas no se traen enteras
 
 
@@ -715,7 +717,9 @@ def tabla_grande(c, consulta, origen=False):
             oid = res.ftable(i)
             if oid:
                 col["origen"] = c.execute("SELECT relname FROM pg_class WHERE oid = %s", (oid,)).fetchone()[0]
-    out = {"columnas": cols, "filas": [list(f) for f in filas], "total": total}
+    tapa = [col["nombre"] in TAPADAS for col in cols]
+    filas = [[TAPA if t and v is not None else v for v, t in zip(f, tapa)] for f in filas]
+    out = {"columnas": cols, "filas": filas, "total": total}
     if total > MAX_FILAS:
         for col in cols:
             if col["nombre"] in ("__where", "__on"):

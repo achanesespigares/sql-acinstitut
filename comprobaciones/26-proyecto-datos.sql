@@ -46,6 +46,11 @@ SELECT area, min(prueba), max(prueba), count(*) FROM resultados GROUP BY area OR
 SELECT prueba, count(*) AS alumnos_dos_veces FROM (SELECT alumno, prueba FROM resultados WHERE alumno IS NOT NULL
   GROUP BY alumno, prueba HAVING count(*) > 1) x GROUP BY prueba;
 SELECT prueba, count(*) FILTER (WHERE mates IS NULL) AS sin_mates FROM resultados WHERE prueba BETWEEN 2018 AND 2020 GROUP BY prueba ORDER BY prueba;
+-- apartado 7: el código inventado no está; cuántas filas tiene cada alumno, y en cuántos años
+SELECT count(*) AS con_ese_codigo FROM resultados WHERE alumno = '0000000000';
+SELECT filas, anyos, count(*) AS alumnos FROM (SELECT alumno, count(*) AS filas, count(DISTINCT prueba) AS anyos
+  FROM resultados WHERE alumno IS NOT NULL GROUP BY alumno) x GROUP BY filas, anyos ORDER BY filas, anyos;
+SELECT count(*) AS sin_codigo, count(*) FILTER (WHERE prueba < 2016) AS antes_de_2016 FROM resultados WHERE alumno IS NULL;
 -- ejercicio 6: el catalán, por meses
 SELECT mes, round(avg(catalan), 2) AS catalan FROM resultados WHERE edad = 16 AND mes IN (1, 12) GROUP BY mes ORDER BY mes;
 SELECT count(*) FILTER (WHERE ene > dic) AS gana_enero, count(*) AS anyos

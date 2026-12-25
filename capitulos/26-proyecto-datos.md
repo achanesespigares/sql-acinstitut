@@ -65,7 +65,7 @@ La primera línea del archivo dice qué hay en cada columna:
 ANY,CODI_ALUMNE,PCAT,PCAT_CL,PCAT_EE,PCAST,…,PMAT,…,GENERE,MES_NAIXEMENT,ANY_NAIXEMENT,NATURALESA,ÀREA TERRITORIAL,HÀBITAT
 ```
 
-`ANY` es el año de la prueba; `CODI_ALUMNE`, un código que identifica al alumno sin decir quién es; `PCAT`, `PCAST`, `PANG`, `PMAT` y `PCIEN`, las notas de catalán, castellano, inglés, matemáticas y ciencias, de 0 a 100; las columnas con `_` detrás, las partes de cada prueba; y al final, el género, el mes y el año de nacimiento, si el centro es público o privado, la zona y el tamaño del municipio.
+`ANY` es el año de la prueba; `CODI_ALUMNE`, un código que identifica al alumno sin decir quién es (en los visualizadores sale tapado, con puntos: el porqué está en el apartado 7); `PCAT`, `PCAST`, `PANG`, `PMAT` y `PCIEN`, las notas de catalán, castellano, inglés, matemáticas y ciencias, de 0 a 100; las columnas con `_` detrás, las partes de cada prueba; y al final, el género, el mes y el año de nacimiento, si el centro es público o privado, la zona y el tamaño del municipio.
 
 `1-cargar.sql` crea una tabla con una columna por cada columna del archivo, **todas de texto**, y la llena:
 
@@ -284,35 +284,40 @@ END $$;
 
 ::::{div}
 :class: afondo
-### 7 · Un alumno, tres filas
+### 7 · Un código entre 928 134 filas
 
-El código del alumno permite seguirlo de un año a otro. Por ejemplo, al alumno `2285799624`. Para encontrar sus filas entre 928 134, PostgreSQL tiene que mirarlas todas, salvo que haya un índice.
+El archivo no lleva nombres, pero el código junta todo lo que hay de un alumno: cuándo nació, su zona, sus notas de cada año y si repitió. Con eso, quien lo conozca podría reconocerlo. Que unos datos sean públicos no obliga a señalar a nadie. Por eso los códigos salen tapados en los visualizadores de este capítulo, y aquí buscamos uno inventado, `0000000000`, que no está en el archivo.
+
+Para PostgreSQL, el trabajo es el mismo que con uno de verdad: para saber si está, tiene que mirar las 928 134 filas, salvo que haya un índice. Y para estudiar a los que se presentan más de una vez no hace falta seguir a ninguno: basta con contarlos.
 
 :::{tip} Predice
-¿Cuántas filas tiene este alumno? ¿Qué cambia en el plan con el índice?
+¿Qué cambia en el plan con el índice? ¿Cuántos alumnos salen más de una vez: cientos, miles o decenas de miles?
 :::
 
 ```sql
 EXPLAIN (COSTS OFF)
-SELECT * FROM resultados WHERE alumno = '2285799624';
+SELECT * FROM resultados WHERE alumno = '0000000000';
 CREATE INDEX resultados_alumno_idx ON resultados (alumno);
 EXPLAIN (COSTS OFF)
-SELECT * FROM resultados WHERE alumno = '2285799624';
-SELECT fila, prueba, edad, catalan, castellano, ingles, mates, ciencias
-FROM resultados
-WHERE alumno = '2285799624'
-ORDER BY prueba, fila;
+SELECT * FROM resultados WHERE alumno = '0000000000';
+SELECT filas, count(*) AS alumnos
+FROM (SELECT alumno, count(*) AS filas
+      FROM resultados
+      WHERE alumno IS NOT NULL
+      GROUP BY alumno) AS por_alumno
+GROUP BY filas
+ORDER BY filas;
 ```
 
 ```{anywidget} ../widgets/traza-sql.mjs
-{"archivo":"datos/trazas/26-proyecto-datos-6.json","config":{"etiqueta":"Gather e Index Scan","idea":"Sin índice, para encontrar a un alumno hay que leer toda la tabla, y PostgreSQL reparte el trabajo entre varios procesos. Con índice, va directo.","titulo":"Un alumno, tres filas"}}
+{"archivo":"datos/trazas/26-proyecto-datos-6.json","config":{"etiqueta":"Gather e Index Scan","idea":"Sin índice, para encontrar un código hay que leer toda la tabla, y PostgreSQL reparte el trabajo entre varios procesos. Con índice, va directo. Y para saber cuántos alumnos repiten no hace falta mirar a ninguno: se cuentan.","titulo":"Un código entre 928 134 filas"}}
 ```
 
-- Sin índice, el plan es nuevo: **`Gather`** con **`Workers Planned: 2`** y un **`Parallel Seq Scan`**. Con una tabla tan grande, PostgreSQL reparte la lectura: pide dos procesos más, los tres leen a la vez un trozo de la tabla, y el de la sesión, además, recoge lo que encuentran los otros en `Gather` ([documentación de PostgreSQL, «How Parallel Query Works»](https://www.postgresql.org/docs/19/how-parallel-query-works.html)). Es lo que mejor se aprovecha: mucha tabla que leer para devolver muy pocas filas.
+- Sin índice, el plan es nuevo: **`Gather`** con **`Workers Planned: 2`** y un **`Parallel Seq Scan`**. Con una tabla tan grande, PostgreSQL reparte la lectura: pide dos procesos más, los tres leen a la vez un trozo de la tabla, y el de la sesión, además, recoge lo que encuentran los otros en `Gather` ([documentación de PostgreSQL, «How Parallel Query Works»](https://www.postgresql.org/docs/19/how-parallel-query-works.html)). Es lo que mejor se aprovecha: mucha tabla que leer para devolver muy pocas filas; aquí, ninguna.
 - Con el índice, **`Index Scan using resultados_alumno_idx`**: va directo, como en el capítulo 18.
-- Y el alumno tiene **tres filas**, no dos. En 2019 tenía 17 años, y su prueba está partida en dos filas: una con el catalán y otra con todo lo demás. En 2020, con 18, se presentó otra vez: había repetido cuarto.
+- **664 579** alumnos salen una vez, **14 194** salen dos y **86**, tres. Son dos preguntas, una dentro de otra (capítulo 9): primero, cuántas filas tiene cada alumno; después, cuántos alumnos tienen cada número de filas. Las 234 909 filas sin código, casi todas de antes de 2016, se quedan fuera.
 
-Así son los datos de verdad. 2019 tiene filas sin ninguna nota y alumnos partidos en dos (ejercicio 5). Por suerte, son pocos: con casi un millón de filas, no cambian las medias. Pero quien pregunte por un alumno concreto se los encontrará.
+Casi todos los que salen dos o tres veces lo hacen en años distintos: es lo que pasa cuando alguien repite cuarto. Pero 6 tienen dos filas en el mismo año, 2019: su prueba está partida en dos (ejercicio 5). Así son los datos de verdad. Por suerte, son pocos: con casi un millón de filas, no cambian las medias.
 ::::
 
 :::{admonition} La misma idea en tres lenguajes
@@ -323,7 +328,7 @@ Así son los datos de verdad. 2019 tiene filas sin ninguna nota y alumnos partid
 | Los tipos | los decides tú: aquí, todo texto | los adivina | los adivina |
 | Todo como texto | `text` en cada columna | `pd.read_csv(…, dtype=str)` | `read_csv(…, col_types = cols(.default = col_character()))` |
 
-Comprobado con pandas 3.0 y readr 2.1: los dos leen las 929 604 filas en unos pocos segundos, y adivinar los tipos sale caro. pandas lee `CODI_ALUMNE` como un número con decimales, `953830168.0`, porque una columna de enteros con huecos no cabe en su tipo de enteros, y un código no es un número. Y readr decide el tipo de cada columna mirando las primeras 1000 filas: las del alemán están vacías al principio, así que las toma por lógicas (verdadero o falso), y las **921** notas de alemán se pierden, con un aviso. Leyendo todo como texto, se quedan las 921.
+Comprobado con pandas 3.0 y readr 2.1: los dos leen las 929 604 filas en unos pocos segundos, y adivinar los tipos sale caro. pandas lee `CODI_ALUMNE` como un número con decimales, `1234567890.0` en vez de `1234567890`, porque una columna de enteros con huecos no cabe en su tipo de enteros, y un código no es un número. Y readr decide el tipo de cada columna mirando las primeras 1000 filas: las del alemán están vacías al principio, así que las toma por lógicas (verdadero o falso), y las **921** notas de alemán se pierden, con un aviso. Leyendo todo como texto, se quedan las 921.
 
 En SQL no hay que adivinar: la tabla dice el tipo de cada columna antes de cargar nada. Por eso el primer paso es todo texto, y el segundo, los tipos que tú decides.
 :::
