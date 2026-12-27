@@ -1,0 +1,97 @@
+{
+ "lenguaje": "r",
+ "codigo": "library(DBI)\n\ncon <- dbConnect(RPostgres::Postgres(), dbname = \"academy\")\nquery <- \"SELECT name, grade FROM students WHERE class = $1 ORDER BY id\"\ntwo_a <- dbGetQuery(con, query, params = list(\"2A\"))\ntwo_a\nstr(two_a)\ndbGetQuery(con, \"SELECT count(*) AS students FROM students WHERE grade >= $1\",\n           params = list(7))\ndbDisconnect(con)\n",
+ "pasos": [
+  {
+   "lineas": [
+    3,
+    3
+   ],
+   "envios": [
+    {
+     "sql": "set client_encoding to 'UTF-8'"
+    },
+    {
+     "sql": "SET datestyle to 'iso, mdy'"
+    },
+    {
+     "sql": "SET TIMEZONE = 'UTC'"
+    },
+    {
+     "sql": "SELECT oid, typname FROM pg_type"
+    }
+   ],
+   "salida": ""
+  },
+  {
+   "lineas": [
+    4,
+    4
+   ],
+   "envios": [],
+   "salida": ""
+  },
+  {
+   "lineas": [
+    5,
+    5
+   ],
+   "envios": [
+    {
+     "sql": "SELECT name, grade FROM students WHERE class = $1 ORDER BY id",
+     "preparada": "<unnamed>",
+     "parametros": [
+      [
+       "$1",
+       "'2A'"
+      ]
+     ]
+    }
+   ],
+   "salida": ""
+  },
+  {
+   "lineas": [
+    6,
+    6
+   ],
+   "envios": [],
+   "salida": "   name grade\n1 Lucía   8.5\n2  Marc   6.0\n3 Elena   7.1\n4  Nora    NA\n"
+  },
+  {
+   "lineas": [
+    7,
+    7
+   ],
+   "envios": [],
+   "salida": "'data.frame':\t4 obs. of  2 variables:\n $ name : chr  \"Lucía\" \"Marc\" \"Elena\" \"Nora\"\n $ grade: num  8.5 6 7.1 NA\n"
+  },
+  {
+   "lineas": [
+    8,
+    9
+   ],
+   "envios": [
+    {
+     "sql": "SELECT count(*) AS students FROM students WHERE grade >= $1",
+     "preparada": "<unnamed>",
+     "parametros": [
+      [
+       "$1",
+       "'7'"
+      ]
+     ]
+    }
+   ],
+   "salida": "  students\n1        3\n"
+  },
+  {
+   "lineas": [
+    10,
+    10
+   ],
+   "envios": [],
+   "salida": ""
+  }
+ ]
+}

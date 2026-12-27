@@ -1,0 +1,326 @@
+{
+ "codigo": "SELECT city FROM students WHERE class = '2B'\nEXCEPT\nSELECT city FROM students WHERE class = '2A'\nORDER BY city;\nSELECT city FROM students WHERE class = '2A'\nEXCEPT\nSELECT city FROM students WHERE class = '2B'\nORDER BY city;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 110,
+   "salida": "   city   \n----------\n Sabadell\n Terrassa\n(2 rows)\n\n",
+   "tipo": "select",
+   "conjunto": true,
+   "tramos": {
+    "CONSULTA·1": [
+     0,
+     44
+    ],
+    "OP·1": [
+     45,
+     51
+    ],
+    "CONSULTA·2": [
+     52,
+     96
+    ],
+    "ORDER BY": [
+     97,
+     110
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "CONSULTA",
+     "consulta": "SELECT city FROM students WHERE class = '2B'",
+     "rama": 1,
+     "columnas": [
+      {
+       "nombre": "city",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Barcelona"
+      ],
+      [
+       "Sabadell"
+      ],
+      [
+       "Terrassa"
+      ],
+      [
+       "Badalona"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "CONSULTA",
+     "consulta": "SELECT city FROM students WHERE class = '2A'",
+     "rama": 2,
+     "columnas": [
+      {
+       "nombre": "city",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Barcelona"
+      ],
+      [
+       "Badalona"
+      ],
+      [
+       null
+      ],
+      [
+       "Barcelona"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "CONJUNTO",
+     "consulta": "SELECT q.*, 1 AS \"__de\" FROM (SELECT city FROM students WHERE class = '2B') AS q UNION ALL SELECT q.*, 2 AS \"__de\" FROM (SELECT city FROM students WHERE class = '2A') AS q",
+     "op": "EXCEPT",
+     "ramas": 2,
+     "columnas": [
+      {
+       "nombre": "city",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__de",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__queda",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "Barcelona",
+       "1",
+       "f"
+      ],
+      [
+       "Sabadell",
+       "1",
+       "t"
+      ],
+      [
+       "Terrassa",
+       "1",
+       "t"
+      ],
+      [
+       "Badalona",
+       "1",
+       "f"
+      ],
+      [
+       "Barcelona",
+       "2",
+       "f"
+      ],
+      [
+       "Badalona",
+       "2",
+       "f"
+      ],
+      [
+       null,
+       "2",
+       "f"
+      ],
+      [
+       "Barcelona",
+       "2",
+       "f"
+      ]
+     ],
+     "total": 8,
+     "quedan": 2
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT city FROM students WHERE class = '2B' EXCEPT SELECT city FROM students WHERE class = '2A' ORDER BY city",
+     "columnas": [
+      {
+       "nombre": "city",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Sabadell"
+      ],
+      [
+       "Terrassa"
+      ]
+     ],
+     "total": 2
+    }
+   ]
+  },
+  {
+   "inicio": 112,
+   "fin": 222,
+   "salida": " city \n------\n \n(1 row)\n\n",
+   "tipo": "select",
+   "conjunto": true,
+   "tramos": {
+    "CONSULTA·1": [
+     112,
+     156
+    ],
+    "OP·1": [
+     157,
+     163
+    ],
+    "CONSULTA·2": [
+     164,
+     208
+    ],
+    "ORDER BY": [
+     209,
+     222
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "CONSULTA",
+     "consulta": "SELECT city FROM students WHERE class = '2A'",
+     "rama": 1,
+     "columnas": [
+      {
+       "nombre": "city",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Barcelona"
+      ],
+      [
+       "Badalona"
+      ],
+      [
+       null
+      ],
+      [
+       "Barcelona"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "CONSULTA",
+     "consulta": "SELECT city FROM students WHERE class = '2B'",
+     "rama": 2,
+     "columnas": [
+      {
+       "nombre": "city",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Barcelona"
+      ],
+      [
+       "Sabadell"
+      ],
+      [
+       "Terrassa"
+      ],
+      [
+       "Badalona"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "CONJUNTO",
+     "consulta": "SELECT q.*, 1 AS \"__de\" FROM (SELECT city FROM students WHERE class = '2A') AS q UNION ALL SELECT q.*, 2 AS \"__de\" FROM (SELECT city FROM students WHERE class = '2B') AS q",
+     "op": "EXCEPT",
+     "ramas": 2,
+     "columnas": [
+      {
+       "nombre": "city",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__de",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__queda",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "Barcelona",
+       "1",
+       "f"
+      ],
+      [
+       "Badalona",
+       "1",
+       "f"
+      ],
+      [
+       null,
+       "1",
+       "t"
+      ],
+      [
+       "Barcelona",
+       "1",
+       "f"
+      ],
+      [
+       "Barcelona",
+       "2",
+       "f"
+      ],
+      [
+       "Sabadell",
+       "2",
+       "f"
+      ],
+      [
+       "Terrassa",
+       "2",
+       "f"
+      ],
+      [
+       "Badalona",
+       "2",
+       "f"
+      ]
+     ],
+     "total": 8,
+     "quedan": 1
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT city FROM students WHERE class = '2A' EXCEPT SELECT city FROM students WHERE class = '2B' ORDER BY city",
+     "columnas": [
+      {
+       "nombre": "city",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       null
+      ]
+     ],
+     "total": 1
+    }
+   ]
+  }
+ ]
+}

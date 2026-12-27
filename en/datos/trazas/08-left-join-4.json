@@ -1,0 +1,777 @@
+{
+ "codigo": "SELECT c.name AS class,\n       count(*) AS row_count,\n       count(s.id) AS students\nFROM classes AS c\nLEFT JOIN students AS s ON s.class = c.name\nGROUP BY c.name\nORDER BY c.name;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 178,
+   "salida": " class | row_count | students \n-------+-----------+----------\n 2A    |         4 |        4\n 2B    |         4 |        4\n 2C    |         1 |        0\n(3 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     84
+    ],
+    "FROM": [
+     85,
+     102
+    ],
+    "JOIN·1": [
+     103,
+     126
+    ],
+    "ON·1": [
+     127,
+     146
+    ],
+    "GROUP BY": [
+     147,
+     162
+    ],
+    "ORDER BY": [
+     163,
+     178
+    ]
+   },
+   "agrega": true,
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM classes AS c",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "classes"
+      },
+      {
+       "nombre": "shift",
+       "tipo": "text",
+       "origen": "classes"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "morning"
+      ],
+      [
+       "2B",
+       "morning"
+      ],
+      [
+       "2C",
+       "afternoon"
+      ]
+     ],
+     "total": 3
+    },
+    {
+     "etapa": "JOIN",
+     "consulta": "SELECT *, s.class = c.name AS \"__on\" FROM classes AS c CROSS JOIN students AS s",
+     "join": 1,
+     "tabla": "students AS s",
+     "lado": "LEFT",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "classes"
+      },
+      {
+       "nombre": "shift",
+       "tipo": "text",
+       "origen": "classes"
+      },
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "students"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "age",
+       "tipo": "integer",
+       "origen": "students"
+      },
+      {
+       "nombre": "city",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)",
+       "origen": "students"
+      },
+      {
+       "nombre": "__on",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "morning",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "t"
+      ],
+      [
+       "2A",
+       "morning",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "t"
+      ],
+      [
+       "2A",
+       "morning",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "f"
+      ],
+      [
+       "2A",
+       "morning",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "f"
+      ],
+      [
+       "2A",
+       "morning",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "t"
+      ],
+      [
+       "2A",
+       "morning",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "f"
+      ],
+      [
+       "2A",
+       "morning",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "t"
+      ],
+      [
+       "2A",
+       "morning",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "f"
+      ],
+      [
+       "2B",
+       "morning",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "f"
+      ],
+      [
+       "2B",
+       "morning",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "f"
+      ],
+      [
+       "2B",
+       "morning",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "t"
+      ],
+      [
+       "2B",
+       "morning",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "t"
+      ],
+      [
+       "2B",
+       "morning",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "f"
+      ],
+      [
+       "2B",
+       "morning",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "t"
+      ],
+      [
+       "2B",
+       "morning",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "f"
+      ],
+      [
+       "2B",
+       "morning",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "t"
+      ],
+      [
+       "2C",
+       "afternoon",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "f"
+      ],
+      [
+       "2C",
+       "afternoon",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "f"
+      ],
+      [
+       "2C",
+       "afternoon",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "f"
+      ],
+      [
+       "2C",
+       "afternoon",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "f"
+      ],
+      [
+       "2C",
+       "afternoon",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "f"
+      ],
+      [
+       "2C",
+       "afternoon",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "f"
+      ],
+      [
+       "2C",
+       "afternoon",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "f"
+      ],
+      [
+       "2C",
+       "afternoon",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "f"
+      ]
+     ],
+     "total": 24
+    },
+    {
+     "etapa": "ON",
+     "consulta": "SELECT * FROM classes AS c LEFT JOIN students AS s ON s.class = c.name",
+     "join": 1,
+     "tabla": "students AS s",
+     "lado": "LEFT",
+     "cruzado": false,
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "classes"
+      },
+      {
+       "nombre": "shift",
+       "tipo": "text",
+       "origen": "classes"
+      },
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "students"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "age",
+       "tipo": "integer",
+       "origen": "students"
+      },
+      {
+       "nombre": "city",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)",
+       "origen": "students"
+      },
+      {
+       "nombre": "__sin_pareja",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "morning",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "f"
+      ],
+      [
+       "2A",
+       "morning",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "f"
+      ],
+      [
+       "2B",
+       "morning",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "f"
+      ],
+      [
+       "2B",
+       "morning",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "f"
+      ],
+      [
+       "2A",
+       "morning",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "f"
+      ],
+      [
+       "2B",
+       "morning",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "f"
+      ],
+      [
+       "2A",
+       "morning",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "f"
+      ],
+      [
+       "2B",
+       "morning",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "f"
+      ],
+      [
+       "2C",
+       "afternoon",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "t"
+      ]
+     ],
+     "total": 9,
+     "sin_pareja": 1
+    },
+    {
+     "etapa": "GROUP BY",
+     "consulta": "SELECT *, DENSE_RANK() OVER (ORDER BY c.name) AS \"__grupo\" FROM classes AS c LEFT JOIN students AS s ON s.class = c.name ORDER BY c.name",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "classes"
+      },
+      {
+       "nombre": "shift",
+       "tipo": "text",
+       "origen": "classes"
+      },
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "students"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "age",
+       "tipo": "integer",
+       "origen": "students"
+      },
+      {
+       "nombre": "city",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)",
+       "origen": "students"
+      },
+      {
+       "nombre": "__grupo",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "morning",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "1"
+      ],
+      [
+       "2A",
+       "morning",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "1"
+      ],
+      [
+       "2A",
+       "morning",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "1"
+      ],
+      [
+       "2A",
+       "morning",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "1"
+      ],
+      [
+       "2B",
+       "morning",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2"
+      ],
+      [
+       "2B",
+       "morning",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2"
+      ],
+      [
+       "2B",
+       "morning",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2"
+      ],
+      [
+       "2B",
+       "morning",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2"
+      ],
+      [
+       "2C",
+       "afternoon",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "3"
+      ]
+     ],
+     "total": 9,
+     "claves": [
+      "c.name"
+     ]
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT c.name AS class, COUNT(*) AS row_count, COUNT(s.id) AS students FROM classes AS c LEFT JOIN students AS s ON s.class = c.name GROUP BY c.name",
+     "columnas": [
+      {
+       "nombre": "class",
+       "tipo": "text",
+       "origen": "classes"
+      },
+      {
+       "nombre": "row_count",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "students",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "4",
+       "4"
+      ],
+      [
+       "2B",
+       "4",
+       "4"
+      ],
+      [
+       "2C",
+       "1",
+       "0"
+      ]
+     ],
+     "total": 3
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT c.name AS class, COUNT(*) AS row_count, COUNT(s.id) AS students FROM classes AS c LEFT JOIN students AS s ON s.class = c.name GROUP BY c.name ORDER BY c.name",
+     "columnas": [
+      {
+       "nombre": "class",
+       "tipo": "text",
+       "origen": "classes"
+      },
+      {
+       "nombre": "row_count",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "students",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "4",
+       "4"
+      ],
+      [
+       "2B",
+       "4",
+       "4"
+      ],
+      [
+       "2C",
+       "1",
+       "0"
+      ]
+     ],
+     "total": 3
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,395 @@
+{
+ "codigo": "SELECT split_part(email, '@', 2) AS domain, count(*) AS students\nFROM students\nGROUP BY split_part(email, '@', 2)\nORDER BY students DESC, domain;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 144,
+   "salida": "   domain    | students \n-------------+----------\n school.test |        3\n             |        1\n edu.test    |        1\n mail.test   |        1\n school      |        1\n             |        1\n(6 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     64
+    ],
+    "FROM": [
+     65,
+     78
+    ],
+    "GROUP BY": [
+     79,
+     113
+    ],
+    "ORDER BY": [
+     114,
+     144
+    ]
+   },
+   "agrega": true,
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM students",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "age",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "city",
+       "tipo": "text"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "birth_date",
+       "tipo": "date"
+      },
+      {
+       "nombre": "email",
+       "tipo": "text"
+      },
+      {
+       "nombre": "phone",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "612345678"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "622 345 678"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "+34 699 112 233"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@school",
+       "934567890"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "61234567"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "655-443-322"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@mail.test",
+       null
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "GROUP BY",
+     "consulta": "SELECT *, DENSE_RANK() OVER (ORDER BY SPLIT_PART(email, '@', 2)) AS \"__grupo\" FROM students ORDER BY SPLIT_PART(email, '@', 2)",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "age",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "city",
+       "tipo": "text"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "birth_date",
+       "tipo": "date"
+      },
+      {
+       "nombre": "email",
+       "tipo": "text"
+      },
+      {
+       "nombre": "phone",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__grupo",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@mail.test",
+       null,
+       "1"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "61234567",
+       "2"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "622 345 678",
+       "3"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@school",
+       "934567890",
+       "4"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "+34 699 112 233",
+       "5"
+      ],
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "612345678",
+       "5"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "655-443-322",
+       "5"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900",
+       "6"
+      ]
+     ],
+     "total": 8,
+     "claves": [
+      "SPLIT_PART(email, '@', 2)"
+     ]
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT SPLIT_PART(email, '@', 2) AS domain, COUNT(*) AS students FROM students GROUP BY SPLIT_PART(email, '@', 2)",
+     "columnas": [
+      {
+       "nombre": "domain",
+       "tipo": "text"
+      },
+      {
+       "nombre": "students",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       null,
+       "1"
+      ],
+      [
+       "school",
+       "1"
+      ],
+      [
+       "",
+       "1"
+      ],
+      [
+       "mail.test",
+       "1"
+      ],
+      [
+       "school.test",
+       "3"
+      ],
+      [
+       "edu.test",
+       "1"
+      ]
+     ],
+     "total": 6
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT SPLIT_PART(email, '@', 2) AS domain, COUNT(*) AS students FROM students GROUP BY SPLIT_PART(email, '@', 2) ORDER BY students DESC, domain",
+     "columnas": [
+      {
+       "nombre": "domain",
+       "tipo": "text"
+      },
+      {
+       "nombre": "students",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "school.test",
+       "3"
+      ],
+      [
+       "",
+       "1"
+      ],
+      [
+       "edu.test",
+       "1"
+      ],
+      [
+       "mail.test",
+       "1"
+      ],
+      [
+       "school",
+       "1"
+      ],
+      [
+       null,
+       "1"
+      ]
+     ],
+     "total": 6
+    }
+   ]
+  }
+ ]
+}

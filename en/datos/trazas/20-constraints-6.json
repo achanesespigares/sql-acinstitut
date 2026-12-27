@@ -1,0 +1,2400 @@
+{
+ "codigo": "INSERT INTO grades VALUES (9, 1, 7.5);\nALTER TABLE grades ALTER CONSTRAINT grades_student_id_fkey\nDEFERRABLE;\nBEGIN;\nSET CONSTRAINTS grades_student_id_fkey DEFERRED;\nINSERT INTO grades VALUES (9, 1, 7.5);\nINSERT INTO students (id, name, age, class)\nVALUES (9, 'Sara', 17, '2B');\nCOMMIT;\nSELECT s.name, g.grade FROM grades g\nJOIN students s ON s.id = g.student_id\nWHERE g.student_id = 9;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 37,
+   "salida": "ERROR:  insert or update on table \"grades\" violates foreign key constraint \"grades_student_id_fkey\"\nDETAIL:  Key (student_id)=(9) is not present in table \"students\".\n",
+   "tipo": "insert",
+   "tramos": {
+    "VALUES": [
+     19,
+     37
+    ]
+   },
+   "tabla": "grades",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "student_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "subject_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "grade",
+      "tipo": "numeric(3,1)"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "1",
+      "8.5"
+     ],
+     [
+      "1",
+      "2",
+      "7.9"
+     ],
+     [
+      "2",
+      "1",
+      "6.0"
+     ],
+     [
+      "2",
+      "3",
+      "5.2"
+     ],
+     [
+      "3",
+      "1",
+      "9.2"
+     ],
+     [
+      "3",
+      "2",
+      "8.8"
+     ],
+     [
+      "3",
+      "3",
+      "9.5"
+     ],
+     [
+      "4",
+      "1",
+      "4.8"
+     ],
+     [
+      "4",
+      "2",
+      "5.6"
+     ],
+     [
+      "5",
+      "1",
+      "7.1"
+     ],
+     [
+      "5",
+      "3",
+      "6.8"
+     ],
+     [
+      "6",
+      "1",
+      "5.5"
+     ],
+     [
+      "6",
+      "2",
+      "4.5"
+     ],
+     [
+      "7",
+      "2",
+      "6.4"
+     ],
+     [
+      "7",
+      "3",
+      "8.1"
+     ],
+     [
+      "8",
+      "1",
+      "6.7"
+     ],
+     [
+      "8",
+      "2",
+      "7.0"
+     ]
+    ],
+    "total": 17
+   },
+   "error": {
+    "mensaje": "insert or update on table \"grades\" violates foreign key constraint \"grades_student_id_fkey\""
+   }
+  },
+  {
+   "inicio": 39,
+   "fin": 108,
+   "salida": "ALTER TABLE\n",
+   "tipo": "alter",
+   "tramos": {},
+   "tabla": "grades",
+   "filas_afectadas": -1,
+   "estado": "ALTER TABLE",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "student_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "subject_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "grade",
+      "tipo": "numeric(3,1)"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "1",
+      "8.5"
+     ],
+     [
+      "1",
+      "2",
+      "7.9"
+     ],
+     [
+      "2",
+      "1",
+      "6.0"
+     ],
+     [
+      "2",
+      "3",
+      "5.2"
+     ],
+     [
+      "3",
+      "1",
+      "9.2"
+     ],
+     [
+      "3",
+      "2",
+      "8.8"
+     ],
+     [
+      "3",
+      "3",
+      "9.5"
+     ],
+     [
+      "4",
+      "1",
+      "4.8"
+     ],
+     [
+      "4",
+      "2",
+      "5.6"
+     ],
+     [
+      "5",
+      "1",
+      "7.1"
+     ],
+     [
+      "5",
+      "3",
+      "6.8"
+     ],
+     [
+      "6",
+      "1",
+      "5.5"
+     ],
+     [
+      "6",
+      "2",
+      "4.5"
+     ],
+     [
+      "7",
+      "2",
+      "6.4"
+     ],
+     [
+      "7",
+      "3",
+      "8.1"
+     ],
+     [
+      "8",
+      "1",
+      "6.7"
+     ],
+     [
+      "8",
+      "2",
+      "7.0"
+     ]
+    ],
+    "total": 17
+   }
+  },
+  {
+   "inicio": 110,
+   "fin": 115,
+   "salida": "BEGIN\n",
+   "tipo": "transaction",
+   "tramos": {},
+   "filas_afectadas": -1,
+   "estado": "BEGIN"
+  },
+  {
+   "inicio": 117,
+   "fin": 164,
+   "salida": "SET CONSTRAINTS\n",
+   "tipo": "command",
+   "tramos": {
+    "SET": [
+     117,
+     164
+    ]
+   },
+   "filas_afectadas": -1,
+   "estado": "SET CONSTRAINTS"
+  },
+  {
+   "inicio": 166,
+   "fin": 203,
+   "salida": "INSERT 0 1\n",
+   "tipo": "insert",
+   "tramos": {
+    "VALUES": [
+     185,
+     203
+    ]
+   },
+   "tabla": "grades",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "student_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "subject_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "grade",
+      "tipo": "numeric(3,1)"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "1",
+      "8.5"
+     ],
+     [
+      "1",
+      "2",
+      "7.9"
+     ],
+     [
+      "2",
+      "1",
+      "6.0"
+     ],
+     [
+      "2",
+      "3",
+      "5.2"
+     ],
+     [
+      "3",
+      "1",
+      "9.2"
+     ],
+     [
+      "3",
+      "2",
+      "8.8"
+     ],
+     [
+      "3",
+      "3",
+      "9.5"
+     ],
+     [
+      "4",
+      "1",
+      "4.8"
+     ],
+     [
+      "4",
+      "2",
+      "5.6"
+     ],
+     [
+      "5",
+      "1",
+      "7.1"
+     ],
+     [
+      "5",
+      "3",
+      "6.8"
+     ],
+     [
+      "6",
+      "1",
+      "5.5"
+     ],
+     [
+      "6",
+      "2",
+      "4.5"
+     ],
+     [
+      "7",
+      "2",
+      "6.4"
+     ],
+     [
+      "7",
+      "3",
+      "8.1"
+     ],
+     [
+      "8",
+      "1",
+      "6.7"
+     ],
+     [
+      "8",
+      "2",
+      "7.0"
+     ]
+    ],
+    "total": 17
+   },
+   "filas_afectadas": 1,
+   "estado": "INSERT 0 1",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "student_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "subject_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "grade",
+      "tipo": "numeric(3,1)"
+     },
+     {
+      "nombre": "__nueva",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "1",
+      "8.5",
+      "f"
+     ],
+     [
+      "1",
+      "2",
+      "7.9",
+      "f"
+     ],
+     [
+      "2",
+      "1",
+      "6.0",
+      "f"
+     ],
+     [
+      "2",
+      "3",
+      "5.2",
+      "f"
+     ],
+     [
+      "3",
+      "1",
+      "9.2",
+      "f"
+     ],
+     [
+      "3",
+      "2",
+      "8.8",
+      "f"
+     ],
+     [
+      "3",
+      "3",
+      "9.5",
+      "f"
+     ],
+     [
+      "4",
+      "1",
+      "4.8",
+      "f"
+     ],
+     [
+      "4",
+      "2",
+      "5.6",
+      "f"
+     ],
+     [
+      "5",
+      "1",
+      "7.1",
+      "f"
+     ],
+     [
+      "5",
+      "3",
+      "6.8",
+      "f"
+     ],
+     [
+      "6",
+      "1",
+      "5.5",
+      "f"
+     ],
+     [
+      "6",
+      "2",
+      "4.5",
+      "f"
+     ],
+     [
+      "7",
+      "2",
+      "6.4",
+      "f"
+     ],
+     [
+      "7",
+      "3",
+      "8.1",
+      "f"
+     ],
+     [
+      "8",
+      "1",
+      "6.7",
+      "f"
+     ],
+     [
+      "8",
+      "2",
+      "7.0",
+      "f"
+     ],
+     [
+      "9",
+      "1",
+      "7.5",
+      "t"
+     ]
+    ],
+    "total": 18
+   }
+  },
+  {
+   "inicio": 205,
+   "fin": 277,
+   "salida": "INSERT 0 1\n",
+   "tipo": "insert",
+   "tramos": {
+    "VALUES": [
+     249,
+     277
+    ]
+   },
+   "tabla": "students",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "name",
+      "tipo": "text"
+     },
+     {
+      "nombre": "age",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "city",
+      "tipo": "text"
+     },
+     {
+      "nombre": "class",
+      "tipo": "text"
+     },
+     {
+      "nombre": "grade",
+      "tipo": "numeric(3,1)"
+     },
+     {
+      "nombre": "birth_date",
+      "tipo": "date"
+     },
+     {
+      "nombre": "email",
+      "tipo": "text"
+     },
+     {
+      "nombre": "phone",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Lucía",
+      "17",
+      "Barcelona",
+      "2A",
+      "8.5",
+      "2009-03-12",
+      "lucia.martin@school.test",
+      "612345678"
+     ],
+     [
+      "2",
+      "Marc",
+      "18",
+      "Badalona",
+      "2A",
+      "6.0",
+      "2008-05-30",
+      "marc.puig@mail.test",
+      "622 345 678"
+     ],
+     [
+      "3",
+      "Aisha",
+      "17",
+      "Barcelona",
+      "2B",
+      "9.2",
+      "2009-01-05",
+      "aisha.benali@school.test",
+      "+34 699 112 233"
+     ],
+     [
+      "4",
+      "Pau",
+      "19",
+      "Sabadell",
+      "2B",
+      "4.8",
+      "2007-02-14",
+      "pau.serra@school",
+      "934567890"
+     ],
+     [
+      "5",
+      "Elena",
+      "18",
+      null,
+      "2A",
+      "7.1",
+      "2008-02-29",
+      "elena.ruiz@edu.test",
+      "61234567"
+     ],
+     [
+      "6",
+      "Hugo",
+      "17",
+      "Terrassa",
+      "2B",
+      "5.5",
+      "2008-12-20",
+      "hugo.lopez@school.test",
+      "655-443-322"
+     ],
+     [
+      "7",
+      "Nora",
+      "18",
+      "Barcelona",
+      "2A",
+      null,
+      "2008-04-03",
+      null,
+      "677889900"
+     ],
+     [
+      "8",
+      "Iker",
+      "20",
+      "Badalona",
+      "2B",
+      "6.7",
+      "2006-06-18",
+      "iker.sanz@@mail.test",
+      null
+     ]
+    ],
+    "total": 8
+   },
+   "filas_afectadas": 1,
+   "estado": "INSERT 0 1",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "name",
+      "tipo": "text"
+     },
+     {
+      "nombre": "age",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "city",
+      "tipo": "text"
+     },
+     {
+      "nombre": "class",
+      "tipo": "text"
+     },
+     {
+      "nombre": "grade",
+      "tipo": "numeric(3,1)"
+     },
+     {
+      "nombre": "birth_date",
+      "tipo": "date"
+     },
+     {
+      "nombre": "email",
+      "tipo": "text"
+     },
+     {
+      "nombre": "phone",
+      "tipo": "text"
+     },
+     {
+      "nombre": "__nueva",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Lucía",
+      "17",
+      "Barcelona",
+      "2A",
+      "8.5",
+      "2009-03-12",
+      "lucia.martin@school.test",
+      "612345678",
+      "f"
+     ],
+     [
+      "2",
+      "Marc",
+      "18",
+      "Badalona",
+      "2A",
+      "6.0",
+      "2008-05-30",
+      "marc.puig@mail.test",
+      "622 345 678",
+      "f"
+     ],
+     [
+      "3",
+      "Aisha",
+      "17",
+      "Barcelona",
+      "2B",
+      "9.2",
+      "2009-01-05",
+      "aisha.benali@school.test",
+      "+34 699 112 233",
+      "f"
+     ],
+     [
+      "4",
+      "Pau",
+      "19",
+      "Sabadell",
+      "2B",
+      "4.8",
+      "2007-02-14",
+      "pau.serra@school",
+      "934567890",
+      "f"
+     ],
+     [
+      "5",
+      "Elena",
+      "18",
+      null,
+      "2A",
+      "7.1",
+      "2008-02-29",
+      "elena.ruiz@edu.test",
+      "61234567",
+      "f"
+     ],
+     [
+      "6",
+      "Hugo",
+      "17",
+      "Terrassa",
+      "2B",
+      "5.5",
+      "2008-12-20",
+      "hugo.lopez@school.test",
+      "655-443-322",
+      "f"
+     ],
+     [
+      "7",
+      "Nora",
+      "18",
+      "Barcelona",
+      "2A",
+      null,
+      "2008-04-03",
+      null,
+      "677889900",
+      "f"
+     ],
+     [
+      "8",
+      "Iker",
+      "20",
+      "Badalona",
+      "2B",
+      "6.7",
+      "2006-06-18",
+      "iker.sanz@@mail.test",
+      null,
+      "f"
+     ],
+     [
+      "9",
+      "Sara",
+      "17",
+      null,
+      "2B",
+      null,
+      null,
+      null,
+      null,
+      "t"
+     ]
+    ],
+    "total": 9
+   }
+  },
+  {
+   "inicio": 279,
+   "fin": 285,
+   "salida": "COMMIT\n",
+   "tipo": "commit",
+   "tramos": {},
+   "filas_afectadas": -1,
+   "estado": "COMMIT"
+  },
+  {
+   "inicio": 287,
+   "fin": 385,
+   "salida": " name | grade \n------+-------\n Sara |   7.5\n(1 row)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     287,
+     309
+    ],
+    "FROM": [
+     310,
+     323
+    ],
+    "JOIN·1": [
+     324,
+     339
+    ],
+    "ON·1": [
+     340,
+     362
+    ],
+    "WHERE": [
+     363,
+     385
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM grades AS g",
+     "columnas": [
+      {
+       "nombre": "student_id",
+       "tipo": "integer",
+       "origen": "grades"
+      },
+      {
+       "nombre": "subject_id",
+       "tipo": "integer",
+       "origen": "grades"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)",
+       "origen": "grades"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "1",
+       "8.5"
+      ],
+      [
+       "2",
+       "1",
+       "6.0"
+      ],
+      [
+       "3",
+       "1",
+       "9.2"
+      ],
+      [
+       "4",
+       "1",
+       "4.8"
+      ],
+      [
+       "5",
+       "1",
+       "7.1"
+      ],
+      [
+       "6",
+       "1",
+       "5.5"
+      ],
+      [
+       "8",
+       "1",
+       "6.7"
+      ],
+      [
+       "1",
+       "2",
+       "7.9"
+      ],
+      [
+       "3",
+       "2",
+       "8.8"
+      ],
+      [
+       "4",
+       "2",
+       "5.6"
+      ],
+      [
+       "6",
+       "2",
+       "4.5"
+      ],
+      [
+       "7",
+       "2",
+       "6.4"
+      ],
+      [
+       "8",
+       "2",
+       "7.0"
+      ],
+      [
+       "2",
+       "3",
+       "5.2"
+      ],
+      [
+       "3",
+       "3",
+       "9.5"
+      ],
+      [
+       "5",
+       "3",
+       "6.8"
+      ],
+      [
+       "7",
+       "3",
+       "8.1"
+      ],
+      [
+       "9",
+       "1",
+       "7.5"
+      ]
+     ],
+     "total": 18
+    },
+    {
+     "etapa": "JOIN",
+     "consulta": "SELECT *, s.id = g.student_id AS \"__on\" FROM grades AS g CROSS JOIN students AS s",
+     "join": 1,
+     "tabla": "students AS s",
+     "columnas": [
+      {
+       "nombre": "student_id",
+       "tipo": "integer",
+       "origen": "grades"
+      },
+      {
+       "nombre": "subject_id",
+       "tipo": "integer",
+       "origen": "grades"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)",
+       "origen": "grades"
+      },
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "students"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "age",
+       "tipo": "integer",
+       "origen": "students"
+      },
+      {
+       "nombre": "city",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)",
+       "origen": "students"
+      },
+      {
+       "nombre": "birth_date",
+       "tipo": "date",
+       "origen": "students"
+      },
+      {
+       "nombre": "email",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "phone",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "__on",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "1",
+       "8.5",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "612345678",
+       "t"
+      ],
+      [
+       "1",
+       "1",
+       "8.5",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "622 345 678",
+       "f"
+      ],
+      [
+       "1",
+       "1",
+       "8.5",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "+34 699 112 233",
+       "f"
+      ],
+      [
+       "1",
+       "1",
+       "8.5",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@school",
+       "934567890",
+       "f"
+      ],
+      [
+       "1",
+       "1",
+       "8.5",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "61234567",
+       "f"
+      ],
+      [
+       "1",
+       "1",
+       "8.5",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "655-443-322",
+       "f"
+      ],
+      [
+       "1",
+       "1",
+       "8.5",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900",
+       "f"
+      ],
+      [
+       "1",
+       "1",
+       "8.5",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@mail.test",
+       null,
+       "f"
+      ],
+      [
+       "1",
+       "1",
+       "8.5",
+       "9",
+       "Sara",
+       "17",
+       null,
+       "2B",
+       null,
+       null,
+       null,
+       null,
+       "f"
+      ],
+      [
+       "2",
+       "1",
+       "6.0",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "612345678",
+       "f"
+      ],
+      [
+       "2",
+       "1",
+       "6.0",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "622 345 678",
+       "t"
+      ],
+      [
+       "2",
+       "1",
+       "6.0",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "+34 699 112 233",
+       "f"
+      ],
+      [
+       "2",
+       "1",
+       "6.0",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@school",
+       "934567890",
+       "f"
+      ],
+      [
+       "2",
+       "1",
+       "6.0",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "61234567",
+       "f"
+      ],
+      [
+       "2",
+       "1",
+       "6.0",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "655-443-322",
+       "f"
+      ],
+      [
+       "2",
+       "1",
+       "6.0",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900",
+       "f"
+      ],
+      [
+       "2",
+       "1",
+       "6.0",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@mail.test",
+       null,
+       "f"
+      ],
+      [
+       "2",
+       "1",
+       "6.0",
+       "9",
+       "Sara",
+       "17",
+       null,
+       "2B",
+       null,
+       null,
+       null,
+       null,
+       "f"
+      ],
+      [
+       "3",
+       "1",
+       "9.2",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "612345678",
+       "f"
+      ],
+      [
+       "3",
+       "1",
+       "9.2",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "622 345 678",
+       "f"
+      ],
+      [
+       "3",
+       "1",
+       "9.2",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "+34 699 112 233",
+       "t"
+      ],
+      [
+       "3",
+       "1",
+       "9.2",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@school",
+       "934567890",
+       "f"
+      ],
+      [
+       "3",
+       "1",
+       "9.2",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "61234567",
+       "f"
+      ],
+      [
+       "3",
+       "1",
+       "9.2",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "655-443-322",
+       "f"
+      ],
+      [
+       "3",
+       "1",
+       "9.2",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900",
+       "f"
+      ],
+      [
+       "3",
+       "1",
+       "9.2",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@mail.test",
+       null,
+       "f"
+      ],
+      [
+       "3",
+       "1",
+       "9.2",
+       "9",
+       "Sara",
+       "17",
+       null,
+       "2B",
+       null,
+       null,
+       null,
+       null,
+       "f"
+      ],
+      [
+       "4",
+       "1",
+       "4.8",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "612345678",
+       "f"
+      ],
+      [
+       "4",
+       "1",
+       "4.8",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "622 345 678",
+       "f"
+      ],
+      [
+       "4",
+       "1",
+       "4.8",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "+34 699 112 233",
+       "f"
+      ],
+      [
+       "4",
+       "1",
+       "4.8",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@school",
+       "934567890",
+       "t"
+      ],
+      [
+       "4",
+       "1",
+       "4.8",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "61234567",
+       "f"
+      ],
+      [
+       "4",
+       "1",
+       "4.8",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "655-443-322",
+       "f"
+      ],
+      [
+       "4",
+       "1",
+       "4.8",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900",
+       "f"
+      ],
+      [
+       "4",
+       "1",
+       "4.8",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@mail.test",
+       null,
+       "f"
+      ],
+      [
+       "4",
+       "1",
+       "4.8",
+       "9",
+       "Sara",
+       "17",
+       null,
+       "2B",
+       null,
+       null,
+       null,
+       null,
+       "f"
+      ],
+      [
+       "5",
+       "1",
+       "7.1",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "612345678",
+       "f"
+      ],
+      [
+       "5",
+       "1",
+       "7.1",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "622 345 678",
+       "f"
+      ],
+      [
+       "5",
+       "1",
+       "7.1",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "+34 699 112 233",
+       "f"
+      ],
+      [
+       "5",
+       "1",
+       "7.1",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@school",
+       "934567890",
+       "f"
+      ],
+      [
+       "5",
+       "1",
+       "7.1",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "61234567",
+       "t"
+      ],
+      [
+       "5",
+       "1",
+       "7.1",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "655-443-322",
+       "f"
+      ],
+      [
+       "5",
+       "1",
+       "7.1",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900",
+       "f"
+      ],
+      [
+       "5",
+       "1",
+       "7.1",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@mail.test",
+       null,
+       "f"
+      ],
+      [
+       "5",
+       "1",
+       "7.1",
+       "9",
+       "Sara",
+       "17",
+       null,
+       "2B",
+       null,
+       null,
+       null,
+       null,
+       "f"
+      ],
+      [
+       "6",
+       "1",
+       "5.5",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "612345678",
+       "f"
+      ],
+      [
+       "6",
+       "1",
+       "5.5",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "622 345 678",
+       "f"
+      ],
+      [
+       "6",
+       "1",
+       "5.5",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "+34 699 112 233",
+       "f"
+      ],
+      [
+       "6",
+       "1",
+       "5.5",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@school",
+       "934567890",
+       "f"
+      ],
+      [
+       "6",
+       "1",
+       "5.5",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "61234567",
+       "f"
+      ],
+      [
+       "6",
+       "1",
+       "5.5",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "655-443-322",
+       "t"
+      ],
+      [
+       "6",
+       "1",
+       "5.5",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900",
+       "f"
+      ],
+      [
+       "6",
+       "1",
+       "5.5",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@mail.test",
+       null,
+       "f"
+      ],
+      [
+       "6",
+       "1",
+       "5.5",
+       "9",
+       "Sara",
+       "17",
+       null,
+       "2B",
+       null,
+       null,
+       null,
+       null,
+       "f"
+      ],
+      [
+       "8",
+       "1",
+       "6.7",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "612345678",
+       "f"
+      ],
+      [
+       "8",
+       "1",
+       "6.7",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "622 345 678",
+       "f"
+      ],
+      [
+       "8",
+       "1",
+       "6.7",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "+34 699 112 233",
+       "f"
+      ],
+      [
+       "8",
+       "1",
+       "6.7",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@school",
+       "934567890",
+       "f"
+      ],
+      [
+       "8",
+       "1",
+       "6.7",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "61234567",
+       "f"
+      ],
+      [
+       "8",
+       "1",
+       "6.7",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "655-443-322",
+       "f"
+      ]
+     ],
+     "total": 162,
+     "recuentos": {
+      "__on": {
+       "t": 18,
+       "f": 144,
+       "nulo": 0
+      }
+     }
+    },
+    {
+     "etapa": "ON",
+     "consulta": "SELECT *, g.student_id = 9 AS \"__where\" FROM grades AS g JOIN students AS s ON s.id = g.student_id",
+     "join": 1,
+     "tabla": "students AS s",
+     "cruzado": false,
+     "columnas": [
+      {
+       "nombre": "student_id",
+       "tipo": "integer",
+       "origen": "grades"
+      },
+      {
+       "nombre": "subject_id",
+       "tipo": "integer",
+       "origen": "grades"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)",
+       "origen": "grades"
+      },
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "students"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "age",
+       "tipo": "integer",
+       "origen": "students"
+      },
+      {
+       "nombre": "city",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)",
+       "origen": "students"
+      },
+      {
+       "nombre": "birth_date",
+       "tipo": "date",
+       "origen": "students"
+      },
+      {
+       "nombre": "email",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "phone",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "1",
+       "8.5",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "612345678",
+       "f"
+      ],
+      [
+       "2",
+       "1",
+       "6.0",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "622 345 678",
+       "f"
+      ],
+      [
+       "3",
+       "1",
+       "9.2",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "+34 699 112 233",
+       "f"
+      ],
+      [
+       "4",
+       "1",
+       "4.8",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@school",
+       "934567890",
+       "f"
+      ],
+      [
+       "5",
+       "1",
+       "7.1",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "61234567",
+       "f"
+      ],
+      [
+       "6",
+       "1",
+       "5.5",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "655-443-322",
+       "f"
+      ],
+      [
+       "8",
+       "1",
+       "6.7",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@mail.test",
+       null,
+       "f"
+      ],
+      [
+       "1",
+       "2",
+       "7.9",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "612345678",
+       "f"
+      ],
+      [
+       "3",
+       "2",
+       "8.8",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "+34 699 112 233",
+       "f"
+      ],
+      [
+       "4",
+       "2",
+       "5.6",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@school",
+       "934567890",
+       "f"
+      ],
+      [
+       "6",
+       "2",
+       "4.5",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "655-443-322",
+       "f"
+      ],
+      [
+       "7",
+       "2",
+       "6.4",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900",
+       "f"
+      ],
+      [
+       "8",
+       "2",
+       "7.0",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@mail.test",
+       null,
+       "f"
+      ],
+      [
+       "2",
+       "3",
+       "5.2",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "622 345 678",
+       "f"
+      ],
+      [
+       "3",
+       "3",
+       "9.5",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "+34 699 112 233",
+       "f"
+      ],
+      [
+       "5",
+       "3",
+       "6.8",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "61234567",
+       "f"
+      ],
+      [
+       "7",
+       "3",
+       "8.1",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900",
+       "f"
+      ],
+      [
+       "9",
+       "1",
+       "7.5",
+       "9",
+       "Sara",
+       "17",
+       null,
+       "2B",
+       null,
+       null,
+       null,
+       null,
+       "t"
+      ]
+     ],
+     "total": 18
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM grades AS g JOIN students AS s ON s.id = g.student_id WHERE g.student_id = 9",
+     "columnas": [
+      {
+       "nombre": "student_id",
+       "tipo": "integer",
+       "origen": "grades"
+      },
+      {
+       "nombre": "subject_id",
+       "tipo": "integer",
+       "origen": "grades"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)",
+       "origen": "grades"
+      },
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "students"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "age",
+       "tipo": "integer",
+       "origen": "students"
+      },
+      {
+       "nombre": "city",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)",
+       "origen": "students"
+      },
+      {
+       "nombre": "birth_date",
+       "tipo": "date",
+       "origen": "students"
+      },
+      {
+       "nombre": "email",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "phone",
+       "tipo": "text",
+       "origen": "students"
+      }
+     ],
+     "filas": [
+      [
+       "9",
+       "1",
+       "7.5",
+       "9",
+       "Sara",
+       "17",
+       null,
+       "2B",
+       null,
+       null,
+       null,
+       null
+      ]
+     ],
+     "total": 1
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT s.name, g.grade FROM grades AS g JOIN students AS s ON s.id = g.student_id WHERE g.student_id = 9",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)",
+       "origen": "grades"
+      }
+     ],
+     "filas": [
+      [
+       "Sara",
+       "7.5"
+      ]
+     ],
+     "total": 1
+    }
+   ]
+  }
+ ]
+}

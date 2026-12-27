@@ -1,0 +1,87 @@
+{
+ "codigo": "EXPLAIN (ANALYZE, COSTS OFF, TIMING OFF, SUMMARY OFF, BUFFERS OFF)\nSELECT a.student,\n       (SELECT round(avg(h.grade), 2) FROM history h\n        WHERE h.student = a.student) AS average\nFROM (SELECT DISTINCT student FROM history) a;\nEXPLAIN (ANALYZE, COSTS OFF, TIMING OFF, SUMMARY OFF, BUFFERS OFF)\nSELECT student, round(avg(grade), 2) AS average\nFROM history\nGROUP BY student;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 231,
+   "salida": "                            QUERY PLAN                             \n-------------------------------------------------------------------\n Subquery Scan on a (actual rows=4000.00 loops=1)\n   ->  HashAggregate (actual rows=4000.00 loops=1)\n         Group Key: history.student\n         Batches: 1  Memory Usage: 281kB\n         ->  Seq Scan on history (actual rows=20000.00 loops=1)\n   SubPlan expr_1\n     ->  Aggregate (actual rows=1.00 loops=4000)\n           ->  Seq Scan on history h (actual rows=5.00 loops=4000)\n                 Filter: (student = a.student)\n                 Rows Removed by Filter: 19995\n(10 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 10,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Subquery Scan on a (actual rows=4000.00 loops=1)"
+     ],
+     [
+      "  ->  HashAggregate (actual rows=4000.00 loops=1)"
+     ],
+     [
+      "        Group Key: history.student"
+     ],
+     [
+      "        Batches: 1  Memory Usage: 281kB"
+     ],
+     [
+      "        ->  Seq Scan on history (actual rows=20000.00 loops=1)"
+     ],
+     [
+      "  SubPlan expr_1"
+     ],
+     [
+      "    ->  Aggregate (actual rows=1.00 loops=4000)"
+     ],
+     [
+      "          ->  Seq Scan on history h (actual rows=5.00 loops=4000)"
+     ],
+     [
+      "                Filter: (student = a.student)"
+     ],
+     [
+      "                Rows Removed by Filter: 19995"
+     ]
+    ],
+    "total": 10
+   }
+  },
+  {
+   "inicio": 233,
+   "fin": 377,
+   "salida": "                        QUERY PLAN                        \n----------------------------------------------------------\n HashAggregate (actual rows=4000.00 loops=1)\n   Group Key: student\n   Batches: 1  Memory Usage: 1681kB\n   ->  Seq Scan on history (actual rows=20000.00 loops=1)\n(4 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 4,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "HashAggregate (actual rows=4000.00 loops=1)"
+     ],
+     [
+      "  Group Key: student"
+     ],
+     [
+      "  Batches: 1  Memory Usage: 1681kB"
+     ],
+     [
+      "  ->  Seq Scan on history (actual rows=20000.00 loops=1)"
+     ]
+    ],
+    "total": 4
+   }
+  }
+ ]
+}

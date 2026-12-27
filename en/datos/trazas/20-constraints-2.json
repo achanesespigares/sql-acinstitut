@@ -1,0 +1,203 @@
+{
+ "codigo": "-- Session A\nALTER TABLE classes\nADD CONSTRAINT seats_not_negative CHECK (seats >= 0);\nBEGIN;\nUPDATE classes SET seats = seats - 1\nWHERE name = '2C';\n-- Session B\nUPDATE classes SET seats = seats - 1\nWHERE name = '2C';\n-- Session A\nCOMMIT;\n",
+ "sesiones": true,
+ "pasos": [
+  {
+   "sesion": "A",
+   "inicio": 13,
+   "fin": 85,
+   "estado": "hecho",
+   "tag": "ALTER TABLE",
+   "salida": "ALTER TABLE\n",
+   "guardado": {
+    "tabla": "classes",
+    "columnas": [
+     "name",
+     "shift",
+     "seats"
+    ],
+    "filas": [
+     [
+      "2A",
+      "morning",
+      "0"
+     ],
+     [
+      "2B",
+      "morning",
+      "0"
+     ],
+     [
+      "2C",
+      "afternoon",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "A",
+   "inicio": 87,
+   "fin": 92,
+   "estado": "hecho",
+   "tag": "BEGIN",
+   "salida": "BEGIN\n",
+   "guardado": {
+    "tabla": "classes",
+    "columnas": [
+     "name",
+     "shift",
+     "seats"
+    ],
+    "filas": [
+     [
+      "2A",
+      "morning",
+      "0"
+     ],
+     [
+      "2B",
+      "morning",
+      "0"
+     ],
+     [
+      "2C",
+      "afternoon",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "A",
+   "inicio": 94,
+   "fin": 148,
+   "estado": "hecho",
+   "tag": "UPDATE 1",
+   "salida": "UPDATE 1\n",
+   "guardado": {
+    "tabla": "classes",
+    "columnas": [
+     "name",
+     "shift",
+     "seats"
+    ],
+    "filas": [
+     [
+      "2A",
+      "morning",
+      "0"
+     ],
+     [
+      "2B",
+      "morning",
+      "0"
+     ],
+     [
+      "2C",
+      "afternoon",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 163,
+   "fin": 217,
+   "estado": "espera",
+   "guardado": {
+    "tabla": "classes",
+    "columnas": [
+     "name",
+     "shift",
+     "seats"
+    ],
+    "filas": [
+     [
+      "2A",
+      "morning",
+      "0"
+     ],
+     [
+      "2B",
+      "morning",
+      "0"
+     ],
+     [
+      "2C",
+      "afternoon",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "A",
+   "inicio": 232,
+   "fin": 238,
+   "estado": "hecho",
+   "tag": "COMMIT",
+   "salida": "COMMIT\n",
+   "sueltas": [
+    {
+     "paso": 3,
+     "sesion": "B",
+     "estado": "error",
+     "mensaje": "new row for relation \"classes\" violates check constraint \"seats_not_negative\"",
+     "salida": "ERROR:  new row for relation \"classes\" violates check constraint \"seats_not_negative\"\n"
+    }
+   ],
+   "guardado": {
+    "tabla": "classes",
+    "columnas": [
+     "name",
+     "shift",
+     "seats"
+    ],
+    "filas": [
+     [
+      "2A",
+      "morning",
+      "0"
+     ],
+     [
+      "2B",
+      "morning",
+      "0"
+     ],
+     [
+      "2C",
+      "afternoon",
+      "0"
+     ]
+    ]
+   }
+  }
+ ],
+ "guardado_inicial": {
+  "tabla": "classes",
+  "columnas": [
+   "name",
+   "shift",
+   "seats"
+  ],
+  "filas": [
+   [
+    "2A",
+    "morning",
+    "0"
+   ],
+   [
+    "2B",
+    "morning",
+    "0"
+   ],
+   [
+    "2C",
+    "afternoon",
+    "1"
+   ]
+  ]
+ }
+}

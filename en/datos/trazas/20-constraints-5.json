@@ -1,0 +1,586 @@
+{
+ "codigo": "DELETE FROM topics WHERE name = 'Probability';\nALTER TABLE topics DROP CONSTRAINT topics_prerequisite_fkey;\nALTER TABLE topics ADD CONSTRAINT topics_prerequisite_fkey\nFOREIGN KEY (prerequisite) REFERENCES topics (id)\nON DELETE SET NULL;\nDELETE FROM topics WHERE name = 'Probability';\nSELECT * FROM topics ORDER BY id;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 45,
+   "salida": "ERROR:  update or delete on table \"topics\" violates foreign key constraint \"topics_prerequisite_fkey\" on table \"topics\"\nDETAIL:  Key (id)=(7) is still referenced from table \"topics\".\n",
+   "tipo": "delete",
+   "tramos": {
+    "FROM": [
+     7,
+     18
+    ],
+    "WHERE": [
+     19,
+     45
+    ]
+   },
+   "tabla": "topics",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "name",
+      "tipo": "text"
+     },
+     {
+      "nombre": "prerequisite",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "__where",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Numbers",
+      null,
+      "f"
+     ],
+     [
+      "2",
+      "Fractions",
+      "1",
+      "f"
+     ],
+     [
+      "3",
+      "Equations",
+      "2",
+      "f"
+     ],
+     [
+      "4",
+      "Functions",
+      "3",
+      "f"
+     ],
+     [
+      "5",
+      "Derivatives",
+      "4",
+      "f"
+     ],
+     [
+      "6",
+      "Integrals",
+      "5",
+      "f"
+     ],
+     [
+      "7",
+      "Probability",
+      "2",
+      "t"
+     ],
+     [
+      "8",
+      "Statistics",
+      "7",
+      "f"
+     ]
+    ],
+    "total": 8
+   },
+   "con_where": true,
+   "error": {
+    "mensaje": "update or delete on table \"topics\" violates foreign key constraint \"topics_prerequisite_fkey\" on table \"topics\""
+   }
+  },
+  {
+   "inicio": 47,
+   "fin": 106,
+   "salida": "ALTER TABLE\n",
+   "tipo": "alter",
+   "tramos": {},
+   "tabla": "topics",
+   "filas_afectadas": -1,
+   "estado": "ALTER TABLE",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "name",
+      "tipo": "text"
+     },
+     {
+      "nombre": "prerequisite",
+      "tipo": "integer"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Numbers",
+      null
+     ],
+     [
+      "2",
+      "Fractions",
+      "1"
+     ],
+     [
+      "3",
+      "Equations",
+      "2"
+     ],
+     [
+      "4",
+      "Functions",
+      "3"
+     ],
+     [
+      "5",
+      "Derivatives",
+      "4"
+     ],
+     [
+      "6",
+      "Integrals",
+      "5"
+     ],
+     [
+      "7",
+      "Probability",
+      "2"
+     ],
+     [
+      "8",
+      "Statistics",
+      "7"
+     ]
+    ],
+    "total": 8
+   }
+  },
+  {
+   "inicio": 108,
+   "fin": 235,
+   "salida": "ALTER TABLE\n",
+   "tipo": "alter",
+   "tramos": {
+    "SET": [
+     227,
+     235
+    ]
+   },
+   "tabla": "topics",
+   "filas_afectadas": -1,
+   "estado": "ALTER TABLE",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "name",
+      "tipo": "text"
+     },
+     {
+      "nombre": "prerequisite",
+      "tipo": "integer"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Numbers",
+      null
+     ],
+     [
+      "2",
+      "Fractions",
+      "1"
+     ],
+     [
+      "3",
+      "Equations",
+      "2"
+     ],
+     [
+      "4",
+      "Functions",
+      "3"
+     ],
+     [
+      "5",
+      "Derivatives",
+      "4"
+     ],
+     [
+      "6",
+      "Integrals",
+      "5"
+     ],
+     [
+      "7",
+      "Probability",
+      "2"
+     ],
+     [
+      "8",
+      "Statistics",
+      "7"
+     ]
+    ],
+    "total": 8
+   }
+  },
+  {
+   "inicio": 237,
+   "fin": 282,
+   "salida": "DELETE 1\n",
+   "tipo": "delete",
+   "tramos": {
+    "FROM": [
+     244,
+     255
+    ],
+    "WHERE": [
+     256,
+     282
+    ]
+   },
+   "tabla": "topics",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "name",
+      "tipo": "text"
+     },
+     {
+      "nombre": "prerequisite",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "__where",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Numbers",
+      null,
+      "f"
+     ],
+     [
+      "2",
+      "Fractions",
+      "1",
+      "f"
+     ],
+     [
+      "3",
+      "Equations",
+      "2",
+      "f"
+     ],
+     [
+      "4",
+      "Functions",
+      "3",
+      "f"
+     ],
+     [
+      "5",
+      "Derivatives",
+      "4",
+      "f"
+     ],
+     [
+      "6",
+      "Integrals",
+      "5",
+      "f"
+     ],
+     [
+      "7",
+      "Probability",
+      "2",
+      "t"
+     ],
+     [
+      "8",
+      "Statistics",
+      "7",
+      "f"
+     ]
+    ],
+    "total": 8
+   },
+   "con_where": true,
+   "filas_afectadas": 1,
+   "estado": "DELETE 1",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "name",
+      "tipo": "text"
+     },
+     {
+      "nombre": "prerequisite",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "__nueva",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Numbers",
+      null,
+      "f"
+     ],
+     [
+      "2",
+      "Fractions",
+      "1",
+      "f"
+     ],
+     [
+      "3",
+      "Equations",
+      "2",
+      "f"
+     ],
+     [
+      "4",
+      "Functions",
+      "3",
+      "f"
+     ],
+     [
+      "5",
+      "Derivatives",
+      "4",
+      "f"
+     ],
+     [
+      "6",
+      "Integrals",
+      "5",
+      "f"
+     ],
+     [
+      "8",
+      "Statistics",
+      null,
+      "t"
+     ]
+    ],
+    "total": 7
+   }
+  },
+  {
+   "inicio": 284,
+   "fin": 316,
+   "salida": " id |    name     | prerequisite \n----+-------------+--------------\n  1 | Numbers     |             \n  2 | Fractions   |            1\n  3 | Equations   |            2\n  4 | Functions   |            3\n  5 | Derivatives |            4\n  6 | Integrals   |            5\n  8 | Statistics  |             \n(7 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     284,
+     292
+    ],
+    "FROM": [
+     293,
+     304
+    ],
+    "ORDER BY": [
+     305,
+     316
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM topics",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "prerequisite",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Numbers",
+       null
+      ],
+      [
+       "2",
+       "Fractions",
+       "1"
+      ],
+      [
+       "3",
+       "Equations",
+       "2"
+      ],
+      [
+       "4",
+       "Functions",
+       "3"
+      ],
+      [
+       "5",
+       "Derivatives",
+       "4"
+      ],
+      [
+       "6",
+       "Integrals",
+       "5"
+      ],
+      [
+       "8",
+       "Statistics",
+       null
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT * FROM topics",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "prerequisite",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Numbers",
+       null
+      ],
+      [
+       "2",
+       "Fractions",
+       "1"
+      ],
+      [
+       "3",
+       "Equations",
+       "2"
+      ],
+      [
+       "4",
+       "Functions",
+       "3"
+      ],
+      [
+       "5",
+       "Derivatives",
+       "4"
+      ],
+      [
+       "6",
+       "Integrals",
+       "5"
+      ],
+      [
+       "8",
+       "Statistics",
+       null
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT * FROM topics ORDER BY id",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "prerequisite",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Numbers",
+       null
+      ],
+      [
+       "2",
+       "Fractions",
+       "1"
+      ],
+      [
+       "3",
+       "Equations",
+       "2"
+      ],
+      [
+       "4",
+       "Functions",
+       "3"
+      ],
+      [
+       "5",
+       "Derivatives",
+       "4"
+      ],
+      [
+       "6",
+       "Integrals",
+       "5"
+      ],
+      [
+       "8",
+       "Statistics",
+       null
+      ]
+     ],
+     "total": 7
+    }
+   ]
+  }
+ ]
+}

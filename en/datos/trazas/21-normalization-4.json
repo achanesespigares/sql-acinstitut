@@ -1,0 +1,396 @@
+{
+ "codigo": "CREATE TABLE tutoring (student text PRIMARY KEY, days text);\nINSERT INTO tutoring VALUES\n  ('Lucía', 'Monday, Thursday'), ('Marc', 'Tuesday'),\n  ('Aisha', 'Monday, Wednesday, Friday'), ('Pau', 'Thrusday');\nSELECT student FROM tutoring\nWHERE days LIKE '%Thursday%';\nSELECT day, count(*) AS students\nFROM (SELECT string_to_table(days, ', ') AS day FROM tutoring) AS t\nGROUP BY day\nORDER BY day;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 59,
+   "salida": "CREATE TABLE\n",
+   "tipo": "create",
+   "tramos": {},
+   "tabla": "tutoring",
+   "filas_afectadas": -1,
+   "estado": "CREATE TABLE",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "student",
+      "tipo": "text"
+     },
+     {
+      "nombre": "days",
+      "tipo": "text"
+     }
+    ],
+    "filas": [],
+    "total": 0
+   }
+  },
+  {
+   "inicio": 61,
+   "fin": 204,
+   "salida": "INSERT 0 4\n",
+   "tipo": "insert",
+   "tramos": {
+    "VALUES": [
+     82,
+     204
+    ]
+   },
+   "tabla": "tutoring",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "student",
+      "tipo": "text"
+     },
+     {
+      "nombre": "days",
+      "tipo": "text"
+     }
+    ],
+    "filas": [],
+    "total": 0
+   },
+   "filas_afectadas": 4,
+   "estado": "INSERT 0 4",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "student",
+      "tipo": "text"
+     },
+     {
+      "nombre": "days",
+      "tipo": "text"
+     },
+     {
+      "nombre": "__nueva",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "Aisha",
+      "Monday, Wednesday, Friday",
+      "t"
+     ],
+     [
+      "Lucía",
+      "Monday, Thursday",
+      "t"
+     ],
+     [
+      "Marc",
+      "Tuesday",
+      "t"
+     ],
+     [
+      "Pau",
+      "Thrusday",
+      "t"
+     ]
+    ],
+    "total": 4
+   }
+  },
+  {
+   "inicio": 206,
+   "fin": 263,
+   "salida": " student \n---------\n Lucía\n(1 row)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     206,
+     220
+    ],
+    "FROM": [
+     221,
+     234
+    ],
+    "WHERE": [
+     235,
+     263
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, days LIKE '%Thursday%' AS \"__where\" FROM tutoring",
+     "columnas": [
+      {
+       "nombre": "student",
+       "tipo": "text"
+      },
+      {
+       "nombre": "days",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "Monday, Thursday",
+       "t"
+      ],
+      [
+       "Marc",
+       "Tuesday",
+       "f"
+      ],
+      [
+       "Aisha",
+       "Monday, Wednesday, Friday",
+       "f"
+      ],
+      [
+       "Pau",
+       "Thrusday",
+       "f"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM tutoring WHERE days LIKE '%Thursday%'",
+     "columnas": [
+      {
+       "nombre": "student",
+       "tipo": "text"
+      },
+      {
+       "nombre": "days",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "Monday, Thursday"
+      ]
+     ],
+     "total": 1
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT student FROM tutoring WHERE days LIKE '%Thursday%'",
+     "columnas": [
+      {
+       "nombre": "student",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía"
+      ]
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "inicio": 265,
+   "fin": 391,
+   "salida": "    day    | students \n-----------+----------\n Friday    |        1\n Monday    |        2\n Thrusday  |        1\n Thursday  |        1\n Tuesday   |        1\n Wednesday |        1\n(6 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     265,
+     297
+    ],
+    "FROM": [
+     298,
+     365
+    ],
+    "GROUP BY": [
+     366,
+     378
+    ],
+    "ORDER BY": [
+     379,
+     391
+    ]
+   },
+   "agrega": true,
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM (SELECT STRING_TO_TABLE(days, ', ') AS day FROM tutoring) AS t",
+     "columnas": [
+      {
+       "nombre": "day",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Monday"
+      ],
+      [
+       "Thursday"
+      ],
+      [
+       "Tuesday"
+      ],
+      [
+       "Monday"
+      ],
+      [
+       "Wednesday"
+      ],
+      [
+       "Friday"
+      ],
+      [
+       "Thrusday"
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "GROUP BY",
+     "consulta": "SELECT *, DENSE_RANK() OVER (ORDER BY day) AS \"__grupo\" FROM (SELECT STRING_TO_TABLE(days, ', ') AS day FROM tutoring) AS t ORDER BY day",
+     "columnas": [
+      {
+       "nombre": "day",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__grupo",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "Friday",
+       "1"
+      ],
+      [
+       "Monday",
+       "2"
+      ],
+      [
+       "Monday",
+       "2"
+      ],
+      [
+       "Thrusday",
+       "3"
+      ],
+      [
+       "Thursday",
+       "4"
+      ],
+      [
+       "Tuesday",
+       "5"
+      ],
+      [
+       "Wednesday",
+       "6"
+      ]
+     ],
+     "total": 7,
+     "claves": [
+      "day"
+     ]
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT day, COUNT(*) AS students FROM (SELECT STRING_TO_TABLE(days, ', ') AS day FROM tutoring) AS t GROUP BY day",
+     "columnas": [
+      {
+       "nombre": "day",
+       "tipo": "text"
+      },
+      {
+       "nombre": "students",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "Thursday",
+       "1"
+      ],
+      [
+       "Friday",
+       "1"
+      ],
+      [
+       "Thrusday",
+       "1"
+      ],
+      [
+       "Tuesday",
+       "1"
+      ],
+      [
+       "Wednesday",
+       "1"
+      ],
+      [
+       "Monday",
+       "2"
+      ]
+     ],
+     "total": 6
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT day, COUNT(*) AS students FROM (SELECT STRING_TO_TABLE(days, ', ') AS day FROM tutoring) AS t GROUP BY day ORDER BY day",
+     "columnas": [
+      {
+       "nombre": "day",
+       "tipo": "text"
+      },
+      {
+       "nombre": "students",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "Friday",
+       "1"
+      ],
+      [
+       "Monday",
+       "2"
+      ],
+      [
+       "Thrusday",
+       "1"
+      ],
+      [
+       "Thursday",
+       "1"
+      ],
+      [
+       "Tuesday",
+       "1"
+      ],
+      [
+       "Wednesday",
+       "1"
+      ]
+     ],
+     "total": 6
+    }
+   ],
+   "subconsultas": [
+    {
+     "inicio": 303,
+     "fin": 360,
+     "tipo": "tabla",
+     "correlacionada": false
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,578 @@
+{
+ "codigo": "ALTER TABLE grades\n    DROP CONSTRAINT grades_student_id_fkey;\nALTER TABLE grades\n    ADD FOREIGN KEY (student_id) REFERENCES students (id) ON DELETE CASCADE;\nDELETE FROM students\nWHERE name = 'Iker';\nSELECT count(*) AS grades FROM grades;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 61,
+   "salida": "ALTER TABLE\n",
+   "tipo": "alter",
+   "tramos": {},
+   "tabla": "grades",
+   "filas_afectadas": -1,
+   "estado": "ALTER TABLE",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "student_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "subject_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "grade",
+      "tipo": "numeric(3,1)"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "1",
+      "8.5"
+     ],
+     [
+      "1",
+      "2",
+      "7.9"
+     ],
+     [
+      "2",
+      "1",
+      "6.0"
+     ],
+     [
+      "2",
+      "3",
+      "5.2"
+     ],
+     [
+      "3",
+      "1",
+      "9.2"
+     ],
+     [
+      "3",
+      "2",
+      "8.8"
+     ],
+     [
+      "3",
+      "3",
+      "9.5"
+     ],
+     [
+      "4",
+      "1",
+      "4.8"
+     ],
+     [
+      "4",
+      "2",
+      "5.6"
+     ],
+     [
+      "5",
+      "1",
+      "7.1"
+     ],
+     [
+      "5",
+      "3",
+      "6.8"
+     ],
+     [
+      "6",
+      "1",
+      "5.5"
+     ],
+     [
+      "6",
+      "2",
+      "4.5"
+     ],
+     [
+      "7",
+      "2",
+      "6.4"
+     ],
+     [
+      "7",
+      "3",
+      "8.1"
+     ],
+     [
+      "8",
+      "1",
+      "6.7"
+     ],
+     [
+      "8",
+      "2",
+      "7.0"
+     ]
+    ],
+    "total": 17
+   }
+  },
+  {
+   "inicio": 63,
+   "fin": 157,
+   "salida": "ALTER TABLE\n",
+   "tipo": "alter",
+   "tramos": {},
+   "tabla": "grades",
+   "filas_afectadas": -1,
+   "estado": "ALTER TABLE",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "student_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "subject_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "grade",
+      "tipo": "numeric(3,1)"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "1",
+      "8.5"
+     ],
+     [
+      "1",
+      "2",
+      "7.9"
+     ],
+     [
+      "2",
+      "1",
+      "6.0"
+     ],
+     [
+      "2",
+      "3",
+      "5.2"
+     ],
+     [
+      "3",
+      "1",
+      "9.2"
+     ],
+     [
+      "3",
+      "2",
+      "8.8"
+     ],
+     [
+      "3",
+      "3",
+      "9.5"
+     ],
+     [
+      "4",
+      "1",
+      "4.8"
+     ],
+     [
+      "4",
+      "2",
+      "5.6"
+     ],
+     [
+      "5",
+      "1",
+      "7.1"
+     ],
+     [
+      "5",
+      "3",
+      "6.8"
+     ],
+     [
+      "6",
+      "1",
+      "5.5"
+     ],
+     [
+      "6",
+      "2",
+      "4.5"
+     ],
+     [
+      "7",
+      "2",
+      "6.4"
+     ],
+     [
+      "7",
+      "3",
+      "8.1"
+     ],
+     [
+      "8",
+      "1",
+      "6.7"
+     ],
+     [
+      "8",
+      "2",
+      "7.0"
+     ]
+    ],
+    "total": 17
+   }
+  },
+  {
+   "inicio": 159,
+   "fin": 199,
+   "salida": "DELETE 1\n",
+   "tipo": "delete",
+   "tramos": {
+    "FROM": [
+     166,
+     179
+    ],
+    "WHERE": [
+     180,
+     199
+    ]
+   },
+   "tabla": "students",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "name",
+      "tipo": "text"
+     },
+     {
+      "nombre": "age",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "city",
+      "tipo": "text"
+     },
+     {
+      "nombre": "class",
+      "tipo": "text"
+     },
+     {
+      "nombre": "grade",
+      "tipo": "numeric(3,1)"
+     },
+     {
+      "nombre": "__where",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Lucía",
+      "17",
+      "Barcelona",
+      "2A",
+      "8.5",
+      "f"
+     ],
+     [
+      "2",
+      "Marc",
+      "18",
+      "Badalona",
+      "2A",
+      "6.0",
+      "f"
+     ],
+     [
+      "3",
+      "Aisha",
+      "17",
+      "Barcelona",
+      "2B",
+      "9.2",
+      "f"
+     ],
+     [
+      "4",
+      "Pau",
+      "19",
+      "Sabadell",
+      "2B",
+      "4.8",
+      "f"
+     ],
+     [
+      "5",
+      "Elena",
+      "18",
+      null,
+      "2A",
+      "7.1",
+      "f"
+     ],
+     [
+      "6",
+      "Hugo",
+      "17",
+      "Terrassa",
+      "2B",
+      "5.5",
+      "f"
+     ],
+     [
+      "7",
+      "Nora",
+      "18",
+      "Barcelona",
+      "2A",
+      null,
+      "f"
+     ],
+     [
+      "8",
+      "Iker",
+      "20",
+      "Badalona",
+      "2B",
+      "6.7",
+      "t"
+     ]
+    ],
+    "total": 8
+   },
+   "con_where": true,
+   "filas_afectadas": 1,
+   "estado": "DELETE 1",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "name",
+      "tipo": "text"
+     },
+     {
+      "nombre": "age",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "city",
+      "tipo": "text"
+     },
+     {
+      "nombre": "class",
+      "tipo": "text"
+     },
+     {
+      "nombre": "grade",
+      "tipo": "numeric(3,1)"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Lucía",
+      "17",
+      "Barcelona",
+      "2A",
+      "8.5"
+     ],
+     [
+      "2",
+      "Marc",
+      "18",
+      "Badalona",
+      "2A",
+      "6.0"
+     ],
+     [
+      "3",
+      "Aisha",
+      "17",
+      "Barcelona",
+      "2B",
+      "9.2"
+     ],
+     [
+      "4",
+      "Pau",
+      "19",
+      "Sabadell",
+      "2B",
+      "4.8"
+     ],
+     [
+      "5",
+      "Elena",
+      "18",
+      null,
+      "2A",
+      "7.1"
+     ],
+     [
+      "6",
+      "Hugo",
+      "17",
+      "Terrassa",
+      "2B",
+      "5.5"
+     ],
+     [
+      "7",
+      "Nora",
+      "18",
+      "Barcelona",
+      "2A",
+      null
+     ]
+    ],
+    "total": 7
+   }
+  },
+  {
+   "inicio": 201,
+   "fin": 238,
+   "salida": " grades \n--------\n     15\n(1 row)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     201,
+     226
+    ],
+    "FROM": [
+     227,
+     238
+    ]
+   },
+   "agrega": true,
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM grades",
+     "columnas": [
+      {
+       "nombre": "student_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "subject_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "1",
+       "8.5"
+      ],
+      [
+       "2",
+       "1",
+       "6.0"
+      ],
+      [
+       "3",
+       "1",
+       "9.2"
+      ],
+      [
+       "4",
+       "1",
+       "4.8"
+      ],
+      [
+       "5",
+       "1",
+       "7.1"
+      ],
+      [
+       "6",
+       "1",
+       "5.5"
+      ],
+      [
+       "1",
+       "2",
+       "7.9"
+      ],
+      [
+       "3",
+       "2",
+       "8.8"
+      ],
+      [
+       "4",
+       "2",
+       "5.6"
+      ],
+      [
+       "6",
+       "2",
+       "4.5"
+      ],
+      [
+       "7",
+       "2",
+       "6.4"
+      ],
+      [
+       "2",
+       "3",
+       "5.2"
+      ],
+      [
+       "3",
+       "3",
+       "9.5"
+      ],
+      [
+       "5",
+       "3",
+       "6.8"
+      ],
+      [
+       "7",
+       "3",
+       "8.1"
+      ]
+     ],
+     "total": 15
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT COUNT(*) AS grades FROM grades",
+     "columnas": [
+      {
+       "nombre": "grades",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "15"
+      ]
+     ],
+     "total": 1
+    }
+   ]
+  }
+ ]
+}

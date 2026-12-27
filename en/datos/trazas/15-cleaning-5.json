@@ -1,0 +1,323 @@
+{
+ "codigo": "WITH clean AS (\n    SELECT row_no,\n           initcap(regexp_replace(trim(name), '\\s+', ' ', 'g')) AS name,\n           lower(trim(email)) AS email\n    FROM signups\n)\nSELECT DISTINCT ON (email) email, name, row_no\nFROM clean\nORDER BY email, row_no DESC;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 251,
+   "salida": "          email          |    name     | row_no \n-------------------------+-------------+--------\n bruno.vidal@school.test | Bruno Vidal |      7\n julia.roca@mail.test    | Júlia Roca  |      6\n laia.font@edu.test      | Laia Font   |      3\n omar.haddad@school.test | Omar Haddad |      4\n sara.gil@school.test    | Sara Gil    |      5\n(5 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     166,
+     212
+    ],
+    "FROM": [
+     213,
+     223
+    ],
+    "ORDER BY": [
+     224,
+     251
+    ],
+    "WITH·1": [
+     5,
+     165
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "WITH",
+     "cte": 1,
+     "nombre": "clean",
+     "consulta": "WITH clean AS (SELECT row_no, INITCAP(REGEXP_REPLACE(TRIM(name), '\\s+', ' ', 'g')) AS name, LOWER(TRIM(email)) AS email FROM signups) SELECT * FROM clean",
+     "columnas": [
+      {
+       "nombre": "row_no",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "email",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Sara Gil",
+       "sara.gil@school.test"
+      ],
+      [
+       "2",
+       "Bruno Vidal",
+       "bruno.vidal@school.test"
+      ],
+      [
+       "3",
+       "Laia Font",
+       "laia.font@edu.test"
+      ],
+      [
+       "4",
+       "Omar Haddad",
+       "omar.haddad@school.test"
+      ],
+      [
+       "5",
+       "Sara Gil",
+       "sara.gil@school.test"
+      ],
+      [
+       "6",
+       "Júlia Roca",
+       "julia.roca@mail.test"
+      ],
+      [
+       "7",
+       "Bruno Vidal",
+       "bruno.vidal@school.test"
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "FROM",
+     "consulta": "WITH clean AS (SELECT row_no, INITCAP(REGEXP_REPLACE(TRIM(name), '\\s+', ' ', 'g')) AS name, LOWER(TRIM(email)) AS email FROM signups) SELECT * FROM clean",
+     "columnas": [
+      {
+       "nombre": "row_no",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "email",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Sara Gil",
+       "sara.gil@school.test"
+      ],
+      [
+       "2",
+       "Bruno Vidal",
+       "bruno.vidal@school.test"
+      ],
+      [
+       "3",
+       "Laia Font",
+       "laia.font@edu.test"
+      ],
+      [
+       "4",
+       "Omar Haddad",
+       "omar.haddad@school.test"
+      ],
+      [
+       "5",
+       "Sara Gil",
+       "sara.gil@school.test"
+      ],
+      [
+       "6",
+       "Júlia Roca",
+       "julia.roca@mail.test"
+      ],
+      [
+       "7",
+       "Bruno Vidal",
+       "bruno.vidal@school.test"
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "WITH clean AS (SELECT row_no, INITCAP(REGEXP_REPLACE(TRIM(name), '\\s+', ' ', 'g')) AS name, LOWER(TRIM(email)) AS email FROM signups) SELECT email, name, row_no FROM clean",
+     "columnas": [
+      {
+       "nombre": "email",
+       "tipo": "text"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "row_no",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [
+      [
+       "sara.gil@school.test",
+       "Sara Gil",
+       "1"
+      ],
+      [
+       "bruno.vidal@school.test",
+       "Bruno Vidal",
+       "2"
+      ],
+      [
+       "laia.font@edu.test",
+       "Laia Font",
+       "3"
+      ],
+      [
+       "omar.haddad@school.test",
+       "Omar Haddad",
+       "4"
+      ],
+      [
+       "sara.gil@school.test",
+       "Sara Gil",
+       "5"
+      ],
+      [
+       "julia.roca@mail.test",
+       "Júlia Roca",
+       "6"
+      ],
+      [
+       "bruno.vidal@school.test",
+       "Bruno Vidal",
+       "7"
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "WITH clean AS (SELECT row_no, INITCAP(REGEXP_REPLACE(TRIM(name), '\\s+', ' ', 'g')) AS name, LOWER(TRIM(email)) AS email FROM signups) SELECT email, name, row_no, ROW_NUMBER() OVER (PARTITION BY email ORDER BY email, row_no DESC) = 1 AS \"__primera\" FROM clean ORDER BY email, row_no DESC",
+     "distinto_en": [
+      "email"
+     ],
+     "columnas": [
+      {
+       "nombre": "email",
+       "tipo": "text"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "row_no",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__primera",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "bruno.vidal@school.test",
+       "Bruno Vidal",
+       "7",
+       "t"
+      ],
+      [
+       "bruno.vidal@school.test",
+       "Bruno Vidal",
+       "2",
+       "f"
+      ],
+      [
+       "julia.roca@mail.test",
+       "Júlia Roca",
+       "6",
+       "t"
+      ],
+      [
+       "laia.font@edu.test",
+       "Laia Font",
+       "3",
+       "t"
+      ],
+      [
+       "omar.haddad@school.test",
+       "Omar Haddad",
+       "4",
+       "t"
+      ],
+      [
+       "sara.gil@school.test",
+       "Sara Gil",
+       "5",
+       "t"
+      ],
+      [
+       "sara.gil@school.test",
+       "Sara Gil",
+       "1",
+       "f"
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "DISTINCT",
+     "consulta": "WITH clean AS (SELECT row_no, INITCAP(REGEXP_REPLACE(TRIM(name), '\\s+', ' ', 'g')) AS name, LOWER(TRIM(email)) AS email FROM signups) SELECT DISTINCT ON (email) email, name, row_no FROM clean ORDER BY email, row_no DESC",
+     "en": [
+      "email"
+     ],
+     "columnas": [
+      {
+       "nombre": "email",
+       "tipo": "text"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "row_no",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [
+      [
+       "bruno.vidal@school.test",
+       "Bruno Vidal",
+       "7"
+      ],
+      [
+       "julia.roca@mail.test",
+       "Júlia Roca",
+       "6"
+      ],
+      [
+       "laia.font@edu.test",
+       "Laia Font",
+       "3"
+      ],
+      [
+       "omar.haddad@school.test",
+       "Omar Haddad",
+       "4"
+      ],
+      [
+       "sara.gil@school.test",
+       "Sara Gil",
+       "5"
+      ]
+     ],
+     "total": 5
+    }
+   ],
+   "ctes": [
+    "clean"
+   ]
+  }
+ ]
+}

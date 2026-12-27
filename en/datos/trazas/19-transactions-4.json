@@ -1,0 +1,236 @@
+{
+ "codigo": "-- Session A\nBEGIN;\nUPDATE classes SET seats = seats - 1\nWHERE name = '2C' AND seats > 0;\n-- Session B\nBEGIN;\nUPDATE classes SET seats = seats - 1\nWHERE name = '2C' AND seats > 0;\n-- Session A\nCOMMIT;\n-- Session B\nCOMMIT;\n",
+ "sesiones": true,
+ "pasos": [
+  {
+   "sesion": "A",
+   "inicio": 13,
+   "fin": 18,
+   "estado": "hecho",
+   "tag": "BEGIN",
+   "salida": "BEGIN\n",
+   "guardado": {
+    "tabla": "classes",
+    "columnas": [
+     "name",
+     "shift",
+     "seats"
+    ],
+    "filas": [
+     [
+      "2A",
+      "morning",
+      "0"
+     ],
+     [
+      "2B",
+      "morning",
+      "0"
+     ],
+     [
+      "2C",
+      "afternoon",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "A",
+   "inicio": 20,
+   "fin": 88,
+   "estado": "hecho",
+   "tag": "UPDATE 1",
+   "salida": "UPDATE 1\n",
+   "guardado": {
+    "tabla": "classes",
+    "columnas": [
+     "name",
+     "shift",
+     "seats"
+    ],
+    "filas": [
+     [
+      "2A",
+      "morning",
+      "0"
+     ],
+     [
+      "2B",
+      "morning",
+      "0"
+     ],
+     [
+      "2C",
+      "afternoon",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 103,
+   "fin": 108,
+   "estado": "hecho",
+   "tag": "BEGIN",
+   "salida": "BEGIN\n",
+   "guardado": {
+    "tabla": "classes",
+    "columnas": [
+     "name",
+     "shift",
+     "seats"
+    ],
+    "filas": [
+     [
+      "2A",
+      "morning",
+      "0"
+     ],
+     [
+      "2B",
+      "morning",
+      "0"
+     ],
+     [
+      "2C",
+      "afternoon",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 110,
+   "fin": 178,
+   "estado": "espera",
+   "guardado": {
+    "tabla": "classes",
+    "columnas": [
+     "name",
+     "shift",
+     "seats"
+    ],
+    "filas": [
+     [
+      "2A",
+      "morning",
+      "0"
+     ],
+     [
+      "2B",
+      "morning",
+      "0"
+     ],
+     [
+      "2C",
+      "afternoon",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "A",
+   "inicio": 193,
+   "fin": 199,
+   "estado": "hecho",
+   "tag": "COMMIT",
+   "salida": "COMMIT\n",
+   "sueltas": [
+    {
+     "paso": 3,
+     "sesion": "B",
+     "estado": "hecho",
+     "tag": "UPDATE 0",
+     "salida": "UPDATE 0\n"
+    }
+   ],
+   "guardado": {
+    "tabla": "classes",
+    "columnas": [
+     "name",
+     "shift",
+     "seats"
+    ],
+    "filas": [
+     [
+      "2A",
+      "morning",
+      "0"
+     ],
+     [
+      "2B",
+      "morning",
+      "0"
+     ],
+     [
+      "2C",
+      "afternoon",
+      "0"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 214,
+   "fin": 220,
+   "estado": "hecho",
+   "tag": "COMMIT",
+   "salida": "COMMIT\n",
+   "guardado": {
+    "tabla": "classes",
+    "columnas": [
+     "name",
+     "shift",
+     "seats"
+    ],
+    "filas": [
+     [
+      "2A",
+      "morning",
+      "0"
+     ],
+     [
+      "2B",
+      "morning",
+      "0"
+     ],
+     [
+      "2C",
+      "afternoon",
+      "0"
+     ]
+    ]
+   }
+  }
+ ],
+ "guardado_inicial": {
+  "tabla": "classes",
+  "columnas": [
+   "name",
+   "shift",
+   "seats"
+  ],
+  "filas": [
+   [
+    "2A",
+    "morning",
+    "0"
+   ],
+   [
+    "2B",
+    "morning",
+    "0"
+   ],
+   [
+    "2C",
+    "afternoon",
+    "1"
+   ]
+  ]
+ }
+}

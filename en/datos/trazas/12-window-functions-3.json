@@ -1,0 +1,838 @@
+{
+ "codigo": "SELECT name, class, grade,\n       rank() OVER (PARTITION BY class ORDER BY grade DESC NULLS LAST) AS place\nFROM students\nORDER BY class, place;\nSELECT name, class, grade\nFROM students\nWHERE rank() OVER (PARTITION BY class ORDER BY grade DESC NULLS LAST) = 1;\nWITH places AS (\n    SELECT name, class, grade,\n           rank() OVER (PARTITION BY class ORDER BY grade DESC NULLS LAST) AS place\n    FROM students\n)\nSELECT class, name, grade\nFROM places\nWHERE place = 1\nORDER BY class;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 142,
+   "salida": " name  | class | grade | place \n-------+-------+-------+-------\n Lucía | 2A    |   8.5 |     1\n Elena | 2A    |   7.1 |     2\n Marc  | 2A    |   6.0 |     3\n Nora  | 2A    |       |     4\n Aisha | 2B    |   9.2 |     1\n Iker  | 2B    |   6.7 |     2\n Hugo  | 2B    |   5.5 |     3\n Pau   | 2B    |   4.8 |     4\n(8 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     106
+    ],
+    "FROM": [
+     107,
+     120
+    ],
+    "ORDER BY": [
+     121,
+     142
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM students",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "age",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "city",
+       "tipo": "text"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "VENTANA",
+     "ventana": 1,
+     "ventanas": 1,
+     "consulta": "SELECT t.*, min(t.\"__rn\") OVER (PARTITION BY t.\"__particion\") AS \"__desde\", max(t.\"__rn\") OVER (PARTITION BY t.\"__particion\") AS \"__hasta\" FROM (SELECT name AS name, class AS class, grade AS grade, RANK() OVER (PARTITION BY class ORDER BY grade DESC NULLS LAST) AS \"place\", DENSE_RANK() OVER (ORDER BY class) AS \"__particion\", ROW_NUMBER() OVER (PARTITION BY class ORDER BY grade DESC NULLS LAST) AS \"__rn\", DENSE_RANK() OVER (PARTITION BY class ORDER BY grade DESC NULLS LAST) AS \"__pares\" FROM students) AS t ORDER BY t.\"__particion\", t.\"__rn\"",
+     "trozos": [
+      [
+       34,
+       97
+      ]
+     ],
+     "particion": [
+      "class"
+     ],
+     "orden": "ORDER BY grade DESC NULLS LAST",
+     "marco": null,
+     "tipo": "orden",
+     "funciones": [
+      "place"
+     ],
+     "texto": [
+      "RANK() OVER (PARTITION BY class ORDER BY grade DESC NULLS LAST) AS place"
+     ],
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "place",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__particion",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__rn",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__pares",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__desde",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__hasta",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "2A",
+       "8.5",
+       "1",
+       "1",
+       "1",
+       "1",
+       "1",
+       "4"
+      ],
+      [
+       "Elena",
+       "2A",
+       "7.1",
+       "2",
+       "1",
+       "2",
+       "2",
+       "1",
+       "4"
+      ],
+      [
+       "Marc",
+       "2A",
+       "6.0",
+       "3",
+       "1",
+       "3",
+       "3",
+       "1",
+       "4"
+      ],
+      [
+       "Nora",
+       "2A",
+       null,
+       "4",
+       "1",
+       "4",
+       "4",
+       "1",
+       "4"
+      ],
+      [
+       "Aisha",
+       "2B",
+       "9.2",
+       "1",
+       "2",
+       "1",
+       "1",
+       "1",
+       "4"
+      ],
+      [
+       "Iker",
+       "2B",
+       "6.7",
+       "2",
+       "2",
+       "2",
+       "2",
+       "1",
+       "4"
+      ],
+      [
+       "Hugo",
+       "2B",
+       "5.5",
+       "3",
+       "2",
+       "3",
+       "3",
+       "1",
+       "4"
+      ],
+      [
+       "Pau",
+       "2B",
+       "4.8",
+       "4",
+       "2",
+       "4",
+       "4",
+       "1",
+       "4"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT name, class, grade, RANK() OVER (PARTITION BY class ORDER BY grade DESC NULLS LAST) AS place FROM students",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "place",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "2A",
+       "8.5",
+       "1"
+      ],
+      [
+       "Elena",
+       "2A",
+       "7.1",
+       "2"
+      ],
+      [
+       "Marc",
+       "2A",
+       "6.0",
+       "3"
+      ],
+      [
+       "Nora",
+       "2A",
+       null,
+       "4"
+      ],
+      [
+       "Aisha",
+       "2B",
+       "9.2",
+       "1"
+      ],
+      [
+       "Iker",
+       "2B",
+       "6.7",
+       "2"
+      ],
+      [
+       "Hugo",
+       "2B",
+       "5.5",
+       "3"
+      ],
+      [
+       "Pau",
+       "2B",
+       "4.8",
+       "4"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT name, class, grade, RANK() OVER (PARTITION BY class ORDER BY grade DESC NULLS LAST) AS place FROM students ORDER BY class, place",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "place",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "2A",
+       "8.5",
+       "1"
+      ],
+      [
+       "Elena",
+       "2A",
+       "7.1",
+       "2"
+      ],
+      [
+       "Marc",
+       "2A",
+       "6.0",
+       "3"
+      ],
+      [
+       "Nora",
+       "2A",
+       null,
+       "4"
+      ],
+      [
+       "Aisha",
+       "2B",
+       "9.2",
+       "1"
+      ],
+      [
+       "Iker",
+       "2B",
+       "6.7",
+       "2"
+      ],
+      [
+       "Hugo",
+       "2B",
+       "5.5",
+       "3"
+      ],
+      [
+       "Pau",
+       "2B",
+       "4.8",
+       "4"
+      ]
+     ],
+     "total": 8
+    }
+   ]
+  },
+  {
+   "inicio": 144,
+   "fin": 257,
+   "salida": "ERROR:  window functions are not allowed in WHERE\nLINE 3: WHERE rank() OVER (PARTITION BY class ORDER BY grade DESC NU...\n              ^\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     144,
+     169
+    ],
+    "FROM": [
+     170,
+     183
+    ],
+    "WHERE": [
+     184,
+     257
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM students",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "age",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "city",
+       "tipo": "text"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7"
+      ]
+     ],
+     "total": 8
+    }
+   ],
+   "error": {
+    "etapa": "WHERE",
+    "mensaje": "window functions are not allowed in WHERE"
+   }
+  },
+  {
+   "inicio": 259,
+   "fin": 479,
+   "salida": " class | name  | grade \n-------+-------+-------\n 2A    | Lucía |   8.5\n 2B    | Aisha |   9.2\n(2 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     411,
+     436
+    ],
+    "FROM": [
+     437,
+     448
+    ],
+    "WHERE": [
+     449,
+     464
+    ],
+    "ORDER BY": [
+     465,
+     479
+    ],
+    "WITH·1": [
+     264,
+     410
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "WITH",
+     "cte": 1,
+     "nombre": "places",
+     "consulta": "WITH places AS (SELECT name, class, grade, RANK() OVER (PARTITION BY class ORDER BY grade DESC NULLS LAST) AS place FROM students) SELECT * FROM places",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "place",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "2A",
+       "8.5",
+       "1"
+      ],
+      [
+       "Elena",
+       "2A",
+       "7.1",
+       "2"
+      ],
+      [
+       "Marc",
+       "2A",
+       "6.0",
+       "3"
+      ],
+      [
+       "Nora",
+       "2A",
+       null,
+       "4"
+      ],
+      [
+       "Aisha",
+       "2B",
+       "9.2",
+       "1"
+      ],
+      [
+       "Iker",
+       "2B",
+       "6.7",
+       "2"
+      ],
+      [
+       "Hugo",
+       "2B",
+       "5.5",
+       "3"
+      ],
+      [
+       "Pau",
+       "2B",
+       "4.8",
+       "4"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "FROM",
+     "consulta": "WITH places AS (SELECT name, class, grade, RANK() OVER (PARTITION BY class ORDER BY grade DESC NULLS LAST) AS place FROM students) SELECT *, place = 1 AS \"__where\" FROM places",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "place",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "2A",
+       "8.5",
+       "1",
+       "t"
+      ],
+      [
+       "Elena",
+       "2A",
+       "7.1",
+       "2",
+       "f"
+      ],
+      [
+       "Marc",
+       "2A",
+       "6.0",
+       "3",
+       "f"
+      ],
+      [
+       "Nora",
+       "2A",
+       null,
+       "4",
+       "f"
+      ],
+      [
+       "Aisha",
+       "2B",
+       "9.2",
+       "1",
+       "t"
+      ],
+      [
+       "Iker",
+       "2B",
+       "6.7",
+       "2",
+       "f"
+      ],
+      [
+       "Hugo",
+       "2B",
+       "5.5",
+       "3",
+       "f"
+      ],
+      [
+       "Pau",
+       "2B",
+       "4.8",
+       "4",
+       "f"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "WITH places AS (SELECT name, class, grade, RANK() OVER (PARTITION BY class ORDER BY grade DESC NULLS LAST) AS place FROM students) SELECT * FROM places WHERE place = 1",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "place",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "2A",
+       "8.5",
+       "1"
+      ],
+      [
+       "Aisha",
+       "2B",
+       "9.2",
+       "1"
+      ]
+     ],
+     "total": 2
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "WITH places AS (SELECT name, class, grade, RANK() OVER (PARTITION BY class ORDER BY grade DESC NULLS LAST) AS place FROM students) SELECT class, name, grade FROM places WHERE place = 1",
+     "columnas": [
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "Lucía",
+       "8.5"
+      ],
+      [
+       "2B",
+       "Aisha",
+       "9.2"
+      ]
+     ],
+     "total": 2
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "WITH places AS (SELECT name, class, grade, RANK() OVER (PARTITION BY class ORDER BY grade DESC NULLS LAST) AS place FROM students) SELECT class, name, grade FROM places WHERE place = 1 ORDER BY class",
+     "columnas": [
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "Lucía",
+       "8.5"
+      ],
+      [
+       "2B",
+       "Aisha",
+       "9.2"
+      ]
+     ],
+     "total": 2
+    }
+   ],
+   "ctes": [
+    "places"
+   ]
+  }
+ ]
+}

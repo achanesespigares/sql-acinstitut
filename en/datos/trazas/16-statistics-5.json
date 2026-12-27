@@ -1,0 +1,451 @@
+{
+ "codigo": "WITH pairs AS (\n    SELECT student_id,\n           max(grade) FILTER (WHERE subject_id = 1) AS math,\n           max(grade) FILTER (WHERE subject_id = 2) AS physics\n    FROM grades\n    GROUP BY student_id\n)\nSELECT student_id, math, physics\nFROM pairs\nORDER BY student_id;\nWITH pairs AS (\n    SELECT student_id,\n           max(grade) FILTER (WHERE subject_id = 1) AS math,\n           max(grade) FILTER (WHERE subject_id = 2) AS physics\n    FROM grades\n    GROUP BY student_id\n)\nSELECT regr_count(physics, math) AS pair_count,\n       round(corr(physics, math)::numeric, 2) AS correlation\nFROM pairs;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 268,
+   "salida": " student_id | math | physics \n------------+------+---------\n          1 |  8.5 |     7.9\n          2 |  6.0 |        \n          3 |  9.2 |     8.8\n          4 |  4.8 |     5.6\n          5 |  7.1 |        \n          6 |  5.5 |     4.5\n          7 |      |     6.4\n          8 |  6.7 |     7.0\n(8 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     205,
+     237
+    ],
+    "FROM": [
+     238,
+     248
+    ],
+    "ORDER BY": [
+     249,
+     268
+    ],
+    "WITH·1": [
+     5,
+     204
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "WITH",
+     "cte": 1,
+     "nombre": "pairs",
+     "consulta": "WITH pairs AS (SELECT student_id, MAX(grade) FILTER(WHERE subject_id = 1) AS math, MAX(grade) FILTER(WHERE subject_id = 2) AS physics FROM grades GROUP BY student_id) SELECT * FROM pairs",
+     "columnas": [
+      {
+       "nombre": "student_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "math",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "physics",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "3",
+       "9.2",
+       "8.8"
+      ],
+      [
+       "5",
+       "7.1",
+       null
+      ],
+      [
+       "4",
+       "4.8",
+       "5.6"
+      ],
+      [
+       "6",
+       "5.5",
+       "4.5"
+      ],
+      [
+       "2",
+       "6.0",
+       null
+      ],
+      [
+       "7",
+       null,
+       "6.4"
+      ],
+      [
+       "1",
+       "8.5",
+       "7.9"
+      ],
+      [
+       "8",
+       "6.7",
+       "7.0"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "FROM",
+     "consulta": "WITH pairs AS (SELECT student_id, MAX(grade) FILTER(WHERE subject_id = 1) AS math, MAX(grade) FILTER(WHERE subject_id = 2) AS physics FROM grades GROUP BY student_id) SELECT * FROM pairs",
+     "columnas": [
+      {
+       "nombre": "student_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "math",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "physics",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "3",
+       "9.2",
+       "8.8"
+      ],
+      [
+       "5",
+       "7.1",
+       null
+      ],
+      [
+       "4",
+       "4.8",
+       "5.6"
+      ],
+      [
+       "6",
+       "5.5",
+       "4.5"
+      ],
+      [
+       "2",
+       "6.0",
+       null
+      ],
+      [
+       "7",
+       null,
+       "6.4"
+      ],
+      [
+       "1",
+       "8.5",
+       "7.9"
+      ],
+      [
+       "8",
+       "6.7",
+       "7.0"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "WITH pairs AS (SELECT student_id, MAX(grade) FILTER(WHERE subject_id = 1) AS math, MAX(grade) FILTER(WHERE subject_id = 2) AS physics FROM grades GROUP BY student_id) SELECT student_id, math, physics FROM pairs",
+     "columnas": [
+      {
+       "nombre": "student_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "math",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "physics",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "3",
+       "9.2",
+       "8.8"
+      ],
+      [
+       "5",
+       "7.1",
+       null
+      ],
+      [
+       "4",
+       "4.8",
+       "5.6"
+      ],
+      [
+       "6",
+       "5.5",
+       "4.5"
+      ],
+      [
+       "2",
+       "6.0",
+       null
+      ],
+      [
+       "7",
+       null,
+       "6.4"
+      ],
+      [
+       "1",
+       "8.5",
+       "7.9"
+      ],
+      [
+       "8",
+       "6.7",
+       "7.0"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "WITH pairs AS (SELECT student_id, MAX(grade) FILTER(WHERE subject_id = 1) AS math, MAX(grade) FILTER(WHERE subject_id = 2) AS physics FROM grades GROUP BY student_id) SELECT student_id, math, physics FROM pairs ORDER BY student_id",
+     "columnas": [
+      {
+       "nombre": "student_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "math",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "physics",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "8.5",
+       "7.9"
+      ],
+      [
+       "2",
+       "6.0",
+       null
+      ],
+      [
+       "3",
+       "9.2",
+       "8.8"
+      ],
+      [
+       "4",
+       "4.8",
+       "5.6"
+      ],
+      [
+       "5",
+       "7.1",
+       null
+      ],
+      [
+       "6",
+       "5.5",
+       "4.5"
+      ],
+      [
+       "7",
+       null,
+       "6.4"
+      ],
+      [
+       "8",
+       "6.7",
+       "7.0"
+      ]
+     ],
+     "total": 8
+    }
+   ],
+   "ctes": [
+    "pairs"
+   ]
+  },
+  {
+   "inicio": 270,
+   "fin": 594,
+   "salida": " pair_count | correlation \n------------+-------------\n          5 |        0.92\n(1 row)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     475,
+     583
+    ],
+    "FROM": [
+     584,
+     594
+    ],
+    "WITH·1": [
+     275,
+     474
+    ]
+   },
+   "agrega": true,
+   "etapas": [
+    {
+     "etapa": "WITH",
+     "cte": 1,
+     "nombre": "pairs",
+     "consulta": "WITH pairs AS (SELECT student_id, MAX(grade) FILTER(WHERE subject_id = 1) AS math, MAX(grade) FILTER(WHERE subject_id = 2) AS physics FROM grades GROUP BY student_id) SELECT * FROM pairs",
+     "columnas": [
+      {
+       "nombre": "student_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "math",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "physics",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "3",
+       "9.2",
+       "8.8"
+      ],
+      [
+       "5",
+       "7.1",
+       null
+      ],
+      [
+       "4",
+       "4.8",
+       "5.6"
+      ],
+      [
+       "6",
+       "5.5",
+       "4.5"
+      ],
+      [
+       "2",
+       "6.0",
+       null
+      ],
+      [
+       "7",
+       null,
+       "6.4"
+      ],
+      [
+       "1",
+       "8.5",
+       "7.9"
+      ],
+      [
+       "8",
+       "6.7",
+       "7.0"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "FROM",
+     "consulta": "WITH pairs AS (SELECT student_id, MAX(grade) FILTER(WHERE subject_id = 1) AS math, MAX(grade) FILTER(WHERE subject_id = 2) AS physics FROM grades GROUP BY student_id) SELECT * FROM pairs",
+     "columnas": [
+      {
+       "nombre": "student_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "math",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "physics",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "3",
+       "9.2",
+       "8.8"
+      ],
+      [
+       "5",
+       "7.1",
+       null
+      ],
+      [
+       "4",
+       "4.8",
+       "5.6"
+      ],
+      [
+       "6",
+       "5.5",
+       "4.5"
+      ],
+      [
+       "2",
+       "6.0",
+       null
+      ],
+      [
+       "7",
+       null,
+       "6.4"
+      ],
+      [
+       "1",
+       "8.5",
+       "7.9"
+      ],
+      [
+       "8",
+       "6.7",
+       "7.0"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "WITH pairs AS (SELECT student_id, MAX(grade) FILTER(WHERE subject_id = 1) AS math, MAX(grade) FILTER(WHERE subject_id = 2) AS physics FROM grades GROUP BY student_id) SELECT REGR_COUNT(physics, math) AS pair_count, ROUND(CAST(CORR(physics, math) AS DECIMAL), 2) AS correlation FROM pairs",
+     "columnas": [
+      {
+       "nombre": "pair_count",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "correlation",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "5",
+       "0.92"
+      ]
+     ],
+     "total": 1
+    }
+   ],
+   "ctes": [
+    "pairs"
+   ]
+  }
+ ]
+}

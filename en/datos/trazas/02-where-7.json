@@ -1,0 +1,55 @@
+{
+ "codigo": "SELECT NULL AND false AS a,\n       NULL AND true AS b,\n       NULL OR true AS c,\n       NULL OR false AS d,\n       NOT NULL AS e;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 128,
+   "salida": " a | b | c | d | e \n---+---+---+---+---\n f |   | t |   | \n(1 row)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     128
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT NULL AND FALSE AS a, NULL AND TRUE AS b, NULL OR TRUE AS c, NULL OR FALSE AS d, NOT NULL AS e",
+     "columnas": [
+      {
+       "nombre": "a",
+       "tipo": "boolean"
+      },
+      {
+       "nombre": "b",
+       "tipo": "boolean"
+      },
+      {
+       "nombre": "c",
+       "tipo": "boolean"
+      },
+      {
+       "nombre": "d",
+       "tipo": "boolean"
+      },
+      {
+       "nombre": "e",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "f",
+       null,
+       "t",
+       null,
+       null
+      ]
+     ],
+     "total": 1
+    }
+   ]
+  }
+ ]
+}

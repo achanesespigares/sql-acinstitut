@@ -1,0 +1,304 @@
+{
+ "codigo": "WITH clean AS (\n    SELECT name, phone,\n           regexp_replace(phone, '^\\+34|[^0-9]', '', 'g') AS digits\n    FROM students\n)\nSELECT name, phone, digits,\n       CASE WHEN digits IS NULL THEN 'no phone'\n            WHEN digits ~ '^[67][0-9]{8}$' THEN 'cell'\n            WHEN digits ~ '^[89][0-9]{8}$' THEN 'landline'\n            ELSE 'badly written'\n       END AS kind\nFROM clean\nORDER BY name;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 394,
+   "salida": " name  |      phone      |  digits   |     kind      \n-------+-----------------+-----------+---------------\n Aisha | +34 699 112 233 | 699112233 | cell\n Elena | 61234567        | 61234567  | badly written\n Hugo  | 655-443-322     | 655443322 | cell\n Iker  |                 |           | no phone\n Lucía | 612345678       | 612345678 | cell\n Marc  | 622 345 678     | 622345678 | cell\n Nora  | 677889900       | 677889900 | cell\n Pau   | 934567890       | 934567890 | landline\n(8 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     128,
+     369
+    ],
+    "FROM": [
+     370,
+     380
+    ],
+    "ORDER BY": [
+     381,
+     394
+    ],
+    "WITH·1": [
+     5,
+     127
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "WITH",
+     "cte": 1,
+     "nombre": "clean",
+     "consulta": "WITH clean AS (SELECT name, phone, REGEXP_REPLACE(phone, '^\\+34|[^0-9]', '', 'g') AS digits FROM students) SELECT * FROM clean",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "phone",
+       "tipo": "text"
+      },
+      {
+       "nombre": "digits",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "612345678",
+       "612345678"
+      ],
+      [
+       "Marc",
+       "622 345 678",
+       "622345678"
+      ],
+      [
+       "Aisha",
+       "+34 699 112 233",
+       "699112233"
+      ],
+      [
+       "Pau",
+       "934567890",
+       "934567890"
+      ],
+      [
+       "Elena",
+       "61234567",
+       "61234567"
+      ],
+      [
+       "Hugo",
+       "655-443-322",
+       "655443322"
+      ],
+      [
+       "Nora",
+       "677889900",
+       "677889900"
+      ],
+      [
+       "Iker",
+       null,
+       null
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "FROM",
+     "consulta": "WITH clean AS (SELECT name, phone, REGEXP_REPLACE(phone, '^\\+34|[^0-9]', '', 'g') AS digits FROM students) SELECT * FROM clean",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "phone",
+       "tipo": "text"
+      },
+      {
+       "nombre": "digits",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "612345678",
+       "612345678"
+      ],
+      [
+       "Marc",
+       "622 345 678",
+       "622345678"
+      ],
+      [
+       "Aisha",
+       "+34 699 112 233",
+       "699112233"
+      ],
+      [
+       "Pau",
+       "934567890",
+       "934567890"
+      ],
+      [
+       "Elena",
+       "61234567",
+       "61234567"
+      ],
+      [
+       "Hugo",
+       "655-443-322",
+       "655443322"
+      ],
+      [
+       "Nora",
+       "677889900",
+       "677889900"
+      ],
+      [
+       "Iker",
+       null,
+       null
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "WITH clean AS (SELECT name, phone, REGEXP_REPLACE(phone, '^\\+34|[^0-9]', '', 'g') AS digits FROM students) SELECT name, phone, digits, CASE WHEN digits IS NULL THEN 'no phone' WHEN digits ~ '^[67][0-9]{8}$' THEN 'cell' WHEN digits ~ '^[89][0-9]{8}$' THEN 'landline' ELSE 'badly written' END AS kind FROM clean",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "phone",
+       "tipo": "text"
+      },
+      {
+       "nombre": "digits",
+       "tipo": "text"
+      },
+      {
+       "nombre": "kind",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "612345678",
+       "612345678",
+       "cell"
+      ],
+      [
+       "Marc",
+       "622 345 678",
+       "622345678",
+       "cell"
+      ],
+      [
+       "Aisha",
+       "+34 699 112 233",
+       "699112233",
+       "cell"
+      ],
+      [
+       "Pau",
+       "934567890",
+       "934567890",
+       "landline"
+      ],
+      [
+       "Elena",
+       "61234567",
+       "61234567",
+       "badly written"
+      ],
+      [
+       "Hugo",
+       "655-443-322",
+       "655443322",
+       "cell"
+      ],
+      [
+       "Nora",
+       "677889900",
+       "677889900",
+       "cell"
+      ],
+      [
+       "Iker",
+       null,
+       null,
+       "no phone"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "WITH clean AS (SELECT name, phone, REGEXP_REPLACE(phone, '^\\+34|[^0-9]', '', 'g') AS digits FROM students) SELECT name, phone, digits, CASE WHEN digits IS NULL THEN 'no phone' WHEN digits ~ '^[67][0-9]{8}$' THEN 'cell' WHEN digits ~ '^[89][0-9]{8}$' THEN 'landline' ELSE 'badly written' END AS kind FROM clean ORDER BY name",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "phone",
+       "tipo": "text"
+      },
+      {
+       "nombre": "digits",
+       "tipo": "text"
+      },
+      {
+       "nombre": "kind",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "+34 699 112 233",
+       "699112233",
+       "cell"
+      ],
+      [
+       "Elena",
+       "61234567",
+       "61234567",
+       "badly written"
+      ],
+      [
+       "Hugo",
+       "655-443-322",
+       "655443322",
+       "cell"
+      ],
+      [
+       "Iker",
+       null,
+       null,
+       "no phone"
+      ],
+      [
+       "Lucía",
+       "612345678",
+       "612345678",
+       "cell"
+      ],
+      [
+       "Marc",
+       "622 345 678",
+       "622345678",
+       "cell"
+      ],
+      [
+       "Nora",
+       "677889900",
+       "677889900",
+       "cell"
+      ],
+      [
+       "Pau",
+       "934567890",
+       "934567890",
+       "landline"
+      ]
+     ],
+     "total": 8
+    }
+   ],
+   "ctes": [
+    "clean"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "lenguaje": "python",
+ "codigo": "import psycopg\nfrom psycopg import sql\n\ncon = psycopg.connect(\"dbname=academy\")\ntry:\n    con.execute(\"SELECT count(*) FROM %s\", (\"grades\",))\nexcept psycopg.Error as e:\n    print(\"PostgreSQL says:\", e.diag.message_primary)\n    con.rollback()\nfor table in [\"students\", \"grades\", \"Grades\"]:\n    query = sql.SQL(\"SELECT count(*) FROM {}\").format(sql.Identifier(table))\n    try:\n        print(table, con.execute(query).fetchone())\n    except psycopg.Error as e:\n        print(table, \"→\", e.diag.message_primary)\n        con.rollback()\n",
+ "pasos": [
+  {
+   "lineas": [
+    4,
+    4
+   ],
+   "envios": [],
+   "salida": ""
+  },
+  {
+   "lineas": [
+    5,
+    9
+   ],
+   "envios": [
+    {
+     "sql": "BEGIN"
+    },
+    {
+     "sql": "SELECT count(*) FROM $1",
+     "rechazada": true,
+     "error": "syntax error at or near \"$1\""
+    },
+    {
+     "sql": "ROLLBACK"
+    }
+   ],
+   "salida": "PostgreSQL says: syntax error at or near \"$1\"\n"
+  },
+  {
+   "lineas": [
+    10,
+    16
+   ],
+   "envios": [
+    {
+     "sql": "BEGIN"
+    },
+    {
+     "sql": "SELECT count(*) FROM \"students\"",
+     "respuesta": "SELECT 1"
+    },
+    {
+     "sql": "SELECT count(*) FROM \"grades\"",
+     "respuesta": "SELECT 1"
+    },
+    {
+     "sql": "SELECT count(*) FROM \"Grades\"",
+     "error": "relation \"Grades\" does not exist"
+    },
+    {
+     "sql": "ROLLBACK"
+    }
+   ],
+   "salida": "students (8,)\ngrades (17,)\nGrades → relation \"Grades\" does not exist\n"
+  }
+ ]
+}

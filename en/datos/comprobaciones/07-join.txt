@@ -1,0 +1,107 @@
+ pair_count 
+------------
+        136
+(1 row)
+
+ encajan 
+---------
+      17
+(1 row)
+
+ pair_count 
+------------
+         51
+(1 row)
+
+psql:7: ERROR:  table name "students" specified more than once
+ name  | grade 
+-------+-------
+ Aisha |   8.8
+ Lucía |   7.9
+ Iker  |   7.0
+ Nora  |   6.4
+ Pau   |   5.6
+ Hugo  |   4.5
+(6 rows)
+
+ count 
+-------
+    64
+(1 row)
+
+ name  | average 
+-------+---------
+ Aisha |    9.17
+ Lucía |    8.20
+ Nora  |    7.25
+ Elena |    6.95
+ Iker  |    6.85
+ Marc  |    5.60
+ Pau   |    5.20
+ Hugo  |    5.00
+(8 rows)
+
+ name  
+-------
+ Aisha
+ Nora
+(2 rows)
+
+ count 
+-------
+   136
+(1 row)
+
+psql:15: ERROR:  column reference "grade" is ambiguous
+LINE 1: SELECT name, grade FROM grades JOIN students ON id = student...
+                     ^
+ name  | grade 
+-------+-------
+ Aisha |   8.8
+ Aisha |   9.2
+ Aisha |   9.5
+ Elena |   6.8
+ Elena |   7.1
+ Hugo  |   4.5
+ Hugo  |   5.5
+ Iker  |   6.7
+ Iker  |   7.0
+ Lucía |   7.9
+ Lucía |   8.5
+ Marc  |   5.2
+ Marc  |   6.0
+ Nora  |   6.4
+ Nora  |   8.1
+ Pau   |   4.8
+ Pau   |   5.6
+(17 rows)
+
+ name  | hours 
+-------+-------
+ Aisha |    10
+ Elena |     7
+ Hugo  |     7
+ Iker  |     7
+ Lucía |     7
+ Marc  |     7
+ Pau   |     7
+ Nora  |     6
+(8 rows)
+
+ name  | student_id | subject_id | grade 
+-------+------------+------------+-------
+ Lucía |          1 |          1 |   8.5
+ Marc  |          2 |          1 |   6.0
+ Aisha |          3 |          1 |   9.2
+ Pau   |          4 |          1 |   4.8
+ Elena |          5 |          1 |   7.1
+ Hugo  |          6 |          1 |   5.5
+ Iker  |          8 |          1 |   6.7
+(7 rows)
+
+ name  | student_id | subject_id | grade 
+-------+------------+------------+-------
+ Lucía |          1 |          1 |   8.5
+ Lucía |          2 |          2 |   8.5
+(2 rows)
+

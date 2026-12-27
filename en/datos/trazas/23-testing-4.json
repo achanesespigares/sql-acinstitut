@@ -1,0 +1,393 @@
+{
+ "codigo": "ALTER TABLE grades ADD CONSTRAINT grade_from_0_to_10\nCHECK (grade BETWEEN 0 AND 10);\nDO $$\nBEGIN\n  INSERT INTO grades VALUES (2, 2, 11);\n  RAISE EXCEPTION 'the grade 11 got in';\nEXCEPTION WHEN check_violation THEN\n  NULL;\nEND $$;\nSELECT count(*) AS grades FROM grades;\nALTER TABLE grades DROP CONSTRAINT grade_from_0_to_10;\nDO $$\nBEGIN\n  INSERT INTO grades VALUES (2, 2, 11);\n  RAISE EXCEPTION 'the grade 11 got in';\nEXCEPTION WHEN check_violation THEN\n  NULL;\nEND $$;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 83,
+   "salida": "ALTER TABLE\n",
+   "tipo": "alter",
+   "tramos": {},
+   "tabla": "grades",
+   "filas_afectadas": -1,
+   "estado": "ALTER TABLE",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "student_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "subject_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "grade",
+      "tipo": "numeric(3,1)"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "1",
+      "8.5"
+     ],
+     [
+      "1",
+      "2",
+      "7.9"
+     ],
+     [
+      "2",
+      "1",
+      "6.0"
+     ],
+     [
+      "2",
+      "3",
+      "5.2"
+     ],
+     [
+      "3",
+      "1",
+      "9.2"
+     ],
+     [
+      "3",
+      "2",
+      "8.8"
+     ],
+     [
+      "3",
+      "3",
+      "9.5"
+     ],
+     [
+      "4",
+      "1",
+      "4.8"
+     ],
+     [
+      "4",
+      "2",
+      "5.6"
+     ],
+     [
+      "5",
+      "1",
+      "7.1"
+     ],
+     [
+      "5",
+      "3",
+      "6.8"
+     ],
+     [
+      "6",
+      "1",
+      "5.5"
+     ],
+     [
+      "6",
+      "2",
+      "4.5"
+     ],
+     [
+      "7",
+      "2",
+      "6.4"
+     ],
+     [
+      "7",
+      "3",
+      "8.1"
+     ],
+     [
+      "8",
+      "1",
+      "6.7"
+     ],
+     [
+      "8",
+      "2",
+      "7.0"
+     ]
+    ],
+    "total": 17
+   }
+  },
+  {
+   "inicio": 85,
+   "fin": 228,
+   "salida": "DO\n",
+   "tipo": "command",
+   "tramos": {},
+   "filas_afectadas": -1,
+   "estado": "DO"
+  },
+  {
+   "inicio": 230,
+   "fin": 267,
+   "salida": " grades \n--------\n     17\n(1 row)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     230,
+     255
+    ],
+    "FROM": [
+     256,
+     267
+    ]
+   },
+   "agrega": true,
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM grades",
+     "columnas": [
+      {
+       "nombre": "student_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "subject_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "1",
+       "8.5"
+      ],
+      [
+       "2",
+       "1",
+       "6.0"
+      ],
+      [
+       "3",
+       "1",
+       "9.2"
+      ],
+      [
+       "4",
+       "1",
+       "4.8"
+      ],
+      [
+       "5",
+       "1",
+       "7.1"
+      ],
+      [
+       "6",
+       "1",
+       "5.5"
+      ],
+      [
+       "8",
+       "1",
+       "6.7"
+      ],
+      [
+       "1",
+       "2",
+       "7.9"
+      ],
+      [
+       "3",
+       "2",
+       "8.8"
+      ],
+      [
+       "4",
+       "2",
+       "5.6"
+      ],
+      [
+       "6",
+       "2",
+       "4.5"
+      ],
+      [
+       "7",
+       "2",
+       "6.4"
+      ],
+      [
+       "8",
+       "2",
+       "7.0"
+      ],
+      [
+       "2",
+       "3",
+       "5.2"
+      ],
+      [
+       "3",
+       "3",
+       "9.5"
+      ],
+      [
+       "5",
+       "3",
+       "6.8"
+      ],
+      [
+       "7",
+       "3",
+       "8.1"
+      ]
+     ],
+     "total": 17
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT COUNT(*) AS grades FROM grades",
+     "columnas": [
+      {
+       "nombre": "grades",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "17"
+      ]
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "inicio": 269,
+   "fin": 322,
+   "salida": "ALTER TABLE\n",
+   "tipo": "alter",
+   "tramos": {},
+   "tabla": "grades",
+   "filas_afectadas": -1,
+   "estado": "ALTER TABLE",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "student_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "subject_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "grade",
+      "tipo": "numeric(3,1)"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "1",
+      "8.5"
+     ],
+     [
+      "1",
+      "2",
+      "7.9"
+     ],
+     [
+      "2",
+      "1",
+      "6.0"
+     ],
+     [
+      "2",
+      "3",
+      "5.2"
+     ],
+     [
+      "3",
+      "1",
+      "9.2"
+     ],
+     [
+      "3",
+      "2",
+      "8.8"
+     ],
+     [
+      "3",
+      "3",
+      "9.5"
+     ],
+     [
+      "4",
+      "1",
+      "4.8"
+     ],
+     [
+      "4",
+      "2",
+      "5.6"
+     ],
+     [
+      "5",
+      "1",
+      "7.1"
+     ],
+     [
+      "5",
+      "3",
+      "6.8"
+     ],
+     [
+      "6",
+      "1",
+      "5.5"
+     ],
+     [
+      "6",
+      "2",
+      "4.5"
+     ],
+     [
+      "7",
+      "2",
+      "6.4"
+     ],
+     [
+      "7",
+      "3",
+      "8.1"
+     ],
+     [
+      "8",
+      "1",
+      "6.7"
+     ],
+     [
+      "8",
+      "2",
+      "7.0"
+     ]
+    ],
+    "total": 17
+   }
+  },
+  {
+   "inicio": 324,
+   "fin": 467,
+   "salida": "ERROR:  the grade 11 got in\nCONTEXT:  PL/pgSQL function inline_code_block line 4 at RAISE\n",
+   "tipo": "command",
+   "tramos": {},
+   "error": {
+    "mensaje": "the grade 11 got in"
+   }
+  }
+ ]
+}

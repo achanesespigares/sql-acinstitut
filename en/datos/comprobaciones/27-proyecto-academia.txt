@@ -1,0 +1,312 @@
+   relname   | row_count 
+-------------+-----------
+ classes     |         2
+ courses     |         8
+ enrollments |         9
+ exams       |        12
+ grades      |        46
+ rooms       |         3
+ schedule    |        24
+ slots       |         3
+ students    |         8
+ subjects    |         4
+ teachers    |         3
+(11 rows)
+
+ table_name  |              conname              | contype 
+-------------+-----------------------------------+---------
+ students    | students_email_key                | u
+ students    | students_pkey                     | p
+ students    | valid_email                       | c
+ teachers    | teachers_email_key                | u
+ teachers    | teachers_pkey                     | p
+ teachers    | valid_email                       | c
+ subjects    | subjects_hours_check              | c
+ subjects    | subjects_pkey                     | p
+ rooms       | rooms_pkey                        | p
+ rooms       | rooms_seats_check                 | c
+ classes     | classes_pkey                      | p
+ classes     | classes_seats_check               | c
+ courses     | courses_class_fkey                | f
+ courses     | courses_class_subject_teacher_key | u
+ courses     | courses_pkey                      | p
+ courses     | courses_subject_fkey              | f
+ courses     | courses_teacher_fkey              | f
+ slots       | slots_check                       | c
+ slots       | slots_pkey                        | p
+ schedule    | schedule_class                    | p
+ schedule    | schedule_course                   | f
+ schedule    | schedule_day_check                | c
+ schedule    | schedule_room                     | u
+ schedule    | schedule_room_fkey                | f
+ schedule    | schedule_slot_fkey                | f
+ schedule    | schedule_teacher                  | u
+ enrollments | enrollments_class_fkey            | f
+ enrollments | enrollments_during_check          | c
+ enrollments | enrollments_student_fkey          | f
+ enrollments | one_class_at_a_time               | p
+ exams       | exams_class_subject_fkey          | f
+ exams       | exams_pkey                        | p
+ exams       | exams_weight_check                | c
+ grades      | grades_exam_fkey                  | f
+ grades      | grades_grade_check                | c
+ grades      | grades_pkey                       | p
+ grades      | grades_student_fkey               | f
+(37 rows)
+
+ class | subject | teacher | day | slot |  room  
+-------+---------+---------+-----+------+--------
+ 2A    | Physics |       2 |   1 |    2 | Room 1
+(1 row)
+
+ slot | class |  subject  | name  |  room  
+------+-------+-----------+-------+--------
+    1 | 2A    | Physics   | Jordi | Room 1
+    1 | 2B    | Math      | Marta | Room 2
+    2 | 2A    | Chemistry | Jordi | Lab
+    3 | 2A    | English   | Laia  | Room 1
+    3 | 2B    | Physics   | Jordi | Room 2
+(5 rows)
+
+psql:datos/proyectos/academy/4-tests.sql:45: ERROR:  a course with more or fewer hours than its subject
+CONTEXT:  PL/pgSQL function inline_code_block line 16 at ASSERT
+ el_10 | el_11 | abierto | sin_final 
+-------+-------+---------+-----------
+ t     | f     | t       | t
+(1 row)
+
+psql:29: NOTICE:  drop cascades to constraint one_class_at_a_time on table enrollments
+psql:30: ERROR:  data type integer has no default operator class for access method "gist"
+HINT:  You must specify an operator class for the index or define a default operator class for the data type.
+       indice        | amname 
+---------------------+--------
+ one_class_at_a_time | gist
+(1 row)
+
+psql:36: ERROR:  new row for relation "enrollments" violates check constraint "enrollments_during_check"
+DETAIL:  Failing row contains (1, 2B, empty).
+ name | subject | pesos 
+------+---------+-------
+(0 rows)
+
+ student |  subject  | exams | with_grade | average 
+---------+-----------+-------+------------+---------
+ Aisha   | Chemistry |     1 |          1 |    9.50
+ Aisha   | English   |     1 |          1 |    8.40
+ Aisha   | Math      |     2 |          2 |    9.44
+ Aisha   | Physics   |     2 |          2 |    8.90
+ Elena   | Chemistry |     1 |          1 |    6.80
+ Elena   | English   |     1 |          1 |    9.10
+ Elena   | Math      |     2 |          2 |    7.34
+ Elena   | Physics   |     2 |          2 |    6.75
+ Hugo    | Chemistry |     1 |          1 |    5.80
+ Hugo    | English   |     1 |          1 |    6.90
+ Hugo    | Math      |     2 |          2 |    5.80
+ Hugo    | Physics   |     2 |          2 |    4.80
+ Iker    | Chemistry |     1 |          1 |    6.20
+ Iker    | English   |     1 |          1 |    7.30
+ Iker    | Math      |     2 |          2 |    6.88
+ Iker    | Physics   |     2 |          2 |    6.80
+ Lucía   | Chemistry |     1 |          1 |    7.40
+ Lucía   | English   |     1 |          1 |    8.80
+ Lucía   | Math      |     2 |          2 |    8.80
+ Lucía   | Physics   |     2 |          2 |    8.05
+ Marc    | Chemistry |     1 |          1 |    5.20
+ Marc    | English   |     1 |          1 |    6.50
+ Marc    | Math      |     2 |          2 |    5.70
+ Marc    | Physics   |     2 |          2 |    4.80
+ Nora    | Chemistry |     1 |          1 |    8.10
+ Nora    | English   |     1 |          1 |    7.70
+ Nora    | Math      |     2 |          1 |    6.80
+ Nora    | Physics   |     2 |          2 |    6.80
+ Pau     | Chemistry |     1 |          1 |    3.90
+ Pau     | English   |     1 |          0 |        
+ Pau     | Math      |     2 |          2 |    5.16
+ Pau     | Physics   |     2 |          2 |    5.10
+(32 rows)
+
+ id | class |  subject  |    day     | weight | grade 
+----+-------+-----------+------------+--------+-------
+  7 | 2B    | Math      | 2026-11-12 |   0.40 |   5.5
+  9 | 2B    | Physics   | 2026-11-19 |   0.50 |   4.5
+ 12 | 2B    | English   | 2026-12-14 |   1.00 |   6.9
+ 11 | 2B    | Chemistry | 2026-12-15 |   1.00 |   5.8
+  4 | 2A    | Physics   | 2027-01-26 |   0.50 |   5.1
+  2 | 2A    | Math      | 2027-01-27 |   0.60 |   6.0
+(6 rows)
+
+ class | slot | starts_at |  monday   |  tuesday  | wednesday | thursday  |  friday   
+-------+------+-----------+-----------+-----------+-----------+-----------+-----------
+ 2A    |    1 | 09:00:00  | Math      | Math      | Chemistry | Physics   | Math
+ 2A    |    2 | 10:00:00  | Physics   | English   | Math      | Chemistry | 
+ 2A    |    3 | 11:30:00  | Chemistry | Physics   |           | English   | 
+ 2B    |    1 | 09:00:00  | Physics   | Chemistry | Math      | Math      | Chemistry
+ 2B    |    2 | 10:00:00  | Math      | Math      | Physics   |           | 
+ 2B    |    3 | 11:30:00  | English   | English   | Chemistry | Physics   | 
+(6 rows)
+
+  subject  | count 
+-----------+-------
+ Chemistry |     3
+ English   |     2
+ Math      |     4
+ Physics   |     3
+(4 rows)
+
+ horas_jordi 
+-------------
+           9
+(1 row)
+
+ sin_clase 
+-----------
+         6
+(1 row)
+
+psql:datos/proyectos/academy/4-tests.sql:45: ERROR:  weights that add up to more than 1
+CONTEXT:  PL/pgSQL function inline_code_block line 11 at ASSERT
+psql:datos/proyectos/academy/4-tests.sql:45: ERROR:  a class that doesn't fit in its room
+CONTEXT:  PL/pgSQL function inline_code_block line 31 at ASSERT
+psql:datos/proyectos/academy/4-tests.sql:45: ERROR:  an exam on a day when its subject isn't taught
+CONTEXT:  PL/pgSQL function inline_code_block line 37 at ASSERT
+psql:77: ERROR:  CREATE DATABASE cannot run inside a transaction block
+psql:81: ERROR:  cannot drop columns from view
+ exam | student | grade | attended 
+------+---------+-------+----------
+    1 |       7 |       | f
+   12 |       4 |       | f
+(2 rows)
+
+ student |  subject  | exams | with_grade | average | absent 
+---------+-----------+-------+------------+---------+--------
+ Nora    | Chemistry |     1 |          1 |    8.10 |      0
+ Nora    | English   |     1 |          1 |    7.70 |      0
+ Nora    | Math      |     2 |          1 |    4.08 |      1
+ Nora    | Physics   |     2 |          2 |    6.80 |      0
+ Pau     | English   |     1 |          0 |    0.00 |      1
+(5 rows)
+
+ student | count |          string_agg          
+---------+-------+------------------------------
+ Hugo    |     1 | Physics 4.80
+ Marc    |     1 | Physics 4.80
+ Nora    |     1 | Math 4.08
+ Pau     |     2 | Chemistry 3.90, English 0.00
+(4 rows)
+
+psql:110: ERROR:  new row for relation "grades" violates check constraint "grade_or_absent"
+DETAIL:  Failing row contains (3, 6, 5.0, f).
+psql:116: ERROR:  duplicate key value violates unique constraint "schedule_teacher"
+DETAIL:  Key (teacher, day, slot)=(3, 2, 3) already exists.
+CONTEXT:  SQL statement "UPDATE ONLY "public"."schedule" SET "class" = $1, "subject" = $2, "teacher" = $3 WHERE $4 OPERATOR(pg_catalog.=) "class" AND $5 OPERATOR(pg_catalog.=) "subject" AND $6 OPERATOR(pg_catalog.=) "teacher""
+psql:134: NOTICE:  2A Chemistry con 1: choca; 2A Chemistry con 3: choca; 2A Physics con 1: choca; 2A Physics con 3: choca; 2B Physics con 1: choca; 2B Physics con 3: choca; 
+ id 
+----
+  4
+(1 row)
+
+ class | subject | teacher | day | slot |  room  
+-------+---------+---------+-----+------+--------
+ 2A    | Physics |       4 |   1 |    2 | Room 1
+ 2A    | Physics |       4 |   2 |    3 | Room 1
+ 2A    | Physics |       4 |   4 |    1 | Room 1
+(3 rows)
+
+ horas_jordi 
+-------------
+           6
+(1 row)
+
+ name | seats | students | libres 
+------+-------+----------+--------
+ 2A   |     5 |        5 |      0
+ 2B   |     5 |        3 |      2
+(2 rows)
+
+ name  | hours | classes 
+-------+-------+---------
+ Jordi |     9 |       2
+ Laia  |     7 |       2
+ Marta |     8 |       2
+(3 rows)
+
+ student | count |   string_agg   
+---------+-------+----------------
+ Hugo    |     1 | Physics 4.80
+ Marc    |     1 | Physics 4.80
+ Pau     |     1 | Chemistry 3.90
+(3 rows)
+
+ student | subject | exams | with_grade | average 
+---------+---------+-------+------------+---------
+ Pau     | English |     1 |          0 |        
+(1 row)
+
+psql:152: ERROR:  new row for relation "students" violates check constraint "valid_email"
+DETAIL:  Failing row contains (9, Sara, 2009-07-21, sara.gil@school).
+psql:datos/proyectos/academy/4-tests.sql:45: ERROR:  a class with more students than seats
+CONTEXT:  PL/pgSQL function inline_code_block line 24 at ASSERT
+ name  
+-------
+ Aisha
+ Iker
+ Pau
+ Sara
+(4 rows)
+
+ day | slot | starts_at 
+-----+------+-----------
+   1 |    1 | 09:00:00
+   1 |    2 | 10:00:00
+   2 |    2 | 10:00:00
+   2 |    3 | 11:30:00
+   3 |    2 | 10:00:00
+   4 |    1 | 09:00:00
+   4 |    3 | 11:30:00
+   5 |    2 | 10:00:00
+   5 |    3 | 11:30:00
+(9 rows)
+
+  subject  | class | count 
+-----------+-------+-------
+ Chemistry | 2A    |     3
+ Chemistry | 2B    |     3
+(2 rows)
+
+ exam | student | class |    day     |         cuando          
+------+---------+-------+------------+-------------------------
+    2 |       6 | 2A    | 2027-01-27 | [2027-01-27,2027-01-28)
+(1 row)
+
+psql:183: ERROR:  insert or update on table "grades" violates foreign key constraint "grades_student_class_cuando_fkey"
+DETAIL:  Key (student, class, cuando)=(6, 2B, [2027-01-28,2027-01-29)) is not present in table "enrollments".
+psql:186: ERROR:  insert or update on table "grades" violates foreign key constraint "grades_exam_class_day_fkey"
+DETAIL:  Key (exam, class, day)=(8, 2A, 2027-01-28) is not present in table "exams".
+psql:192: ERROR:  unsupported ON DELETE action for foreign key constraint using PERIOD
+ table_name  |         conname          
+-------------+--------------------------
+ courses     | courses_subject_fkey
+ courses     | courses_teacher_fkey
+ schedule    | schedule_course
+ schedule    | schedule_slot_fkey
+ enrollments | enrollments_class_fkey
+ exams       | exams_class_subject_fkey
+ grades      | grades_student_fkey
+(7 rows)
+
+ claves_foraneas 
+-----------------
+              11
+(1 row)
+
+ grades 
+--------
+     46
+(1 row)
+
+ student | subject | average | absent 
+---------+---------+---------+--------
+ Nora    | Math    |    4.08 |      1
+ Pau     | English |    0.00 |      1
+(2 rows)
+

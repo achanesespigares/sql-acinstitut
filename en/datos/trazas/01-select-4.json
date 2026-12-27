@@ -1,0 +1,70 @@
+{
+ "codigo": "SELECT 2 + 3 * 4;\nSELECT 7 / 2, 7 / 2.0;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 16,
+   "salida": " ?column? \n----------\n       14\n(1 row)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     16
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT 2 + 3 * 4",
+     "columnas": [
+      {
+       "nombre": "?column?",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [
+      [
+       "14"
+      ]
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "inicio": 18,
+   "fin": 39,
+   "salida": " ?column? |      ?column?      \n----------+--------------------\n        3 | 3.5000000000000000\n(1 row)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     18,
+     39
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT 7 / 2, 7 / 2.0",
+     "columnas": [
+      {
+       "nombre": "?column?",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "?column?",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "3",
+       "3.5000000000000000"
+      ]
+     ],
+     "total": 1
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2747 @@
+{
+ "codigo": "SELECT sl.slot, sl.starts_at,\n       max(sc.subject) FILTER (WHERE sc.day = 1) AS monday,\n       max(sc.subject) FILTER (WHERE sc.day = 2) AS tuesday,\n       max(sc.subject) FILTER (WHERE sc.day = 3) AS wednesday,\n       max(sc.subject) FILTER (WHERE sc.day = 4) AS thursday,\n       max(sc.subject) FILTER (WHERE sc.day = 5) AS friday\nFROM slots sl\nLEFT JOIN schedule sc ON sc.slot = sl.slot AND sc.class = '2A'\nGROUP BY sl.slot, sl.starts_at\nORDER BY sl.slot;\nSELECT sl.slot, sl.starts_at,\n       max(sc.subject || ' ' || sc.class) FILTER (WHERE sc.day = 1) AS monday,\n       max(sc.subject || ' ' || sc.class) FILTER (WHERE sc.day = 2) AS tuesday,\n       max(sc.subject || ' ' || sc.class) FILTER (WHERE sc.day = 3) AS wednesday,\n       max(sc.subject || ' ' || sc.class) FILTER (WHERE sc.day = 4) AS thursday,\n       max(sc.subject || ' ' || sc.class) FILTER (WHERE sc.day = 5) AS friday\nFROM slots sl\nLEFT JOIN schedule sc ON sc.slot = sl.slot AND sc.teacher = 2\nGROUP BY sl.slot, sl.starts_at\nORDER BY sl.slot;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 459,
+   "salida": " slot | starts_at |  monday   | tuesday | wednesday | thursday  | friday \n------+-----------+-----------+---------+-----------+-----------+--------\n    1 | 09:00:00  | Math      | Math    | Chemistry | Physics   | Math\n    2 | 10:00:00  | Physics   | English | Math      | Chemistry | \n    3 | 11:30:00  | Chemistry | Physics |           | English   | \n(3 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     334
+    ],
+    "FROM": [
+     335,
+     348
+    ],
+    "JOIN·1": [
+     349,
+     370
+    ],
+    "ON·1": [
+     371,
+     411
+    ],
+    "GROUP BY": [
+     412,
+     442
+    ],
+    "ORDER BY": [
+     443,
+     459
+    ]
+   },
+   "agrega": true,
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM slots AS sl",
+     "columnas": [
+      {
+       "nombre": "slot",
+       "tipo": "integer",
+       "origen": "slots"
+      },
+      {
+       "nombre": "starts_at",
+       "tipo": "time without time zone",
+       "origen": "slots"
+      },
+      {
+       "nombre": "ends_at",
+       "tipo": "time without time zone",
+       "origen": "slots"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "09:00:00",
+       "10:00:00"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00"
+      ]
+     ],
+     "total": 3
+    },
+    {
+     "etapa": "JOIN",
+     "consulta": "SELECT *, sc.slot = sl.slot AND sc.class = '2A' AS \"__on\" FROM slots AS sl CROSS JOIN schedule AS sc",
+     "join": 1,
+     "tabla": "schedule AS sc",
+     "lado": "LEFT",
+     "columnas": [
+      {
+       "nombre": "slot",
+       "tipo": "integer",
+       "origen": "slots"
+      },
+      {
+       "nombre": "starts_at",
+       "tipo": "time without time zone",
+       "origen": "slots"
+      },
+      {
+       "nombre": "ends_at",
+       "tipo": "time without time zone",
+       "origen": "slots"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "subject",
+       "tipo": "text",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "teacher",
+       "tipo": "integer",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "day",
+       "tipo": "integer",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "slot",
+       "tipo": "integer",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "room",
+       "tipo": "text",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "__on",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Math",
+       "1",
+       "1",
+       "1",
+       "Room 1",
+       "t"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Math",
+       "1",
+       "1",
+       "1",
+       "Room 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Math",
+       "1",
+       "1",
+       "1",
+       "Room 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Physics",
+       "2",
+       "1",
+       "2",
+       "Room 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Physics",
+       "2",
+       "1",
+       "2",
+       "Room 1",
+       "t"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Physics",
+       "2",
+       "1",
+       "2",
+       "Room 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Chemistry",
+       "2",
+       "1",
+       "3",
+       "Lab",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Chemistry",
+       "2",
+       "1",
+       "3",
+       "Lab",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Chemistry",
+       "2",
+       "1",
+       "3",
+       "Lab",
+       "t"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Math",
+       "1",
+       "2",
+       "1",
+       "Room 1",
+       "t"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Math",
+       "1",
+       "2",
+       "1",
+       "Room 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Math",
+       "1",
+       "2",
+       "1",
+       "Room 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "English",
+       "3",
+       "2",
+       "2",
+       "Room 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "English",
+       "3",
+       "2",
+       "2",
+       "Room 1",
+       "t"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "English",
+       "3",
+       "2",
+       "2",
+       "Room 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Physics",
+       "2",
+       "2",
+       "3",
+       "Room 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Physics",
+       "2",
+       "2",
+       "3",
+       "Room 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Physics",
+       "2",
+       "2",
+       "3",
+       "Room 1",
+       "t"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Chemistry",
+       "2",
+       "3",
+       "1",
+       "Lab",
+       "t"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Chemistry",
+       "2",
+       "3",
+       "1",
+       "Lab",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Chemistry",
+       "2",
+       "3",
+       "1",
+       "Lab",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Math",
+       "1",
+       "3",
+       "2",
+       "Room 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Math",
+       "1",
+       "3",
+       "2",
+       "Room 1",
+       "t"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Math",
+       "1",
+       "3",
+       "2",
+       "Room 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Physics",
+       "2",
+       "4",
+       "1",
+       "Room 1",
+       "t"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Physics",
+       "2",
+       "4",
+       "1",
+       "Room 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Physics",
+       "2",
+       "4",
+       "1",
+       "Room 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Chemistry",
+       "2",
+       "4",
+       "2",
+       "Lab",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Chemistry",
+       "2",
+       "4",
+       "2",
+       "Lab",
+       "t"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Chemistry",
+       "2",
+       "4",
+       "2",
+       "Lab",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "English",
+       "3",
+       "4",
+       "3",
+       "Room 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "English",
+       "3",
+       "4",
+       "3",
+       "Room 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "English",
+       "3",
+       "4",
+       "3",
+       "Room 1",
+       "t"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Math",
+       "1",
+       "5",
+       "1",
+       "Room 1",
+       "t"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Math",
+       "1",
+       "5",
+       "1",
+       "Room 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Math",
+       "1",
+       "5",
+       "1",
+       "Room 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "Physics",
+       "2",
+       "1",
+       "1",
+       "Room 2",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "Physics",
+       "2",
+       "1",
+       "1",
+       "Room 2",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "Physics",
+       "2",
+       "1",
+       "1",
+       "Room 2",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "Math",
+       "1",
+       "1",
+       "2",
+       "Room 2",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "Math",
+       "1",
+       "1",
+       "2",
+       "Room 2",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "Math",
+       "1",
+       "1",
+       "2",
+       "Room 2",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "English",
+       "3",
+       "1",
+       "3",
+       "Room 2",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "English",
+       "3",
+       "1",
+       "3",
+       "Room 2",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "English",
+       "3",
+       "1",
+       "3",
+       "Room 2",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "Chemistry",
+       "3",
+       "2",
+       "1",
+       "Lab",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "Chemistry",
+       "3",
+       "2",
+       "1",
+       "Lab",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "Chemistry",
+       "3",
+       "2",
+       "1",
+       "Lab",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "Math",
+       "1",
+       "2",
+       "2",
+       "Room 2",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "Math",
+       "1",
+       "2",
+       "2",
+       "Room 2",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "Math",
+       "1",
+       "2",
+       "2",
+       "Room 2",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "English",
+       "3",
+       "2",
+       "3",
+       "Room 2",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "English",
+       "3",
+       "2",
+       "3",
+       "Room 2",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "English",
+       "3",
+       "2",
+       "3",
+       "Room 2",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "Math",
+       "1",
+       "3",
+       "1",
+       "Room 2",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "Math",
+       "1",
+       "3",
+       "1",
+       "Room 2",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "Math",
+       "1",
+       "3",
+       "1",
+       "Room 2",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "Physics",
+       "2",
+       "3",
+       "2",
+       "Room 2",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "Physics",
+       "2",
+       "3",
+       "2",
+       "Room 2",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "Physics",
+       "2",
+       "3",
+       "2",
+       "Room 2",
+       "f"
+      ]
+     ],
+     "total": 72,
+     "recuentos": {
+      "__on": {
+       "t": 12,
+       "f": 60,
+       "nulo": 0
+      }
+     }
+    },
+    {
+     "etapa": "ON",
+     "consulta": "SELECT * FROM slots AS sl LEFT JOIN schedule AS sc ON sc.slot = sl.slot AND sc.class = '2A'",
+     "join": 1,
+     "tabla": "schedule AS sc",
+     "lado": "LEFT",
+     "cruzado": false,
+     "columnas": [
+      {
+       "nombre": "slot",
+       "tipo": "integer",
+       "origen": "slots"
+      },
+      {
+       "nombre": "starts_at",
+       "tipo": "time without time zone",
+       "origen": "slots"
+      },
+      {
+       "nombre": "ends_at",
+       "tipo": "time without time zone",
+       "origen": "slots"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "subject",
+       "tipo": "text",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "teacher",
+       "tipo": "integer",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "day",
+       "tipo": "integer",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "slot",
+       "tipo": "integer",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "room",
+       "tipo": "text",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "__sin_pareja",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Math",
+       "1",
+       "1",
+       "1",
+       "Room 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Physics",
+       "2",
+       "1",
+       "2",
+       "Room 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Chemistry",
+       "2",
+       "1",
+       "3",
+       "Lab",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Math",
+       "1",
+       "2",
+       "1",
+       "Room 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "English",
+       "3",
+       "2",
+       "2",
+       "Room 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Physics",
+       "2",
+       "2",
+       "3",
+       "Room 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Chemistry",
+       "2",
+       "3",
+       "1",
+       "Lab",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Math",
+       "1",
+       "3",
+       "2",
+       "Room 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Physics",
+       "2",
+       "4",
+       "1",
+       "Room 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Chemistry",
+       "2",
+       "4",
+       "2",
+       "Lab",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "English",
+       "3",
+       "4",
+       "3",
+       "Room 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Math",
+       "1",
+       "5",
+       "1",
+       "Room 1",
+       "f"
+      ]
+     ],
+     "total": 12,
+     "sin_pareja": 0
+    },
+    {
+     "etapa": "GROUP BY",
+     "consulta": "SELECT *, DENSE_RANK() OVER (ORDER BY sl.slot, sl.starts_at) AS \"__grupo\" FROM slots AS sl LEFT JOIN schedule AS sc ON sc.slot = sl.slot AND sc.class = '2A' ORDER BY sl.slot, sl.starts_at",
+     "columnas": [
+      {
+       "nombre": "slot",
+       "tipo": "integer",
+       "origen": "slots"
+      },
+      {
+       "nombre": "starts_at",
+       "tipo": "time without time zone",
+       "origen": "slots"
+      },
+      {
+       "nombre": "ends_at",
+       "tipo": "time without time zone",
+       "origen": "slots"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "subject",
+       "tipo": "text",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "teacher",
+       "tipo": "integer",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "day",
+       "tipo": "integer",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "slot",
+       "tipo": "integer",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "room",
+       "tipo": "text",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "__grupo",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Math",
+       "1",
+       "5",
+       "1",
+       "Room 1",
+       "1"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Math",
+       "1",
+       "2",
+       "1",
+       "Room 1",
+       "1"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Chemistry",
+       "2",
+       "3",
+       "1",
+       "Lab",
+       "1"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Physics",
+       "2",
+       "4",
+       "1",
+       "Room 1",
+       "1"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Math",
+       "1",
+       "1",
+       "1",
+       "Room 1",
+       "1"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Physics",
+       "2",
+       "1",
+       "2",
+       "Room 1",
+       "2"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Chemistry",
+       "2",
+       "4",
+       "2",
+       "Lab",
+       "2"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Math",
+       "1",
+       "3",
+       "2",
+       "Room 1",
+       "2"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "English",
+       "3",
+       "2",
+       "2",
+       "Room 1",
+       "2"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Chemistry",
+       "2",
+       "1",
+       "3",
+       "Lab",
+       "3"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "English",
+       "3",
+       "4",
+       "3",
+       "Room 1",
+       "3"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Physics",
+       "2",
+       "2",
+       "3",
+       "Room 1",
+       "3"
+      ]
+     ],
+     "total": 12,
+     "claves": [
+      "sl.slot",
+      "sl.starts_at"
+     ]
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT sl.slot, sl.starts_at, MAX(sc.subject) FILTER(WHERE sc.day = 1) AS monday, MAX(sc.subject) FILTER(WHERE sc.day = 2) AS tuesday, MAX(sc.subject) FILTER(WHERE sc.day = 3) AS wednesday, MAX(sc.subject) FILTER(WHERE sc.day = 4) AS thursday, MAX(sc.subject) FILTER(WHERE sc.day = 5) AS friday FROM slots AS sl LEFT JOIN schedule AS sc ON sc.slot = sl.slot AND sc.class = '2A' GROUP BY sl.slot, sl.starts_at",
+     "columnas": [
+      {
+       "nombre": "slot",
+       "tipo": "integer",
+       "origen": "slots"
+      },
+      {
+       "nombre": "starts_at",
+       "tipo": "time without time zone",
+       "origen": "slots"
+      },
+      {
+       "nombre": "monday",
+       "tipo": "text"
+      },
+      {
+       "nombre": "tuesday",
+       "tipo": "text"
+      },
+      {
+       "nombre": "wednesday",
+       "tipo": "text"
+      },
+      {
+       "nombre": "thursday",
+       "tipo": "text"
+      },
+      {
+       "nombre": "friday",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "09:00:00",
+       "Math",
+       "Math",
+       "Chemistry",
+       "Physics",
+       "Math"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "Chemistry",
+       "Physics",
+       null,
+       "English",
+       null
+      ],
+      [
+       "2",
+       "10:00:00",
+       "Physics",
+       "English",
+       "Math",
+       "Chemistry",
+       null
+      ]
+     ],
+     "total": 3
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT sl.slot, sl.starts_at, MAX(sc.subject) FILTER(WHERE sc.day = 1) AS monday, MAX(sc.subject) FILTER(WHERE sc.day = 2) AS tuesday, MAX(sc.subject) FILTER(WHERE sc.day = 3) AS wednesday, MAX(sc.subject) FILTER(WHERE sc.day = 4) AS thursday, MAX(sc.subject) FILTER(WHERE sc.day = 5) AS friday FROM slots AS sl LEFT JOIN schedule AS sc ON sc.slot = sl.slot AND sc.class = '2A' GROUP BY sl.slot, sl.starts_at ORDER BY sl.slot",
+     "columnas": [
+      {
+       "nombre": "slot",
+       "tipo": "integer",
+       "origen": "slots"
+      },
+      {
+       "nombre": "starts_at",
+       "tipo": "time without time zone",
+       "origen": "slots"
+      },
+      {
+       "nombre": "monday",
+       "tipo": "text"
+      },
+      {
+       "nombre": "tuesday",
+       "tipo": "text"
+      },
+      {
+       "nombre": "wednesday",
+       "tipo": "text"
+      },
+      {
+       "nombre": "thursday",
+       "tipo": "text"
+      },
+      {
+       "nombre": "friday",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "09:00:00",
+       "Math",
+       "Math",
+       "Chemistry",
+       "Physics",
+       "Math"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "Physics",
+       "English",
+       "Math",
+       "Chemistry",
+       null
+      ],
+      [
+       "3",
+       "11:30:00",
+       "Chemistry",
+       "Physics",
+       null,
+       "English",
+       null
+      ]
+     ],
+     "total": 3
+    }
+   ]
+  },
+  {
+   "inicio": 461,
+   "fin": 1014,
+   "salida": " slot | starts_at |    monday    |  tuesday   |  wednesday   |   thursday   | friday \n------+-----------+--------------+------------+--------------+--------------+--------\n    1 | 09:00:00  | Physics 2B   |            | Chemistry 2A | Physics 2A   | \n    2 | 10:00:00  | Physics 2A   |            | Physics 2B   | Chemistry 2A | \n    3 | 11:30:00  | Chemistry 2A | Physics 2A |              | Physics 2B   | \n(3 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     461,
+     890
+    ],
+    "FROM": [
+     891,
+     904
+    ],
+    "JOIN·1": [
+     905,
+     926
+    ],
+    "ON·1": [
+     927,
+     966
+    ],
+    "GROUP BY": [
+     967,
+     997
+    ],
+    "ORDER BY": [
+     998,
+     1014
+    ]
+   },
+   "agrega": true,
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM slots AS sl",
+     "columnas": [
+      {
+       "nombre": "slot",
+       "tipo": "integer",
+       "origen": "slots"
+      },
+      {
+       "nombre": "starts_at",
+       "tipo": "time without time zone",
+       "origen": "slots"
+      },
+      {
+       "nombre": "ends_at",
+       "tipo": "time without time zone",
+       "origen": "slots"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "09:00:00",
+       "10:00:00"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00"
+      ]
+     ],
+     "total": 3
+    },
+    {
+     "etapa": "JOIN",
+     "consulta": "SELECT *, sc.slot = sl.slot AND sc.teacher = 2 AS \"__on\" FROM slots AS sl CROSS JOIN schedule AS sc",
+     "join": 1,
+     "tabla": "schedule AS sc",
+     "lado": "LEFT",
+     "columnas": [
+      {
+       "nombre": "slot",
+       "tipo": "integer",
+       "origen": "slots"
+      },
+      {
+       "nombre": "starts_at",
+       "tipo": "time without time zone",
+       "origen": "slots"
+      },
+      {
+       "nombre": "ends_at",
+       "tipo": "time without time zone",
+       "origen": "slots"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "subject",
+       "tipo": "text",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "teacher",
+       "tipo": "integer",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "day",
+       "tipo": "integer",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "slot",
+       "tipo": "integer",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "room",
+       "tipo": "text",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "__on",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Math",
+       "1",
+       "1",
+       "1",
+       "Room 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Math",
+       "1",
+       "1",
+       "1",
+       "Room 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Math",
+       "1",
+       "1",
+       "1",
+       "Room 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Physics",
+       "2",
+       "1",
+       "2",
+       "Room 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Physics",
+       "2",
+       "1",
+       "2",
+       "Room 1",
+       "t"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Physics",
+       "2",
+       "1",
+       "2",
+       "Room 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Chemistry",
+       "2",
+       "1",
+       "3",
+       "Lab",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Chemistry",
+       "2",
+       "1",
+       "3",
+       "Lab",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Chemistry",
+       "2",
+       "1",
+       "3",
+       "Lab",
+       "t"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Math",
+       "1",
+       "2",
+       "1",
+       "Room 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Math",
+       "1",
+       "2",
+       "1",
+       "Room 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Math",
+       "1",
+       "2",
+       "1",
+       "Room 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "English",
+       "3",
+       "2",
+       "2",
+       "Room 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "English",
+       "3",
+       "2",
+       "2",
+       "Room 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "English",
+       "3",
+       "2",
+       "2",
+       "Room 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Physics",
+       "2",
+       "2",
+       "3",
+       "Room 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Physics",
+       "2",
+       "2",
+       "3",
+       "Room 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Physics",
+       "2",
+       "2",
+       "3",
+       "Room 1",
+       "t"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Chemistry",
+       "2",
+       "3",
+       "1",
+       "Lab",
+       "t"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Chemistry",
+       "2",
+       "3",
+       "1",
+       "Lab",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Chemistry",
+       "2",
+       "3",
+       "1",
+       "Lab",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Math",
+       "1",
+       "3",
+       "2",
+       "Room 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Math",
+       "1",
+       "3",
+       "2",
+       "Room 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Math",
+       "1",
+       "3",
+       "2",
+       "Room 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Physics",
+       "2",
+       "4",
+       "1",
+       "Room 1",
+       "t"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Physics",
+       "2",
+       "4",
+       "1",
+       "Room 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Physics",
+       "2",
+       "4",
+       "1",
+       "Room 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Chemistry",
+       "2",
+       "4",
+       "2",
+       "Lab",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Chemistry",
+       "2",
+       "4",
+       "2",
+       "Lab",
+       "t"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Chemistry",
+       "2",
+       "4",
+       "2",
+       "Lab",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "English",
+       "3",
+       "4",
+       "3",
+       "Room 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "English",
+       "3",
+       "4",
+       "3",
+       "Room 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "English",
+       "3",
+       "4",
+       "3",
+       "Room 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Math",
+       "1",
+       "5",
+       "1",
+       "Room 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Math",
+       "1",
+       "5",
+       "1",
+       "Room 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Math",
+       "1",
+       "5",
+       "1",
+       "Room 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "Physics",
+       "2",
+       "1",
+       "1",
+       "Room 2",
+       "t"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "Physics",
+       "2",
+       "1",
+       "1",
+       "Room 2",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "Physics",
+       "2",
+       "1",
+       "1",
+       "Room 2",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "Math",
+       "1",
+       "1",
+       "2",
+       "Room 2",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "Math",
+       "1",
+       "1",
+       "2",
+       "Room 2",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "Math",
+       "1",
+       "1",
+       "2",
+       "Room 2",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "English",
+       "3",
+       "1",
+       "3",
+       "Room 2",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "English",
+       "3",
+       "1",
+       "3",
+       "Room 2",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "English",
+       "3",
+       "1",
+       "3",
+       "Room 2",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "Chemistry",
+       "3",
+       "2",
+       "1",
+       "Lab",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "Chemistry",
+       "3",
+       "2",
+       "1",
+       "Lab",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "Chemistry",
+       "3",
+       "2",
+       "1",
+       "Lab",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "Math",
+       "1",
+       "2",
+       "2",
+       "Room 2",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "Math",
+       "1",
+       "2",
+       "2",
+       "Room 2",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "Math",
+       "1",
+       "2",
+       "2",
+       "Room 2",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "English",
+       "3",
+       "2",
+       "3",
+       "Room 2",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "English",
+       "3",
+       "2",
+       "3",
+       "Room 2",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "English",
+       "3",
+       "2",
+       "3",
+       "Room 2",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "Math",
+       "1",
+       "3",
+       "1",
+       "Room 2",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "Math",
+       "1",
+       "3",
+       "1",
+       "Room 2",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "Math",
+       "1",
+       "3",
+       "1",
+       "Room 2",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "Physics",
+       "2",
+       "3",
+       "2",
+       "Room 2",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "Physics",
+       "2",
+       "3",
+       "2",
+       "Room 2",
+       "t"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "Physics",
+       "2",
+       "3",
+       "2",
+       "Room 2",
+       "f"
+      ]
+     ],
+     "total": 72,
+     "recuentos": {
+      "__on": {
+       "t": 9,
+       "f": 63,
+       "nulo": 0
+      }
+     }
+    },
+    {
+     "etapa": "ON",
+     "consulta": "SELECT * FROM slots AS sl LEFT JOIN schedule AS sc ON sc.slot = sl.slot AND sc.teacher = 2",
+     "join": 1,
+     "tabla": "schedule AS sc",
+     "lado": "LEFT",
+     "cruzado": false,
+     "columnas": [
+      {
+       "nombre": "slot",
+       "tipo": "integer",
+       "origen": "slots"
+      },
+      {
+       "nombre": "starts_at",
+       "tipo": "time without time zone",
+       "origen": "slots"
+      },
+      {
+       "nombre": "ends_at",
+       "tipo": "time without time zone",
+       "origen": "slots"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "subject",
+       "tipo": "text",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "teacher",
+       "tipo": "integer",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "day",
+       "tipo": "integer",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "slot",
+       "tipo": "integer",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "room",
+       "tipo": "text",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "__sin_pareja",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Physics",
+       "2",
+       "1",
+       "2",
+       "Room 1",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Chemistry",
+       "2",
+       "1",
+       "3",
+       "Lab",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Physics",
+       "2",
+       "2",
+       "3",
+       "Room 1",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Chemistry",
+       "2",
+       "3",
+       "1",
+       "Lab",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Physics",
+       "2",
+       "4",
+       "1",
+       "Room 1",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Chemistry",
+       "2",
+       "4",
+       "2",
+       "Lab",
+       "f"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "Physics",
+       "2",
+       "1",
+       "1",
+       "Room 2",
+       "f"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "Physics",
+       "2",
+       "3",
+       "2",
+       "Room 2",
+       "f"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "Physics",
+       "2",
+       "4",
+       "3",
+       "Room 2",
+       "f"
+      ]
+     ],
+     "total": 9,
+     "sin_pareja": 0
+    },
+    {
+     "etapa": "GROUP BY",
+     "consulta": "SELECT *, DENSE_RANK() OVER (ORDER BY sl.slot, sl.starts_at) AS \"__grupo\" FROM slots AS sl LEFT JOIN schedule AS sc ON sc.slot = sl.slot AND sc.teacher = 2 ORDER BY sl.slot, sl.starts_at",
+     "columnas": [
+      {
+       "nombre": "slot",
+       "tipo": "integer",
+       "origen": "slots"
+      },
+      {
+       "nombre": "starts_at",
+       "tipo": "time without time zone",
+       "origen": "slots"
+      },
+      {
+       "nombre": "ends_at",
+       "tipo": "time without time zone",
+       "origen": "slots"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "subject",
+       "tipo": "text",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "teacher",
+       "tipo": "integer",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "day",
+       "tipo": "integer",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "slot",
+       "tipo": "integer",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "room",
+       "tipo": "text",
+       "origen": "schedule"
+      },
+      {
+       "nombre": "__grupo",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Chemistry",
+       "2",
+       "3",
+       "1",
+       "Lab",
+       "1"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2B",
+       "Physics",
+       "2",
+       "1",
+       "1",
+       "Room 2",
+       "1"
+      ],
+      [
+       "1",
+       "09:00:00",
+       "10:00:00",
+       "2A",
+       "Physics",
+       "2",
+       "4",
+       "1",
+       "Room 1",
+       "1"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Physics",
+       "2",
+       "1",
+       "2",
+       "Room 1",
+       "2"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2A",
+       "Chemistry",
+       "2",
+       "4",
+       "2",
+       "Lab",
+       "2"
+      ],
+      [
+       "2",
+       "10:00:00",
+       "11:00:00",
+       "2B",
+       "Physics",
+       "2",
+       "3",
+       "2",
+       "Room 2",
+       "2"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Chemistry",
+       "2",
+       "1",
+       "3",
+       "Lab",
+       "3"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2A",
+       "Physics",
+       "2",
+       "2",
+       "3",
+       "Room 1",
+       "3"
+      ],
+      [
+       "3",
+       "11:30:00",
+       "12:30:00",
+       "2B",
+       "Physics",
+       "2",
+       "4",
+       "3",
+       "Room 2",
+       "3"
+      ]
+     ],
+     "total": 9,
+     "claves": [
+      "sl.slot",
+      "sl.starts_at"
+     ]
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT sl.slot, sl.starts_at, MAX(sc.subject || ' ' || sc.class) FILTER(WHERE sc.day = 1) AS monday, MAX(sc.subject || ' ' || sc.class) FILTER(WHERE sc.day = 2) AS tuesday, MAX(sc.subject || ' ' || sc.class) FILTER(WHERE sc.day = 3) AS wednesday, MAX(sc.subject || ' ' || sc.class) FILTER(WHERE sc.day = 4) AS thursday, MAX(sc.subject || ' ' || sc.class) FILTER(WHERE sc.day = 5) AS friday FROM slots AS sl LEFT JOIN schedule AS sc ON sc.slot = sl.slot AND sc.teacher = 2 GROUP BY sl.slot, sl.starts_at",
+     "columnas": [
+      {
+       "nombre": "slot",
+       "tipo": "integer",
+       "origen": "slots"
+      },
+      {
+       "nombre": "starts_at",
+       "tipo": "time without time zone",
+       "origen": "slots"
+      },
+      {
+       "nombre": "monday",
+       "tipo": "text"
+      },
+      {
+       "nombre": "tuesday",
+       "tipo": "text"
+      },
+      {
+       "nombre": "wednesday",
+       "tipo": "text"
+      },
+      {
+       "nombre": "thursday",
+       "tipo": "text"
+      },
+      {
+       "nombre": "friday",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "09:00:00",
+       "Physics 2B",
+       null,
+       "Chemistry 2A",
+       "Physics 2A",
+       null
+      ],
+      [
+       "3",
+       "11:30:00",
+       "Chemistry 2A",
+       "Physics 2A",
+       null,
+       "Physics 2B",
+       null
+      ],
+      [
+       "2",
+       "10:00:00",
+       "Physics 2A",
+       null,
+       "Physics 2B",
+       "Chemistry 2A",
+       null
+      ]
+     ],
+     "total": 3
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT sl.slot, sl.starts_at, MAX(sc.subject || ' ' || sc.class) FILTER(WHERE sc.day = 1) AS monday, MAX(sc.subject || ' ' || sc.class) FILTER(WHERE sc.day = 2) AS tuesday, MAX(sc.subject || ' ' || sc.class) FILTER(WHERE sc.day = 3) AS wednesday, MAX(sc.subject || ' ' || sc.class) FILTER(WHERE sc.day = 4) AS thursday, MAX(sc.subject || ' ' || sc.class) FILTER(WHERE sc.day = 5) AS friday FROM slots AS sl LEFT JOIN schedule AS sc ON sc.slot = sl.slot AND sc.teacher = 2 GROUP BY sl.slot, sl.starts_at ORDER BY sl.slot",
+     "columnas": [
+      {
+       "nombre": "slot",
+       "tipo": "integer",
+       "origen": "slots"
+      },
+      {
+       "nombre": "starts_at",
+       "tipo": "time without time zone",
+       "origen": "slots"
+      },
+      {
+       "nombre": "monday",
+       "tipo": "text"
+      },
+      {
+       "nombre": "tuesday",
+       "tipo": "text"
+      },
+      {
+       "nombre": "wednesday",
+       "tipo": "text"
+      },
+      {
+       "nombre": "thursday",
+       "tipo": "text"
+      },
+      {
+       "nombre": "friday",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "09:00:00",
+       "Physics 2B",
+       null,
+       "Chemistry 2A",
+       "Physics 2A",
+       null
+      ],
+      [
+       "2",
+       "10:00:00",
+       "Physics 2A",
+       null,
+       "Physics 2B",
+       "Chemistry 2A",
+       null
+      ],
+      [
+       "3",
+       "11:30:00",
+       "Chemistry 2A",
+       "Physics 2A",
+       null,
+       "Physics 2B",
+       null
+      ]
+     ],
+     "total": 3
+    }
+   ]
+  }
+ ]
+}

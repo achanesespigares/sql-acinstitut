@@ -1,0 +1,93 @@
+               asc_               
+----------------------------------
+ 4.8 5.5 6.0 6.7 7.1 8.5 9.2 NULL
+(1 row)
+
+              desc_               
+----------------------------------
+ NULL 9.2 8.5 7.1 6.7 6.0 5.5 4.8
+(1 row)
+
+ pair_count 
+------------
+          7
+(1 row)
+
+         c          |      unicode       
+--------------------+--------------------
+ Zoe ana Álex Óscar | Álex ana Óscar Zoe
+(1 row)
+
+ datcollate | datctype 
+------------+----------
+ C          | C.UTF-8
+(1 row)
+
+ collname | collprovider 
+----------+--------------
+ unicode  | i
+(1 row)
+
+ name  
+-------
+ Aisha
+ Elena
+ Hugo
+ Iker
+ Lucía
+ Marc
+ Nora
+ Pau
+(8 rows)
+
+ name  | age 
+-------+-----
+ Aisha |  17
+ Hugo  |  17
+ Lucía |  17
+ Elena |  18
+ Marc  |  18
+ Nora  |  18
+ Pau   |  19
+ Iker  |  20
+(8 rows)
+
+ name | grade 
+------+-------
+ Pau  |   4.8
+ Hugo |   5.5
+(2 rows)
+
+ class 
+-------
+ 2A
+ 2B
+(2 rows)
+
+ name  
+-------
+ Lucía
+ Aisha
+ Hugo
+(3 rows)
+
+ name | grade 
+------+-------
+ Nora |      
+(1 row)
+
+ name  | grade 
+-------+-------
+ Aisha |   9.2
+(1 row)
+
+ different | con_ciudad | row_count 
+-----------+------------+-----------
+         4 |          7 |         8
+(1 row)
+
+ name  | grade 
+-------+-------
+ Aisha |   9.2
+(1 row)
+

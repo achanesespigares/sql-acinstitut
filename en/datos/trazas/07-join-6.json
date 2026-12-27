@@ -1,0 +1,40 @@
+{
+ "codigo": "EXPLAIN (COSTS OFF)\nSELECT s.name, g.grade\nFROM grades AS g\nJOIN students AS s ON s.id = g.student_id;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 101,
+   "salida": "             QUERY PLAN             \n------------------------------------\n Hash Join\n   Hash Cond: (g.student_id = s.id)\n   ->  Seq Scan on grades g\n   ->  Hash\n         ->  Seq Scan on students s\n(5 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 5,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Hash Join"
+     ],
+     [
+      "  Hash Cond: (g.student_id = s.id)"
+     ],
+     [
+      "  ->  Seq Scan on grades g"
+     ],
+     [
+      "  ->  Hash"
+     ],
+     [
+      "        ->  Seq Scan on students s"
+     ]
+    ],
+    "total": 5
+   }
+  }
+ ]
+}

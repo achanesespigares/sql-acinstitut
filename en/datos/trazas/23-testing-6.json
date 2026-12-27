@@ -1,0 +1,849 @@
+{
+ "codigo": "CREATE TABLE expected AS\nSELECT name, grade FROM students WHERE class = '2A';\nALTER TABLE students DROP COLUMN grade;\nALTER TABLE students RENAME TO records;\nCREATE VIEW students AS\nSELECT r.*, g.grade\nFROM records r\nJOIN grades g ON g.student_id = r.id AND g.subject_id = 1;\n(SELECT * FROM expected\n EXCEPT ALL\n SELECT name, grade FROM students WHERE class = '2A')\nUNION ALL\n(SELECT name, grade FROM students WHERE class = '2A'\n EXCEPT ALL\n SELECT * FROM expected);\nCREATE OR REPLACE VIEW students AS\nSELECT r.*, g.grade\nFROM records r\nLEFT JOIN grades g ON g.student_id = r.id AND g.subject_id = 1;\n(SELECT * FROM expected\n EXCEPT ALL\n SELECT name, grade FROM students WHERE class = '2A')\nUNION ALL\n(SELECT name, grade FROM students WHERE class = '2A'\n EXCEPT ALL\n SELECT * FROM expected);\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 76,
+   "salida": "SELECT 4\n",
+   "tipo": "create",
+   "tramos": {
+    "SELECT": [
+     25,
+     43
+    ],
+    "FROM": [
+     44,
+     57
+    ],
+    "WHERE": [
+     58,
+     76
+    ]
+   },
+   "tabla": "expected",
+   "filas_afectadas": 4,
+   "estado": "SELECT 4",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "name",
+      "tipo": "text"
+     },
+     {
+      "nombre": "grade",
+      "tipo": "numeric(3,1)"
+     }
+    ],
+    "filas": [
+     [
+      "Elena",
+      "7.1"
+     ],
+     [
+      "Lucía",
+      "8.5"
+     ],
+     [
+      "Marc",
+      "6.0"
+     ],
+     [
+      "Nora",
+      null
+     ]
+    ],
+    "total": 4
+   }
+  },
+  {
+   "inicio": 78,
+   "fin": 116,
+   "salida": "ALTER TABLE\n",
+   "tipo": "alter",
+   "tramos": {},
+   "tabla": "students",
+   "filas_afectadas": -1,
+   "estado": "ALTER TABLE",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "name",
+      "tipo": "text"
+     },
+     {
+      "nombre": "age",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "city",
+      "tipo": "text"
+     },
+     {
+      "nombre": "class",
+      "tipo": "text"
+     },
+     {
+      "nombre": "birth_date",
+      "tipo": "date"
+     },
+     {
+      "nombre": "email",
+      "tipo": "text"
+     },
+     {
+      "nombre": "phone",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Lucía",
+      "17",
+      "Barcelona",
+      "2A",
+      "2009-03-12",
+      "lucia.martin@school.test",
+      "612345678"
+     ],
+     [
+      "2",
+      "Marc",
+      "18",
+      "Badalona",
+      "2A",
+      "2008-05-30",
+      "marc.puig@mail.test",
+      "622 345 678"
+     ],
+     [
+      "3",
+      "Aisha",
+      "17",
+      "Barcelona",
+      "2B",
+      "2009-01-05",
+      "aisha.benali@school.test",
+      "+34 699 112 233"
+     ],
+     [
+      "4",
+      "Pau",
+      "19",
+      "Sabadell",
+      "2B",
+      "2007-02-14",
+      "pau.serra@school",
+      "934567890"
+     ],
+     [
+      "5",
+      "Elena",
+      "18",
+      null,
+      "2A",
+      "2008-02-29",
+      "elena.ruiz@edu.test",
+      "61234567"
+     ],
+     [
+      "6",
+      "Hugo",
+      "17",
+      "Terrassa",
+      "2B",
+      "2008-12-20",
+      "hugo.lopez@school.test",
+      "655-443-322"
+     ],
+     [
+      "7",
+      "Nora",
+      "18",
+      "Barcelona",
+      "2A",
+      "2008-04-03",
+      null,
+      "677889900"
+     ],
+     [
+      "8",
+      "Iker",
+      "20",
+      "Badalona",
+      "2B",
+      "2006-06-18",
+      "iker.sanz@@mail.test",
+      null
+     ]
+    ],
+    "total": 8
+   }
+  },
+  {
+   "inicio": 118,
+   "fin": 156,
+   "salida": "ALTER TABLE\n",
+   "tipo": "alter",
+   "tramos": {},
+   "tabla": "records",
+   "filas_afectadas": -1,
+   "estado": "ALTER TABLE",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "name",
+      "tipo": "text"
+     },
+     {
+      "nombre": "age",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "city",
+      "tipo": "text"
+     },
+     {
+      "nombre": "class",
+      "tipo": "text"
+     },
+     {
+      "nombre": "birth_date",
+      "tipo": "date"
+     },
+     {
+      "nombre": "email",
+      "tipo": "text"
+     },
+     {
+      "nombre": "phone",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Lucía",
+      "17",
+      "Barcelona",
+      "2A",
+      "2009-03-12",
+      "lucia.martin@school.test",
+      "612345678"
+     ],
+     [
+      "2",
+      "Marc",
+      "18",
+      "Badalona",
+      "2A",
+      "2008-05-30",
+      "marc.puig@mail.test",
+      "622 345 678"
+     ],
+     [
+      "3",
+      "Aisha",
+      "17",
+      "Barcelona",
+      "2B",
+      "2009-01-05",
+      "aisha.benali@school.test",
+      "+34 699 112 233"
+     ],
+     [
+      "4",
+      "Pau",
+      "19",
+      "Sabadell",
+      "2B",
+      "2007-02-14",
+      "pau.serra@school",
+      "934567890"
+     ],
+     [
+      "5",
+      "Elena",
+      "18",
+      null,
+      "2A",
+      "2008-02-29",
+      "elena.ruiz@edu.test",
+      "61234567"
+     ],
+     [
+      "6",
+      "Hugo",
+      "17",
+      "Terrassa",
+      "2B",
+      "2008-12-20",
+      "hugo.lopez@school.test",
+      "655-443-322"
+     ],
+     [
+      "7",
+      "Nora",
+      "18",
+      "Barcelona",
+      "2A",
+      "2008-04-03",
+      null,
+      "677889900"
+     ],
+     [
+      "8",
+      "Iker",
+      "20",
+      "Badalona",
+      "2B",
+      "2006-06-18",
+      "iker.sanz@@mail.test",
+      null
+     ]
+    ],
+    "total": 8
+   }
+  },
+  {
+   "inicio": 158,
+   "fin": 274,
+   "salida": "CREATE VIEW\n",
+   "tipo": "create",
+   "tramos": {
+    "SELECT": [
+     182,
+     201
+    ],
+    "FROM": [
+     202,
+     216
+    ],
+    "JOIN·1": [
+     217,
+     230
+    ],
+    "ON·1": [
+     231,
+     274
+    ]
+   },
+   "crea_vista": true,
+   "tabla": "students",
+   "filas_afectadas": -1,
+   "estado": "CREATE VIEW",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "name",
+      "tipo": "text"
+     },
+     {
+      "nombre": "age",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "city",
+      "tipo": "text"
+     },
+     {
+      "nombre": "class",
+      "tipo": "text"
+     },
+     {
+      "nombre": "birth_date",
+      "tipo": "date"
+     },
+     {
+      "nombre": "email",
+      "tipo": "text"
+     },
+     {
+      "nombre": "phone",
+      "tipo": "text"
+     },
+     {
+      "nombre": "grade",
+      "tipo": "numeric(3,1)"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Lucía",
+      "17",
+      "Barcelona",
+      "2A",
+      "2009-03-12",
+      "lucia.martin@school.test",
+      "612345678",
+      "8.5"
+     ],
+     [
+      "2",
+      "Marc",
+      "18",
+      "Badalona",
+      "2A",
+      "2008-05-30",
+      "marc.puig@mail.test",
+      "622 345 678",
+      "6.0"
+     ],
+     [
+      "3",
+      "Aisha",
+      "17",
+      "Barcelona",
+      "2B",
+      "2009-01-05",
+      "aisha.benali@school.test",
+      "+34 699 112 233",
+      "9.2"
+     ],
+     [
+      "4",
+      "Pau",
+      "19",
+      "Sabadell",
+      "2B",
+      "2007-02-14",
+      "pau.serra@school",
+      "934567890",
+      "4.8"
+     ],
+     [
+      "5",
+      "Elena",
+      "18",
+      null,
+      "2A",
+      "2008-02-29",
+      "elena.ruiz@edu.test",
+      "61234567",
+      "7.1"
+     ],
+     [
+      "6",
+      "Hugo",
+      "17",
+      "Terrassa",
+      "2B",
+      "2008-12-20",
+      "hugo.lopez@school.test",
+      "655-443-322",
+      "5.5"
+     ],
+     [
+      "8",
+      "Iker",
+      "20",
+      "Badalona",
+      "2B",
+      "2006-06-18",
+      "iker.sanz@@mail.test",
+      null,
+      "6.7"
+     ]
+    ],
+    "total": 7
+   }
+  },
+  {
+   "inicio": 276,
+   "fin": 465,
+   "salida": " name | grade \n------+-------\n Nora |      \n(1 row)\n\n",
+   "vistas": [
+    "students"
+   ],
+   "tipo": "select",
+   "conjunto": true,
+   "tramos": {
+    "CONSULTA·1": [
+     276,
+     365
+    ],
+    "OP·1": [
+     366,
+     375
+    ],
+    "CONSULTA·2": [
+     376,
+     465
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "CONSULTA",
+     "consulta": "(SELECT * FROM expected EXCEPT ALL SELECT name, grade FROM students WHERE class = '2A')",
+     "rama": 1,
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "Nora",
+       null
+      ]
+     ],
+     "total": 1
+    },
+    {
+     "etapa": "CONSULTA",
+     "consulta": "(SELECT name, grade FROM students WHERE class = '2A' EXCEPT ALL SELECT * FROM expected)",
+     "rama": 2,
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [],
+     "total": 0
+    },
+    {
+     "etapa": "CONJUNTO",
+     "consulta": "SELECT q.*, 1 AS \"__de\" FROM ((SELECT * FROM expected EXCEPT ALL SELECT name, grade FROM students WHERE class = '2A')) AS q UNION ALL SELECT q.*, 2 AS \"__de\" FROM ((SELECT name, grade FROM students WHERE class = '2A' EXCEPT ALL SELECT * FROM expected)) AS q",
+     "op": "UNION ALL",
+     "ramas": 2,
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "__de",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__queda",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "Nora",
+       null,
+       "1",
+       "t"
+      ]
+     ],
+     "total": 1,
+     "quedan": 1
+    },
+    {
+     "etapa": "RESULTADO",
+     "consulta": "(SELECT * FROM expected EXCEPT ALL SELECT name, grade FROM students WHERE class = '2A') UNION ALL (SELECT name, grade FROM students WHERE class = '2A' EXCEPT ALL SELECT * FROM expected)",
+     "op": "UNION ALL",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "Nora",
+       null
+      ]
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "inicio": 467,
+   "fin": 599,
+   "salida": "CREATE VIEW\n",
+   "tipo": "create",
+   "tramos": {
+    "SELECT": [
+     502,
+     521
+    ],
+    "FROM": [
+     522,
+     536
+    ],
+    "JOIN·1": [
+     537,
+     555
+    ],
+    "ON·1": [
+     556,
+     599
+    ]
+   },
+   "crea_vista": true,
+   "tabla": "students",
+   "filas_afectadas": -1,
+   "estado": "CREATE VIEW",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "name",
+      "tipo": "text"
+     },
+     {
+      "nombre": "age",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "city",
+      "tipo": "text"
+     },
+     {
+      "nombre": "class",
+      "tipo": "text"
+     },
+     {
+      "nombre": "birth_date",
+      "tipo": "date"
+     },
+     {
+      "nombre": "email",
+      "tipo": "text"
+     },
+     {
+      "nombre": "phone",
+      "tipo": "text"
+     },
+     {
+      "nombre": "grade",
+      "tipo": "numeric(3,1)"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "Lucía",
+      "17",
+      "Barcelona",
+      "2A",
+      "2009-03-12",
+      "lucia.martin@school.test",
+      "612345678",
+      "8.5"
+     ],
+     [
+      "2",
+      "Marc",
+      "18",
+      "Badalona",
+      "2A",
+      "2008-05-30",
+      "marc.puig@mail.test",
+      "622 345 678",
+      "6.0"
+     ],
+     [
+      "3",
+      "Aisha",
+      "17",
+      "Barcelona",
+      "2B",
+      "2009-01-05",
+      "aisha.benali@school.test",
+      "+34 699 112 233",
+      "9.2"
+     ],
+     [
+      "4",
+      "Pau",
+      "19",
+      "Sabadell",
+      "2B",
+      "2007-02-14",
+      "pau.serra@school",
+      "934567890",
+      "4.8"
+     ],
+     [
+      "5",
+      "Elena",
+      "18",
+      null,
+      "2A",
+      "2008-02-29",
+      "elena.ruiz@edu.test",
+      "61234567",
+      "7.1"
+     ],
+     [
+      "6",
+      "Hugo",
+      "17",
+      "Terrassa",
+      "2B",
+      "2008-12-20",
+      "hugo.lopez@school.test",
+      "655-443-322",
+      "5.5"
+     ],
+     [
+      "7",
+      "Nora",
+      "18",
+      "Barcelona",
+      "2A",
+      "2008-04-03",
+      null,
+      "677889900",
+      null
+     ],
+     [
+      "8",
+      "Iker",
+      "20",
+      "Badalona",
+      "2B",
+      "2006-06-18",
+      "iker.sanz@@mail.test",
+      null,
+      "6.7"
+     ]
+    ],
+    "total": 8
+   }
+  },
+  {
+   "inicio": 601,
+   "fin": 790,
+   "salida": " name | grade \n------+-------\n(0 rows)\n\n",
+   "vistas": [
+    "students"
+   ],
+   "tipo": "select",
+   "conjunto": true,
+   "tramos": {
+    "CONSULTA·1": [
+     601,
+     690
+    ],
+    "OP·1": [
+     691,
+     700
+    ],
+    "CONSULTA·2": [
+     701,
+     790
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "CONSULTA",
+     "consulta": "(SELECT * FROM expected EXCEPT ALL SELECT name, grade FROM students WHERE class = '2A')",
+     "rama": 1,
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [],
+     "total": 0
+    },
+    {
+     "etapa": "CONSULTA",
+     "consulta": "(SELECT name, grade FROM students WHERE class = '2A' EXCEPT ALL SELECT * FROM expected)",
+     "rama": 2,
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [],
+     "total": 0
+    },
+    {
+     "etapa": "CONJUNTO",
+     "consulta": "SELECT q.*, 1 AS \"__de\" FROM ((SELECT * FROM expected EXCEPT ALL SELECT name, grade FROM students WHERE class = '2A')) AS q UNION ALL SELECT q.*, 2 AS \"__de\" FROM ((SELECT name, grade FROM students WHERE class = '2A' EXCEPT ALL SELECT * FROM expected)) AS q",
+     "op": "UNION ALL",
+     "ramas": 2,
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "__de",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__queda",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [],
+     "total": 0,
+     "quedan": 0
+    },
+    {
+     "etapa": "RESULTADO",
+     "consulta": "(SELECT * FROM expected EXCEPT ALL SELECT name, grade FROM students WHERE class = '2A') UNION ALL (SELECT name, grade FROM students WHERE class = '2A' EXCEPT ALL SELECT * FROM expected)",
+     "op": "UNION ALL",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [],
+     "total": 0
+    }
+   ]
+  }
+ ]
+}

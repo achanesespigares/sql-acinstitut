@@ -1,0 +1,675 @@
+{
+ "codigo": "WITH RECURSIVE after (id, name, path) AS (\n    SELECT id, name, name\n    FROM topics WHERE name = 'Fractions'\n    UNION ALL\n    SELECT t.id, t.name, d.path || ' → ' || t.name\n    FROM topics AS t JOIN after AS d ON t.prerequisite = d.id\n)\nSELECT name, path\nFROM after\nORDER BY path;\nEXPLAIN (COSTS OFF)\nWITH RECURSIVE before (id, name, prerequisite, step) AS (\n    SELECT id, name, prerequisite, 0\n    FROM topics WHERE name = 'Integrals'\n    UNION ALL\n    SELECT t.id, t.name, t.prerequisite, a.step + 1\n    FROM topics AS t JOIN before AS a ON t.id = a.prerequisite\n)\nSELECT step, name FROM before;\nEXPLAIN (COSTS OFF)\nWITH averages AS (\n    SELECT student_id, avg(grade) AS average\n    FROM grades GROUP BY student_id\n)\nSELECT round(avg(average), 2) FROM averages;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 281,
+   "salida": "    name     |                            path                             \n-------------+-------------------------------------------------------------\n Fractions   | Fractions\n Equations   | Fractions → Equations\n Functions   | Fractions → Equations → Functions\n Derivatives | Fractions → Equations → Functions → Derivatives\n Integrals   | Fractions → Equations → Functions → Derivatives → Integrals\n Probability | Fractions → Probability\n Statistics  | Fractions → Probability → Statistics\n(7 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     239,
+     256
+    ],
+    "FROM": [
+     257,
+     267
+    ],
+    "ORDER BY": [
+     268,
+     281
+    ],
+    "WITH·1": [
+     15,
+     238
+    ],
+    "ANCLA·1": [
+     47,
+     109
+    ],
+    "UNION·1": [
+     114,
+     123
+    ],
+    "RECURSIVA·1": [
+     128,
+     236
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "VUELTA",
+     "cte": 1,
+     "nombre": "after",
+     "vuelta": 0,
+     "nuevas": 1,
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "path",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__vuelta",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__nueva",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "2",
+       "Fractions",
+       "Fractions",
+       "0",
+       "t"
+      ]
+     ],
+     "total": 1,
+     "todo": true
+    },
+    {
+     "etapa": "VUELTA",
+     "cte": 1,
+     "nombre": "after",
+     "vuelta": 1,
+     "nuevas": 2,
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "path",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__vuelta",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__nueva",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "2",
+       "Fractions",
+       "Fractions",
+       "0",
+       "f"
+      ],
+      [
+       "7",
+       "Probability",
+       "Fractions → Probability",
+       "1",
+       "t"
+      ],
+      [
+       "3",
+       "Equations",
+       "Fractions → Equations",
+       "1",
+       "t"
+      ]
+     ],
+     "total": 3,
+     "todo": true
+    },
+    {
+     "etapa": "VUELTA",
+     "cte": 1,
+     "nombre": "after",
+     "vuelta": 2,
+     "nuevas": 2,
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "path",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__vuelta",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__nueva",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "2",
+       "Fractions",
+       "Fractions",
+       "0",
+       "f"
+      ],
+      [
+       "7",
+       "Probability",
+       "Fractions → Probability",
+       "1",
+       "f"
+      ],
+      [
+       "3",
+       "Equations",
+       "Fractions → Equations",
+       "1",
+       "f"
+      ],
+      [
+       "4",
+       "Functions",
+       "Fractions → Equations → Functions",
+       "2",
+       "t"
+      ],
+      [
+       "8",
+       "Statistics",
+       "Fractions → Probability → Statistics",
+       "2",
+       "t"
+      ]
+     ],
+     "total": 5,
+     "todo": true
+    },
+    {
+     "etapa": "VUELTA",
+     "cte": 1,
+     "nombre": "after",
+     "vuelta": 3,
+     "nuevas": 1,
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "path",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__vuelta",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__nueva",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "2",
+       "Fractions",
+       "Fractions",
+       "0",
+       "f"
+      ],
+      [
+       "7",
+       "Probability",
+       "Fractions → Probability",
+       "1",
+       "f"
+      ],
+      [
+       "3",
+       "Equations",
+       "Fractions → Equations",
+       "1",
+       "f"
+      ],
+      [
+       "4",
+       "Functions",
+       "Fractions → Equations → Functions",
+       "2",
+       "f"
+      ],
+      [
+       "8",
+       "Statistics",
+       "Fractions → Probability → Statistics",
+       "2",
+       "f"
+      ],
+      [
+       "5",
+       "Derivatives",
+       "Fractions → Equations → Functions → Derivatives",
+       "3",
+       "t"
+      ]
+     ],
+     "total": 6,
+     "todo": true
+    },
+    {
+     "etapa": "VUELTA",
+     "cte": 1,
+     "nombre": "after",
+     "vuelta": 4,
+     "nuevas": 1,
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "path",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__vuelta",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__nueva",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "2",
+       "Fractions",
+       "Fractions",
+       "0",
+       "f"
+      ],
+      [
+       "7",
+       "Probability",
+       "Fractions → Probability",
+       "1",
+       "f"
+      ],
+      [
+       "3",
+       "Equations",
+       "Fractions → Equations",
+       "1",
+       "f"
+      ],
+      [
+       "4",
+       "Functions",
+       "Fractions → Equations → Functions",
+       "2",
+       "f"
+      ],
+      [
+       "8",
+       "Statistics",
+       "Fractions → Probability → Statistics",
+       "2",
+       "f"
+      ],
+      [
+       "5",
+       "Derivatives",
+       "Fractions → Equations → Functions → Derivatives",
+       "3",
+       "f"
+      ],
+      [
+       "6",
+       "Integrals",
+       "Fractions → Equations → Functions → Derivatives → Integrals",
+       "4",
+       "t"
+      ]
+     ],
+     "total": 7,
+     "todo": true
+    },
+    {
+     "etapa": "VUELTA",
+     "cte": 1,
+     "nombre": "after",
+     "vuelta": 5,
+     "nuevas": 0,
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "path",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__vuelta",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__nueva",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "2",
+       "Fractions",
+       "Fractions",
+       "0",
+       "f"
+      ],
+      [
+       "7",
+       "Probability",
+       "Fractions → Probability",
+       "1",
+       "f"
+      ],
+      [
+       "3",
+       "Equations",
+       "Fractions → Equations",
+       "1",
+       "f"
+      ],
+      [
+       "4",
+       "Functions",
+       "Fractions → Equations → Functions",
+       "2",
+       "f"
+      ],
+      [
+       "8",
+       "Statistics",
+       "Fractions → Probability → Statistics",
+       "2",
+       "f"
+      ],
+      [
+       "5",
+       "Derivatives",
+       "Fractions → Equations → Functions → Derivatives",
+       "3",
+       "f"
+      ],
+      [
+       "6",
+       "Integrals",
+       "Fractions → Equations → Functions → Derivatives → Integrals",
+       "4",
+       "f"
+      ]
+     ],
+     "total": 7,
+     "todo": true
+    },
+    {
+     "etapa": "FROM",
+     "consulta": "WITH RECURSIVE after(id, name, path) AS (SELECT id, name, name FROM topics WHERE name = 'Fractions' UNION ALL SELECT t.id, t.name, d.path || ' → ' || t.name FROM topics AS t JOIN after AS d ON t.prerequisite = d.id) SELECT * FROM after",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "path",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "2",
+       "Fractions",
+       "Fractions"
+      ],
+      [
+       "3",
+       "Equations",
+       "Fractions → Equations"
+      ],
+      [
+       "7",
+       "Probability",
+       "Fractions → Probability"
+      ],
+      [
+       "4",
+       "Functions",
+       "Fractions → Equations → Functions"
+      ],
+      [
+       "8",
+       "Statistics",
+       "Fractions → Probability → Statistics"
+      ],
+      [
+       "5",
+       "Derivatives",
+       "Fractions → Equations → Functions → Derivatives"
+      ],
+      [
+       "6",
+       "Integrals",
+       "Fractions → Equations → Functions → Derivatives → Integrals"
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "WITH RECURSIVE after(id, name, path) AS (SELECT id, name, name FROM topics WHERE name = 'Fractions' UNION ALL SELECT t.id, t.name, d.path || ' → ' || t.name FROM topics AS t JOIN after AS d ON t.prerequisite = d.id) SELECT name, path FROM after",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "path",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Fractions",
+       "Fractions"
+      ],
+      [
+       "Equations",
+       "Fractions → Equations"
+      ],
+      [
+       "Probability",
+       "Fractions → Probability"
+      ],
+      [
+       "Functions",
+       "Fractions → Equations → Functions"
+      ],
+      [
+       "Statistics",
+       "Fractions → Probability → Statistics"
+      ],
+      [
+       "Derivatives",
+       "Fractions → Equations → Functions → Derivatives"
+      ],
+      [
+       "Integrals",
+       "Fractions → Equations → Functions → Derivatives → Integrals"
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "WITH RECURSIVE after(id, name, path) AS (SELECT id, name, name FROM topics WHERE name = 'Fractions' UNION ALL SELECT t.id, t.name, d.path || ' → ' || t.name FROM topics AS t JOIN after AS d ON t.prerequisite = d.id) SELECT name, path FROM after ORDER BY path",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "path",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Fractions",
+       "Fractions"
+      ],
+      [
+       "Equations",
+       "Fractions → Equations"
+      ],
+      [
+       "Functions",
+       "Fractions → Equations → Functions"
+      ],
+      [
+       "Derivatives",
+       "Fractions → Equations → Functions → Derivatives"
+      ],
+      [
+       "Integrals",
+       "Fractions → Equations → Functions → Derivatives → Integrals"
+      ],
+      [
+       "Probability",
+       "Fractions → Probability"
+      ],
+      [
+       "Statistics",
+       "Fractions → Probability → Statistics"
+      ]
+     ],
+     "total": 7
+    }
+   ],
+   "ctes": [
+    "after"
+   ]
+  },
+  {
+   "inicio": 283,
+   "fin": 599,
+   "salida": "                        QUERY PLAN                        \n----------------------------------------------------------\n CTE Scan on before\n   CTE before\n     ->  Recursive Union\n           ->  Index Scan using topics_name_key on topics\n                 Index Cond: (name = 'Integrals'::text)\n           ->  Hash Join\n                 Hash Cond: (t.id = a.prerequisite)\n                 ->  Seq Scan on topics t\n                 ->  Hash\n                       ->  WorkTable Scan on before a\n(10 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 10,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "CTE Scan on before"
+     ],
+     [
+      "  CTE before"
+     ],
+     [
+      "    ->  Recursive Union"
+     ],
+     [
+      "          ->  Index Scan using topics_name_key on topics"
+     ],
+     [
+      "                Index Cond: (name = 'Integrals'::text)"
+     ],
+     [
+      "          ->  Hash Join"
+     ],
+     [
+      "                Hash Cond: (t.id = a.prerequisite)"
+     ],
+     [
+      "                ->  Seq Scan on topics t"
+     ],
+     [
+      "                ->  Hash"
+     ],
+     [
+      "                      ->  WorkTable Scan on before a"
+     ]
+    ],
+    "total": 10
+   }
+  },
+  {
+   "inicio": 601,
+   "fin": 766,
+   "salida": "              QUERY PLAN              \n--------------------------------------\n Aggregate\n   ->  HashAggregate\n         Group Key: grades.student_id\n         ->  Seq Scan on grades\n(4 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 4,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Aggregate"
+     ],
+     [
+      "  ->  HashAggregate"
+     ],
+     [
+      "        Group Key: grades.student_id"
+     ],
+     [
+      "        ->  Seq Scan on grades"
+     ]
+    ],
+    "total": 4
+   }
+  }
+ ]
+}

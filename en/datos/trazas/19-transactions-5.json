@@ -1,0 +1,285 @@
+{
+ "codigo": "-- Session A\nBEGIN;\nSELECT seats FROM classes\nWHERE name = '2C' FOR UPDATE;\n-- Session B\nBEGIN;\nSELECT seats FROM classes\nWHERE name = '2C' FOR UPDATE;\n-- Session A\nUPDATE classes SET seats = 0 WHERE name = '2C';\nCOMMIT;\n-- Session B\nROLLBACK;\n",
+ "sesiones": true,
+ "pasos": [
+  {
+   "sesion": "A",
+   "inicio": 13,
+   "fin": 18,
+   "estado": "hecho",
+   "tag": "BEGIN",
+   "salida": "BEGIN\n",
+   "guardado": {
+    "tabla": "classes",
+    "columnas": [
+     "name",
+     "shift",
+     "seats"
+    ],
+    "filas": [
+     [
+      "2A",
+      "morning",
+      "0"
+     ],
+     [
+      "2B",
+      "morning",
+      "0"
+     ],
+     [
+      "2C",
+      "afternoon",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "A",
+   "inicio": 20,
+   "fin": 74,
+   "estado": "hecho",
+   "tag": "SELECT 1",
+   "columnas": [
+    "seats"
+   ],
+   "filas": [
+    [
+     "1"
+    ]
+   ],
+   "salida": " seats \n-------\n     1\n(1 row)\n",
+   "guardado": {
+    "tabla": "classes",
+    "columnas": [
+     "name",
+     "shift",
+     "seats"
+    ],
+    "filas": [
+     [
+      "2A",
+      "morning",
+      "0"
+     ],
+     [
+      "2B",
+      "morning",
+      "0"
+     ],
+     [
+      "2C",
+      "afternoon",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 89,
+   "fin": 94,
+   "estado": "hecho",
+   "tag": "BEGIN",
+   "salida": "BEGIN\n",
+   "guardado": {
+    "tabla": "classes",
+    "columnas": [
+     "name",
+     "shift",
+     "seats"
+    ],
+    "filas": [
+     [
+      "2A",
+      "morning",
+      "0"
+     ],
+     [
+      "2B",
+      "morning",
+      "0"
+     ],
+     [
+      "2C",
+      "afternoon",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 96,
+   "fin": 150,
+   "estado": "espera",
+   "guardado": {
+    "tabla": "classes",
+    "columnas": [
+     "name",
+     "shift",
+     "seats"
+    ],
+    "filas": [
+     [
+      "2A",
+      "morning",
+      "0"
+     ],
+     [
+      "2B",
+      "morning",
+      "0"
+     ],
+     [
+      "2C",
+      "afternoon",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "A",
+   "inicio": 165,
+   "fin": 211,
+   "estado": "hecho",
+   "tag": "UPDATE 1",
+   "salida": "UPDATE 1\n",
+   "guardado": {
+    "tabla": "classes",
+    "columnas": [
+     "name",
+     "shift",
+     "seats"
+    ],
+    "filas": [
+     [
+      "2A",
+      "morning",
+      "0"
+     ],
+     [
+      "2B",
+      "morning",
+      "0"
+     ],
+     [
+      "2C",
+      "afternoon",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "A",
+   "inicio": 213,
+   "fin": 219,
+   "estado": "hecho",
+   "tag": "COMMIT",
+   "salida": "COMMIT\n",
+   "sueltas": [
+    {
+     "paso": 3,
+     "sesion": "B",
+     "estado": "hecho",
+     "tag": "SELECT 1",
+     "columnas": [
+      "seats"
+     ],
+     "filas": [
+      [
+       "0"
+      ]
+     ],
+     "salida": " seats \n-------\n     0\n(1 row)\n"
+    }
+   ],
+   "guardado": {
+    "tabla": "classes",
+    "columnas": [
+     "name",
+     "shift",
+     "seats"
+    ],
+    "filas": [
+     [
+      "2A",
+      "morning",
+      "0"
+     ],
+     [
+      "2B",
+      "morning",
+      "0"
+     ],
+     [
+      "2C",
+      "afternoon",
+      "0"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 234,
+   "fin": 242,
+   "estado": "hecho",
+   "tag": "ROLLBACK",
+   "salida": "ROLLBACK\n",
+   "guardado": {
+    "tabla": "classes",
+    "columnas": [
+     "name",
+     "shift",
+     "seats"
+    ],
+    "filas": [
+     [
+      "2A",
+      "morning",
+      "0"
+     ],
+     [
+      "2B",
+      "morning",
+      "0"
+     ],
+     [
+      "2C",
+      "afternoon",
+      "0"
+     ]
+    ]
+   }
+  }
+ ],
+ "guardado_inicial": {
+  "tabla": "classes",
+  "columnas": [
+   "name",
+   "shift",
+   "seats"
+  ],
+  "filas": [
+   [
+    "2A",
+    "morning",
+    "0"
+   ],
+   [
+    "2B",
+    "morning",
+    "0"
+   ],
+   [
+    "2C",
+    "afternoon",
+    "1"
+   ]
+  ]
+ }
+}

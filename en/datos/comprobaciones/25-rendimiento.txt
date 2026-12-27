@@ -1,0 +1,318 @@
+ students 
+----------
+     4000
+(1 row)
+
+ diferencias 
+-------------
+           0
+(1 row)
+
+ filas_miradas 
+---------------
+      80000000
+(1 row)
+
+ grades_2025 
+-------------
+        1000
+(1 row)
+
+ count 
+-------
+   473
+(1 row)
+
+ count 
+-------
+   473
+(1 row)
+
+                        QUERY PLAN                         
+-----------------------------------------------------------
+ Aggregate
+   ->  Hash Join
+         Hash Cond: (h.student = d.student)
+         ->  Seq Scan on history h
+         ->  Hash
+               ->  HashAggregate
+                     Group Key: d.student
+                     ->  Seq Scan on history d
+                           Filter: (grade = '10'::numeric)
+(9 rows)
+
+                                        QUERY PLAN                                         
+-------------------------------------------------------------------------------------------
+ Seq Scan on history  (cost=0.00..498.00 rows=1 width=30)
+   Filter: ((student = 'Pupil #0042'::text) AND (school_year = 2006) AND (subject_id = 1))
+(2 rows)
+
+  table_name  | attnotnull 
+--------------+------------
+ history      | t
+ history_copy | f
+(2 rows)
+
+ con_un_9 
+----------
+     2099
+(1 row)
+
+ count 
+-------
+  9505
+(1 row)
+
+ count 
+-------
+  9505
+(1 row)
+
+ count 
+-------
+  9505
+(1 row)
+
+ work_mem 
+----------
+ 4MB
+(1 row)
+
+  id   |   student   | grade 
+-------+-------------+-------
+ 19991 | Pupil #3999 |   4.4
+ 19992 | Pupil #3999 |   8.1
+ 19993 | Pupil #3999 |   1.7
+ 19994 | Pupil #3999 |   5.4
+ 19995 | Pupil #3999 |   9.1
+ 19996 | Pupil #4000 |   2.7
+ 19997 | Pupil #4000 |   6.4
+ 19998 | Pupil #4000 |   0.0
+ 19999 | Pupil #4000 |   3.7
+ 20000 | Pupil #4000 |   7.4
+(10 rows)
+
+  id   |   student   | grade 
+-------+-------------+-------
+ 19991 | Pupil #3999 |   4.4
+ 19992 | Pupil #3999 |   8.1
+ 19993 | Pupil #3999 |   1.7
+ 19994 | Pupil #3999 |   5.4
+ 19995 | Pupil #3999 |   9.1
+ 19996 | Pupil #4000 |   2.7
+ 19997 | Pupil #4000 |   6.4
+ 19998 | Pupil #4000 |   0.0
+ 19999 | Pupil #4000 |   3.7
+ 20000 | Pupil #4000 |   7.4
+(10 rows)
+
+   student   | school_year | count 
+-------------+-------------+-------
+ Pupil #0042 |        2006 |     5
+(1 row)
+
+ alumnos_en_dos_cursos 
+-----------------------
+                     0
+(1 row)
+
+   attname   | n_distinct 
+-------------+------------
+ school_year |         20
+ student     |       -0.2
+(2 rows)
+
+ relpages | reltuples 
+----------+-----------
+      148 |     20000
+(1 row)
+
+ seq_page_cost 
+---------------
+ 1
+(1 row)
+
+ cpu_tuple_cost 
+----------------
+ 0.01
+(1 row)
+
+ cpu_operator_cost 
+-------------------
+ 0.0025
+(1 row)
+
+   statistics_name    |                        dependencies                        
+----------------------+------------------------------------------------------------
+ history_student_year | [{"attributes": [2], "dependency": 3, "degree": 1.000000}]
+(1 row)
+
+                                 QUERY PLAN                                 
+----------------------------------------------------------------------------
+ Aggregate (actual rows=1.00 loops=1)
+   ->  Subquery Scan on x (actual rows=473.00 loops=1)
+         Filter: ((x.grade > x.average) AND (x.school_year = 2025))
+         Rows Removed by Filter: 19527
+         ->  WindowAgg (actual rows=20000.00 loops=1)
+               Window: w1 AS (PARTITION BY history.student)
+               Storage: Memory  Maximum Storage: 17kB
+               ->  Sort (actual rows=20000.00 loops=1)
+                     Sort Key: history.student
+                     Sort Method: quicksort  Memory: 1550kB
+                     ->  Seq Scan on history (actual rows=20000.00 loops=1)
+(11 rows)
+
+ count 
+-------
+   473
+(1 row)
+
+                                     QUERY PLAN                                     
+------------------------------------------------------------------------------------
+ Aggregate (actual rows=1.00 loops=1)
+   ->  Hash Join (actual rows=990.00 loops=1)
+         Hash Cond: (history.student = history_1.student)
+         ->  Seq Scan on history (actual rows=20000.00 loops=1)
+         ->  Hash (actual rows=198.00 loops=1)
+               Buckets: 1024  Batches: 1  Memory Usage: 17kB
+               ->  HashAggregate (actual rows=198.00 loops=1)
+                     Group Key: history_1.student
+                     Batches: 1  Memory Usage: 32kB
+                     ->  Seq Scan on history history_1 (actual rows=198.00 loops=1)
+                           Filter: (grade = '10'::numeric)
+                           Rows Removed by Filter: 19802
+(12 rows)
+
+ dieces | students 
+--------+----------
+    198 |      198
+(1 row)
+
+                             QUERY PLAN                             
+--------------------------------------------------------------------
+ Seq Scan on students (actual rows=0.00 loops=1)
+   Filter: (NOT (ANY (city = (hashed SubPlan any_1).col1)))
+   Rows Removed by Filter: 8
+   SubPlan any_1
+     ->  Seq Scan on students students_1 (actual rows=4.00 loops=1)
+           Filter: (class = '2A'::text)
+           Rows Removed by Filter: 4
+(7 rows)
+
+                          QUERY PLAN                           
+---------------------------------------------------------------
+ Hash Anti Join (actual rows=3.00 loops=1)
+   Hash Cond: (a.city = b.city)
+   ->  Seq Scan on students a (actual rows=8.00 loops=1)
+   ->  Hash (actual rows=3.00 loops=1)
+         Buckets: 1024  Batches: 1  Memory Usage: 9kB
+         ->  Seq Scan on students b (actual rows=4.00 loops=1)
+               Filter: (class = '2A'::text)
+               Rows Removed by Filter: 4
+(8 rows)
+
+ name  |   city   | class 
+-------+----------+-------
+ Pau   | Sabadell | 2B
+ Elena |          | 2A
+ Hugo  | Terrassa | 2B
+(3 rows)
+
+                                 QUERY PLAN                                 
+----------------------------------------------------------------------------
+ Limit (actual rows=10.00 loops=1)
+   ->  Result (actual rows=10.00 loops=1)
+         ->  Sort (actual rows=10.00 loops=1)
+               Sort Key: history.student
+               Sort Method: top-N heapsort  Memory: 25kB
+               ->  HashAggregate (actual rows=4000.00 loops=1)
+                     Group Key: history.student
+                     Batches: 1  Memory Usage: 281kB
+                     ->  Seq Scan on history (actual rows=20000.00 loops=1)
+         SubPlan expr_1
+           ->  Aggregate (actual rows=1.00 loops=10)
+                 ->  Seq Scan on history h (actual rows=5.00 loops=10)
+                       Filter: (student = history.student)
+                       Rows Removed by Filter: 19995
+(14 rows)
+
+                                  QUERY PLAN                                   
+-------------------------------------------------------------------------------
+ Limit (actual rows=20.00 loops=1)
+   ->  Index Scan using history_pkey on history (actual rows=10020.00 loops=1)
+         Index Searches: 1
+(3 rows)
+
+                                 QUERY PLAN                                 
+----------------------------------------------------------------------------
+ Limit (actual rows=20.00 loops=1)
+   ->  Index Scan using history_pkey on history (actual rows=20.00 loops=1)
+         Index Cond: (id > 10000)
+         Index Searches: 1
+(4 rows)
+
+  min  |  max  
+-------+-------
+ 10001 | 10020
+(1 row)
+
+                                              QUERY PLAN                                              
+------------------------------------------------------------------------------------------------------
+ Aggregate (actual rows=1.00 loops=1)
+   ->  Seq Scan on history h (actual rows=473.00 loops=1)
+         Filter: ((school_year = 2025) AND (grade > (SubPlan expr_1)))
+         Rows Removed by Filter: 19527
+         SubPlan expr_1
+           ->  Aggregate (actual rows=1.00 loops=1000)
+                 ->  Index Scan using history_student_idx on history h2 (actual rows=5.00 loops=1000)
+                       Index Cond: (student = h.student)
+                       Index Searches: 1000
+(9 rows)
+
+                           QUERY PLAN                           
+----------------------------------------------------------------
+ GroupAggregate (actual rows=4000.00 loops=1)
+   Group Key: student
+   ->  Sort (actual rows=20000.00 loops=1)
+         Sort Key: student
+         Sort Method: external merge  Disk: 584kB
+         ->  Seq Scan on history (actual rows=20000.00 loops=1)
+(6 rows)
+
+                                        QUERY PLAN                                         
+-------------------------------------------------------------------------------------------
+ Aggregate (actual rows=1.00 loops=1)
+   ->  Seq Scan on history_copy (actual rows=3590.00 loops=1)
+         Filter: (NOT (ANY (student = (SubPlan any_1).col1)))
+         Rows Removed by Filter: 16410
+         SubPlan any_1
+           ->  Materialize (actual rows=2452.54 loops=20000)
+                 Storage: Disk  Maximum Storage: 90kB
+                 ->  Seq Scan on history_copy history_copy_1 (actual rows=4158.00 loops=1)
+                       Filter: (grade >= '8'::numeric)
+                       Rows Removed by Filter: 15842
+(10 rows)
+
+                                       QUERY PLAN                                        
+-----------------------------------------------------------------------------------------
+ Aggregate (actual rows=1.00 loops=1)
+   ->  Hash Anti Join (actual rows=3590.00 loops=1)
+         Hash Cond: (history_copy.student = history_copy_1.student)
+         ->  Seq Scan on history_copy (actual rows=20000.00 loops=1)
+         ->  Hash (actual rows=4158.00 loops=1)
+               Buckets: 4096  Batches: 4  Memory Usage: 78kB
+               ->  Seq Scan on history_copy history_copy_1 (actual rows=4158.00 loops=1)
+                     Filter: (grade >= '8'::numeric)
+                     Rows Removed by Filter: 15842
+(9 rows)
+
+ grades_8 | students_8 
+----------+------------
+     4158 |       3282
+(1 row)
+
+ alumnos_sin_8 
+---------------
+           718
+(1 row)
+

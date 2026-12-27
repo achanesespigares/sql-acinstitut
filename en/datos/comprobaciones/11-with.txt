@@ -1,0 +1,154 @@
+ id |    name     | prerequisite 
+----+-------------+--------------
+  1 | Numbers     |             
+  2 | Fractions   |            1
+  3 | Equations   |            2
+  4 | Functions   |            3
+  5 | Derivatives |            4
+  6 | Integrals   |            5
+  7 | Probability |            2
+  8 | Statistics  |            7
+(8 rows)
+
+ name  | round 
+-------+-------
+ Aisha |  9.17
+ Lucía |  8.20
+ Nora  |  7.25
+ Elena |  6.95
+ Iker  |  6.85
+ Marc  |  5.60
+ Pau   |  5.20
+ Hugo  |  5.00
+(8 rows)
+
+ round 
+-------
+  6.78
+(1 row)
+
+psql:8: ERROR:  column "n" does not exist
+LINE 1: ...H RECURSIVE numbers AS (SELECT 1 UNION ALL SELECT n + 1 FROM...
+                                                             ^
+ ?column? 
+----------
+        1
+        2
+(2 rows)
+
+ ?column? 
+----------
+        1
+(1 row)
+
+psql:12: ERROR:  relation "averages" does not exist
+LINE 1: SELECT * FROM averages;
+                      ^
+              QUERY PLAN              
+--------------------------------------
+ Aggregate
+   ->  HashAggregate
+         Group Key: grades.student_id
+         ->  Seq Scan on grades
+(4 rows)
+
+               QUERY PLAN               
+----------------------------------------
+ Aggregate
+   CTE averages
+     ->  HashAggregate
+           Group Key: grades.student_id
+           ->  Seq Scan on grades
+   ->  CTE Scan on averages
+(6 rows)
+
+                        QUERY PLAN                        
+----------------------------------------------------------
+ Hash Join
+   Hash Cond: (s.id = m.student_id)
+   CTE averages
+     ->  HashAggregate
+           Group Key: grades.student_id
+           ->  Seq Scan on grades
+   InitPlan expr_1
+     ->  Aggregate
+           ->  CTE Scan on averages
+   ->  Seq Scan on students s
+   ->  Hash
+         ->  CTE Scan on averages m
+               Filter: (average > (InitPlan expr_1).col1)
+(13 rows)
+
+ count 
+-------
+     1
+(1 row)
+
+ sum 
+-----
+  55
+(1 row)
+
+ p  
+----
+  1
+  2
+  4
+  8
+ 16
+ 32
+ 64
+(7 rows)
+
+ max 
+-----
+ 128
+(1 row)
+
+ step |    name     
+------+-------------
+    0 | Statistics
+    1 | Probability
+    2 | Fractions
+    3 | Numbers
+(4 rows)
+
+ n 
+---
+ 1
+ 2
+ 3
+ 4
+ 5
+(5 rows)
+
+ name  
+-------
+ Aisha
+(1 row)
+
+ a  
+----
+  0
+  1
+  1
+  2
+  3
+  5
+  8
+ 13
+ 21
+ 34
+(10 rows)
+
+ step |    name     | ciclo 
+------+-------------+-------
+    0 | Integrals   | f
+    1 | Derivatives | f
+    2 | Functions   | f
+    3 | Equations   | f
+    4 | Fractions   | f
+    5 | Numbers     | f
+    6 | Integrals   | t
+(7 rows)
+

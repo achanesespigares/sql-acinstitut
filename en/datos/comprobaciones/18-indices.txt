@@ -1,0 +1,164 @@
+ row_count | students | desde | hasta | dieces | de_cinco 
+-----------+----------+-------+-------+--------+----------
+     20000 |     4000 |  2006 |  2025 |    198 |    10099
+(1 row)
+
+ school_year | count 
+-------------+-------
+        2006 |  1000
+        2025 |  1000
+(2 rows)
+
+ subject_id | count 
+------------+-------
+          1 |     2
+          2 |     1
+          3 |     2
+(3 rows)
+
+ school_year_2020 | curso_y_asig | subject 
+------------------+--------------+---------
+             1000 |          333 |    6667
+(1 row)
+
+           QUERY PLAN            
+---------------------------------
+ Limit
+   ->  Sort
+         Sort Key: grade DESC
+         ->  Seq Scan on history
+(4 rows)
+
+            QUERY PLAN             
+-----------------------------------
+ Seq Scan on history
+   Filter: (grade = '10'::numeric)
+(2 rows)
+
+  name   
+---------
+ English
+(1 row)
+
+ random_page_cost 
+------------------
+ 4
+(1 row)
+
+ effective_cache_size 
+----------------------
+ 4GB
+(1 row)
+
+                             QUERY PLAN                              
+---------------------------------------------------------------------
+ Index Scan using history_pkey on history (actual rows=1.00 loops=1)
+   Index Cond: (id = 12345)
+   Index Searches: 1
+(3 rows)
+
+ tablename |     indexname     
+-----------+-------------------
+ classes   | classes_pkey
+ exams     | exams_pkey
+ grades    | grades_pkey
+ history   | history_pkey
+ signups   | signups_pkey
+ students  | students_pkey
+ subjects  | subjects_name_key
+ subjects  | subjects_pkey
+ topics    | topics_name_key
+ topics    | topics_pkey
+(10 rows)
+
+           QUERY PLAN            
+---------------------------------
+ Limit
+   ->  Sort
+         Sort Key: student
+         ->  Seq Scan on history
+(4 rows)
+
+                  QUERY PLAN                  
+----------------------------------------------
+ Bitmap Heap Scan on history
+   Recheck Cond: (grade >= '9'::numeric)
+   ->  Bitmap Index Scan on history_grade_idx
+         Index Cond: (grade >= '9'::numeric)
+(4 rows)
+
+                  QUERY PLAN                  
+----------------------------------------------
+ Bitmap Heap Scan on history
+   Recheck Cond: (grade >= '8'::numeric)
+   ->  Bitmap Index Scan on history_grade_idx
+         Index Cond: (grade >= '8'::numeric)
+(4 rows)
+
+                  QUERY PLAN                  
+----------------------------------------------
+ Bitmap Heap Scan on history
+   Recheck Cond: (grade >= '7'::numeric)
+   ->  Bitmap Index Scan on history_grade_idx
+         Index Cond: (grade >= '7'::numeric)
+(4 rows)
+
+            QUERY PLAN             
+-----------------------------------
+ Seq Scan on history
+   Filter: (grade >= '6'::numeric)
+(2 rows)
+
+  n9  |  n8  |  n7  |  n6  
+------+------+------+------
+ 2178 | 4158 | 6139 | 8119
+(1 row)
+
+                                    QUERY PLAN                                    
+----------------------------------------------------------------------------------
+ Index Scan using history_student_idx on history
+   Index Cond: ((student >= 'Pupil #24'::text) AND (student < 'Pupil #25'::text))
+   Filter: (student ~~ 'Pupil #24%'::text)
+(3 rows)
+
+              QUERY PLAN              
+--------------------------------------
+ Seq Scan on history
+   Filter: (student ~~ '%2468'::text)
+(2 rows)
+
+ count 
+-------
+   500
+(1 row)
+
+                         QUERY PLAN                         
+------------------------------------------------------------
+ Limit
+   ->  Index Only Scan using history_student_idx on history
+(2 rows)
+
+ table_name | pkey | student 
+------------+------+---------
+        148 |   57 |      35
+(1 row)
+
+                      QUERY PLAN                      
+------------------------------------------------------
+ Index Only Scan using history_student_idx on history
+   Index Cond: (student = 'Pupil #2468'::text)
+(2 rows)
+
+                                   QUERY PLAN                                    
+---------------------------------------------------------------------------------
+ Index Only Scan using history_student_idx on history (actual rows=5.00 loops=1)
+   Index Cond: (student = 'Pupil #2468'::text)
+   Heap Fetches: 0
+   Index Searches: 1
+(4 rows)
+
+ sin_deduplicar 
+----------------
+             79
+(1 row)
+

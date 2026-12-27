@@ -1,0 +1,436 @@
+{
+ "codigo": "SELECT width_bucket(grade, 0, 10, 5) AS bucket, grade\nFROM grades\nWHERE bucket = 4;\nSELECT width_bucket(grade, 0, 10, 5) AS bucket, grade\nFROM grades\nWHERE width_bucket(grade, 0, 10, 5) = 4\nORDER BY grade;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 82,
+   "salida": "ERROR:  column \"bucket\" does not exist\nLINE 3: WHERE bucket = 4;\n              ^\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     53
+    ],
+    "FROM": [
+     54,
+     65
+    ],
+    "WHERE": [
+     66,
+     82
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM grades",
+     "columnas": [
+      {
+       "nombre": "student_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "subject_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "1",
+       "8.5"
+      ],
+      [
+       "2",
+       "1",
+       "6.0"
+      ],
+      [
+       "3",
+       "1",
+       "9.2"
+      ],
+      [
+       "4",
+       "1",
+       "4.8"
+      ],
+      [
+       "5",
+       "1",
+       "7.1"
+      ],
+      [
+       "6",
+       "1",
+       "5.5"
+      ],
+      [
+       "8",
+       "1",
+       "6.7"
+      ],
+      [
+       "1",
+       "2",
+       "7.9"
+      ],
+      [
+       "3",
+       "2",
+       "8.8"
+      ],
+      [
+       "4",
+       "2",
+       "5.6"
+      ],
+      [
+       "6",
+       "2",
+       "4.5"
+      ],
+      [
+       "7",
+       "2",
+       "6.4"
+      ],
+      [
+       "8",
+       "2",
+       "7.0"
+      ],
+      [
+       "2",
+       "3",
+       "5.2"
+      ],
+      [
+       "3",
+       "3",
+       "9.5"
+      ],
+      [
+       "5",
+       "3",
+       "6.8"
+      ],
+      [
+       "7",
+       "3",
+       "8.1"
+      ]
+     ],
+     "total": 17
+    }
+   ],
+   "error": {
+    "etapa": "WHERE",
+    "mensaje": "column \"bucket\" does not exist"
+   }
+  },
+  {
+   "inicio": 84,
+   "fin": 204,
+   "salida": " bucket | grade \n--------+-------\n      4 |   6.0\n      4 |   6.4\n      4 |   6.7\n      4 |   6.8\n      4 |   7.0\n      4 |   7.1\n      4 |   7.9\n(7 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     84,
+     137
+    ],
+    "FROM": [
+     138,
+     149
+    ],
+    "WHERE": [
+     150,
+     189
+    ],
+    "ORDER BY": [
+     190,
+     204
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, WIDTH_BUCKET(grade, 0, 10, 5) = 4 AS \"__where\" FROM grades",
+     "columnas": [
+      {
+       "nombre": "student_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "subject_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "1",
+       "8.5",
+       "f"
+      ],
+      [
+       "2",
+       "1",
+       "6.0",
+       "t"
+      ],
+      [
+       "3",
+       "1",
+       "9.2",
+       "f"
+      ],
+      [
+       "4",
+       "1",
+       "4.8",
+       "f"
+      ],
+      [
+       "5",
+       "1",
+       "7.1",
+       "t"
+      ],
+      [
+       "6",
+       "1",
+       "5.5",
+       "f"
+      ],
+      [
+       "8",
+       "1",
+       "6.7",
+       "t"
+      ],
+      [
+       "1",
+       "2",
+       "7.9",
+       "t"
+      ],
+      [
+       "3",
+       "2",
+       "8.8",
+       "f"
+      ],
+      [
+       "4",
+       "2",
+       "5.6",
+       "f"
+      ],
+      [
+       "6",
+       "2",
+       "4.5",
+       "f"
+      ],
+      [
+       "7",
+       "2",
+       "6.4",
+       "t"
+      ],
+      [
+       "8",
+       "2",
+       "7.0",
+       "t"
+      ],
+      [
+       "2",
+       "3",
+       "5.2",
+       "f"
+      ],
+      [
+       "3",
+       "3",
+       "9.5",
+       "f"
+      ],
+      [
+       "5",
+       "3",
+       "6.8",
+       "t"
+      ],
+      [
+       "7",
+       "3",
+       "8.1",
+       "f"
+      ]
+     ],
+     "total": 17
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM grades WHERE WIDTH_BUCKET(grade, 0, 10, 5) = 4",
+     "columnas": [
+      {
+       "nombre": "student_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "subject_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "2",
+       "1",
+       "6.0"
+      ],
+      [
+       "5",
+       "1",
+       "7.1"
+      ],
+      [
+       "8",
+       "1",
+       "6.7"
+      ],
+      [
+       "1",
+       "2",
+       "7.9"
+      ],
+      [
+       "7",
+       "2",
+       "6.4"
+      ],
+      [
+       "8",
+       "2",
+       "7.0"
+      ],
+      [
+       "5",
+       "3",
+       "6.8"
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT WIDTH_BUCKET(grade, 0, 10, 5) AS bucket, grade FROM grades WHERE WIDTH_BUCKET(grade, 0, 10, 5) = 4",
+     "columnas": [
+      {
+       "nombre": "bucket",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "4",
+       "6.0"
+      ],
+      [
+       "4",
+       "7.1"
+      ],
+      [
+       "4",
+       "6.7"
+      ],
+      [
+       "4",
+       "7.9"
+      ],
+      [
+       "4",
+       "6.4"
+      ],
+      [
+       "4",
+       "7.0"
+      ],
+      [
+       "4",
+       "6.8"
+      ]
+     ],
+     "total": 7
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT WIDTH_BUCKET(grade, 0, 10, 5) AS bucket, grade FROM grades WHERE WIDTH_BUCKET(grade, 0, 10, 5) = 4 ORDER BY grade",
+     "columnas": [
+      {
+       "nombre": "bucket",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "4",
+       "6.0"
+      ],
+      [
+       "4",
+       "6.4"
+      ],
+      [
+       "4",
+       "6.7"
+      ],
+      [
+       "4",
+       "6.8"
+      ],
+      [
+       "4",
+       "7.0"
+      ],
+      [
+       "4",
+       "7.1"
+      ],
+      [
+       "4",
+       "7.9"
+      ]
+     ],
+     "total": 7
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+DBI 1.4.0 · RPostgres 1.5.0 
+   execute <unnamed>: SHOW TimeZone 
+  TimeZone
+1      UTC
+   execute <unnamed>: SELECT avg(grade) AS average, count(*) AS grades FROM grades 
+'data.frame':	1 obs. of  2 variables:
+ $ average: num 6.92
+ $ grades :integer64 17 
+   execute <unnamed>: SELECT id, starts_at FROM exams WHERE class = $1 AND starts_at >= $2 ORDER BY starts_at
+DETAIL:  Parameters: $1 = '2A', $2 = '2027-01-01 00:00:00+00' 
+  id           starts_at
+1  7 2027-03-25 08:00:00
+2  9 2027-04-20 07:00:00
+'data.frame':	2 obs. of  2 variables:
+ $ id       : int  7 9
+ $ starts_at: POSIXct, format: "2027-03-25 08:00:00" "2027-04-20 07:00:00"
+   execute <unnamed>: BEGIN 
+   execute <unnamed>: UPDATE grades SET grade = $1 WHERE student_id = $2 AND subject_id = $3
+DETAIL:  Parameters: $1 = '5', $2 = '6', $3 = '2' 
+[1] 1
+   execute <unnamed>: ROLLBACK 
+   execute <unnamed>: SELECT grade FROM grades WHERE student_id = 6 AND subject_id = 2 
+  grade
+1   4.5
+   execute <unnamed>: UPDATE grades SET grade = $1 WHERE student_id = $2 AND subject_id = $3
+DETAIL:  Parameters: $1 = '5', $2 = '6', $3 = '2' 
+[1] 1
+  grade
+1     5
+<SQL> 'O''Brien'
+<SQL> "Grades"

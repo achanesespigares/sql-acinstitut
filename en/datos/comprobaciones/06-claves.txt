@@ -1,0 +1,109 @@
+ id |   name    | hours 
+----+-----------+-------
+  1 | Math      |     4
+  2 | Physics   |     3
+  3 | Chemistry |     3
+(3 rows)
+
+ grades | with_grade 
+--------+------------
+     17 |         17
+(1 row)
+
+          conname           | contype 
+----------------------------+---------
+ grades_grade_not_null      | n
+ grades_pkey                | p
+ grades_student_id_fkey     | f
+ grades_student_id_not_null | n
+ grades_subject_id_fkey     | f
+ grades_subject_id_not_null | n
+(6 rows)
+
+      indice       
+-------------------
+ subjects_pkey
+ subjects_name_key
+ grades_pkey
+(3 rows)
+
+ iguales 
+---------
+       7
+(1 row)
+
+ subject_id | count 
+------------+-------
+          1 |     7
+          2 |     6
+          3 |     4
+(3 rows)
+
+ student_id | subject_id | grade 
+------------+------------+-------
+          3 |          1 |   9.2
+          3 |          2 |   8.8
+          3 |          3 |   9.5
+(3 rows)
+
+ de_quimica 
+------------
+          5
+(1 row)
+
+psql:17: ERROR:  insert or update on table "grades" violates foreign key constraint "grades_subject_id_fkey"
+DETAIL:  Key (subject_id)=(5) is not present in table "subjects".
+ student_id 
+------------
+          3
+(1 row)
+
+ student_id | count 
+------------+-------
+          1 |     2
+          2 |     2
+          3 |     3
+          4 |     2
+          5 |     2
+          6 |     2
+          7 |     2
+          8 |     2
+(8 rows)
+
+psql:20: ERROR:  update or delete on table "subjects" violates foreign key constraint "grades_subject_id_fkey" on table "grades"
+DETAIL:  Key (id)=(3) is still referenced from table "grades".
+ borradas 
+----------
+        1
+(1 row)
+
+ id 
+----
+  5
+(1 row)
+
+ id 
+----
+  6
+(1 row)
+
+ id 
+----
+  7
+(1 row)
+
+psql:32: ERROR:  duplicate key value violates unique constraint "subjects_name_key"
+DETAIL:  Key (name)=(Physics) already exists.
+ id 
+----
+  9
+(1 row)
+
+psql:36: ERROR:  duplicate key value violates unique constraint "t_pkey"
+DETAIL:  Key (id)=(1) already exists.
+ id | x 
+----+---
+  1 | a
+  2 | c
+(2 rows)
+

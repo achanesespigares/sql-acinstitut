@@ -1,0 +1,706 @@
+{
+ "codigo": "SELECT class, count(*) AS students, round(avg(grade), 2) AS average\nFROM students\nGROUP BY class\nHAVING average > 7;\nSELECT class, count(*) AS students, round(avg(grade), 2) AS average\nFROM students\nGROUP BY class\nHAVING avg(grade) > 7\nORDER BY average DESC;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 115,
+   "salida": "ERROR:  column \"average\" does not exist\nLINE 4: HAVING average > 7;\n               ^\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     67
+    ],
+    "FROM": [
+     68,
+     81
+    ],
+    "GROUP BY": [
+     82,
+     96
+    ],
+    "HAVING": [
+     97,
+     115
+    ]
+   },
+   "agrega": true,
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM students",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "age",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "city",
+       "tipo": "text"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "birth_date",
+       "tipo": "date"
+      },
+      {
+       "nombre": "email",
+       "tipo": "text"
+      },
+      {
+       "nombre": "phone",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "612345678"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "622 345 678"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "+34 699 112 233"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@school",
+       "934567890"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "61234567"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "655-443-322"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@mail.test",
+       null
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "GROUP BY",
+     "consulta": "SELECT *, DENSE_RANK() OVER (ORDER BY class) AS \"__grupo\" FROM students ORDER BY class",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "age",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "city",
+       "tipo": "text"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "birth_date",
+       "tipo": "date"
+      },
+      {
+       "nombre": "email",
+       "tipo": "text"
+      },
+      {
+       "nombre": "phone",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__grupo",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "612345678",
+       "1"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "622 345 678",
+       "1"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "61234567",
+       "1"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900",
+       "1"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@mail.test",
+       null,
+       "2"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "655-443-322",
+       "2"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "+34 699 112 233",
+       "2"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@school",
+       "934567890",
+       "2"
+      ]
+     ],
+     "total": 8,
+     "claves": [
+      "class"
+     ]
+    }
+   ],
+   "error": {
+    "etapa": "HAVING",
+    "mensaje": "column \"average\" does not exist"
+   }
+  },
+  {
+   "inicio": 117,
+   "fin": 257,
+   "salida": " class | students | average \n-------+----------+---------\n 2A    |        4 |    7.20\n(1 row)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     117,
+     184
+    ],
+    "FROM": [
+     185,
+     198
+    ],
+    "GROUP BY": [
+     199,
+     213
+    ],
+    "HAVING": [
+     214,
+     235
+    ],
+    "ORDER BY": [
+     236,
+     257
+    ]
+   },
+   "agrega": true,
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM students",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "age",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "city",
+       "tipo": "text"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "birth_date",
+       "tipo": "date"
+      },
+      {
+       "nombre": "email",
+       "tipo": "text"
+      },
+      {
+       "nombre": "phone",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "612345678"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "622 345 678"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "+34 699 112 233"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@school",
+       "934567890"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "61234567"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "655-443-322"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@mail.test",
+       null
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "GROUP BY",
+     "consulta": "SELECT *, DENSE_RANK() OVER (ORDER BY class) AS \"__grupo\" FROM students ORDER BY class",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "age",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "city",
+       "tipo": "text"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "birth_date",
+       "tipo": "date"
+      },
+      {
+       "nombre": "email",
+       "tipo": "text"
+      },
+      {
+       "nombre": "phone",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__grupo",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "612345678",
+       "1"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "622 345 678",
+       "1"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "61234567",
+       "1"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "2008-04-03",
+       null,
+       "677889900",
+       "1"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2006-06-18",
+       "iker.sanz@@mail.test",
+       null,
+       "2"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "655-443-322",
+       "2"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "+34 699 112 233",
+       "2"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2007-02-14",
+       "pau.serra@school",
+       "934567890",
+       "2"
+      ]
+     ],
+     "total": 8,
+     "claves": [
+      "class"
+     ]
+    },
+    {
+     "etapa": "HAVING",
+     "consulta": "SELECT class, AVG(grade) > 7 AS \"__having\" FROM students GROUP BY class ORDER BY class",
+     "columnas": [
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__having",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "t"
+      ],
+      [
+       "2B",
+       "f"
+      ]
+     ],
+     "total": 2
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT class, COUNT(*) AS students, ROUND(CAST(AVG(grade) AS DECIMAL), 2) AS average FROM students GROUP BY class HAVING AVG(grade) > 7",
+     "columnas": [
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "students",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "average",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "4",
+       "7.20"
+      ]
+     ],
+     "total": 1
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT class, COUNT(*) AS students, ROUND(CAST(AVG(grade) AS DECIMAL), 2) AS average FROM students GROUP BY class HAVING AVG(grade) > 7 ORDER BY average DESC",
+     "columnas": [
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "students",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "average",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "4",
+       "7.20"
+      ]
+     ],
+     "total": 1
+    }
+   ]
+  }
+ ]
+}

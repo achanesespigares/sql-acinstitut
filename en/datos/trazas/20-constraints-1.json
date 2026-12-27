@@ -1,0 +1,343 @@
+{
+ "codigo": "ALTER TABLE classes\nADD CONSTRAINT seats_not_negative CHECK (seats >= 0);\nUPDATE classes SET seats = seats - 1\nWHERE name = '2C';\nUPDATE classes SET seats = seats - 1\nWHERE name = '2C';\nSELECT * FROM classes ORDER BY name;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 72,
+   "salida": "ALTER TABLE\n",
+   "tipo": "alter",
+   "tramos": {},
+   "tabla": "classes",
+   "filas_afectadas": -1,
+   "estado": "ALTER TABLE",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "name",
+      "tipo": "text"
+     },
+     {
+      "nombre": "shift",
+      "tipo": "text"
+     },
+     {
+      "nombre": "seats",
+      "tipo": "integer"
+     }
+    ],
+    "filas": [
+     [
+      "2A",
+      "morning",
+      "0"
+     ],
+     [
+      "2B",
+      "morning",
+      "0"
+     ],
+     [
+      "2C",
+      "afternoon",
+      "1"
+     ]
+    ],
+    "total": 3
+   }
+  },
+  {
+   "inicio": 74,
+   "fin": 128,
+   "salida": "UPDATE 1\n",
+   "tipo": "update",
+   "tramos": {
+    "SET": [
+     89,
+     110
+    ],
+    "WHERE": [
+     111,
+     128
+    ]
+   },
+   "tabla": "classes",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "name",
+      "tipo": "text"
+     },
+     {
+      "nombre": "shift",
+      "tipo": "text"
+     },
+     {
+      "nombre": "seats",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "__where",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "2A",
+      "morning",
+      "0",
+      "f"
+     ],
+     [
+      "2B",
+      "morning",
+      "0",
+      "f"
+     ],
+     [
+      "2C",
+      "afternoon",
+      "1",
+      "t"
+     ]
+    ],
+    "total": 3
+   },
+   "con_where": true,
+   "filas_afectadas": 1,
+   "estado": "UPDATE 1",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "name",
+      "tipo": "text"
+     },
+     {
+      "nombre": "shift",
+      "tipo": "text"
+     },
+     {
+      "nombre": "seats",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "__nueva",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "2A",
+      "morning",
+      "0",
+      "f"
+     ],
+     [
+      "2B",
+      "morning",
+      "0",
+      "f"
+     ],
+     [
+      "2C",
+      "afternoon",
+      "0",
+      "t"
+     ]
+    ],
+    "total": 3
+   }
+  },
+  {
+   "inicio": 130,
+   "fin": 184,
+   "salida": "ERROR:  new row for relation \"classes\" violates check constraint \"seats_not_negative\"\nDETAIL:  Failing row contains (2C, afternoon, -1).\n",
+   "tipo": "update",
+   "tramos": {
+    "SET": [
+     145,
+     166
+    ],
+    "WHERE": [
+     167,
+     184
+    ]
+   },
+   "tabla": "classes",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "name",
+      "tipo": "text"
+     },
+     {
+      "nombre": "shift",
+      "tipo": "text"
+     },
+     {
+      "nombre": "seats",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "__where",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "2A",
+      "morning",
+      "0",
+      "f"
+     ],
+     [
+      "2B",
+      "morning",
+      "0",
+      "f"
+     ],
+     [
+      "2C",
+      "afternoon",
+      "0",
+      "t"
+     ]
+    ],
+    "total": 3
+   },
+   "con_where": true,
+   "error": {
+    "mensaje": "new row for relation \"classes\" violates check constraint \"seats_not_negative\""
+   }
+  },
+  {
+   "inicio": 186,
+   "fin": 221,
+   "salida": " name |   shift   | seats \n------+-----------+-------\n 2A   | morning   |     0\n 2B   | morning   |     0\n 2C   | afternoon |     0\n(3 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     186,
+     194
+    ],
+    "FROM": [
+     195,
+     207
+    ],
+    "ORDER BY": [
+     208,
+     221
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM classes",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "shift",
+       "tipo": "text"
+      },
+      {
+       "nombre": "seats",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "morning",
+       "0"
+      ],
+      [
+       "2B",
+       "morning",
+       "0"
+      ],
+      [
+       "2C",
+       "afternoon",
+       "0"
+      ]
+     ],
+     "total": 3
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT * FROM classes",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "shift",
+       "tipo": "text"
+      },
+      {
+       "nombre": "seats",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "morning",
+       "0"
+      ],
+      [
+       "2B",
+       "morning",
+       "0"
+      ],
+      [
+       "2C",
+       "afternoon",
+       "0"
+      ]
+     ],
+     "total": 3
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT * FROM classes ORDER BY name",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "shift",
+       "tipo": "text"
+      },
+      {
+       "nombre": "seats",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "morning",
+       "0"
+      ],
+      [
+       "2B",
+       "morning",
+       "0"
+      ],
+      [
+       "2C",
+       "afternoon",
+       "0"
+      ]
+     ],
+     "total": 3
+    }
+   ]
+  }
+ ]
+}

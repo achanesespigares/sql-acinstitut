@@ -1,0 +1,314 @@
+{
+ "codigo": "-- Session B\nBEGIN;\nSELECT round(avg(grade), 2) AS average\nFROM grades WHERE subject_id = 2;\n-- Session A\nUPDATE grades SET grade = 5.0\nWHERE student_id = 6 AND subject_id = 2;\n-- Session B\nSELECT round(avg(grade), 2) AS average\nFROM grades WHERE subject_id = 2;\nCOMMIT;\nBEGIN ISOLATION LEVEL REPEATABLE READ;\nSELECT round(avg(grade), 2) AS average\nFROM grades WHERE subject_id = 2;\n-- Session A\nUPDATE grades SET grade = 5.5\nWHERE student_id = 6 AND subject_id = 2;\n-- Session B\nSELECT round(avg(grade), 2) AS average\nFROM grades WHERE subject_id = 2;\nCOMMIT;\nSELECT round(avg(grade), 2) AS average\nFROM grades WHERE subject_id = 2;\n",
+ "sesiones": true,
+ "pasos": [
+  {
+   "sesion": "B",
+   "inicio": 13,
+   "fin": 18,
+   "estado": "hecho",
+   "tag": "BEGIN",
+   "salida": "BEGIN\n",
+   "guardado": {
+    "tabla": "grades",
+    "columnas": [
+     "student_id",
+     "subject_id",
+     "grade"
+    ],
+    "filas": [
+     [
+      "6",
+      "2",
+      "4.5"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 20,
+   "fin": 91,
+   "estado": "hecho",
+   "tag": "SELECT 1",
+   "columnas": [
+    "average"
+   ],
+   "filas": [
+    [
+     "6.70"
+    ]
+   ],
+   "salida": " average \n---------\n    6.70\n(1 row)\n",
+   "guardado": {
+    "tabla": "grades",
+    "columnas": [
+     "student_id",
+     "subject_id",
+     "grade"
+    ],
+    "filas": [
+     [
+      "6",
+      "2",
+      "4.5"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "A",
+   "inicio": 106,
+   "fin": 175,
+   "estado": "hecho",
+   "tag": "UPDATE 1",
+   "salida": "UPDATE 1\n",
+   "guardado": {
+    "tabla": "grades",
+    "columnas": [
+     "student_id",
+     "subject_id",
+     "grade"
+    ],
+    "filas": [
+     [
+      "6",
+      "2",
+      "5.0"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 190,
+   "fin": 261,
+   "estado": "hecho",
+   "tag": "SELECT 1",
+   "columnas": [
+    "average"
+   ],
+   "filas": [
+    [
+     "6.78"
+    ]
+   ],
+   "salida": " average \n---------\n    6.78\n(1 row)\n",
+   "guardado": {
+    "tabla": "grades",
+    "columnas": [
+     "student_id",
+     "subject_id",
+     "grade"
+    ],
+    "filas": [
+     [
+      "6",
+      "2",
+      "5.0"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 263,
+   "fin": 269,
+   "estado": "hecho",
+   "tag": "COMMIT",
+   "salida": "COMMIT\n",
+   "guardado": {
+    "tabla": "grades",
+    "columnas": [
+     "student_id",
+     "subject_id",
+     "grade"
+    ],
+    "filas": [
+     [
+      "6",
+      "2",
+      "5.0"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 271,
+   "fin": 308,
+   "estado": "hecho",
+   "tag": "BEGIN",
+   "salida": "BEGIN\n",
+   "guardado": {
+    "tabla": "grades",
+    "columnas": [
+     "student_id",
+     "subject_id",
+     "grade"
+    ],
+    "filas": [
+     [
+      "6",
+      "2",
+      "5.0"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 310,
+   "fin": 381,
+   "estado": "hecho",
+   "tag": "SELECT 1",
+   "columnas": [
+    "average"
+   ],
+   "filas": [
+    [
+     "6.78"
+    ]
+   ],
+   "salida": " average \n---------\n    6.78\n(1 row)\n",
+   "guardado": {
+    "tabla": "grades",
+    "columnas": [
+     "student_id",
+     "subject_id",
+     "grade"
+    ],
+    "filas": [
+     [
+      "6",
+      "2",
+      "5.0"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "A",
+   "inicio": 396,
+   "fin": 465,
+   "estado": "hecho",
+   "tag": "UPDATE 1",
+   "salida": "UPDATE 1\n",
+   "guardado": {
+    "tabla": "grades",
+    "columnas": [
+     "student_id",
+     "subject_id",
+     "grade"
+    ],
+    "filas": [
+     [
+      "6",
+      "2",
+      "5.5"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 480,
+   "fin": 551,
+   "estado": "hecho",
+   "tag": "SELECT 1",
+   "columnas": [
+    "average"
+   ],
+   "filas": [
+    [
+     "6.78"
+    ]
+   ],
+   "salida": " average \n---------\n    6.78\n(1 row)\n",
+   "guardado": {
+    "tabla": "grades",
+    "columnas": [
+     "student_id",
+     "subject_id",
+     "grade"
+    ],
+    "filas": [
+     [
+      "6",
+      "2",
+      "5.5"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 553,
+   "fin": 559,
+   "estado": "hecho",
+   "tag": "COMMIT",
+   "salida": "COMMIT\n",
+   "guardado": {
+    "tabla": "grades",
+    "columnas": [
+     "student_id",
+     "subject_id",
+     "grade"
+    ],
+    "filas": [
+     [
+      "6",
+      "2",
+      "5.5"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 561,
+   "fin": 632,
+   "estado": "hecho",
+   "tag": "SELECT 1",
+   "columnas": [
+    "average"
+   ],
+   "filas": [
+    [
+     "6.87"
+    ]
+   ],
+   "salida": " average \n---------\n    6.87\n(1 row)\n",
+   "guardado": {
+    "tabla": "grades",
+    "columnas": [
+     "student_id",
+     "subject_id",
+     "grade"
+    ],
+    "filas": [
+     [
+      "6",
+      "2",
+      "5.5"
+     ]
+    ]
+   }
+  }
+ ],
+ "guardado_inicial": {
+  "tabla": "grades",
+  "columnas": [
+   "student_id",
+   "subject_id",
+   "grade"
+  ],
+  "filas": [
+   [
+    "6",
+    "2",
+    "4.5"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,368 @@
+{
+ "codigo": "SELECT name FROM students WHERE grade = NULL;\nSELECT name FROM students WHERE grade IS NULL;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 44,
+   "salida": " name \n------\n(0 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     11
+    ],
+    "FROM": [
+     12,
+     25
+    ],
+    "WHERE": [
+     26,
+     44
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, grade = NULL AS \"__where\" FROM students",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "age",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "city",
+       "tipo": "text"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       null
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       null
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       null
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       null
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       null
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       null
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       null
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       null
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM students WHERE grade = NULL",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "age",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "city",
+       "tipo": "text"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [],
+     "total": 0
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT name FROM students WHERE grade = NULL",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      }
+     ],
+     "filas": [],
+     "total": 0
+    }
+   ]
+  },
+  {
+   "inicio": 46,
+   "fin": 91,
+   "salida": " name \n------\n Nora\n(1 row)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     46,
+     57
+    ],
+    "FROM": [
+     58,
+     71
+    ],
+    "WHERE": [
+     72,
+     91
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, grade IS NULL AS \"__where\" FROM students",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "age",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "city",
+       "tipo": "text"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "f"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "f"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "f"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "f"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "f"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "f"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "t"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "f"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM students WHERE grade IS NULL",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "age",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "city",
+       "tipo": "text"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null
+      ]
+     ],
+     "total": 1
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT name FROM students WHERE grade IS NULL",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Nora"
+      ]
+     ],
+     "total": 1
+    }
+   ]
+  }
+ ]
+}

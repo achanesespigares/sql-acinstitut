@@ -1,0 +1,98 @@
+{
+ "codigo": "CREATE INDEX history_grade_idx ON history (grade);\nEXPLAIN (COSTS OFF)\nSELECT * FROM history WHERE grade = 10;\nEXPLAIN (COSTS OFF)\nSELECT * FROM history WHERE grade >= 5;\nEXPLAIN (COSTS OFF)\nSELECT * FROM history ORDER BY grade DESC LIMIT 3;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 49,
+   "salida": "CREATE INDEX\n",
+   "tipo": "create",
+   "tramos": {},
+   "filas_afectadas": -1,
+   "estado": "CREATE INDEX"
+  },
+  {
+   "inicio": 51,
+   "fin": 109,
+   "salida": "                  QUERY PLAN                  \n----------------------------------------------\n Bitmap Heap Scan on history\n   Recheck Cond: (grade = '10'::numeric)\n   ->  Bitmap Index Scan on history_grade_idx\n         Index Cond: (grade = '10'::numeric)\n(4 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 4,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Bitmap Heap Scan on history"
+     ],
+     [
+      "  Recheck Cond: (grade = '10'::numeric)"
+     ],
+     [
+      "  ->  Bitmap Index Scan on history_grade_idx"
+     ],
+     [
+      "        Index Cond: (grade = '10'::numeric)"
+     ]
+    ],
+    "total": 4
+   }
+  },
+  {
+   "inicio": 111,
+   "fin": 169,
+   "salida": "            QUERY PLAN             \n-----------------------------------\n Seq Scan on history\n   Filter: (grade >= '5'::numeric)\n(2 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 2,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Seq Scan on history"
+     ],
+     [
+      "  Filter: (grade >= '5'::numeric)"
+     ]
+    ],
+    "total": 2
+   }
+  },
+  {
+   "inicio": 171,
+   "fin": 240,
+   "salida": "                          QUERY PLAN                          \n--------------------------------------------------------------\n Limit\n   ->  Index Scan Backward using history_grade_idx on history\n(2 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 2,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Limit"
+     ],
+     [
+      "  ->  Index Scan Backward using history_grade_idx on history"
+     ]
+    ],
+    "total": 2
+   }
+  }
+ ]
+}

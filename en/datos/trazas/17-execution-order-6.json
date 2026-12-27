@@ -1,0 +1,90 @@
+{
+ "codigo": "EXPLAIN (COSTS OFF)\nSELECT class, count(*) AS students\nFROM students\nWHERE grade >= 5\nGROUP BY class\nHAVING count(*) > 2\nORDER BY students DESC\nLIMIT 1;\nEXPLAIN (COSTS OFF)\nSELECT s.name, g.grade\nFROM students s\nJOIN grades g ON g.student_id = s.id\nWHERE s.class = '2A';\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 151,
+   "salida": "                     QUERY PLAN                      \n-----------------------------------------------------\n Limit\n   ->  Sort\n         Sort Key: (count(*)) DESC\n         ->  HashAggregate\n               Group Key: class\n               Filter: (count(*) > 2)\n               ->  Seq Scan on students\n                     Filter: (grade >= '5'::numeric)\n(8 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 8,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Limit"
+     ],
+     [
+      "  ->  Sort"
+     ],
+     [
+      "        Sort Key: (count(*)) DESC"
+     ],
+     [
+      "        ->  HashAggregate"
+     ],
+     [
+      "              Group Key: class"
+     ],
+     [
+      "              Filter: (count(*) > 2)"
+     ],
+     [
+      "              ->  Seq Scan on students"
+     ],
+     [
+      "                    Filter: (grade >= '5'::numeric)"
+     ]
+    ],
+    "total": 8
+   }
+  },
+  {
+   "inicio": 153,
+   "fin": 269,
+   "salida": "                  QUERY PLAN                   \n-----------------------------------------------\n Nested Loop\n   ->  Seq Scan on students s\n         Filter: (class = '2A'::text)\n   ->  Bitmap Heap Scan on grades g\n         Recheck Cond: (s.id = student_id)\n         ->  Bitmap Index Scan on grades_pkey\n               Index Cond: (student_id = s.id)\n(7 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 7,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Nested Loop"
+     ],
+     [
+      "  ->  Seq Scan on students s"
+     ],
+     [
+      "        Filter: (class = '2A'::text)"
+     ],
+     [
+      "  ->  Bitmap Heap Scan on grades g"
+     ],
+     [
+      "        Recheck Cond: (s.id = student_id)"
+     ],
+     [
+      "        ->  Bitmap Index Scan on grades_pkey"
+     ],
+     [
+      "              Index Cond: (student_id = s.id)"
+     ]
+    ],
+    "total": 7
+   }
+  }
+ ]
+}

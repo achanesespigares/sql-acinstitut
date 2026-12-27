@@ -1,0 +1,27 @@
+{
+ "codigo": "CREATE FUNCTION grade_label(n numeric) RETURNS text\nLANGUAGE sql IMMUTABLE\nRETURN CASE WHEN n > 9 THEN 'excellent'\n            WHEN n >= 7 THEN 'good'\n            WHEN n >= 6 THEN 'fair'\n            WHEN n >= 5 THEN 'sufficient'\n            WHEN n < 5 THEN 'fail'\n            ELSE 'no grade'\n       END;\nDO $$\nBEGIN\n  ASSERT grade_label(4.9) = 'fail';\n  ASSERT grade_label(5.0) = 'sufficient';\n  ASSERT grade_label(9.0) = 'excellent',\n         'grade_label(9.0) gives ' || grade_label(9.0);\n  ASSERT grade_label(NULL) = 'no grade';\nEND $$;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 302,
+   "salida": "CREATE FUNCTION\n",
+   "tipo": "create",
+   "tramos": {},
+   "filas_afectadas": -1,
+   "estado": "CREATE FUNCTION"
+  },
+  {
+   "inicio": 304,
+   "fin": 538,
+   "salida": "ERROR:  grade_label(9.0) gives good\nCONTEXT:  PL/pgSQL function inline_code_block line 5 at ASSERT\n",
+   "funciones": [
+    "grade_label"
+   ],
+   "tipo": "command",
+   "tramos": {},
+   "error": {
+    "mensaje": "grade_label(9.0) gives good"
+   }
+  }
+ ]
+}

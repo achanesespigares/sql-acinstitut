@@ -1,0 +1,741 @@
+{
+ "codigo": "EXPLAIN (COSTS OFF)\nSELECT * FROM results WHERE student = '0000000000';\nCREATE INDEX results_student_idx ON results (student);\nEXPLAIN (COSTS OFF)\nSELECT * FROM results WHERE student = '0000000000';\nSELECT row_count, count(*) AS students\nFROM (SELECT student, count(*) AS row_count\n      FROM results\n      WHERE student IS NOT NULL\n      GROUP BY student) AS per_student\nGROUP BY row_count\nORDER BY row_count;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 70,
+   "salida": "                   QUERY PLAN                   \n------------------------------------------------\n Gather\n   Workers Planned: 2\n   ->  Parallel Seq Scan on results\n         Filter: (student = '0000000000'::text)\n(4 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 2,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Seq Scan on results"
+     ],
+     [
+      "  Filter: (student = '0000000000'::text)"
+     ]
+    ],
+    "total": 2
+   }
+  },
+  {
+   "inicio": 72,
+   "fin": 125,
+   "salida": "CREATE INDEX\n",
+   "tipo": "create",
+   "tramos": {},
+   "filas_afectadas": -1,
+   "estado": "CREATE INDEX"
+  },
+  {
+   "inicio": 127,
+   "fin": 197,
+   "salida": "                   QUERY PLAN                    \n-------------------------------------------------\n Index Scan using results_student_idx on results\n   Index Cond: (student = '0000000000'::text)\n(2 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 2,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Index Scan using results_student_idx on results"
+     ],
+     [
+      "  Index Cond: (student = '0000000000'::text)"
+     ]
+    ],
+    "total": 2
+   }
+  },
+  {
+   "inicio": 199,
+   "fin": 409,
+   "salida": " row_count | students \n-----------+----------\n         1 |   664579\n         2 |    14194\n         3 |       86\n(3 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     199,
+     237
+    ],
+    "FROM": [
+     238,
+     371
+    ],
+    "GROUP BY": [
+     372,
+     390
+    ],
+    "ORDER BY": [
+     391,
+     409
+    ]
+   },
+   "agrega": true,
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM (SELECT student, COUNT(*) AS row_count FROM results WHERE student IS NOT NULL GROUP BY student) AS per_student",
+     "columnas": [
+      {
+       "nombre": "student",
+       "tipo": "text"
+      },
+      {
+       "nombre": "row_count",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ],
+      [
+       "··········",
+       "1"
+      ]
+     ],
+     "total": 678859
+    },
+    {
+     "etapa": "GROUP BY",
+     "consulta": "SELECT *, DENSE_RANK() OVER (ORDER BY row_count) AS \"__grupo\" FROM (SELECT student, COUNT(*) AS row_count FROM results WHERE student IS NOT NULL GROUP BY student) AS per_student ORDER BY row_count",
+     "columnas": [
+      {
+       "nombre": "student",
+       "tipo": "text"
+      },
+      {
+       "nombre": "row_count",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__grupo",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ],
+      [
+       "··········",
+       "1",
+       "1"
+      ]
+     ],
+     "total": 678859,
+     "claves": [
+      "row_count"
+     ],
+     "grupos": 3
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT row_count, COUNT(*) AS students FROM (SELECT student, COUNT(*) AS row_count FROM results WHERE student IS NOT NULL GROUP BY student) AS per_student GROUP BY row_count",
+     "columnas": [
+      {
+       "nombre": "row_count",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "students",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "3",
+       "86"
+      ],
+      [
+       "2",
+       "14194"
+      ],
+      [
+       "1",
+       "664579"
+      ]
+     ],
+     "total": 3
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT row_count, COUNT(*) AS students FROM (SELECT student, COUNT(*) AS row_count FROM results WHERE student IS NOT NULL GROUP BY student) AS per_student GROUP BY row_count ORDER BY row_count",
+     "columnas": [
+      {
+       "nombre": "row_count",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "students",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "664579"
+      ],
+      [
+       "2",
+       "14194"
+      ],
+      [
+       "3",
+       "86"
+      ]
+     ],
+     "total": 3
+    }
+   ],
+   "subconsultas": [
+    {
+     "inicio": 243,
+     "fin": 356,
+     "tipo": "tabla",
+     "correlacionada": false
+    }
+   ]
+  }
+ ]
+}

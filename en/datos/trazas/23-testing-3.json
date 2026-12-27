@@ -1,0 +1,529 @@
+{
+ "codigo": "SELECT 'grade outside 0..10' AS test_year, student_id, subject_id\nFROM grades WHERE grade NOT BETWEEN 0 AND 10\nUNION ALL\nSELECT 'grade in students differs from grades', s.id, 1\nFROM students s JOIN grades g ON g.student_id = s.id AND g.subject_id = 1\nWHERE s.grade IS DISTINCT FROM g.grade;\nUPDATE grades SET grade = 9.0\nWHERE student_id = 1 AND subject_id = 1;\nSELECT 'grade outside 0..10' AS test_year, student_id, subject_id\nFROM grades WHERE grade NOT BETWEEN 0 AND 10\nUNION ALL\nSELECT 'grade in students differs from grades', s.id, 1\nFROM students s JOIN grades g ON g.student_id = s.id AND g.subject_id = 1\nWHERE s.grade IS DISTINCT FROM g.grade;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 289,
+   "salida": " test_year | student_id | subject_id \n-----------+------------+------------\n(0 rows)\n\n",
+   "tipo": "select",
+   "conjunto": true,
+   "tramos": {
+    "CONSULTA·1": [
+     0,
+     110
+    ],
+    "OP·1": [
+     111,
+     120
+    ],
+    "CONSULTA·2": [
+     121,
+     289
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "CONSULTA",
+     "consulta": "SELECT 'grade outside 0..10' AS test_year, student_id, subject_id FROM grades WHERE NOT grade BETWEEN 0 AND 10",
+     "rama": 1,
+     "columnas": [
+      {
+       "nombre": "test_year",
+       "tipo": "text"
+      },
+      {
+       "nombre": "student_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "subject_id",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [],
+     "total": 0
+    },
+    {
+     "etapa": "CONSULTA",
+     "consulta": "SELECT 'grade in students differs from grades', s.id, 1 FROM students AS s JOIN grades AS g ON g.student_id = s.id AND g.subject_id = 1 WHERE s.grade IS DISTINCT FROM g.grade",
+     "rama": 2,
+     "columnas": [
+      {
+       "nombre": "?column?",
+       "tipo": "text"
+      },
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "?column?",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [],
+     "total": 0
+    },
+    {
+     "etapa": "CONJUNTO",
+     "consulta": "SELECT q.*, 1 AS \"__de\" FROM (SELECT 'grade outside 0..10' AS test_year, student_id, subject_id FROM grades WHERE NOT grade BETWEEN 0 AND 10) AS q UNION ALL SELECT q.*, 2 AS \"__de\" FROM (SELECT 'grade in students differs from grades', s.id, 1 FROM students AS s JOIN grades AS g ON g.student_id = s.id AND g.subject_id = 1 WHERE s.grade IS DISTINCT FROM g.grade) AS q",
+     "op": "UNION ALL",
+     "ramas": 2,
+     "columnas": [
+      {
+       "nombre": "test_year",
+       "tipo": "text"
+      },
+      {
+       "nombre": "student_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "subject_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__de",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__queda",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [],
+     "total": 0,
+     "quedan": 0
+    },
+    {
+     "etapa": "RESULTADO",
+     "consulta": "SELECT 'grade outside 0..10' AS test_year, student_id, subject_id FROM grades WHERE NOT grade BETWEEN 0 AND 10 UNION ALL SELECT 'grade in students differs from grades', s.id, 1 FROM students AS s JOIN grades AS g ON g.student_id = s.id AND g.subject_id = 1 WHERE s.grade IS DISTINCT FROM g.grade",
+     "op": "UNION ALL",
+     "columnas": [
+      {
+       "nombre": "test_year",
+       "tipo": "text"
+      },
+      {
+       "nombre": "student_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "subject_id",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [],
+     "total": 0
+    }
+   ]
+  },
+  {
+   "inicio": 291,
+   "fin": 360,
+   "salida": "UPDATE 1\n",
+   "tipo": "update",
+   "tramos": {
+    "SET": [
+     305,
+     320
+    ],
+    "WHERE": [
+     321,
+     360
+    ]
+   },
+   "tabla": "grades",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "student_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "subject_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "grade",
+      "tipo": "numeric(3,1)"
+     },
+     {
+      "nombre": "__where",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "1",
+      "8.5",
+      "t"
+     ],
+     [
+      "1",
+      "2",
+      "7.9",
+      "f"
+     ],
+     [
+      "2",
+      "1",
+      "6.0",
+      "f"
+     ],
+     [
+      "2",
+      "3",
+      "5.2",
+      "f"
+     ],
+     [
+      "3",
+      "1",
+      "9.2",
+      "f"
+     ],
+     [
+      "3",
+      "2",
+      "8.8",
+      "f"
+     ],
+     [
+      "3",
+      "3",
+      "9.5",
+      "f"
+     ],
+     [
+      "4",
+      "1",
+      "4.8",
+      "f"
+     ],
+     [
+      "4",
+      "2",
+      "5.6",
+      "f"
+     ],
+     [
+      "5",
+      "1",
+      "7.1",
+      "f"
+     ],
+     [
+      "5",
+      "3",
+      "6.8",
+      "f"
+     ],
+     [
+      "6",
+      "1",
+      "5.5",
+      "f"
+     ],
+     [
+      "6",
+      "2",
+      "4.5",
+      "f"
+     ],
+     [
+      "7",
+      "2",
+      "6.4",
+      "f"
+     ],
+     [
+      "7",
+      "3",
+      "8.1",
+      "f"
+     ],
+     [
+      "8",
+      "1",
+      "6.7",
+      "f"
+     ],
+     [
+      "8",
+      "2",
+      "7.0",
+      "f"
+     ]
+    ],
+    "total": 17
+   },
+   "con_where": true,
+   "filas_afectadas": 1,
+   "estado": "UPDATE 1",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "student_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "subject_id",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "grade",
+      "tipo": "numeric(3,1)"
+     },
+     {
+      "nombre": "__nueva",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "1",
+      "9.0",
+      "t"
+     ],
+     [
+      "1",
+      "2",
+      "7.9",
+      "f"
+     ],
+     [
+      "2",
+      "1",
+      "6.0",
+      "f"
+     ],
+     [
+      "2",
+      "3",
+      "5.2",
+      "f"
+     ],
+     [
+      "3",
+      "1",
+      "9.2",
+      "f"
+     ],
+     [
+      "3",
+      "2",
+      "8.8",
+      "f"
+     ],
+     [
+      "3",
+      "3",
+      "9.5",
+      "f"
+     ],
+     [
+      "4",
+      "1",
+      "4.8",
+      "f"
+     ],
+     [
+      "4",
+      "2",
+      "5.6",
+      "f"
+     ],
+     [
+      "5",
+      "1",
+      "7.1",
+      "f"
+     ],
+     [
+      "5",
+      "3",
+      "6.8",
+      "f"
+     ],
+     [
+      "6",
+      "1",
+      "5.5",
+      "f"
+     ],
+     [
+      "6",
+      "2",
+      "4.5",
+      "f"
+     ],
+     [
+      "7",
+      "2",
+      "6.4",
+      "f"
+     ],
+     [
+      "7",
+      "3",
+      "8.1",
+      "f"
+     ],
+     [
+      "8",
+      "1",
+      "6.7",
+      "f"
+     ],
+     [
+      "8",
+      "2",
+      "7.0",
+      "f"
+     ]
+    ],
+    "total": 17
+   }
+  },
+  {
+   "inicio": 362,
+   "fin": 651,
+   "salida": "               test_year               | student_id | subject_id \n---------------------------------------+------------+------------\n grade in students differs from grades |          1 |          1\n(1 row)\n\n",
+   "tipo": "select",
+   "conjunto": true,
+   "tramos": {
+    "CONSULTA·1": [
+     362,
+     472
+    ],
+    "OP·1": [
+     473,
+     482
+    ],
+    "CONSULTA·2": [
+     483,
+     651
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "CONSULTA",
+     "consulta": "SELECT 'grade outside 0..10' AS test_year, student_id, subject_id FROM grades WHERE NOT grade BETWEEN 0 AND 10",
+     "rama": 1,
+     "columnas": [
+      {
+       "nombre": "test_year",
+       "tipo": "text"
+      },
+      {
+       "nombre": "student_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "subject_id",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [],
+     "total": 0
+    },
+    {
+     "etapa": "CONSULTA",
+     "consulta": "SELECT 'grade in students differs from grades', s.id, 1 FROM students AS s JOIN grades AS g ON g.student_id = s.id AND g.subject_id = 1 WHERE s.grade IS DISTINCT FROM g.grade",
+     "rama": 2,
+     "columnas": [
+      {
+       "nombre": "?column?",
+       "tipo": "text"
+      },
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "?column?",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [
+      [
+       "grade in students differs from grades",
+       "1",
+       "1"
+      ]
+     ],
+     "total": 1
+    },
+    {
+     "etapa": "CONJUNTO",
+     "consulta": "SELECT q.*, 1 AS \"__de\" FROM (SELECT 'grade outside 0..10' AS test_year, student_id, subject_id FROM grades WHERE NOT grade BETWEEN 0 AND 10) AS q UNION ALL SELECT q.*, 2 AS \"__de\" FROM (SELECT 'grade in students differs from grades', s.id, 1 FROM students AS s JOIN grades AS g ON g.student_id = s.id AND g.subject_id = 1 WHERE s.grade IS DISTINCT FROM g.grade) AS q",
+     "op": "UNION ALL",
+     "ramas": 2,
+     "columnas": [
+      {
+       "nombre": "test_year",
+       "tipo": "text"
+      },
+      {
+       "nombre": "student_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "subject_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__de",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__queda",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "grade in students differs from grades",
+       "1",
+       "1",
+       "2",
+       "t"
+      ]
+     ],
+     "total": 1,
+     "quedan": 1
+    },
+    {
+     "etapa": "RESULTADO",
+     "consulta": "SELECT 'grade outside 0..10' AS test_year, student_id, subject_id FROM grades WHERE NOT grade BETWEEN 0 AND 10 UNION ALL SELECT 'grade in students differs from grades', s.id, 1 FROM students AS s JOIN grades AS g ON g.student_id = s.id AND g.subject_id = 1 WHERE s.grade IS DISTINCT FROM g.grade",
+     "op": "UNION ALL",
+     "columnas": [
+      {
+       "nombre": "test_year",
+       "tipo": "text"
+      },
+      {
+       "nombre": "student_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "subject_id",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [
+      [
+       "grade in students differs from grades",
+       "1",
+       "1"
+      ]
+     ],
+     "total": 1
+    }
+   ]
+  }
+ ]
+}

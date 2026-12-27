@@ -1,0 +1,210 @@
+{
+ "codigo": "SELECT 'Physics' AS subject, count(*) AS grades, round(avg(grade), 2) AS average\nFROM grades WHERE subject_id = 2\nUNION ALL\nSELECT 'Chemistry', count(*), round(avg(grade), 2)\nFROM grades WHERE subject_id = 3\nUNION ALL\nSELECT 'All', count(*), round(avg(grade), 2)\nFROM grades\nORDER BY subject;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 291,
+   "salida": "  subject  | grades | average \n-----------+--------+---------\n All       |     17 |    6.92\n Chemistry |      4 |    7.40\n Physics   |      6 |    6.70\n(3 rows)\n\n",
+   "tipo": "select",
+   "conjunto": true,
+   "tramos": {
+    "CONSULTA·1": [
+     0,
+     113
+    ],
+    "OP·1": [
+     114,
+     123
+    ],
+    "CONSULTA·2": [
+     124,
+     207
+    ],
+    "OP·2": [
+     208,
+     217
+    ],
+    "CONSULTA·3": [
+     218,
+     274
+    ],
+    "ORDER BY": [
+     275,
+     291
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "CONSULTA",
+     "consulta": "SELECT 'Physics' AS subject, COUNT(*) AS grades, ROUND(CAST(AVG(grade) AS DECIMAL), 2) AS average FROM grades WHERE subject_id = 2",
+     "rama": 1,
+     "columnas": [
+      {
+       "nombre": "subject",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grades",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "average",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "Physics",
+       "6",
+       "6.70"
+      ]
+     ],
+     "total": 1
+    },
+    {
+     "etapa": "CONSULTA",
+     "consulta": "SELECT 'Chemistry', COUNT(*), ROUND(CAST(AVG(grade) AS DECIMAL), 2) FROM grades WHERE subject_id = 3",
+     "rama": 2,
+     "columnas": [
+      {
+       "nombre": "?column?",
+       "tipo": "text"
+      },
+      {
+       "nombre": "count",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "round",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "Chemistry",
+       "4",
+       "7.40"
+      ]
+     ],
+     "total": 1
+    },
+    {
+     "etapa": "CONSULTA",
+     "consulta": "SELECT 'All', COUNT(*), ROUND(CAST(AVG(grade) AS DECIMAL), 2) FROM grades",
+     "rama": 3,
+     "columnas": [
+      {
+       "nombre": "?column?",
+       "tipo": "text"
+      },
+      {
+       "nombre": "count",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "round",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "All",
+       "17",
+       "6.92"
+      ]
+     ],
+     "total": 1
+    },
+    {
+     "etapa": "CONJUNTO",
+     "consulta": "SELECT q.*, 1 AS \"__de\" FROM (SELECT 'Physics' AS subject, COUNT(*) AS grades, ROUND(CAST(AVG(grade) AS DECIMAL), 2) AS average FROM grades WHERE subject_id = 2) AS q UNION ALL SELECT q.*, 2 AS \"__de\" FROM (SELECT 'Chemistry', COUNT(*), ROUND(CAST(AVG(grade) AS DECIMAL), 2) FROM grades WHERE subject_id = 3) AS q UNION ALL SELECT q.*, 3 AS \"__de\" FROM (SELECT 'All', COUNT(*), ROUND(CAST(AVG(grade) AS DECIMAL), 2) FROM grades) AS q",
+     "op": "UNION ALL",
+     "ramas": 3,
+     "columnas": [
+      {
+       "nombre": "subject",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grades",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "average",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "__de",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__queda",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "Physics",
+       "6",
+       "6.70",
+       "1",
+       "t"
+      ],
+      [
+       "Chemistry",
+       "4",
+       "7.40",
+       "2",
+       "t"
+      ],
+      [
+       "All",
+       "17",
+       "6.92",
+       "3",
+       "t"
+      ]
+     ],
+     "total": 3,
+     "quedan": 3
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT 'Physics' AS subject, COUNT(*) AS grades, ROUND(CAST(AVG(grade) AS DECIMAL), 2) AS average FROM grades WHERE subject_id = 2 UNION ALL SELECT 'Chemistry', COUNT(*), ROUND(CAST(AVG(grade) AS DECIMAL), 2) FROM grades WHERE subject_id = 3 UNION ALL SELECT 'All', COUNT(*), ROUND(CAST(AVG(grade) AS DECIMAL), 2) FROM grades ORDER BY subject",
+     "columnas": [
+      {
+       "nombre": "subject",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grades",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "average",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "All",
+       "17",
+       "6.92"
+      ],
+      [
+       "Chemistry",
+       "4",
+       "7.40"
+      ],
+      [
+       "Physics",
+       "6",
+       "6.70"
+      ]
+     ],
+     "total": 3
+    }
+   ]
+  }
+ ]
+}

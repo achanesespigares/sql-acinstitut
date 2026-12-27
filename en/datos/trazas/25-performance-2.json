@@ -1,0 +1,64 @@
+{
+ "codigo": "CREATE INDEX history_student_idx ON history (student);\nEXPLAIN (ANALYZE, COSTS OFF, TIMING OFF, SUMMARY OFF, BUFFERS OFF)\nSELECT a.student,\n       (SELECT round(avg(h.grade), 2) FROM history h\n        WHERE h.student = a.student) AS average\nFROM (SELECT DISTINCT student FROM history) a;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 53,
+   "salida": "CREATE INDEX\n",
+   "tipo": "create",
+   "tramos": {},
+   "filas_afectadas": -1,
+   "estado": "CREATE INDEX"
+  },
+  {
+   "inicio": 55,
+   "fin": 286,
+   "salida": "                                          QUERY PLAN                                           \n-----------------------------------------------------------------------------------------------\n Subquery Scan on a (actual rows=4000.00 loops=1)\n   ->  HashAggregate (actual rows=4000.00 loops=1)\n         Group Key: history.student\n         Batches: 1  Memory Usage: 281kB\n         ->  Seq Scan on history (actual rows=20000.00 loops=1)\n   SubPlan expr_1\n     ->  Aggregate (actual rows=1.00 loops=4000)\n           ->  Index Scan using history_student_idx on history h (actual rows=5.00 loops=4000)\n                 Index Cond: (student = a.student)\n                 Index Searches: 4000\n(10 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 10,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Subquery Scan on a (actual rows=4000.00 loops=1)"
+     ],
+     [
+      "  ->  HashAggregate (actual rows=4000.00 loops=1)"
+     ],
+     [
+      "        Group Key: history.student"
+     ],
+     [
+      "        Batches: 1  Memory Usage: 281kB"
+     ],
+     [
+      "        ->  Seq Scan on history (actual rows=20000.00 loops=1)"
+     ],
+     [
+      "  SubPlan expr_1"
+     ],
+     [
+      "    ->  Aggregate (actual rows=1.00 loops=4000)"
+     ],
+     [
+      "          ->  Index Scan using history_student_idx on history h (actual rows=5.00 loops=4000)"
+     ],
+     [
+      "                Index Cond: (student = a.student)"
+     ],
+     [
+      "                Index Searches: 4000"
+     ]
+    ],
+    "total": 10
+   }
+  }
+ ]
+}

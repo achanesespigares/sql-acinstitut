@@ -1,0 +1,67 @@
+ table_name |         conname          | contype 
+------------+--------------------------+---------
+ students   | students_class_fkey      | f
+ subjects   | subjects_name_key        | u
+ grades     | grades_student_id_fkey   | f
+ grades     | grades_subject_id_fkey   | f
+ topics     | topics_name_key          | u
+ topics     | topics_prerequisite_fkey | f
+ exams      | exams_class_fkey         | f
+ exams      | exams_subject_id_fkey    | f
+ history    | history_subject_id_fkey  | f
+(9 rows)
+
+ nulo | once 
+------+------
+      | f
+(1 row)
+
+psql:10: ERROR:  new row for relation "subjects" violates check constraint "subjects_hours_check"
+DETAIL:  Failing row contains (5, Art, 0).
+psql:15: ERROR:  new row for relation "topics" violates check constraint "previo_distinto"
+DETAIL:  Failing row contains (3, Equations, 3).
+ id | name  |      phone      
+----+-------+-----------------
+  2 | Marc  | 622 345 678
+  3 | Aisha | +34 699 112 233
+  5 | Elena | 61234567
+  6 | Hugo  | 655-443-322
+(4 rows)
+
+psql:20: ERROR:  check constraint "telefono_nueve" of relation "students" is violated by some row
+ sin_correo 
+------------
+          3
+(1 row)
+
+psql:27: ERROR:  duplicate key value violates unique constraint "students_email_key"
+DETAIL:  Key (email)=(lucia.martin@school.test) already exists.
+psql:31: ERROR:  duplicate key value violates unique constraint "unique_email"
+DETAIL:  Key (email)=(null) already exists.
+ id |  name   | prerequisite 
+----+---------+--------------
+  1 | Numbers |             
+(1 row)
+
+psql:44: ERROR:  null value in column "class" of relation "exams" violates not-null constraint
+DETAIL:  Failing row contains (10, 4, null, 2027-05-12 16:00:00+02, 45).
+CONTEXT:  SQL statement "UPDATE ONLY "public"."exams" SET "class" = NULL WHERE $1 OPERATOR(pg_catalog.=) "class""
+ name |   shift   | seats 
+------+-----------+-------
+ 2A   | morning   |     0
+ 2B   | morning   |     0
+ 2C   | afternoon |     1
+(3 rows)
+
+psql:59: ERROR:  update or delete on table "classes" violates RESTRICT setting of foreign key constraint "exams_class_fkey" on table "exams"
+DETAIL:  Key (name)=(2C) is referenced from table "exams".
+psql:64: ERROR:  update or delete on table "classes" violates foreign key constraint "exams_class_fkey" on table "exams"
+DETAIL:  Key (name)=(2C) is still referenced from table "exams".
+psql:69: ERROR:  value for domain nota10 violates check constraint "nota10_check"
+ student_id | grade 
+------------+-------
+          4 |   5.5
+          6 |      
+(2 rows)
+
+psql:71: ERROR:  value for domain nota10 violates check constraint "nota10_check"

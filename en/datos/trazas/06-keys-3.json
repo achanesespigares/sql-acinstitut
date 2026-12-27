@@ -1,0 +1,340 @@
+{
+ "codigo": "SELECT subject_id,\n       count(*) AS grades,\n       round(avg(grade), 2) AS average\nFROM grades\nGROUP BY subject_id\nORDER BY subject_id;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 136,
+   "salida": " subject_id | grades | average \n------------+--------+---------\n          1 |      7 |    6.83\n          2 |      6 |    6.70\n          3 |      4 |    7.40\n(3 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     84
+    ],
+    "FROM": [
+     85,
+     96
+    ],
+    "GROUP BY": [
+     97,
+     116
+    ],
+    "ORDER BY": [
+     117,
+     136
+    ]
+   },
+   "agrega": true,
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM grades",
+     "columnas": [
+      {
+       "nombre": "student_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "subject_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "1",
+       "8.5"
+      ],
+      [
+       "2",
+       "1",
+       "6.0"
+      ],
+      [
+       "3",
+       "1",
+       "9.2"
+      ],
+      [
+       "4",
+       "1",
+       "4.8"
+      ],
+      [
+       "5",
+       "1",
+       "7.1"
+      ],
+      [
+       "6",
+       "1",
+       "5.5"
+      ],
+      [
+       "8",
+       "1",
+       "6.7"
+      ],
+      [
+       "1",
+       "2",
+       "7.9"
+      ],
+      [
+       "3",
+       "2",
+       "8.8"
+      ],
+      [
+       "4",
+       "2",
+       "5.6"
+      ],
+      [
+       "6",
+       "2",
+       "4.5"
+      ],
+      [
+       "7",
+       "2",
+       "6.4"
+      ],
+      [
+       "8",
+       "2",
+       "7.0"
+      ],
+      [
+       "2",
+       "3",
+       "5.2"
+      ],
+      [
+       "3",
+       "3",
+       "9.5"
+      ],
+      [
+       "5",
+       "3",
+       "6.8"
+      ],
+      [
+       "7",
+       "3",
+       "8.1"
+      ]
+     ],
+     "total": 17
+    },
+    {
+     "etapa": "GROUP BY",
+     "consulta": "SELECT *, DENSE_RANK() OVER (ORDER BY subject_id) AS \"__grupo\" FROM grades ORDER BY subject_id",
+     "columnas": [
+      {
+       "nombre": "student_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "subject_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "__grupo",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "1",
+       "8.5",
+       "1"
+      ],
+      [
+       "2",
+       "1",
+       "6.0",
+       "1"
+      ],
+      [
+       "3",
+       "1",
+       "9.2",
+       "1"
+      ],
+      [
+       "4",
+       "1",
+       "4.8",
+       "1"
+      ],
+      [
+       "5",
+       "1",
+       "7.1",
+       "1"
+      ],
+      [
+       "6",
+       "1",
+       "5.5",
+       "1"
+      ],
+      [
+       "8",
+       "1",
+       "6.7",
+       "1"
+      ],
+      [
+       "1",
+       "2",
+       "7.9",
+       "2"
+      ],
+      [
+       "3",
+       "2",
+       "8.8",
+       "2"
+      ],
+      [
+       "4",
+       "2",
+       "5.6",
+       "2"
+      ],
+      [
+       "6",
+       "2",
+       "4.5",
+       "2"
+      ],
+      [
+       "7",
+       "2",
+       "6.4",
+       "2"
+      ],
+      [
+       "8",
+       "2",
+       "7.0",
+       "2"
+      ],
+      [
+       "2",
+       "3",
+       "5.2",
+       "3"
+      ],
+      [
+       "3",
+       "3",
+       "9.5",
+       "3"
+      ],
+      [
+       "5",
+       "3",
+       "6.8",
+       "3"
+      ],
+      [
+       "7",
+       "3",
+       "8.1",
+       "3"
+      ]
+     ],
+     "total": 17,
+     "claves": [
+      "subject_id"
+     ]
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT subject_id, COUNT(*) AS grades, ROUND(CAST(AVG(grade) AS DECIMAL), 2) AS average FROM grades GROUP BY subject_id",
+     "columnas": [
+      {
+       "nombre": "subject_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "grades",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "average",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "3",
+       "4",
+       "7.40"
+      ],
+      [
+       "2",
+       "6",
+       "6.70"
+      ],
+      [
+       "1",
+       "7",
+       "6.83"
+      ]
+     ],
+     "total": 3
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT subject_id, COUNT(*) AS grades, ROUND(CAST(AVG(grade) AS DECIMAL), 2) AS average FROM grades GROUP BY subject_id ORDER BY subject_id",
+     "columnas": [
+      {
+       "nombre": "subject_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "grades",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "average",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "7",
+       "6.83"
+      ],
+      [
+       "2",
+       "6",
+       "6.70"
+      ],
+      [
+       "3",
+       "4",
+       "7.40"
+      ]
+     ],
+     "total": 3
+    }
+   ]
+  }
+ ]
+}

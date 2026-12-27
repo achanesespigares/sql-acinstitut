@@ -1,0 +1,393 @@
+{
+ "codigo": "CREATE FUNCTION grade_label(n numeric) RETURNS text\nLANGUAGE sql IMMUTABLE\nRETURN CASE WHEN n >= 9 THEN 'excellent'\n            WHEN n >= 7 THEN 'good'\n            WHEN n >= 6 THEN 'fair'\n            WHEN n >= 5 THEN 'sufficient'\n            WHEN n < 5 THEN 'fail'\n            ELSE 'no grade'\n       END;\nCREATE TABLE cases (grade numeric, expected text);\nINSERT INTO cases VALUES\n  (4.9, 'fail'), (5.0, 'sufficient'), (6.0, 'fair'),\n  (7.0, 'good'), (8.9, 'good'), (9.0, 'excellent'),\n  (10.0, 'excellent'), (NULL, 'no grade');\nSELECT grade, expected, grade_label(grade) AS got\nFROM cases\nWHERE grade_label(grade) IS DISTINCT FROM expected;\nCREATE OR REPLACE FUNCTION grade_label(n numeric) RETURNS text\nLANGUAGE sql IMMUTABLE\nRETURN CASE WHEN n > 9 THEN 'excellent'\n            WHEN n >= 7 THEN 'good'\n            WHEN n >= 6 THEN 'fair'\n            WHEN n >= 5 THEN 'sufficient'\n            WHEN n < 5 THEN 'fail'\n            ELSE 'no grade'\n       END;\nSELECT grade, expected, grade_label(grade) AS got\nFROM cases\nWHERE grade_label(grade) IS DISTINCT FROM expected;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 303,
+   "salida": "CREATE FUNCTION\n",
+   "tipo": "create",
+   "tramos": {},
+   "filas_afectadas": -1,
+   "estado": "CREATE FUNCTION"
+  },
+  {
+   "inicio": 305,
+   "fin": 354,
+   "salida": "CREATE TABLE\n",
+   "tipo": "create",
+   "tramos": {},
+   "tabla": "cases",
+   "filas_afectadas": -1,
+   "estado": "CREATE TABLE",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "grade",
+      "tipo": "numeric"
+     },
+     {
+      "nombre": "expected",
+      "tipo": "text"
+     }
+    ],
+    "filas": [],
+    "total": 0
+   }
+  },
+  {
+   "inicio": 356,
+   "fin": 527,
+   "salida": "INSERT 0 8\n",
+   "tipo": "insert",
+   "tramos": {
+    "VALUES": [
+     374,
+     527
+    ]
+   },
+   "tabla": "cases",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "grade",
+      "tipo": "numeric"
+     },
+     {
+      "nombre": "expected",
+      "tipo": "text"
+     }
+    ],
+    "filas": [],
+    "total": 0
+   },
+   "filas_afectadas": 8,
+   "estado": "INSERT 0 8",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "grade",
+      "tipo": "numeric"
+     },
+     {
+      "nombre": "expected",
+      "tipo": "text"
+     },
+     {
+      "nombre": "__nueva",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "4.9",
+      "fail",
+      "t"
+     ],
+     [
+      "5.0",
+      "sufficient",
+      "t"
+     ],
+     [
+      "6.0",
+      "fair",
+      "t"
+     ],
+     [
+      "7.0",
+      "good",
+      "t"
+     ],
+     [
+      "8.9",
+      "good",
+      "t"
+     ],
+     [
+      "9.0",
+      "excellent",
+      "t"
+     ],
+     [
+      "10.0",
+      "excellent",
+      "t"
+     ],
+     [
+      null,
+      "no grade",
+      "t"
+     ]
+    ],
+    "total": 8
+   }
+  },
+  {
+   "inicio": 529,
+   "fin": 640,
+   "salida": " grade | expected | got \n-------+----------+-----\n(0 rows)\n\n",
+   "funciones": [
+    "grade_label"
+   ],
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     529,
+     578
+    ],
+    "FROM": [
+     579,
+     589
+    ],
+    "WHERE": [
+     590,
+     640
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, GRADE_LABEL(grade) IS DISTINCT FROM expected AS \"__where\" FROM cases",
+     "columnas": [
+      {
+       "nombre": "grade",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "expected",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "4.9",
+       "fail",
+       "f"
+      ],
+      [
+       "5.0",
+       "sufficient",
+       "f"
+      ],
+      [
+       "6.0",
+       "fair",
+       "f"
+      ],
+      [
+       "7.0",
+       "good",
+       "f"
+      ],
+      [
+       "8.9",
+       "good",
+       "f"
+      ],
+      [
+       "9.0",
+       "excellent",
+       "f"
+      ],
+      [
+       "10.0",
+       "excellent",
+       "f"
+      ],
+      [
+       null,
+       "no grade",
+       "f"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM cases WHERE GRADE_LABEL(grade) IS DISTINCT FROM expected",
+     "columnas": [
+      {
+       "nombre": "grade",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "expected",
+       "tipo": "text"
+      }
+     ],
+     "filas": [],
+     "total": 0
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT grade, expected, GRADE_LABEL(grade) AS got FROM cases WHERE GRADE_LABEL(grade) IS DISTINCT FROM expected",
+     "columnas": [
+      {
+       "nombre": "grade",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "expected",
+       "tipo": "text"
+      },
+      {
+       "nombre": "got",
+       "tipo": "text"
+      }
+     ],
+     "filas": [],
+     "total": 0
+    }
+   ]
+  },
+  {
+   "inicio": 642,
+   "fin": 955,
+   "salida": "CREATE FUNCTION\n",
+   "funciones": [
+    "grade_label"
+   ],
+   "tipo": "create",
+   "tramos": {},
+   "filas_afectadas": -1,
+   "estado": "CREATE FUNCTION"
+  },
+  {
+   "inicio": 957,
+   "fin": 1068,
+   "salida": " grade | expected  | got  \n-------+-----------+------\n   9.0 | excellent | good\n(1 row)\n\n",
+   "funciones": [
+    "grade_label"
+   ],
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     957,
+     1006
+    ],
+    "FROM": [
+     1007,
+     1017
+    ],
+    "WHERE": [
+     1018,
+     1068
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, GRADE_LABEL(grade) IS DISTINCT FROM expected AS \"__where\" FROM cases",
+     "columnas": [
+      {
+       "nombre": "grade",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "expected",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "4.9",
+       "fail",
+       "f"
+      ],
+      [
+       "5.0",
+       "sufficient",
+       "f"
+      ],
+      [
+       "6.0",
+       "fair",
+       "f"
+      ],
+      [
+       "7.0",
+       "good",
+       "f"
+      ],
+      [
+       "8.9",
+       "good",
+       "f"
+      ],
+      [
+       "9.0",
+       "excellent",
+       "t"
+      ],
+      [
+       "10.0",
+       "excellent",
+       "f"
+      ],
+      [
+       null,
+       "no grade",
+       "f"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM cases WHERE GRADE_LABEL(grade) IS DISTINCT FROM expected",
+     "columnas": [
+      {
+       "nombre": "grade",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "expected",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "9.0",
+       "excellent"
+      ]
+     ],
+     "total": 1
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT grade, expected, GRADE_LABEL(grade) AS got FROM cases WHERE GRADE_LABEL(grade) IS DISTINCT FROM expected",
+     "columnas": [
+      {
+       "nombre": "grade",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "expected",
+       "tipo": "text"
+      },
+      {
+       "nombre": "got",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "9.0",
+       "excellent",
+       "good"
+      ]
+     ],
+     "total": 1
+    }
+   ]
+  }
+ ]
+}

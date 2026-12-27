@@ -1,0 +1,79 @@
+ average | con_cero 
+---------+----------
+    6.83 |    5.975
+(1 row)
+
+ class | students | with_grade | sum_of_grades 
+-------+----------+------------+---------------
+ 2A    |        4 |          3 |          21.6
+ 2B    |        4 |          4 |          26.2
+(2 rows)
+
+   city    | students 
+-----------+----------
+ Badalona  |        2
+ Barcelona |        3
+(2 rows)
+
+   city    | passed 
+-----------+--------
+ Badalona  |      2
+ Barcelona |      2
+ Terrassa  |      1
+           |      1
+(4 rows)
+
+ row_count | sum_of_grades 
+-----------+---------------
+         0 |             0
+(1 row)
+
+ students | con_ciudad 
+----------+------------
+        8 |          7
+(1 row)
+
+ max | min 
+-----+-----
+ 9.2 | 4.8
+(1 row)
+
+ class | age_average 
+-------+-------------
+ 2A    |       17.75
+ 2B    |       18.25
+(2 rows)
+
+ age | students 
+-----+----------
+  17 |        3
+  18 |        3
+  19 |        1
+  20 |        1
+(4 rows)
+
+ class | average 
+-------+---------
+ 2A    |    7.20
+(1 row)
+
+psql:17: ERROR:  aggregate functions are not allowed in WHERE
+LINE 1: SELECT class FROM students WHERE avg(grade) > 7 GROUP BY cla...
+                                         ^
+ class | count 
+-------+-------
+ 2A    |     3
+ 2B    |     4
+(2 rows)
+
+ class | passed | suspensos 
+-------+--------+-----------
+ 2A    |      3 |         0
+ 2B    |      3 |         1
+(2 rows)
+
+      dividir       |      average       
+--------------------+--------------------
+ 5.9750000000000000 | 6.8285714285714286
+(1 row)
+

@@ -1,0 +1,318 @@
+{
+ "codigo": "-- Session A\nBEGIN;\nSELECT seats FROM classes WHERE name = '2C';\n-- Session B\nBEGIN;\nSELECT seats FROM classes WHERE name = '2C';\n-- Session A\nUPDATE classes SET seats = 0 WHERE name = '2C';\n-- Session B\nUPDATE classes SET seats = 0 WHERE name = '2C';\n-- Session A\nCOMMIT;\n-- Session B\nCOMMIT;\n",
+ "sesiones": true,
+ "pasos": [
+  {
+   "sesion": "A",
+   "inicio": 13,
+   "fin": 18,
+   "estado": "hecho",
+   "tag": "BEGIN",
+   "salida": "BEGIN\n",
+   "guardado": {
+    "tabla": "classes",
+    "columnas": [
+     "name",
+     "shift",
+     "seats"
+    ],
+    "filas": [
+     [
+      "2A",
+      "morning",
+      "0"
+     ],
+     [
+      "2B",
+      "morning",
+      "0"
+     ],
+     [
+      "2C",
+      "afternoon",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "A",
+   "inicio": 20,
+   "fin": 63,
+   "estado": "hecho",
+   "tag": "SELECT 1",
+   "columnas": [
+    "seats"
+   ],
+   "filas": [
+    [
+     "1"
+    ]
+   ],
+   "salida": " seats \n-------\n     1\n(1 row)\n",
+   "guardado": {
+    "tabla": "classes",
+    "columnas": [
+     "name",
+     "shift",
+     "seats"
+    ],
+    "filas": [
+     [
+      "2A",
+      "morning",
+      "0"
+     ],
+     [
+      "2B",
+      "morning",
+      "0"
+     ],
+     [
+      "2C",
+      "afternoon",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 78,
+   "fin": 83,
+   "estado": "hecho",
+   "tag": "BEGIN",
+   "salida": "BEGIN\n",
+   "guardado": {
+    "tabla": "classes",
+    "columnas": [
+     "name",
+     "shift",
+     "seats"
+    ],
+    "filas": [
+     [
+      "2A",
+      "morning",
+      "0"
+     ],
+     [
+      "2B",
+      "morning",
+      "0"
+     ],
+     [
+      "2C",
+      "afternoon",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 85,
+   "fin": 128,
+   "estado": "hecho",
+   "tag": "SELECT 1",
+   "columnas": [
+    "seats"
+   ],
+   "filas": [
+    [
+     "1"
+    ]
+   ],
+   "salida": " seats \n-------\n     1\n(1 row)\n",
+   "guardado": {
+    "tabla": "classes",
+    "columnas": [
+     "name",
+     "shift",
+     "seats"
+    ],
+    "filas": [
+     [
+      "2A",
+      "morning",
+      "0"
+     ],
+     [
+      "2B",
+      "morning",
+      "0"
+     ],
+     [
+      "2C",
+      "afternoon",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "A",
+   "inicio": 143,
+   "fin": 189,
+   "estado": "hecho",
+   "tag": "UPDATE 1",
+   "salida": "UPDATE 1\n",
+   "guardado": {
+    "tabla": "classes",
+    "columnas": [
+     "name",
+     "shift",
+     "seats"
+    ],
+    "filas": [
+     [
+      "2A",
+      "morning",
+      "0"
+     ],
+     [
+      "2B",
+      "morning",
+      "0"
+     ],
+     [
+      "2C",
+      "afternoon",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 204,
+   "fin": 250,
+   "estado": "espera",
+   "guardado": {
+    "tabla": "classes",
+    "columnas": [
+     "name",
+     "shift",
+     "seats"
+    ],
+    "filas": [
+     [
+      "2A",
+      "morning",
+      "0"
+     ],
+     [
+      "2B",
+      "morning",
+      "0"
+     ],
+     [
+      "2C",
+      "afternoon",
+      "1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "A",
+   "inicio": 265,
+   "fin": 271,
+   "estado": "hecho",
+   "tag": "COMMIT",
+   "salida": "COMMIT\n",
+   "sueltas": [
+    {
+     "paso": 5,
+     "sesion": "B",
+     "estado": "hecho",
+     "tag": "UPDATE 1",
+     "salida": "UPDATE 1\n"
+    }
+   ],
+   "guardado": {
+    "tabla": "classes",
+    "columnas": [
+     "name",
+     "shift",
+     "seats"
+    ],
+    "filas": [
+     [
+      "2A",
+      "morning",
+      "0"
+     ],
+     [
+      "2B",
+      "morning",
+      "0"
+     ],
+     [
+      "2C",
+      "afternoon",
+      "0"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 286,
+   "fin": 292,
+   "estado": "hecho",
+   "tag": "COMMIT",
+   "salida": "COMMIT\n",
+   "guardado": {
+    "tabla": "classes",
+    "columnas": [
+     "name",
+     "shift",
+     "seats"
+    ],
+    "filas": [
+     [
+      "2A",
+      "morning",
+      "0"
+     ],
+     [
+      "2B",
+      "morning",
+      "0"
+     ],
+     [
+      "2C",
+      "afternoon",
+      "0"
+     ]
+    ]
+   }
+  }
+ ],
+ "guardado_inicial": {
+  "tabla": "classes",
+  "columnas": [
+   "name",
+   "shift",
+   "seats"
+  ],
+  "filas": [
+   [
+    "2A",
+    "morning",
+    "0"
+   ],
+   [
+    "2B",
+    "morning",
+    "0"
+   ],
+   [
+    "2C",
+    "afternoon",
+    "1"
+   ]
+  ]
+ }
+}

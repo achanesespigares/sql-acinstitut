@@ -1,0 +1,106 @@
+ iguales | pair_count 
+---------+------------
+       7 |          7
+(1 row)
+
+ name  | age | hoy | marzo 
+-------+-----+-----+-------
+ Lucía |  17 |  17 |    18
+ Marc  |  18 |  18 |    18
+ Aisha |  17 |  17 |    18
+ Pau   |  19 |  19 |    20
+ Elena |  18 |  18 |    19
+ Hugo  |  17 |  17 |    18
+ Nora  |  18 |  18 |    18
+ Iker  |  20 |  20 |    20
+(8 rows)
+
+  shift  | count 
+---------+-------
+ morning |    17
+(1 row)
+
+ class | turnos 
+-------+--------
+ 2A    |      1
+ 2B    |      1
+(2 rows)
+
+  shift  | classes 
+---------+---------
+ morning |       2
+(1 row)
+
+ alumnos_con_mas_de_un_grupo 
+-----------------------------
+                           0
+(1 row)
+
+  subject  | hours | veces 
+-----------+-------+-------
+ Chemistry |     3 |     4
+ Math      |     4 |     7
+ Physics   |     3 |     6
+(3 rows)
+
+ subject | hours 
+---------+-------
+ Math    |     4
+ Physics |     3
+(2 rows)
+
+   name    | hours 
+-----------+-------
+ Math      |     4
+ Physics   |     3
+ Chemistry |     3
+ English   |     2
+(4 rows)
+
+ student | class | shift | subject | hours | grade 
+---------+-------+-------+---------+-------+-------
+         |       |       | Biology |     2 |      
+(1 row)
+
+ guardada | de_verdad 
+----------+-----------
+     5.00 |      5.25
+(1 row)
+
+psql:45: ERROR:  cannot insert a non-DEFAULT value into column "passed"
+DETAIL:  Column "passed" is a generated column.
+psql:49: ERROR:  column "passed" can only be updated to DEFAULT
+DETAIL:  Column "passed" is a generated column.
+ passed | count 
+--------+-------
+ f      |     2
+ t      |    15
+(2 rows)
+
+ filas_del_join 
+----------------
+             51
+(1 row)
+
+ de_mas 
+--------
+     34
+(1 row)
+
+    attname     | attgenerated 
+----------------+--------------
+ out_of_hundred | s
+ passed         | v
+(2 rows)
+
+psql:70: ERROR:  indexes on virtual generated columns are not supported
+ filas_del_join 
+----------------
+             17
+(1 row)
+
+ al_reves 
+----------
+        0
+(1 row)
+

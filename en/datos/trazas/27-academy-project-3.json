@@ -1,0 +1,1240 @@
+{
+ "codigo": "CREATE VIEW report_card AS\nSELECT s.name AS student, e.subject,\n       count(*) AS exams,\n       count(g.grade) AS with_grade,\n       round(sum(g.grade * e.weight) / sum(e.weight) FILTER (WHERE g.grade IS NOT NULL), 2) AS average\nFROM students s\nJOIN enrollments en ON en.student = s.id\nJOIN exams e ON e.class = en.class AND en.during @> e.day\nLEFT JOIN grades g ON g.exam = e.id AND g.student = s.id\nGROUP BY s.name, e.subject;\nSELECT * FROM report_card WHERE student = 'Hugo' ORDER BY subject;\nSELECT * FROM report_card WHERE with_grade < exams ORDER BY student;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 428,
+   "salida": "CREATE VIEW\n",
+   "tipo": "create",
+   "tramos": {
+    "SELECT": [
+     27,
+     229
+    ],
+    "FROM": [
+     230,
+     245
+    ],
+    "JOIN·1": [
+     246,
+     265
+    ],
+    "ON·1": [
+     266,
+     286
+    ],
+    "JOIN·2": [
+     287,
+     299
+    ],
+    "ON·2": [
+     300,
+     344
+    ],
+    "JOIN·3": [
+     345,
+     363
+    ],
+    "ON·3": [
+     364,
+     401
+    ],
+    "GROUP BY": [
+     402,
+     428
+    ]
+   },
+   "crea_vista": true,
+   "tabla": "report_card",
+   "filas_afectadas": -1,
+   "estado": "CREATE VIEW",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "student",
+      "tipo": "text"
+     },
+     {
+      "nombre": "subject",
+      "tipo": "text"
+     },
+     {
+      "nombre": "exams",
+      "tipo": "bigint"
+     },
+     {
+      "nombre": "with_grade",
+      "tipo": "bigint"
+     },
+     {
+      "nombre": "average",
+      "tipo": "numeric"
+     }
+    ],
+    "filas": [
+     [
+      "Aisha",
+      "Chemistry",
+      "1",
+      "1",
+      "9.50"
+     ],
+     [
+      "Aisha",
+      "English",
+      "1",
+      "1",
+      "8.40"
+     ],
+     [
+      "Aisha",
+      "Math",
+      "2",
+      "2",
+      "9.44"
+     ],
+     [
+      "Aisha",
+      "Physics",
+      "2",
+      "2",
+      "8.90"
+     ],
+     [
+      "Elena",
+      "Chemistry",
+      "1",
+      "1",
+      "6.80"
+     ],
+     [
+      "Elena",
+      "English",
+      "1",
+      "1",
+      "9.10"
+     ],
+     [
+      "Elena",
+      "Math",
+      "2",
+      "2",
+      "7.34"
+     ],
+     [
+      "Elena",
+      "Physics",
+      "2",
+      "2",
+      "6.75"
+     ],
+     [
+      "Hugo",
+      "Chemistry",
+      "1",
+      "1",
+      "5.80"
+     ],
+     [
+      "Hugo",
+      "English",
+      "1",
+      "1",
+      "6.90"
+     ],
+     [
+      "Hugo",
+      "Math",
+      "2",
+      "2",
+      "5.80"
+     ],
+     [
+      "Hugo",
+      "Physics",
+      "2",
+      "2",
+      "4.80"
+     ],
+     [
+      "Iker",
+      "Chemistry",
+      "1",
+      "1",
+      "6.20"
+     ],
+     [
+      "Iker",
+      "English",
+      "1",
+      "1",
+      "7.30"
+     ],
+     [
+      "Iker",
+      "Math",
+      "2",
+      "2",
+      "6.88"
+     ],
+     [
+      "Iker",
+      "Physics",
+      "2",
+      "2",
+      "6.80"
+     ],
+     [
+      "Lucía",
+      "Chemistry",
+      "1",
+      "1",
+      "7.40"
+     ],
+     [
+      "Lucía",
+      "English",
+      "1",
+      "1",
+      "8.80"
+     ],
+     [
+      "Lucía",
+      "Math",
+      "2",
+      "2",
+      "8.80"
+     ],
+     [
+      "Lucía",
+      "Physics",
+      "2",
+      "2",
+      "8.05"
+     ],
+     [
+      "Marc",
+      "Chemistry",
+      "1",
+      "1",
+      "5.20"
+     ],
+     [
+      "Marc",
+      "English",
+      "1",
+      "1",
+      "6.50"
+     ],
+     [
+      "Marc",
+      "Math",
+      "2",
+      "2",
+      "5.70"
+     ],
+     [
+      "Marc",
+      "Physics",
+      "2",
+      "2",
+      "4.80"
+     ],
+     [
+      "Nora",
+      "Chemistry",
+      "1",
+      "1",
+      "8.10"
+     ],
+     [
+      "Nora",
+      "English",
+      "1",
+      "1",
+      "7.70"
+     ],
+     [
+      "Nora",
+      "Math",
+      "2",
+      "1",
+      "6.80"
+     ],
+     [
+      "Nora",
+      "Physics",
+      "2",
+      "2",
+      "6.80"
+     ],
+     [
+      "Pau",
+      "Chemistry",
+      "1",
+      "1",
+      "3.90"
+     ],
+     [
+      "Pau",
+      "English",
+      "1",
+      "0",
+      null
+     ],
+     [
+      "Pau",
+      "Math",
+      "2",
+      "2",
+      "5.16"
+     ],
+     [
+      "Pau",
+      "Physics",
+      "2",
+      "2",
+      "5.10"
+     ]
+    ],
+    "total": 32
+   }
+  },
+  {
+   "inicio": 430,
+   "fin": 495,
+   "salida": " student |  subject  | exams | with_grade | average \n---------+-----------+-------+------------+---------\n Hugo    | Chemistry |     1 |          1 |    5.80\n Hugo    | English   |     1 |          1 |    6.90\n Hugo    | Math      |     2 |          2 |    5.80\n Hugo    | Physics   |     2 |          2 |    4.80\n(4 rows)\n\n",
+   "vistas": [
+    "report_card"
+   ],
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     430,
+     438
+    ],
+    "FROM": [
+     439,
+     455
+    ],
+    "WHERE": [
+     456,
+     478
+    ],
+    "ORDER BY": [
+     479,
+     495
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, student = 'Hugo' AS \"__where\" FROM report_card",
+     "columnas": [
+      {
+       "nombre": "student",
+       "tipo": "text"
+      },
+      {
+       "nombre": "subject",
+       "tipo": "text"
+      },
+      {
+       "nombre": "exams",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "with_grade",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "average",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "Chemistry",
+       "1",
+       "1",
+       "9.50",
+       "f"
+      ],
+      [
+       "Aisha",
+       "English",
+       "1",
+       "1",
+       "8.40",
+       "f"
+      ],
+      [
+       "Aisha",
+       "Math",
+       "2",
+       "2",
+       "9.44",
+       "f"
+      ],
+      [
+       "Aisha",
+       "Physics",
+       "2",
+       "2",
+       "8.90",
+       "f"
+      ],
+      [
+       "Elena",
+       "Chemistry",
+       "1",
+       "1",
+       "6.80",
+       "f"
+      ],
+      [
+       "Elena",
+       "English",
+       "1",
+       "1",
+       "9.10",
+       "f"
+      ],
+      [
+       "Elena",
+       "Math",
+       "2",
+       "2",
+       "7.34",
+       "f"
+      ],
+      [
+       "Elena",
+       "Physics",
+       "2",
+       "2",
+       "6.75",
+       "f"
+      ],
+      [
+       "Hugo",
+       "Chemistry",
+       "1",
+       "1",
+       "5.80",
+       "t"
+      ],
+      [
+       "Hugo",
+       "English",
+       "1",
+       "1",
+       "6.90",
+       "t"
+      ],
+      [
+       "Hugo",
+       "Math",
+       "2",
+       "2",
+       "5.80",
+       "t"
+      ],
+      [
+       "Hugo",
+       "Physics",
+       "2",
+       "2",
+       "4.80",
+       "t"
+      ],
+      [
+       "Iker",
+       "Chemistry",
+       "1",
+       "1",
+       "6.20",
+       "f"
+      ],
+      [
+       "Iker",
+       "English",
+       "1",
+       "1",
+       "7.30",
+       "f"
+      ],
+      [
+       "Iker",
+       "Math",
+       "2",
+       "2",
+       "6.88",
+       "f"
+      ],
+      [
+       "Iker",
+       "Physics",
+       "2",
+       "2",
+       "6.80",
+       "f"
+      ],
+      [
+       "Lucía",
+       "Chemistry",
+       "1",
+       "1",
+       "7.40",
+       "f"
+      ],
+      [
+       "Lucía",
+       "English",
+       "1",
+       "1",
+       "8.80",
+       "f"
+      ],
+      [
+       "Lucía",
+       "Math",
+       "2",
+       "2",
+       "8.80",
+       "f"
+      ],
+      [
+       "Lucía",
+       "Physics",
+       "2",
+       "2",
+       "8.05",
+       "f"
+      ],
+      [
+       "Marc",
+       "Chemistry",
+       "1",
+       "1",
+       "5.20",
+       "f"
+      ],
+      [
+       "Marc",
+       "English",
+       "1",
+       "1",
+       "6.50",
+       "f"
+      ],
+      [
+       "Marc",
+       "Math",
+       "2",
+       "2",
+       "5.70",
+       "f"
+      ],
+      [
+       "Marc",
+       "Physics",
+       "2",
+       "2",
+       "4.80",
+       "f"
+      ],
+      [
+       "Nora",
+       "Chemistry",
+       "1",
+       "1",
+       "8.10",
+       "f"
+      ],
+      [
+       "Nora",
+       "English",
+       "1",
+       "1",
+       "7.70",
+       "f"
+      ],
+      [
+       "Nora",
+       "Math",
+       "2",
+       "1",
+       "6.80",
+       "f"
+      ],
+      [
+       "Nora",
+       "Physics",
+       "2",
+       "2",
+       "6.80",
+       "f"
+      ],
+      [
+       "Pau",
+       "Chemistry",
+       "1",
+       "1",
+       "3.90",
+       "f"
+      ],
+      [
+       "Pau",
+       "English",
+       "1",
+       "0",
+       null,
+       "f"
+      ],
+      [
+       "Pau",
+       "Math",
+       "2",
+       "2",
+       "5.16",
+       "f"
+      ],
+      [
+       "Pau",
+       "Physics",
+       "2",
+       "2",
+       "5.10",
+       "f"
+      ]
+     ],
+     "total": 32
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM report_card WHERE student = 'Hugo'",
+     "columnas": [
+      {
+       "nombre": "student",
+       "tipo": "text"
+      },
+      {
+       "nombre": "subject",
+       "tipo": "text"
+      },
+      {
+       "nombre": "exams",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "with_grade",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "average",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "Hugo",
+       "Chemistry",
+       "1",
+       "1",
+       "5.80"
+      ],
+      [
+       "Hugo",
+       "English",
+       "1",
+       "1",
+       "6.90"
+      ],
+      [
+       "Hugo",
+       "Math",
+       "2",
+       "2",
+       "5.80"
+      ],
+      [
+       "Hugo",
+       "Physics",
+       "2",
+       "2",
+       "4.80"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT * FROM report_card WHERE student = 'Hugo'",
+     "columnas": [
+      {
+       "nombre": "student",
+       "tipo": "text"
+      },
+      {
+       "nombre": "subject",
+       "tipo": "text"
+      },
+      {
+       "nombre": "exams",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "with_grade",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "average",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "Hugo",
+       "Chemistry",
+       "1",
+       "1",
+       "5.80"
+      ],
+      [
+       "Hugo",
+       "English",
+       "1",
+       "1",
+       "6.90"
+      ],
+      [
+       "Hugo",
+       "Math",
+       "2",
+       "2",
+       "5.80"
+      ],
+      [
+       "Hugo",
+       "Physics",
+       "2",
+       "2",
+       "4.80"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT * FROM report_card WHERE student = 'Hugo' ORDER BY subject",
+     "columnas": [
+      {
+       "nombre": "student",
+       "tipo": "text"
+      },
+      {
+       "nombre": "subject",
+       "tipo": "text"
+      },
+      {
+       "nombre": "exams",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "with_grade",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "average",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "Hugo",
+       "Chemistry",
+       "1",
+       "1",
+       "5.80"
+      ],
+      [
+       "Hugo",
+       "English",
+       "1",
+       "1",
+       "6.90"
+      ],
+      [
+       "Hugo",
+       "Math",
+       "2",
+       "2",
+       "5.80"
+      ],
+      [
+       "Hugo",
+       "Physics",
+       "2",
+       "2",
+       "4.80"
+      ]
+     ],
+     "total": 4
+    }
+   ]
+  },
+  {
+   "inicio": 497,
+   "fin": 564,
+   "salida": " student | subject | exams | with_grade | average \n---------+---------+-------+------------+---------\n Nora    | Math    |     2 |          1 |    6.80\n Pau     | English |     1 |          0 |        \n(2 rows)\n\n",
+   "vistas": [
+    "report_card"
+   ],
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     497,
+     505
+    ],
+    "FROM": [
+     506,
+     522
+    ],
+    "WHERE": [
+     523,
+     547
+    ],
+    "ORDER BY": [
+     548,
+     564
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, with_grade < exams AS \"__where\" FROM report_card",
+     "columnas": [
+      {
+       "nombre": "student",
+       "tipo": "text"
+      },
+      {
+       "nombre": "subject",
+       "tipo": "text"
+      },
+      {
+       "nombre": "exams",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "with_grade",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "average",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "Chemistry",
+       "1",
+       "1",
+       "9.50",
+       "f"
+      ],
+      [
+       "Aisha",
+       "English",
+       "1",
+       "1",
+       "8.40",
+       "f"
+      ],
+      [
+       "Aisha",
+       "Math",
+       "2",
+       "2",
+       "9.44",
+       "f"
+      ],
+      [
+       "Aisha",
+       "Physics",
+       "2",
+       "2",
+       "8.90",
+       "f"
+      ],
+      [
+       "Elena",
+       "Chemistry",
+       "1",
+       "1",
+       "6.80",
+       "f"
+      ],
+      [
+       "Elena",
+       "English",
+       "1",
+       "1",
+       "9.10",
+       "f"
+      ],
+      [
+       "Elena",
+       "Math",
+       "2",
+       "2",
+       "7.34",
+       "f"
+      ],
+      [
+       "Elena",
+       "Physics",
+       "2",
+       "2",
+       "6.75",
+       "f"
+      ],
+      [
+       "Hugo",
+       "Chemistry",
+       "1",
+       "1",
+       "5.80",
+       "f"
+      ],
+      [
+       "Hugo",
+       "English",
+       "1",
+       "1",
+       "6.90",
+       "f"
+      ],
+      [
+       "Hugo",
+       "Math",
+       "2",
+       "2",
+       "5.80",
+       "f"
+      ],
+      [
+       "Hugo",
+       "Physics",
+       "2",
+       "2",
+       "4.80",
+       "f"
+      ],
+      [
+       "Iker",
+       "Chemistry",
+       "1",
+       "1",
+       "6.20",
+       "f"
+      ],
+      [
+       "Iker",
+       "English",
+       "1",
+       "1",
+       "7.30",
+       "f"
+      ],
+      [
+       "Iker",
+       "Math",
+       "2",
+       "2",
+       "6.88",
+       "f"
+      ],
+      [
+       "Iker",
+       "Physics",
+       "2",
+       "2",
+       "6.80",
+       "f"
+      ],
+      [
+       "Lucía",
+       "Chemistry",
+       "1",
+       "1",
+       "7.40",
+       "f"
+      ],
+      [
+       "Lucía",
+       "English",
+       "1",
+       "1",
+       "8.80",
+       "f"
+      ],
+      [
+       "Lucía",
+       "Math",
+       "2",
+       "2",
+       "8.80",
+       "f"
+      ],
+      [
+       "Lucía",
+       "Physics",
+       "2",
+       "2",
+       "8.05",
+       "f"
+      ],
+      [
+       "Marc",
+       "Chemistry",
+       "1",
+       "1",
+       "5.20",
+       "f"
+      ],
+      [
+       "Marc",
+       "English",
+       "1",
+       "1",
+       "6.50",
+       "f"
+      ],
+      [
+       "Marc",
+       "Math",
+       "2",
+       "2",
+       "5.70",
+       "f"
+      ],
+      [
+       "Marc",
+       "Physics",
+       "2",
+       "2",
+       "4.80",
+       "f"
+      ],
+      [
+       "Nora",
+       "Chemistry",
+       "1",
+       "1",
+       "8.10",
+       "f"
+      ],
+      [
+       "Nora",
+       "English",
+       "1",
+       "1",
+       "7.70",
+       "f"
+      ],
+      [
+       "Nora",
+       "Math",
+       "2",
+       "1",
+       "6.80",
+       "t"
+      ],
+      [
+       "Nora",
+       "Physics",
+       "2",
+       "2",
+       "6.80",
+       "f"
+      ],
+      [
+       "Pau",
+       "Chemistry",
+       "1",
+       "1",
+       "3.90",
+       "f"
+      ],
+      [
+       "Pau",
+       "English",
+       "1",
+       "0",
+       null,
+       "t"
+      ],
+      [
+       "Pau",
+       "Math",
+       "2",
+       "2",
+       "5.16",
+       "f"
+      ],
+      [
+       "Pau",
+       "Physics",
+       "2",
+       "2",
+       "5.10",
+       "f"
+      ]
+     ],
+     "total": 32
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM report_card WHERE with_grade < exams",
+     "columnas": [
+      {
+       "nombre": "student",
+       "tipo": "text"
+      },
+      {
+       "nombre": "subject",
+       "tipo": "text"
+      },
+      {
+       "nombre": "exams",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "with_grade",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "average",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "Nora",
+       "Math",
+       "2",
+       "1",
+       "6.80"
+      ],
+      [
+       "Pau",
+       "English",
+       "1",
+       "0",
+       null
+      ]
+     ],
+     "total": 2
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT * FROM report_card WHERE with_grade < exams",
+     "columnas": [
+      {
+       "nombre": "student",
+       "tipo": "text"
+      },
+      {
+       "nombre": "subject",
+       "tipo": "text"
+      },
+      {
+       "nombre": "exams",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "with_grade",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "average",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "Nora",
+       "Math",
+       "2",
+       "1",
+       "6.80"
+      ],
+      [
+       "Pau",
+       "English",
+       "1",
+       "0",
+       null
+      ]
+     ],
+     "total": 2
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT * FROM report_card WHERE with_grade < exams ORDER BY student",
+     "columnas": [
+      {
+       "nombre": "student",
+       "tipo": "text"
+      },
+      {
+       "nombre": "subject",
+       "tipo": "text"
+      },
+      {
+       "nombre": "exams",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "with_grade",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "average",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "Nora",
+       "Math",
+       "2",
+       "1",
+       "6.80"
+      ],
+      [
+       "Pau",
+       "English",
+       "1",
+       "0",
+       null
+      ]
+     ],
+     "total": 2
+    }
+   ]
+  }
+ ]
+}

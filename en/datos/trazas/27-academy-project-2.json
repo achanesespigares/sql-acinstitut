@@ -1,0 +1,3159 @@
+{
+ "codigo": "SELECT s.name, en.class, en.during\nFROM enrollments en\nJOIN students s ON s.id = en.student\nWHERE s.name = 'Hugo';\nSELECT s.name\nFROM enrollments en\nJOIN students s ON s.id = en.student\nWHERE en.class = '2A' AND en.during @> DATE '2026-11-15'\nORDER BY s.name;\nSELECT s.name\nFROM enrollments en\nJOIN students s ON s.id = en.student\nWHERE en.class = '2A' AND en.during @> DATE '2027-02-01'\nORDER BY s.name;\nINSERT INTO enrollments VALUES (6, '2B', '[2027-03-01,)');\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 113,
+   "salida": " name | class |         during          \n------+-------+-------------------------\n Hugo | 2B    | [2026-09-14,2027-01-11)\n Hugo | 2A    | [2027-01-11,)\n(2 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     34
+    ],
+    "FROM": [
+     35,
+     54
+    ],
+    "JOIN·1": [
+     55,
+     70
+    ],
+    "ON·1": [
+     71,
+     91
+    ],
+    "WHERE": [
+     92,
+     113
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM enrollments AS en",
+     "columnas": [
+      {
+       "nombre": "student",
+       "tipo": "integer",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "during",
+       "tipo": "daterange",
+       "origen": "enrollments"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "2A",
+       "[2026-09-14,)"
+      ],
+      [
+       "2",
+       "2A",
+       "[2026-09-14,)"
+      ],
+      [
+       "5",
+       "2A",
+       "[2026-09-14,)"
+      ],
+      [
+       "7",
+       "2A",
+       "[2026-09-14,)"
+      ],
+      [
+       "3",
+       "2B",
+       "[2026-09-14,)"
+      ],
+      [
+       "4",
+       "2B",
+       "[2026-09-14,)"
+      ],
+      [
+       "8",
+       "2B",
+       "[2026-09-14,)"
+      ],
+      [
+       "6",
+       "2B",
+       "[2026-09-14,2027-01-11)"
+      ],
+      [
+       "6",
+       "2A",
+       "[2027-01-11,)"
+      ]
+     ],
+     "total": 9
+    },
+    {
+     "etapa": "JOIN",
+     "consulta": "SELECT *, s.id = en.student AS \"__on\" FROM enrollments AS en CROSS JOIN students AS s",
+     "join": 1,
+     "tabla": "students AS s",
+     "columnas": [
+      {
+       "nombre": "student",
+       "tipo": "integer",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "during",
+       "tipo": "daterange",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "students"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "birth_date",
+       "tipo": "date",
+       "origen": "students"
+      },
+      {
+       "nombre": "email",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "__on",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "2A",
+       "[2026-09-14,)",
+       "1",
+       "Lucía",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "t"
+      ],
+      [
+       "1",
+       "2A",
+       "[2026-09-14,)",
+       "2",
+       "Marc",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "f"
+      ],
+      [
+       "1",
+       "2A",
+       "[2026-09-14,)",
+       "3",
+       "Aisha",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "f"
+      ],
+      [
+       "1",
+       "2A",
+       "[2026-09-14,)",
+       "4",
+       "Pau",
+       "2007-02-14",
+       "pau.serra@school.test",
+       "f"
+      ],
+      [
+       "1",
+       "2A",
+       "[2026-09-14,)",
+       "5",
+       "Elena",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "f"
+      ],
+      [
+       "1",
+       "2A",
+       "[2026-09-14,)",
+       "6",
+       "Hugo",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "f"
+      ],
+      [
+       "1",
+       "2A",
+       "[2026-09-14,)",
+       "7",
+       "Nora",
+       "2008-04-03",
+       null,
+       "f"
+      ],
+      [
+       "1",
+       "2A",
+       "[2026-09-14,)",
+       "8",
+       "Iker",
+       "2006-06-18",
+       "iker.sanz@mail.test",
+       "f"
+      ],
+      [
+       "2",
+       "2A",
+       "[2026-09-14,)",
+       "1",
+       "Lucía",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "f"
+      ],
+      [
+       "2",
+       "2A",
+       "[2026-09-14,)",
+       "2",
+       "Marc",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "t"
+      ],
+      [
+       "2",
+       "2A",
+       "[2026-09-14,)",
+       "3",
+       "Aisha",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "f"
+      ],
+      [
+       "2",
+       "2A",
+       "[2026-09-14,)",
+       "4",
+       "Pau",
+       "2007-02-14",
+       "pau.serra@school.test",
+       "f"
+      ],
+      [
+       "2",
+       "2A",
+       "[2026-09-14,)",
+       "5",
+       "Elena",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "f"
+      ],
+      [
+       "2",
+       "2A",
+       "[2026-09-14,)",
+       "6",
+       "Hugo",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "f"
+      ],
+      [
+       "2",
+       "2A",
+       "[2026-09-14,)",
+       "7",
+       "Nora",
+       "2008-04-03",
+       null,
+       "f"
+      ],
+      [
+       "2",
+       "2A",
+       "[2026-09-14,)",
+       "8",
+       "Iker",
+       "2006-06-18",
+       "iker.sanz@mail.test",
+       "f"
+      ],
+      [
+       "5",
+       "2A",
+       "[2026-09-14,)",
+       "1",
+       "Lucía",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "f"
+      ],
+      [
+       "5",
+       "2A",
+       "[2026-09-14,)",
+       "2",
+       "Marc",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "f"
+      ],
+      [
+       "5",
+       "2A",
+       "[2026-09-14,)",
+       "3",
+       "Aisha",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "f"
+      ],
+      [
+       "5",
+       "2A",
+       "[2026-09-14,)",
+       "4",
+       "Pau",
+       "2007-02-14",
+       "pau.serra@school.test",
+       "f"
+      ],
+      [
+       "5",
+       "2A",
+       "[2026-09-14,)",
+       "5",
+       "Elena",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "t"
+      ],
+      [
+       "5",
+       "2A",
+       "[2026-09-14,)",
+       "6",
+       "Hugo",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "f"
+      ],
+      [
+       "5",
+       "2A",
+       "[2026-09-14,)",
+       "7",
+       "Nora",
+       "2008-04-03",
+       null,
+       "f"
+      ],
+      [
+       "5",
+       "2A",
+       "[2026-09-14,)",
+       "8",
+       "Iker",
+       "2006-06-18",
+       "iker.sanz@mail.test",
+       "f"
+      ],
+      [
+       "7",
+       "2A",
+       "[2026-09-14,)",
+       "1",
+       "Lucía",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "f"
+      ],
+      [
+       "7",
+       "2A",
+       "[2026-09-14,)",
+       "2",
+       "Marc",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "f"
+      ],
+      [
+       "7",
+       "2A",
+       "[2026-09-14,)",
+       "3",
+       "Aisha",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "f"
+      ],
+      [
+       "7",
+       "2A",
+       "[2026-09-14,)",
+       "4",
+       "Pau",
+       "2007-02-14",
+       "pau.serra@school.test",
+       "f"
+      ],
+      [
+       "7",
+       "2A",
+       "[2026-09-14,)",
+       "5",
+       "Elena",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "f"
+      ],
+      [
+       "7",
+       "2A",
+       "[2026-09-14,)",
+       "6",
+       "Hugo",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "f"
+      ],
+      [
+       "7",
+       "2A",
+       "[2026-09-14,)",
+       "7",
+       "Nora",
+       "2008-04-03",
+       null,
+       "t"
+      ],
+      [
+       "7",
+       "2A",
+       "[2026-09-14,)",
+       "8",
+       "Iker",
+       "2006-06-18",
+       "iker.sanz@mail.test",
+       "f"
+      ],
+      [
+       "3",
+       "2B",
+       "[2026-09-14,)",
+       "1",
+       "Lucía",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "f"
+      ],
+      [
+       "3",
+       "2B",
+       "[2026-09-14,)",
+       "2",
+       "Marc",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "f"
+      ],
+      [
+       "3",
+       "2B",
+       "[2026-09-14,)",
+       "3",
+       "Aisha",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "t"
+      ],
+      [
+       "3",
+       "2B",
+       "[2026-09-14,)",
+       "4",
+       "Pau",
+       "2007-02-14",
+       "pau.serra@school.test",
+       "f"
+      ],
+      [
+       "3",
+       "2B",
+       "[2026-09-14,)",
+       "5",
+       "Elena",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "f"
+      ],
+      [
+       "3",
+       "2B",
+       "[2026-09-14,)",
+       "6",
+       "Hugo",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "f"
+      ],
+      [
+       "3",
+       "2B",
+       "[2026-09-14,)",
+       "7",
+       "Nora",
+       "2008-04-03",
+       null,
+       "f"
+      ],
+      [
+       "3",
+       "2B",
+       "[2026-09-14,)",
+       "8",
+       "Iker",
+       "2006-06-18",
+       "iker.sanz@mail.test",
+       "f"
+      ],
+      [
+       "4",
+       "2B",
+       "[2026-09-14,)",
+       "1",
+       "Lucía",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "f"
+      ],
+      [
+       "4",
+       "2B",
+       "[2026-09-14,)",
+       "2",
+       "Marc",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "f"
+      ],
+      [
+       "4",
+       "2B",
+       "[2026-09-14,)",
+       "3",
+       "Aisha",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "f"
+      ],
+      [
+       "4",
+       "2B",
+       "[2026-09-14,)",
+       "4",
+       "Pau",
+       "2007-02-14",
+       "pau.serra@school.test",
+       "t"
+      ],
+      [
+       "4",
+       "2B",
+       "[2026-09-14,)",
+       "5",
+       "Elena",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "f"
+      ],
+      [
+       "4",
+       "2B",
+       "[2026-09-14,)",
+       "6",
+       "Hugo",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "f"
+      ],
+      [
+       "4",
+       "2B",
+       "[2026-09-14,)",
+       "7",
+       "Nora",
+       "2008-04-03",
+       null,
+       "f"
+      ],
+      [
+       "4",
+       "2B",
+       "[2026-09-14,)",
+       "8",
+       "Iker",
+       "2006-06-18",
+       "iker.sanz@mail.test",
+       "f"
+      ],
+      [
+       "8",
+       "2B",
+       "[2026-09-14,)",
+       "1",
+       "Lucía",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "f"
+      ],
+      [
+       "8",
+       "2B",
+       "[2026-09-14,)",
+       "2",
+       "Marc",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "f"
+      ],
+      [
+       "8",
+       "2B",
+       "[2026-09-14,)",
+       "3",
+       "Aisha",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "f"
+      ],
+      [
+       "8",
+       "2B",
+       "[2026-09-14,)",
+       "4",
+       "Pau",
+       "2007-02-14",
+       "pau.serra@school.test",
+       "f"
+      ],
+      [
+       "8",
+       "2B",
+       "[2026-09-14,)",
+       "5",
+       "Elena",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "f"
+      ],
+      [
+       "8",
+       "2B",
+       "[2026-09-14,)",
+       "6",
+       "Hugo",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "f"
+      ],
+      [
+       "8",
+       "2B",
+       "[2026-09-14,)",
+       "7",
+       "Nora",
+       "2008-04-03",
+       null,
+       "f"
+      ],
+      [
+       "8",
+       "2B",
+       "[2026-09-14,)",
+       "8",
+       "Iker",
+       "2006-06-18",
+       "iker.sanz@mail.test",
+       "t"
+      ],
+      [
+       "6",
+       "2B",
+       "[2026-09-14,2027-01-11)",
+       "1",
+       "Lucía",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "f"
+      ],
+      [
+       "6",
+       "2B",
+       "[2026-09-14,2027-01-11)",
+       "2",
+       "Marc",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "f"
+      ],
+      [
+       "6",
+       "2B",
+       "[2026-09-14,2027-01-11)",
+       "3",
+       "Aisha",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "f"
+      ],
+      [
+       "6",
+       "2B",
+       "[2026-09-14,2027-01-11)",
+       "4",
+       "Pau",
+       "2007-02-14",
+       "pau.serra@school.test",
+       "f"
+      ]
+     ],
+     "total": 72,
+     "recuentos": {
+      "__on": {
+       "t": 9,
+       "f": 63,
+       "nulo": 0
+      }
+     }
+    },
+    {
+     "etapa": "ON",
+     "consulta": "SELECT *, s.name = 'Hugo' AS \"__where\" FROM enrollments AS en JOIN students AS s ON s.id = en.student",
+     "join": 1,
+     "tabla": "students AS s",
+     "cruzado": false,
+     "columnas": [
+      {
+       "nombre": "student",
+       "tipo": "integer",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "during",
+       "tipo": "daterange",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "students"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "birth_date",
+       "tipo": "date",
+       "origen": "students"
+      },
+      {
+       "nombre": "email",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "2A",
+       "[2026-09-14,)",
+       "1",
+       "Lucía",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "f"
+      ],
+      [
+       "2",
+       "2A",
+       "[2026-09-14,)",
+       "2",
+       "Marc",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "f"
+      ],
+      [
+       "5",
+       "2A",
+       "[2026-09-14,)",
+       "5",
+       "Elena",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "f"
+      ],
+      [
+       "7",
+       "2A",
+       "[2026-09-14,)",
+       "7",
+       "Nora",
+       "2008-04-03",
+       null,
+       "f"
+      ],
+      [
+       "3",
+       "2B",
+       "[2026-09-14,)",
+       "3",
+       "Aisha",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "f"
+      ],
+      [
+       "4",
+       "2B",
+       "[2026-09-14,)",
+       "4",
+       "Pau",
+       "2007-02-14",
+       "pau.serra@school.test",
+       "f"
+      ],
+      [
+       "8",
+       "2B",
+       "[2026-09-14,)",
+       "8",
+       "Iker",
+       "2006-06-18",
+       "iker.sanz@mail.test",
+       "f"
+      ],
+      [
+       "6",
+       "2B",
+       "[2026-09-14,2027-01-11)",
+       "6",
+       "Hugo",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "t"
+      ],
+      [
+       "6",
+       "2A",
+       "[2027-01-11,)",
+       "6",
+       "Hugo",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "t"
+      ]
+     ],
+     "total": 9
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM enrollments AS en JOIN students AS s ON s.id = en.student WHERE s.name = 'Hugo'",
+     "columnas": [
+      {
+       "nombre": "student",
+       "tipo": "integer",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "during",
+       "tipo": "daterange",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "students"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "birth_date",
+       "tipo": "date",
+       "origen": "students"
+      },
+      {
+       "nombre": "email",
+       "tipo": "text",
+       "origen": "students"
+      }
+     ],
+     "filas": [
+      [
+       "6",
+       "2B",
+       "[2026-09-14,2027-01-11)",
+       "6",
+       "Hugo",
+       "2008-12-20",
+       "hugo.lopez@school.test"
+      ],
+      [
+       "6",
+       "2A",
+       "[2027-01-11,)",
+       "6",
+       "Hugo",
+       "2008-12-20",
+       "hugo.lopez@school.test"
+      ]
+     ],
+     "total": 2
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT s.name, en.class, en.during FROM enrollments AS en JOIN students AS s ON s.id = en.student WHERE s.name = 'Hugo'",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "during",
+       "tipo": "daterange",
+       "origen": "enrollments"
+      }
+     ],
+     "filas": [
+      [
+       "Hugo",
+       "2B",
+       "[2026-09-14,2027-01-11)"
+      ],
+      [
+       "Hugo",
+       "2A",
+       "[2027-01-11,)"
+      ]
+     ],
+     "total": 2
+    }
+   ]
+  },
+  {
+   "inicio": 115,
+   "fin": 258,
+   "salida": " name  \n-------\n Elena\n Lucía\n Marc\n Nora\n(4 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     115,
+     128
+    ],
+    "FROM": [
+     129,
+     148
+    ],
+    "JOIN·1": [
+     149,
+     164
+    ],
+    "ON·1": [
+     165,
+     185
+    ],
+    "WHERE": [
+     186,
+     242
+    ],
+    "ORDER BY": [
+     243,
+     258
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM enrollments AS en",
+     "columnas": [
+      {
+       "nombre": "student",
+       "tipo": "integer",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "during",
+       "tipo": "daterange",
+       "origen": "enrollments"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "2A",
+       "[2026-09-14,)"
+      ],
+      [
+       "2",
+       "2A",
+       "[2026-09-14,)"
+      ],
+      [
+       "5",
+       "2A",
+       "[2026-09-14,)"
+      ],
+      [
+       "7",
+       "2A",
+       "[2026-09-14,)"
+      ],
+      [
+       "3",
+       "2B",
+       "[2026-09-14,)"
+      ],
+      [
+       "4",
+       "2B",
+       "[2026-09-14,)"
+      ],
+      [
+       "8",
+       "2B",
+       "[2026-09-14,)"
+      ],
+      [
+       "6",
+       "2B",
+       "[2026-09-14,2027-01-11)"
+      ],
+      [
+       "6",
+       "2A",
+       "[2027-01-11,)"
+      ]
+     ],
+     "total": 9
+    },
+    {
+     "etapa": "JOIN",
+     "consulta": "SELECT *, s.id = en.student AS \"__on\" FROM enrollments AS en CROSS JOIN students AS s",
+     "join": 1,
+     "tabla": "students AS s",
+     "columnas": [
+      {
+       "nombre": "student",
+       "tipo": "integer",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "during",
+       "tipo": "daterange",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "students"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "birth_date",
+       "tipo": "date",
+       "origen": "students"
+      },
+      {
+       "nombre": "email",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "__on",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "2A",
+       "[2026-09-14,)",
+       "1",
+       "Lucía",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "t"
+      ],
+      [
+       "1",
+       "2A",
+       "[2026-09-14,)",
+       "2",
+       "Marc",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "f"
+      ],
+      [
+       "1",
+       "2A",
+       "[2026-09-14,)",
+       "3",
+       "Aisha",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "f"
+      ],
+      [
+       "1",
+       "2A",
+       "[2026-09-14,)",
+       "4",
+       "Pau",
+       "2007-02-14",
+       "pau.serra@school.test",
+       "f"
+      ],
+      [
+       "1",
+       "2A",
+       "[2026-09-14,)",
+       "5",
+       "Elena",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "f"
+      ],
+      [
+       "1",
+       "2A",
+       "[2026-09-14,)",
+       "6",
+       "Hugo",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "f"
+      ],
+      [
+       "1",
+       "2A",
+       "[2026-09-14,)",
+       "7",
+       "Nora",
+       "2008-04-03",
+       null,
+       "f"
+      ],
+      [
+       "1",
+       "2A",
+       "[2026-09-14,)",
+       "8",
+       "Iker",
+       "2006-06-18",
+       "iker.sanz@mail.test",
+       "f"
+      ],
+      [
+       "2",
+       "2A",
+       "[2026-09-14,)",
+       "1",
+       "Lucía",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "f"
+      ],
+      [
+       "2",
+       "2A",
+       "[2026-09-14,)",
+       "2",
+       "Marc",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "t"
+      ],
+      [
+       "2",
+       "2A",
+       "[2026-09-14,)",
+       "3",
+       "Aisha",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "f"
+      ],
+      [
+       "2",
+       "2A",
+       "[2026-09-14,)",
+       "4",
+       "Pau",
+       "2007-02-14",
+       "pau.serra@school.test",
+       "f"
+      ],
+      [
+       "2",
+       "2A",
+       "[2026-09-14,)",
+       "5",
+       "Elena",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "f"
+      ],
+      [
+       "2",
+       "2A",
+       "[2026-09-14,)",
+       "6",
+       "Hugo",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "f"
+      ],
+      [
+       "2",
+       "2A",
+       "[2026-09-14,)",
+       "7",
+       "Nora",
+       "2008-04-03",
+       null,
+       "f"
+      ],
+      [
+       "2",
+       "2A",
+       "[2026-09-14,)",
+       "8",
+       "Iker",
+       "2006-06-18",
+       "iker.sanz@mail.test",
+       "f"
+      ],
+      [
+       "5",
+       "2A",
+       "[2026-09-14,)",
+       "1",
+       "Lucía",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "f"
+      ],
+      [
+       "5",
+       "2A",
+       "[2026-09-14,)",
+       "2",
+       "Marc",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "f"
+      ],
+      [
+       "5",
+       "2A",
+       "[2026-09-14,)",
+       "3",
+       "Aisha",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "f"
+      ],
+      [
+       "5",
+       "2A",
+       "[2026-09-14,)",
+       "4",
+       "Pau",
+       "2007-02-14",
+       "pau.serra@school.test",
+       "f"
+      ],
+      [
+       "5",
+       "2A",
+       "[2026-09-14,)",
+       "5",
+       "Elena",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "t"
+      ],
+      [
+       "5",
+       "2A",
+       "[2026-09-14,)",
+       "6",
+       "Hugo",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "f"
+      ],
+      [
+       "5",
+       "2A",
+       "[2026-09-14,)",
+       "7",
+       "Nora",
+       "2008-04-03",
+       null,
+       "f"
+      ],
+      [
+       "5",
+       "2A",
+       "[2026-09-14,)",
+       "8",
+       "Iker",
+       "2006-06-18",
+       "iker.sanz@mail.test",
+       "f"
+      ],
+      [
+       "7",
+       "2A",
+       "[2026-09-14,)",
+       "1",
+       "Lucía",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "f"
+      ],
+      [
+       "7",
+       "2A",
+       "[2026-09-14,)",
+       "2",
+       "Marc",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "f"
+      ],
+      [
+       "7",
+       "2A",
+       "[2026-09-14,)",
+       "3",
+       "Aisha",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "f"
+      ],
+      [
+       "7",
+       "2A",
+       "[2026-09-14,)",
+       "4",
+       "Pau",
+       "2007-02-14",
+       "pau.serra@school.test",
+       "f"
+      ],
+      [
+       "7",
+       "2A",
+       "[2026-09-14,)",
+       "5",
+       "Elena",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "f"
+      ],
+      [
+       "7",
+       "2A",
+       "[2026-09-14,)",
+       "6",
+       "Hugo",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "f"
+      ],
+      [
+       "7",
+       "2A",
+       "[2026-09-14,)",
+       "7",
+       "Nora",
+       "2008-04-03",
+       null,
+       "t"
+      ],
+      [
+       "7",
+       "2A",
+       "[2026-09-14,)",
+       "8",
+       "Iker",
+       "2006-06-18",
+       "iker.sanz@mail.test",
+       "f"
+      ],
+      [
+       "3",
+       "2B",
+       "[2026-09-14,)",
+       "1",
+       "Lucía",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "f"
+      ],
+      [
+       "3",
+       "2B",
+       "[2026-09-14,)",
+       "2",
+       "Marc",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "f"
+      ],
+      [
+       "3",
+       "2B",
+       "[2026-09-14,)",
+       "3",
+       "Aisha",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "t"
+      ],
+      [
+       "3",
+       "2B",
+       "[2026-09-14,)",
+       "4",
+       "Pau",
+       "2007-02-14",
+       "pau.serra@school.test",
+       "f"
+      ],
+      [
+       "3",
+       "2B",
+       "[2026-09-14,)",
+       "5",
+       "Elena",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "f"
+      ],
+      [
+       "3",
+       "2B",
+       "[2026-09-14,)",
+       "6",
+       "Hugo",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "f"
+      ],
+      [
+       "3",
+       "2B",
+       "[2026-09-14,)",
+       "7",
+       "Nora",
+       "2008-04-03",
+       null,
+       "f"
+      ],
+      [
+       "3",
+       "2B",
+       "[2026-09-14,)",
+       "8",
+       "Iker",
+       "2006-06-18",
+       "iker.sanz@mail.test",
+       "f"
+      ],
+      [
+       "4",
+       "2B",
+       "[2026-09-14,)",
+       "1",
+       "Lucía",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "f"
+      ],
+      [
+       "4",
+       "2B",
+       "[2026-09-14,)",
+       "2",
+       "Marc",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "f"
+      ],
+      [
+       "4",
+       "2B",
+       "[2026-09-14,)",
+       "3",
+       "Aisha",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "f"
+      ],
+      [
+       "4",
+       "2B",
+       "[2026-09-14,)",
+       "4",
+       "Pau",
+       "2007-02-14",
+       "pau.serra@school.test",
+       "t"
+      ],
+      [
+       "4",
+       "2B",
+       "[2026-09-14,)",
+       "5",
+       "Elena",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "f"
+      ],
+      [
+       "4",
+       "2B",
+       "[2026-09-14,)",
+       "6",
+       "Hugo",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "f"
+      ],
+      [
+       "4",
+       "2B",
+       "[2026-09-14,)",
+       "7",
+       "Nora",
+       "2008-04-03",
+       null,
+       "f"
+      ],
+      [
+       "4",
+       "2B",
+       "[2026-09-14,)",
+       "8",
+       "Iker",
+       "2006-06-18",
+       "iker.sanz@mail.test",
+       "f"
+      ],
+      [
+       "8",
+       "2B",
+       "[2026-09-14,)",
+       "1",
+       "Lucía",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "f"
+      ],
+      [
+       "8",
+       "2B",
+       "[2026-09-14,)",
+       "2",
+       "Marc",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "f"
+      ],
+      [
+       "8",
+       "2B",
+       "[2026-09-14,)",
+       "3",
+       "Aisha",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "f"
+      ],
+      [
+       "8",
+       "2B",
+       "[2026-09-14,)",
+       "4",
+       "Pau",
+       "2007-02-14",
+       "pau.serra@school.test",
+       "f"
+      ],
+      [
+       "8",
+       "2B",
+       "[2026-09-14,)",
+       "5",
+       "Elena",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "f"
+      ],
+      [
+       "8",
+       "2B",
+       "[2026-09-14,)",
+       "6",
+       "Hugo",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "f"
+      ],
+      [
+       "8",
+       "2B",
+       "[2026-09-14,)",
+       "7",
+       "Nora",
+       "2008-04-03",
+       null,
+       "f"
+      ],
+      [
+       "8",
+       "2B",
+       "[2026-09-14,)",
+       "8",
+       "Iker",
+       "2006-06-18",
+       "iker.sanz@mail.test",
+       "t"
+      ],
+      [
+       "6",
+       "2B",
+       "[2026-09-14,2027-01-11)",
+       "1",
+       "Lucía",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "f"
+      ],
+      [
+       "6",
+       "2B",
+       "[2026-09-14,2027-01-11)",
+       "2",
+       "Marc",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "f"
+      ],
+      [
+       "6",
+       "2B",
+       "[2026-09-14,2027-01-11)",
+       "3",
+       "Aisha",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "f"
+      ],
+      [
+       "6",
+       "2B",
+       "[2026-09-14,2027-01-11)",
+       "4",
+       "Pau",
+       "2007-02-14",
+       "pau.serra@school.test",
+       "f"
+      ]
+     ],
+     "total": 72,
+     "recuentos": {
+      "__on": {
+       "t": 9,
+       "f": 63,
+       "nulo": 0
+      }
+     }
+    },
+    {
+     "etapa": "ON",
+     "consulta": "SELECT *, en.class = '2A' AND en.during @> CAST('2026-11-15' AS DATE) AS \"__where\" FROM enrollments AS en JOIN students AS s ON s.id = en.student",
+     "join": 1,
+     "tabla": "students AS s",
+     "cruzado": false,
+     "columnas": [
+      {
+       "nombre": "student",
+       "tipo": "integer",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "during",
+       "tipo": "daterange",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "students"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "birth_date",
+       "tipo": "date",
+       "origen": "students"
+      },
+      {
+       "nombre": "email",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "2A",
+       "[2026-09-14,)",
+       "1",
+       "Lucía",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "t"
+      ],
+      [
+       "2",
+       "2A",
+       "[2026-09-14,)",
+       "2",
+       "Marc",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "t"
+      ],
+      [
+       "5",
+       "2A",
+       "[2026-09-14,)",
+       "5",
+       "Elena",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "t"
+      ],
+      [
+       "7",
+       "2A",
+       "[2026-09-14,)",
+       "7",
+       "Nora",
+       "2008-04-03",
+       null,
+       "t"
+      ],
+      [
+       "3",
+       "2B",
+       "[2026-09-14,)",
+       "3",
+       "Aisha",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "f"
+      ],
+      [
+       "4",
+       "2B",
+       "[2026-09-14,)",
+       "4",
+       "Pau",
+       "2007-02-14",
+       "pau.serra@school.test",
+       "f"
+      ],
+      [
+       "8",
+       "2B",
+       "[2026-09-14,)",
+       "8",
+       "Iker",
+       "2006-06-18",
+       "iker.sanz@mail.test",
+       "f"
+      ],
+      [
+       "6",
+       "2B",
+       "[2026-09-14,2027-01-11)",
+       "6",
+       "Hugo",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "f"
+      ],
+      [
+       "6",
+       "2A",
+       "[2027-01-11,)",
+       "6",
+       "Hugo",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "f"
+      ]
+     ],
+     "total": 9
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM enrollments AS en JOIN students AS s ON s.id = en.student WHERE en.class = '2A' AND en.during @> CAST('2026-11-15' AS DATE)",
+     "columnas": [
+      {
+       "nombre": "student",
+       "tipo": "integer",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "during",
+       "tipo": "daterange",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "students"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "birth_date",
+       "tipo": "date",
+       "origen": "students"
+      },
+      {
+       "nombre": "email",
+       "tipo": "text",
+       "origen": "students"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "2A",
+       "[2026-09-14,)",
+       "1",
+       "Lucía",
+       "2009-03-12",
+       "lucia.martin@school.test"
+      ],
+      [
+       "2",
+       "2A",
+       "[2026-09-14,)",
+       "2",
+       "Marc",
+       "2008-05-30",
+       "marc.puig@mail.test"
+      ],
+      [
+       "5",
+       "2A",
+       "[2026-09-14,)",
+       "5",
+       "Elena",
+       "2008-02-29",
+       "elena.ruiz@edu.test"
+      ],
+      [
+       "7",
+       "2A",
+       "[2026-09-14,)",
+       "7",
+       "Nora",
+       "2008-04-03",
+       null
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT s.name FROM enrollments AS en JOIN students AS s ON s.id = en.student WHERE en.class = '2A' AND en.during @> CAST('2026-11-15' AS DATE)",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "students"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía"
+      ],
+      [
+       "Marc"
+      ],
+      [
+       "Elena"
+      ],
+      [
+       "Nora"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT s.name FROM enrollments AS en JOIN students AS s ON s.id = en.student WHERE en.class = '2A' AND en.during @> CAST('2026-11-15' AS DATE) ORDER BY s.name",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "students"
+      }
+     ],
+     "filas": [
+      [
+       "Elena"
+      ],
+      [
+       "Lucía"
+      ],
+      [
+       "Marc"
+      ],
+      [
+       "Nora"
+      ]
+     ],
+     "total": 4
+    }
+   ]
+  },
+  {
+   "inicio": 260,
+   "fin": 403,
+   "salida": " name  \n-------\n Elena\n Hugo\n Lucía\n Marc\n Nora\n(5 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     260,
+     273
+    ],
+    "FROM": [
+     274,
+     293
+    ],
+    "JOIN·1": [
+     294,
+     309
+    ],
+    "ON·1": [
+     310,
+     330
+    ],
+    "WHERE": [
+     331,
+     387
+    ],
+    "ORDER BY": [
+     388,
+     403
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM enrollments AS en",
+     "columnas": [
+      {
+       "nombre": "student",
+       "tipo": "integer",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "during",
+       "tipo": "daterange",
+       "origen": "enrollments"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "2A",
+       "[2026-09-14,)"
+      ],
+      [
+       "2",
+       "2A",
+       "[2026-09-14,)"
+      ],
+      [
+       "5",
+       "2A",
+       "[2026-09-14,)"
+      ],
+      [
+       "7",
+       "2A",
+       "[2026-09-14,)"
+      ],
+      [
+       "3",
+       "2B",
+       "[2026-09-14,)"
+      ],
+      [
+       "4",
+       "2B",
+       "[2026-09-14,)"
+      ],
+      [
+       "8",
+       "2B",
+       "[2026-09-14,)"
+      ],
+      [
+       "6",
+       "2B",
+       "[2026-09-14,2027-01-11)"
+      ],
+      [
+       "6",
+       "2A",
+       "[2027-01-11,)"
+      ]
+     ],
+     "total": 9
+    },
+    {
+     "etapa": "JOIN",
+     "consulta": "SELECT *, s.id = en.student AS \"__on\" FROM enrollments AS en CROSS JOIN students AS s",
+     "join": 1,
+     "tabla": "students AS s",
+     "columnas": [
+      {
+       "nombre": "student",
+       "tipo": "integer",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "during",
+       "tipo": "daterange",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "students"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "birth_date",
+       "tipo": "date",
+       "origen": "students"
+      },
+      {
+       "nombre": "email",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "__on",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "2A",
+       "[2026-09-14,)",
+       "1",
+       "Lucía",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "t"
+      ],
+      [
+       "1",
+       "2A",
+       "[2026-09-14,)",
+       "2",
+       "Marc",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "f"
+      ],
+      [
+       "1",
+       "2A",
+       "[2026-09-14,)",
+       "3",
+       "Aisha",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "f"
+      ],
+      [
+       "1",
+       "2A",
+       "[2026-09-14,)",
+       "4",
+       "Pau",
+       "2007-02-14",
+       "pau.serra@school.test",
+       "f"
+      ],
+      [
+       "1",
+       "2A",
+       "[2026-09-14,)",
+       "5",
+       "Elena",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "f"
+      ],
+      [
+       "1",
+       "2A",
+       "[2026-09-14,)",
+       "6",
+       "Hugo",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "f"
+      ],
+      [
+       "1",
+       "2A",
+       "[2026-09-14,)",
+       "7",
+       "Nora",
+       "2008-04-03",
+       null,
+       "f"
+      ],
+      [
+       "1",
+       "2A",
+       "[2026-09-14,)",
+       "8",
+       "Iker",
+       "2006-06-18",
+       "iker.sanz@mail.test",
+       "f"
+      ],
+      [
+       "2",
+       "2A",
+       "[2026-09-14,)",
+       "1",
+       "Lucía",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "f"
+      ],
+      [
+       "2",
+       "2A",
+       "[2026-09-14,)",
+       "2",
+       "Marc",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "t"
+      ],
+      [
+       "2",
+       "2A",
+       "[2026-09-14,)",
+       "3",
+       "Aisha",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "f"
+      ],
+      [
+       "2",
+       "2A",
+       "[2026-09-14,)",
+       "4",
+       "Pau",
+       "2007-02-14",
+       "pau.serra@school.test",
+       "f"
+      ],
+      [
+       "2",
+       "2A",
+       "[2026-09-14,)",
+       "5",
+       "Elena",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "f"
+      ],
+      [
+       "2",
+       "2A",
+       "[2026-09-14,)",
+       "6",
+       "Hugo",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "f"
+      ],
+      [
+       "2",
+       "2A",
+       "[2026-09-14,)",
+       "7",
+       "Nora",
+       "2008-04-03",
+       null,
+       "f"
+      ],
+      [
+       "2",
+       "2A",
+       "[2026-09-14,)",
+       "8",
+       "Iker",
+       "2006-06-18",
+       "iker.sanz@mail.test",
+       "f"
+      ],
+      [
+       "5",
+       "2A",
+       "[2026-09-14,)",
+       "1",
+       "Lucía",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "f"
+      ],
+      [
+       "5",
+       "2A",
+       "[2026-09-14,)",
+       "2",
+       "Marc",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "f"
+      ],
+      [
+       "5",
+       "2A",
+       "[2026-09-14,)",
+       "3",
+       "Aisha",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "f"
+      ],
+      [
+       "5",
+       "2A",
+       "[2026-09-14,)",
+       "4",
+       "Pau",
+       "2007-02-14",
+       "pau.serra@school.test",
+       "f"
+      ],
+      [
+       "5",
+       "2A",
+       "[2026-09-14,)",
+       "5",
+       "Elena",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "t"
+      ],
+      [
+       "5",
+       "2A",
+       "[2026-09-14,)",
+       "6",
+       "Hugo",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "f"
+      ],
+      [
+       "5",
+       "2A",
+       "[2026-09-14,)",
+       "7",
+       "Nora",
+       "2008-04-03",
+       null,
+       "f"
+      ],
+      [
+       "5",
+       "2A",
+       "[2026-09-14,)",
+       "8",
+       "Iker",
+       "2006-06-18",
+       "iker.sanz@mail.test",
+       "f"
+      ],
+      [
+       "7",
+       "2A",
+       "[2026-09-14,)",
+       "1",
+       "Lucía",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "f"
+      ],
+      [
+       "7",
+       "2A",
+       "[2026-09-14,)",
+       "2",
+       "Marc",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "f"
+      ],
+      [
+       "7",
+       "2A",
+       "[2026-09-14,)",
+       "3",
+       "Aisha",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "f"
+      ],
+      [
+       "7",
+       "2A",
+       "[2026-09-14,)",
+       "4",
+       "Pau",
+       "2007-02-14",
+       "pau.serra@school.test",
+       "f"
+      ],
+      [
+       "7",
+       "2A",
+       "[2026-09-14,)",
+       "5",
+       "Elena",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "f"
+      ],
+      [
+       "7",
+       "2A",
+       "[2026-09-14,)",
+       "6",
+       "Hugo",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "f"
+      ],
+      [
+       "7",
+       "2A",
+       "[2026-09-14,)",
+       "7",
+       "Nora",
+       "2008-04-03",
+       null,
+       "t"
+      ],
+      [
+       "7",
+       "2A",
+       "[2026-09-14,)",
+       "8",
+       "Iker",
+       "2006-06-18",
+       "iker.sanz@mail.test",
+       "f"
+      ],
+      [
+       "3",
+       "2B",
+       "[2026-09-14,)",
+       "1",
+       "Lucía",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "f"
+      ],
+      [
+       "3",
+       "2B",
+       "[2026-09-14,)",
+       "2",
+       "Marc",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "f"
+      ],
+      [
+       "3",
+       "2B",
+       "[2026-09-14,)",
+       "3",
+       "Aisha",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "t"
+      ],
+      [
+       "3",
+       "2B",
+       "[2026-09-14,)",
+       "4",
+       "Pau",
+       "2007-02-14",
+       "pau.serra@school.test",
+       "f"
+      ],
+      [
+       "3",
+       "2B",
+       "[2026-09-14,)",
+       "5",
+       "Elena",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "f"
+      ],
+      [
+       "3",
+       "2B",
+       "[2026-09-14,)",
+       "6",
+       "Hugo",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "f"
+      ],
+      [
+       "3",
+       "2B",
+       "[2026-09-14,)",
+       "7",
+       "Nora",
+       "2008-04-03",
+       null,
+       "f"
+      ],
+      [
+       "3",
+       "2B",
+       "[2026-09-14,)",
+       "8",
+       "Iker",
+       "2006-06-18",
+       "iker.sanz@mail.test",
+       "f"
+      ],
+      [
+       "4",
+       "2B",
+       "[2026-09-14,)",
+       "1",
+       "Lucía",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "f"
+      ],
+      [
+       "4",
+       "2B",
+       "[2026-09-14,)",
+       "2",
+       "Marc",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "f"
+      ],
+      [
+       "4",
+       "2B",
+       "[2026-09-14,)",
+       "3",
+       "Aisha",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "f"
+      ],
+      [
+       "4",
+       "2B",
+       "[2026-09-14,)",
+       "4",
+       "Pau",
+       "2007-02-14",
+       "pau.serra@school.test",
+       "t"
+      ],
+      [
+       "4",
+       "2B",
+       "[2026-09-14,)",
+       "5",
+       "Elena",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "f"
+      ],
+      [
+       "4",
+       "2B",
+       "[2026-09-14,)",
+       "6",
+       "Hugo",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "f"
+      ],
+      [
+       "4",
+       "2B",
+       "[2026-09-14,)",
+       "7",
+       "Nora",
+       "2008-04-03",
+       null,
+       "f"
+      ],
+      [
+       "4",
+       "2B",
+       "[2026-09-14,)",
+       "8",
+       "Iker",
+       "2006-06-18",
+       "iker.sanz@mail.test",
+       "f"
+      ],
+      [
+       "8",
+       "2B",
+       "[2026-09-14,)",
+       "1",
+       "Lucía",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "f"
+      ],
+      [
+       "8",
+       "2B",
+       "[2026-09-14,)",
+       "2",
+       "Marc",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "f"
+      ],
+      [
+       "8",
+       "2B",
+       "[2026-09-14,)",
+       "3",
+       "Aisha",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "f"
+      ],
+      [
+       "8",
+       "2B",
+       "[2026-09-14,)",
+       "4",
+       "Pau",
+       "2007-02-14",
+       "pau.serra@school.test",
+       "f"
+      ],
+      [
+       "8",
+       "2B",
+       "[2026-09-14,)",
+       "5",
+       "Elena",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "f"
+      ],
+      [
+       "8",
+       "2B",
+       "[2026-09-14,)",
+       "6",
+       "Hugo",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "f"
+      ],
+      [
+       "8",
+       "2B",
+       "[2026-09-14,)",
+       "7",
+       "Nora",
+       "2008-04-03",
+       null,
+       "f"
+      ],
+      [
+       "8",
+       "2B",
+       "[2026-09-14,)",
+       "8",
+       "Iker",
+       "2006-06-18",
+       "iker.sanz@mail.test",
+       "t"
+      ],
+      [
+       "6",
+       "2B",
+       "[2026-09-14,2027-01-11)",
+       "1",
+       "Lucía",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "f"
+      ],
+      [
+       "6",
+       "2B",
+       "[2026-09-14,2027-01-11)",
+       "2",
+       "Marc",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "f"
+      ],
+      [
+       "6",
+       "2B",
+       "[2026-09-14,2027-01-11)",
+       "3",
+       "Aisha",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "f"
+      ],
+      [
+       "6",
+       "2B",
+       "[2026-09-14,2027-01-11)",
+       "4",
+       "Pau",
+       "2007-02-14",
+       "pau.serra@school.test",
+       "f"
+      ]
+     ],
+     "total": 72,
+     "recuentos": {
+      "__on": {
+       "t": 9,
+       "f": 63,
+       "nulo": 0
+      }
+     }
+    },
+    {
+     "etapa": "ON",
+     "consulta": "SELECT *, en.class = '2A' AND en.during @> CAST('2027-02-01' AS DATE) AS \"__where\" FROM enrollments AS en JOIN students AS s ON s.id = en.student",
+     "join": 1,
+     "tabla": "students AS s",
+     "cruzado": false,
+     "columnas": [
+      {
+       "nombre": "student",
+       "tipo": "integer",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "during",
+       "tipo": "daterange",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "students"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "birth_date",
+       "tipo": "date",
+       "origen": "students"
+      },
+      {
+       "nombre": "email",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "2A",
+       "[2026-09-14,)",
+       "1",
+       "Lucía",
+       "2009-03-12",
+       "lucia.martin@school.test",
+       "t"
+      ],
+      [
+       "2",
+       "2A",
+       "[2026-09-14,)",
+       "2",
+       "Marc",
+       "2008-05-30",
+       "marc.puig@mail.test",
+       "t"
+      ],
+      [
+       "5",
+       "2A",
+       "[2026-09-14,)",
+       "5",
+       "Elena",
+       "2008-02-29",
+       "elena.ruiz@edu.test",
+       "t"
+      ],
+      [
+       "7",
+       "2A",
+       "[2026-09-14,)",
+       "7",
+       "Nora",
+       "2008-04-03",
+       null,
+       "t"
+      ],
+      [
+       "3",
+       "2B",
+       "[2026-09-14,)",
+       "3",
+       "Aisha",
+       "2009-01-05",
+       "aisha.benali@school.test",
+       "f"
+      ],
+      [
+       "4",
+       "2B",
+       "[2026-09-14,)",
+       "4",
+       "Pau",
+       "2007-02-14",
+       "pau.serra@school.test",
+       "f"
+      ],
+      [
+       "8",
+       "2B",
+       "[2026-09-14,)",
+       "8",
+       "Iker",
+       "2006-06-18",
+       "iker.sanz@mail.test",
+       "f"
+      ],
+      [
+       "6",
+       "2B",
+       "[2026-09-14,2027-01-11)",
+       "6",
+       "Hugo",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "f"
+      ],
+      [
+       "6",
+       "2A",
+       "[2027-01-11,)",
+       "6",
+       "Hugo",
+       "2008-12-20",
+       "hugo.lopez@school.test",
+       "t"
+      ]
+     ],
+     "total": 9
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM enrollments AS en JOIN students AS s ON s.id = en.student WHERE en.class = '2A' AND en.during @> CAST('2027-02-01' AS DATE)",
+     "columnas": [
+      {
+       "nombre": "student",
+       "tipo": "integer",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "during",
+       "tipo": "daterange",
+       "origen": "enrollments"
+      },
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "students"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "birth_date",
+       "tipo": "date",
+       "origen": "students"
+      },
+      {
+       "nombre": "email",
+       "tipo": "text",
+       "origen": "students"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "2A",
+       "[2026-09-14,)",
+       "1",
+       "Lucía",
+       "2009-03-12",
+       "lucia.martin@school.test"
+      ],
+      [
+       "2",
+       "2A",
+       "[2026-09-14,)",
+       "2",
+       "Marc",
+       "2008-05-30",
+       "marc.puig@mail.test"
+      ],
+      [
+       "5",
+       "2A",
+       "[2026-09-14,)",
+       "5",
+       "Elena",
+       "2008-02-29",
+       "elena.ruiz@edu.test"
+      ],
+      [
+       "7",
+       "2A",
+       "[2026-09-14,)",
+       "7",
+       "Nora",
+       "2008-04-03",
+       null
+      ],
+      [
+       "6",
+       "2A",
+       "[2027-01-11,)",
+       "6",
+       "Hugo",
+       "2008-12-20",
+       "hugo.lopez@school.test"
+      ]
+     ],
+     "total": 5
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT s.name FROM enrollments AS en JOIN students AS s ON s.id = en.student WHERE en.class = '2A' AND en.during @> CAST('2027-02-01' AS DATE)",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "students"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía"
+      ],
+      [
+       "Marc"
+      ],
+      [
+       "Elena"
+      ],
+      [
+       "Nora"
+      ],
+      [
+       "Hugo"
+      ]
+     ],
+     "total": 5
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT s.name FROM enrollments AS en JOIN students AS s ON s.id = en.student WHERE en.class = '2A' AND en.during @> CAST('2027-02-01' AS DATE) ORDER BY s.name",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "students"
+      }
+     ],
+     "filas": [
+      [
+       "Elena"
+      ],
+      [
+       "Hugo"
+      ],
+      [
+       "Lucía"
+      ],
+      [
+       "Marc"
+      ],
+      [
+       "Nora"
+      ]
+     ],
+     "total": 5
+    }
+   ]
+  },
+  {
+   "inicio": 405,
+   "fin": 462,
+   "salida": "ERROR:  conflicting key value violates exclusion constraint \"one_class_at_a_time\"\nDETAIL:  Key (student, during)=(6, [2027-03-01,)) conflicts with existing key (student, during)=(6, [2027-01-11,)).\n",
+   "tipo": "insert",
+   "tramos": {
+    "VALUES": [
+     429,
+     462
+    ]
+   },
+   "tabla": "enrollments",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "student",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "class",
+      "tipo": "text"
+     },
+     {
+      "nombre": "during",
+      "tipo": "daterange"
+     }
+    ],
+    "filas": [
+     [
+      "1",
+      "2A",
+      "[2026-09-14,)"
+     ],
+     [
+      "2",
+      "2A",
+      "[2026-09-14,)"
+     ],
+     [
+      "3",
+      "2B",
+      "[2026-09-14,)"
+     ],
+     [
+      "4",
+      "2B",
+      "[2026-09-14,)"
+     ],
+     [
+      "5",
+      "2A",
+      "[2026-09-14,)"
+     ],
+     [
+      "6",
+      "2B",
+      "[2026-09-14,2027-01-11)"
+     ],
+     [
+      "6",
+      "2A",
+      "[2027-01-11,)"
+     ],
+     [
+      "7",
+      "2A",
+      "[2026-09-14,)"
+     ],
+     [
+      "8",
+      "2B",
+      "[2026-09-14,)"
+     ]
+    ],
+    "total": 9
+   },
+   "error": {
+    "mensaje": "conflicting key value violates exclusion constraint \"one_class_at_a_time\""
+   }
+  }
+ ]
+}

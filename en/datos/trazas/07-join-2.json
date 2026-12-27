@@ -1,0 +1,929 @@
+{
+ "codigo": "SELECT sub.name AS subject, g.grade\nFROM grades AS g\nJOIN subjects AS sub ON sub.id = g.subject_id\nWHERE g.student_id = 1;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 121,
+   "salida": " subject | grade \n---------+-------\n Math    |   8.5\n Physics |   7.9\n(2 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     35
+    ],
+    "FROM": [
+     36,
+     52
+    ],
+    "JOIN·1": [
+     53,
+     73
+    ],
+    "ON·1": [
+     74,
+     98
+    ],
+    "WHERE": [
+     99,
+     121
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM grades AS g",
+     "columnas": [
+      {
+       "nombre": "student_id",
+       "tipo": "integer",
+       "origen": "grades"
+      },
+      {
+       "nombre": "subject_id",
+       "tipo": "integer",
+       "origen": "grades"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)",
+       "origen": "grades"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "1",
+       "8.5"
+      ],
+      [
+       "2",
+       "1",
+       "6.0"
+      ],
+      [
+       "3",
+       "1",
+       "9.2"
+      ],
+      [
+       "4",
+       "1",
+       "4.8"
+      ],
+      [
+       "5",
+       "1",
+       "7.1"
+      ],
+      [
+       "6",
+       "1",
+       "5.5"
+      ],
+      [
+       "8",
+       "1",
+       "6.7"
+      ],
+      [
+       "1",
+       "2",
+       "7.9"
+      ],
+      [
+       "3",
+       "2",
+       "8.8"
+      ],
+      [
+       "4",
+       "2",
+       "5.6"
+      ],
+      [
+       "6",
+       "2",
+       "4.5"
+      ],
+      [
+       "7",
+       "2",
+       "6.4"
+      ],
+      [
+       "8",
+       "2",
+       "7.0"
+      ],
+      [
+       "2",
+       "3",
+       "5.2"
+      ],
+      [
+       "3",
+       "3",
+       "9.5"
+      ],
+      [
+       "5",
+       "3",
+       "6.8"
+      ],
+      [
+       "7",
+       "3",
+       "8.1"
+      ]
+     ],
+     "total": 17
+    },
+    {
+     "etapa": "JOIN",
+     "consulta": "SELECT *, sub.id = g.subject_id AS \"__on\" FROM grades AS g CROSS JOIN subjects AS sub",
+     "join": 1,
+     "tabla": "subjects AS sub",
+     "columnas": [
+      {
+       "nombre": "student_id",
+       "tipo": "integer",
+       "origen": "grades"
+      },
+      {
+       "nombre": "subject_id",
+       "tipo": "integer",
+       "origen": "grades"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)",
+       "origen": "grades"
+      },
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "subjects"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "subjects"
+      },
+      {
+       "nombre": "hours",
+       "tipo": "integer",
+       "origen": "subjects"
+      },
+      {
+       "nombre": "__on",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "1",
+       "8.5",
+       "1",
+       "Math",
+       "4",
+       "t"
+      ],
+      [
+       "1",
+       "1",
+       "8.5",
+       "2",
+       "Physics",
+       "3",
+       "f"
+      ],
+      [
+       "1",
+       "1",
+       "8.5",
+       "3",
+       "Chemistry",
+       "3",
+       "f"
+      ],
+      [
+       "2",
+       "1",
+       "6.0",
+       "1",
+       "Math",
+       "4",
+       "t"
+      ],
+      [
+       "2",
+       "1",
+       "6.0",
+       "2",
+       "Physics",
+       "3",
+       "f"
+      ],
+      [
+       "2",
+       "1",
+       "6.0",
+       "3",
+       "Chemistry",
+       "3",
+       "f"
+      ],
+      [
+       "3",
+       "1",
+       "9.2",
+       "1",
+       "Math",
+       "4",
+       "t"
+      ],
+      [
+       "3",
+       "1",
+       "9.2",
+       "2",
+       "Physics",
+       "3",
+       "f"
+      ],
+      [
+       "3",
+       "1",
+       "9.2",
+       "3",
+       "Chemistry",
+       "3",
+       "f"
+      ],
+      [
+       "4",
+       "1",
+       "4.8",
+       "1",
+       "Math",
+       "4",
+       "t"
+      ],
+      [
+       "4",
+       "1",
+       "4.8",
+       "2",
+       "Physics",
+       "3",
+       "f"
+      ],
+      [
+       "4",
+       "1",
+       "4.8",
+       "3",
+       "Chemistry",
+       "3",
+       "f"
+      ],
+      [
+       "5",
+       "1",
+       "7.1",
+       "1",
+       "Math",
+       "4",
+       "t"
+      ],
+      [
+       "5",
+       "1",
+       "7.1",
+       "2",
+       "Physics",
+       "3",
+       "f"
+      ],
+      [
+       "5",
+       "1",
+       "7.1",
+       "3",
+       "Chemistry",
+       "3",
+       "f"
+      ],
+      [
+       "6",
+       "1",
+       "5.5",
+       "1",
+       "Math",
+       "4",
+       "t"
+      ],
+      [
+       "6",
+       "1",
+       "5.5",
+       "2",
+       "Physics",
+       "3",
+       "f"
+      ],
+      [
+       "6",
+       "1",
+       "5.5",
+       "3",
+       "Chemistry",
+       "3",
+       "f"
+      ],
+      [
+       "8",
+       "1",
+       "6.7",
+       "1",
+       "Math",
+       "4",
+       "t"
+      ],
+      [
+       "8",
+       "1",
+       "6.7",
+       "2",
+       "Physics",
+       "3",
+       "f"
+      ],
+      [
+       "8",
+       "1",
+       "6.7",
+       "3",
+       "Chemistry",
+       "3",
+       "f"
+      ],
+      [
+       "1",
+       "2",
+       "7.9",
+       "1",
+       "Math",
+       "4",
+       "f"
+      ],
+      [
+       "1",
+       "2",
+       "7.9",
+       "2",
+       "Physics",
+       "3",
+       "t"
+      ],
+      [
+       "1",
+       "2",
+       "7.9",
+       "3",
+       "Chemistry",
+       "3",
+       "f"
+      ],
+      [
+       "3",
+       "2",
+       "8.8",
+       "1",
+       "Math",
+       "4",
+       "f"
+      ],
+      [
+       "3",
+       "2",
+       "8.8",
+       "2",
+       "Physics",
+       "3",
+       "t"
+      ],
+      [
+       "3",
+       "2",
+       "8.8",
+       "3",
+       "Chemistry",
+       "3",
+       "f"
+      ],
+      [
+       "4",
+       "2",
+       "5.6",
+       "1",
+       "Math",
+       "4",
+       "f"
+      ],
+      [
+       "4",
+       "2",
+       "5.6",
+       "2",
+       "Physics",
+       "3",
+       "t"
+      ],
+      [
+       "4",
+       "2",
+       "5.6",
+       "3",
+       "Chemistry",
+       "3",
+       "f"
+      ],
+      [
+       "6",
+       "2",
+       "4.5",
+       "1",
+       "Math",
+       "4",
+       "f"
+      ],
+      [
+       "6",
+       "2",
+       "4.5",
+       "2",
+       "Physics",
+       "3",
+       "t"
+      ],
+      [
+       "6",
+       "2",
+       "4.5",
+       "3",
+       "Chemistry",
+       "3",
+       "f"
+      ],
+      [
+       "7",
+       "2",
+       "6.4",
+       "1",
+       "Math",
+       "4",
+       "f"
+      ],
+      [
+       "7",
+       "2",
+       "6.4",
+       "2",
+       "Physics",
+       "3",
+       "t"
+      ],
+      [
+       "7",
+       "2",
+       "6.4",
+       "3",
+       "Chemistry",
+       "3",
+       "f"
+      ],
+      [
+       "8",
+       "2",
+       "7.0",
+       "1",
+       "Math",
+       "4",
+       "f"
+      ],
+      [
+       "8",
+       "2",
+       "7.0",
+       "2",
+       "Physics",
+       "3",
+       "t"
+      ],
+      [
+       "8",
+       "2",
+       "7.0",
+       "3",
+       "Chemistry",
+       "3",
+       "f"
+      ],
+      [
+       "2",
+       "3",
+       "5.2",
+       "1",
+       "Math",
+       "4",
+       "f"
+      ],
+      [
+       "2",
+       "3",
+       "5.2",
+       "2",
+       "Physics",
+       "3",
+       "f"
+      ],
+      [
+       "2",
+       "3",
+       "5.2",
+       "3",
+       "Chemistry",
+       "3",
+       "t"
+      ],
+      [
+       "3",
+       "3",
+       "9.5",
+       "1",
+       "Math",
+       "4",
+       "f"
+      ],
+      [
+       "3",
+       "3",
+       "9.5",
+       "2",
+       "Physics",
+       "3",
+       "f"
+      ],
+      [
+       "3",
+       "3",
+       "9.5",
+       "3",
+       "Chemistry",
+       "3",
+       "t"
+      ],
+      [
+       "5",
+       "3",
+       "6.8",
+       "1",
+       "Math",
+       "4",
+       "f"
+      ],
+      [
+       "5",
+       "3",
+       "6.8",
+       "2",
+       "Physics",
+       "3",
+       "f"
+      ],
+      [
+       "5",
+       "3",
+       "6.8",
+       "3",
+       "Chemistry",
+       "3",
+       "t"
+      ],
+      [
+       "7",
+       "3",
+       "8.1",
+       "1",
+       "Math",
+       "4",
+       "f"
+      ],
+      [
+       "7",
+       "3",
+       "8.1",
+       "2",
+       "Physics",
+       "3",
+       "f"
+      ],
+      [
+       "7",
+       "3",
+       "8.1",
+       "3",
+       "Chemistry",
+       "3",
+       "t"
+      ]
+     ],
+     "total": 51
+    },
+    {
+     "etapa": "ON",
+     "consulta": "SELECT *, g.student_id = 1 AS \"__where\" FROM grades AS g JOIN subjects AS sub ON sub.id = g.subject_id",
+     "join": 1,
+     "tabla": "subjects AS sub",
+     "cruzado": false,
+     "columnas": [
+      {
+       "nombre": "student_id",
+       "tipo": "integer",
+       "origen": "grades"
+      },
+      {
+       "nombre": "subject_id",
+       "tipo": "integer",
+       "origen": "grades"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)",
+       "origen": "grades"
+      },
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "subjects"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "subjects"
+      },
+      {
+       "nombre": "hours",
+       "tipo": "integer",
+       "origen": "subjects"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "1",
+       "8.5",
+       "1",
+       "Math",
+       "4",
+       "t"
+      ],
+      [
+       "2",
+       "1",
+       "6.0",
+       "1",
+       "Math",
+       "4",
+       "f"
+      ],
+      [
+       "3",
+       "1",
+       "9.2",
+       "1",
+       "Math",
+       "4",
+       "f"
+      ],
+      [
+       "4",
+       "1",
+       "4.8",
+       "1",
+       "Math",
+       "4",
+       "f"
+      ],
+      [
+       "5",
+       "1",
+       "7.1",
+       "1",
+       "Math",
+       "4",
+       "f"
+      ],
+      [
+       "6",
+       "1",
+       "5.5",
+       "1",
+       "Math",
+       "4",
+       "f"
+      ],
+      [
+       "8",
+       "1",
+       "6.7",
+       "1",
+       "Math",
+       "4",
+       "f"
+      ],
+      [
+       "1",
+       "2",
+       "7.9",
+       "2",
+       "Physics",
+       "3",
+       "t"
+      ],
+      [
+       "3",
+       "2",
+       "8.8",
+       "2",
+       "Physics",
+       "3",
+       "f"
+      ],
+      [
+       "4",
+       "2",
+       "5.6",
+       "2",
+       "Physics",
+       "3",
+       "f"
+      ],
+      [
+       "6",
+       "2",
+       "4.5",
+       "2",
+       "Physics",
+       "3",
+       "f"
+      ],
+      [
+       "7",
+       "2",
+       "6.4",
+       "2",
+       "Physics",
+       "3",
+       "f"
+      ],
+      [
+       "8",
+       "2",
+       "7.0",
+       "2",
+       "Physics",
+       "3",
+       "f"
+      ],
+      [
+       "2",
+       "3",
+       "5.2",
+       "3",
+       "Chemistry",
+       "3",
+       "f"
+      ],
+      [
+       "3",
+       "3",
+       "9.5",
+       "3",
+       "Chemistry",
+       "3",
+       "f"
+      ],
+      [
+       "5",
+       "3",
+       "6.8",
+       "3",
+       "Chemistry",
+       "3",
+       "f"
+      ],
+      [
+       "7",
+       "3",
+       "8.1",
+       "3",
+       "Chemistry",
+       "3",
+       "f"
+      ]
+     ],
+     "total": 17
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM grades AS g JOIN subjects AS sub ON sub.id = g.subject_id WHERE g.student_id = 1",
+     "columnas": [
+      {
+       "nombre": "student_id",
+       "tipo": "integer",
+       "origen": "grades"
+      },
+      {
+       "nombre": "subject_id",
+       "tipo": "integer",
+       "origen": "grades"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)",
+       "origen": "grades"
+      },
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "subjects"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "subjects"
+      },
+      {
+       "nombre": "hours",
+       "tipo": "integer",
+       "origen": "subjects"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "1",
+       "8.5",
+       "1",
+       "Math",
+       "4"
+      ],
+      [
+       "1",
+       "2",
+       "7.9",
+       "2",
+       "Physics",
+       "3"
+      ]
+     ],
+     "total": 2
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT sub.name AS subject, g.grade FROM grades AS g JOIN subjects AS sub ON sub.id = g.subject_id WHERE g.student_id = 1",
+     "columnas": [
+      {
+       "nombre": "subject",
+       "tipo": "text",
+       "origen": "subjects"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)",
+       "origen": "grades"
+      }
+     ],
+     "filas": [
+      [
+       "Math",
+       "8.5"
+      ],
+      [
+       "Physics",
+       "7.9"
+      ]
+     ],
+     "total": 2
+    }
+   ]
+  }
+ ]
+}

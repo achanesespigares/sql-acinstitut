@@ -1,0 +1,327 @@
+{
+ "codigo": "SELECT class,\n       count(*) AS students,\n       round(avg(grade), 2) AS average,\n       min(grade) AS lowest,\n       max(grade) AS highest\nFROM students\nGROUP BY class\nORDER BY class;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 184,
+   "salida": " class | students | average | lowest | highest \n-------+----------+---------+--------+---------\n 2A    |        4 |    7.20 |    6.0 |     8.5\n 2B    |        4 |    6.55 |    4.8 |     9.2\n(2 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     140
+    ],
+    "FROM": [
+     141,
+     154
+    ],
+    "GROUP BY": [
+     155,
+     169
+    ],
+    "ORDER BY": [
+     170,
+     184
+    ]
+   },
+   "agrega": true,
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM students",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "age",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "city",
+       "tipo": "text"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "GROUP BY",
+     "consulta": "SELECT *, DENSE_RANK() OVER (ORDER BY class) AS \"__grupo\" FROM students ORDER BY class",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "age",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "city",
+       "tipo": "text"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "__grupo",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "1"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "1"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "1"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "1"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "2"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "2"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "2"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "2"
+      ]
+     ],
+     "total": 8,
+     "claves": [
+      "class"
+     ]
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT class, COUNT(*) AS students, ROUND(CAST(AVG(grade) AS DECIMAL), 2) AS average, MIN(grade) AS lowest, MAX(grade) AS highest FROM students GROUP BY class",
+     "columnas": [
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "students",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "average",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "lowest",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "highest",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "4",
+       "7.20",
+       "6.0",
+       "8.5"
+      ],
+      [
+       "2B",
+       "4",
+       "6.55",
+       "4.8",
+       "9.2"
+      ]
+     ],
+     "total": 2
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT class, COUNT(*) AS students, ROUND(CAST(AVG(grade) AS DECIMAL), 2) AS average, MIN(grade) AS lowest, MAX(grade) AS highest FROM students GROUP BY class ORDER BY class",
+     "columnas": [
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "students",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "average",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "lowest",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "highest",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "4",
+       "7.20",
+       "6.0",
+       "8.5"
+      ],
+      [
+       "2B",
+       "4",
+       "6.55",
+       "4.8",
+       "9.2"
+      ]
+     ],
+     "total": 2
+    }
+   ]
+  }
+ ]
+}

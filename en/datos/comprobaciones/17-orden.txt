@@ -1,0 +1,153 @@
+   city    
+-----------
+ Barcelona
+ Barcelona
+ Terrassa
+ Badalona
+ Barcelona
+ 
+ Sabadell
+ Badalona
+(8 rows)
+
+ bucket | grades 
+--------+--------
+      3 |      5
+      4 |      7
+      5 |      5
+(3 rows)
+
+ grade | students 
+-------+----------
+  48.0 |        1
+  55.0 |        1
+  60.0 |        1
+  67.0 |        1
+  71.0 |        1
+  85.0 |        1
+  92.0 |        1
+       |        1
+(8 rows)
+
+                  QUERY PLAN                   
+-----------------------------------------------
+ Nested Loop
+   ->  Seq Scan on students s
+         Filter: (class = '2A'::text)
+   ->  Bitmap Heap Scan on grades g
+         Recheck Cond: (s.id = student_id)
+         ->  Bitmap Index Scan on grades_pkey
+               Index Cond: (student_id = s.id)
+(7 rows)
+
+psql:10: ERROR:  column "edad_que_viene" does not exist
+LINE 1: ...me, age + 1 AS edad_que_viene FROM students WHERE edad_que_v...
+                                                             ^
+ name  | edad_que_viene 
+-------+----------------
+ Elena |             19
+ Iker  |             21
+ Marc  |             19
+ Nora  |             19
+ Pau   |             20
+(5 rows)
+
+psql:12: ERROR:  column "average" does not exist
+LINE 1: ... class, avg(grade) AS average FROM students WHERE average > ...
+                                                             ^
+psql:13: ERROR:  aggregate functions are not allowed in WHERE
+LINE 1: ... class, avg(grade) AS average FROM students WHERE avg(grade)...
+                                                             ^
+ class | average 
+-------+---------
+ 2A    |    7.20
+ 2B    |    6.55
+(2 rows)
+
+ name  
+-------
+ Aisha
+ Lucía
+ Elena
+(3 rows)
+
+psql:16: ERROR:  column "bucket" does not exist
+LINE 1: ...cket, count(*) FROM grades GROUP BY bucket HAVING bucket >= ...
+                                                             ^
+ bucket | grades 
+--------+--------
+      4 |      7
+      5 |      5
+(2 rows)
+
+ name  | grade | place 
+-------+-------+-------
+ Aisha |   9.2 |     1
+ Iker  |   6.7 |     4
+ Hugo  |   5.5 |     6
+ Pau   |   4.8 |     7
+(4 rows)
+
+ menores_de_20 
+---------------
+             7
+(1 row)
+
+   city    | n 
+-----------+---
+ Barcelona | 3
+ Badalona  | 1
+ Sabadell  | 1
+ Terrassa  | 1
+           | 1
+(5 rows)
+
+   city    | n 
+-----------+---
+ Barcelona | 3
+ Badalona  | 1
+(2 rows)
+
+ name  | grade 
+-------+-------
+ Aisha |  -9.2
+ Lucía |  -8.5
+ Elena |  -7.1
+ Iker  |  -6.7
+ Marc  |  -6.0
+ Hugo  |  -5.5
+ Pau   |  -4.8
+ Nora  |      
+(8 rows)
+
+ name  | grade 
+-------+-------
+ Pau   |  -4.8
+ Hugo  |  -5.5
+ Marc  |  -6.0
+ Iker  |  -6.7
+ Elena |  -7.1
+ Lucía |  -8.5
+ Aisha |  -9.2
+ Nora  |      
+(8 rows)
+
+ row_no | grade 
+--------+-------
+      5 | 7.5
+      6 | 9
+(2 rows)
+
+ row_no | grade 
+--------+-------
+      5 | 7.5
+      6 | 9
+(2 rows)
+
+ row_no | grade 
+--------+-------
+      5 | 7.5
+      6 | 9
+(2 rows)
+
+psql:27: ERROR:  invalid input syntax for type numeric: "7,5"

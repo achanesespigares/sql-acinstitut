@@ -1,0 +1,238 @@
+{
+ "codigo": "SELECT round(avg(grade), 2) AS average_of_grades\nFROM grades;\nSELECT round(avg(average), 2) AS average_of_students\nFROM (\n    SELECT student_id, avg(grade) AS average\n    FROM grades\n    GROUP BY student_id\n) AS m;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 60,
+   "salida": " average_of_grades \n-------------------\n              6.92\n(1 row)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     48
+    ],
+    "FROM": [
+     49,
+     60
+    ]
+   },
+   "agrega": true,
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM grades",
+     "columnas": [
+      {
+       "nombre": "student_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "subject_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "1",
+       "8.5"
+      ],
+      [
+       "2",
+       "1",
+       "6.0"
+      ],
+      [
+       "3",
+       "1",
+       "9.2"
+      ],
+      [
+       "4",
+       "1",
+       "4.8"
+      ],
+      [
+       "5",
+       "1",
+       "7.1"
+      ],
+      [
+       "6",
+       "1",
+       "5.5"
+      ],
+      [
+       "8",
+       "1",
+       "6.7"
+      ],
+      [
+       "1",
+       "2",
+       "7.9"
+      ],
+      [
+       "3",
+       "2",
+       "8.8"
+      ],
+      [
+       "4",
+       "2",
+       "5.6"
+      ],
+      [
+       "6",
+       "2",
+       "4.5"
+      ],
+      [
+       "7",
+       "2",
+       "6.4"
+      ],
+      [
+       "8",
+       "2",
+       "7.0"
+      ],
+      [
+       "2",
+       "3",
+       "5.2"
+      ],
+      [
+       "3",
+       "3",
+       "9.5"
+      ],
+      [
+       "5",
+       "3",
+       "6.8"
+      ],
+      [
+       "7",
+       "3",
+       "8.1"
+      ]
+     ],
+     "total": 17
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT ROUND(CAST(AVG(grade) AS DECIMAL), 2) AS average_of_grades FROM grades",
+     "columnas": [
+      {
+       "nombre": "average_of_grades",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "6.92"
+      ]
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "inicio": 62,
+   "fin": 213,
+   "salida": " average_of_students \n---------------------\n                6.78\n(1 row)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     62,
+     114
+    ],
+    "FROM": [
+     115,
+     213
+    ]
+   },
+   "agrega": true,
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM (SELECT student_id, AVG(grade) AS average FROM grades GROUP BY student_id) AS m",
+     "columnas": [
+      {
+       "nombre": "student_id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "average",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "3",
+       "9.1666666666666667"
+      ],
+      [
+       "5",
+       "6.9500000000000000"
+      ],
+      [
+       "4",
+       "5.2000000000000000"
+      ],
+      [
+       "6",
+       "5.0000000000000000"
+      ],
+      [
+       "2",
+       "5.6000000000000000"
+      ],
+      [
+       "7",
+       "7.2500000000000000"
+      ],
+      [
+       "1",
+       "8.2000000000000000"
+      ],
+      [
+       "8",
+       "6.8500000000000000"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT ROUND(CAST(AVG(average) AS DECIMAL), 2) AS average_of_students FROM (SELECT student_id, AVG(grade) AS average FROM grades GROUP BY student_id) AS m",
+     "columnas": [
+      {
+       "nombre": "average_of_students",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "6.78"
+      ]
+     ],
+     "total": 1
+    }
+   ],
+   "subconsultas": [
+    {
+     "inicio": 120,
+     "fin": 208,
+     "tipo": "tabla",
+     "correlacionada": false
+    }
+   ]
+  }
+ ]
+}

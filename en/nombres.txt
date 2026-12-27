@@ -1,0 +1,267 @@
+# nombres.txt · el nombre en inglés de cada tabla, columna, alias, función y texto de los programas del libro.
+# Lo usa codigo.py: un nombre, una sola traducción. «español⟹inglés»; con [26], solo vale en ese capítulo (y en su proyecto).
+# ── la base de datos ──
+alumnos⟹students
+alumno⟹student
+nombre⟹name
+edad⟹age
+ciudad⟹city
+grupo⟹class
+grupos⟹classes
+nota⟹grade
+notas⟹grades
+alumno_id⟹student_id
+asignatura_id⟹subject_id
+asignaturas⟹subjects
+asignatura⟹subject
+horas⟹hours
+turno⟹shift
+plazas⟹seats
+temas⟹topics
+previo⟹prerequisite
+nacimiento⟹birth_date
+examenes⟹exams
+examen⟹exam
+inicio⟹starts_at
+fin⟹ends_at
+minutos⟹minutes
+correo⟹email
+telefono⟹phone
+preinscripciones⟹signups
+fila⟹row_no
+fecha⟹signup_date
+historico⟹history
+curso⟹school_year
+# ── los proyectos ──
+profesores⟹teachers
+profesor⟹teacher
+aulas⟹rooms
+aula⟹room
+clases⟹courses
+franjas⟹slots
+franja⟹slot
+horario⟹schedule
+dia⟹day
+matriculas⟹enrollments
+vigencia⟹during
+peso⟹weight
+presentado⟹attended
+no_presentado⟹absent
+nota_o_no_presentado⟹grade_or_absent
+correo_valido⟹valid_email
+correo_unico⟹unique_email
+un_grupo_a_la_vez⟹one_class_at_a_time
+horario_grupo⟹schedule_class
+horario_profesor⟹schedule_teacher
+horario_aula⟹schedule_room
+horario_clase⟹schedule_course
+horario_grupos⟹class_schedule
+boletin⟹report_card
+con_nota⟹with_grade
+lunes⟹monday
+martes⟹tuesday
+miercoles⟹wednesday
+jueves⟹thursday
+viernes⟹friday
+academia⟹academy
+crudo⟹raw
+resultados⟹results
+prueba⟹test_year
+pruebas⟹tests
+genero⟹gender
+[26] nacimiento⟹birth_year
+mes⟹month
+centro⟹school
+area⟹area
+habitat⟹habitat
+catalan⟹catalan
+castellano⟹spanish
+ingles⟹english
+mates⟹math
+ciencias⟹science
+mates_16⟹math_16
+catalan_16⟹catalan_16
+con_retraso⟹behind
+enero⟹january
+diciembre⟹december
+por_mes⟹by_month
+con_codigo⟹with_code
+con_mates⟹with_math
+porcentaje⟹percentage
+por_alumno⟹per_student
+# ── los programas ──
+media⟹average
+medias⟹averages
+media_de_notas⟹average_of_grades
+media_de_alumnos⟹average_of_students
+media_grupo⟹class_average
+media_hasta_aqui⟹average_so_far
+media_ultimas_dos⟹average_last_two
+hasta_aqui⟹so_far
+anterior⟹previous
+suma⟹sum_of_grades
+minima⟹lowest
+maxima⟹highest
+filas⟹row_count
+nombres⟹names
+aprobados⟹passed
+aprobado⟹passed
+calificacion⟹grade_label
+tutor⟹tutor
+sobre_cien⟹out_of_hundred
+edad_el_ano_que_viene⟹age_next_year
+ficha⟹label
+fichas⟹records
+puesto⟹place
+puestos⟹places
+puesto_denso⟹dense_place
+diferencia⟹difference
+antes⟹before
+despues⟹after
+por_grupo⟹by_class
+numeros⟹numbers
+ruta⟹path
+paso⟹step
+faltan⟹days_left
+edad_exacta⟹exact_age
+cumplidos⟹full_years
+un_mes⟹one_month
+mes_y_mes⟹month_and_month
+dos_meses⟹two_months
+entre⟹gap
+cinco_dias⟹five_days
+ciento_veinte_horas⟹one_twenty_hours
+letras⟹letters
+mayusculas⟹uppercase
+inicial⟹initial
+tipo⟹kind
+codicioso⟹greedy
+perezoso⟹lazy
+vocal⟹vowel
+cifras⟹digits
+dominio⟹domain
+limpios⟹clean
+limpias⟹clean
+largo⟹len
+texto⟹entry
+es_numero⟹is_number
+nota_limpia⟹clean_grade
+personas⟹people
+directa⟹direct
+inscritos⟹registered
+cuadrado⟹squared
+varianza⟹variance
+desviacion⟹deviation
+desviacion_muestra⟹sample_deviation
+mediana⟹median
+mediana_disc⟹median_disc
+cuartiles⟹quartiles
+tramo⟹bucket
+barra⟹bar
+tramo_mas_frecuente⟹most_common_bucket
+pares⟹pairs
+parejas⟹pair_count
+fisica⟹physics
+correlacion⟹correlation
+recta⟹line
+pendiente⟹slope
+corte⟹intercept
+prevista⟹predicted
+edad_minima⟹min_age
+historico_curso_asig_idx⟹history_year_subject_idx
+historico_curso_idx⟹history_year_idx
+historico_alumno_curso⟹history_student_year
+plazas_no_negativas⟹seats_not_negative
+nota_de_0_a_10⟹grade_from_0_to_10
+hoja⟹sheet
+tutorias⟹tutoring
+dias⟹days
+horas_distintas⟹distinct_hours
+el_15_de_marzo⟹on_march_15
+edad_hoy⟹age_today
+distintas⟹different
+alumnos_nota⟹students_grade
+alumnos_2a⟹students_2a
+notas_de⟹grades_of
+en_la_tabla⟹in_the_table
+en_la_vista⟹in_the_view
+quien⟹who
+casos⟹cases
+esperada⟹expected
+esperado⟹expected
+da⟹got
+copia⟹history_copy
+anyo⟹year
+tabla⟹table_name
+consulta⟹query
+cambio⟹change
+mira⟹look
+dos_a⟹two_a
+total⟹total
+# ── los textos ──
+'Matemáticas'⟹'Math'
+'Física'⟹'Physics'
+'Química'⟹'Chemistry'
+'Inglés'⟹'English'
+'Biología'⟹'Biology'
+'Dibujo'⟹'Art'
+'mañana'⟹'morning'
+'tarde'⟹'afternoon'
+'Aula 1'⟹'Room 1'
+'Aula 2'⟹'Room 2'
+'Aula 3'⟹'Room 3'
+'Laboratorio'⟹'Lab'
+'sobresaliente'⟹'excellent'
+'notable'⟹'good'
+'bien'⟹'fair'
+'suficiente'⟹'sufficient'
+'insuficiente'⟹'fail'
+'sin nota'⟹'no grade'
+'aprobado'⟹'pass'
+'suspenso'⟹'fail'
+'Números'⟹'Numbers'
+'Fracciones'⟹'Fractions'
+'Ecuaciones'⟹'Equations'
+'Funciones'⟹'Functions'
+'Derivadas'⟹'Derivatives'
+'Integrales'⟹'Integrals'
+'Probabilidad'⟹'Probability'
+'Estadística'⟹'Statistics'
+'sin teléfono'⟹'no phone'
+'móvil'⟹'cell'
+'fijo'⟹'landline'
+'mal escrito'⟹'badly written'
+'Todas'⟹'All'
+'Alumno '⟹'Pupil #'
+'dieciséis'⟹'sixteen'
+'NS'⟹'N/A'
+'chica'⟹'girl'
+'chico'⟹'boy'
+'lunes, jueves'⟹'Monday, Thursday'
+'martes'⟹'Tuesday'
+'lunes, miércoles, viernes'⟹'Monday, Wednesday, Friday'
+'juves'⟹'Thrusday'
+'%jueves%'⟹'%Thursday%'
+'por-mes.csv'⟹'by-month.csv'
+'nota fuera de 0..10'⟹'grade outside 0..10'
+'nota de alumnos distinta de notas'⟹'grade in students differs from grades'
+'Alumno 2468'⟹'Pupil #2468'
+'alumno 2468'⟹'pupil #2468'
+'Alumno 0042'⟹'Pupil #0042'
+'calificacion(9.0) da '⟹'grade_label(9.0) gives '
+'la nota 11 ha entrado'⟹'the grade 11 got in'
+'gzip -dc datos/avaluacio-quart-eso.csv.gz'⟹'gzip -dc data/avaluacio-quart-eso.csv.gz'
+'faltan filas en crudo'⟹'rows missing from raw'
+'se han perdido filas con nota'⟹'rows with a grade have been lost'
+'una nota fuera de 0..100'⟹'a grade outside 0..100'
+'un mes imposible'⟹'an impossible month'
+'una edad imposible'⟹'an impossible age'
+'un género desconocido'⟹'an unknown gender'
+'catalán 2022'⟹'Catalan 2022'
+'inglés 2022'⟹'English 2022'
+'una nota de un alumno que no estaba en el grupo ese día'⟹'a grade from a student who wasn''t in the class that day'
+'unos pesos que suman más de 1'⟹'weights that add up to more than 1'
+'una clase con más o menos horas que su asignatura'⟹'a course with more or fewer hours than its subject'
+'un grupo con más alumnos que plazas'⟹'a class with more students than seats'
+'un grupo que no cabe en su aula'⟹'a class that doesn''t fit in its room'
+'un examen en un día sin clase de su asignatura'⟹'an exam on a day when its subject isn''t taught'

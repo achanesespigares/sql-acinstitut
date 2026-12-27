@@ -1,0 +1,1272 @@
+{
+ "codigo": "CREATE TABLE sheet AS\nSELECT s.name AS student, s.class, c.shift,\n       sub.name AS subject, sub.hours, g.grade\nFROM grades g\nJOIN students s ON s.id = g.student_id\nJOIN subjects sub ON sub.id = g.subject_id\nJOIN classes c ON c.name = s.class;\nCREATE TABLE p_subjects AS\nSELECT DISTINCT subject, hours FROM sheet;\nCREATE TABLE p_students AS\nSELECT DISTINCT student, class FROM sheet;\nCREATE TABLE p_classes AS\nSELECT DISTINCT class, shift FROM sheet;\nCREATE TABLE p_grades AS\nSELECT student, subject, grade FROM sheet;\nSELECT g.student, s.class, c.shift, g.subject, sub.hours, g.grade\nFROM p_grades g\nJOIN p_students s ON s.student = g.student\nJOIN p_classes c ON c.class = s.class\nJOIN p_subjects sub ON sub.subject = g.subject\nEXCEPT\nSELECT * FROM sheet;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 243,
+   "salida": "SELECT 17\n",
+   "tipo": "create",
+   "tramos": {
+    "SELECT": [
+     22,
+     112
+    ],
+    "FROM": [
+     113,
+     126
+    ],
+    "JOIN·1": [
+     127,
+     142
+    ],
+    "ON·1": [
+     143,
+     165
+    ],
+    "JOIN·2": [
+     166,
+     183
+    ],
+    "ON·2": [
+     184,
+     208
+    ],
+    "JOIN·3": [
+     209,
+     223
+    ],
+    "ON·3": [
+     224,
+     243
+    ]
+   },
+   "tabla": "sheet",
+   "filas_afectadas": 17,
+   "estado": "SELECT 17",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "student",
+      "tipo": "text"
+     },
+     {
+      "nombre": "class",
+      "tipo": "text"
+     },
+     {
+      "nombre": "shift",
+      "tipo": "text"
+     },
+     {
+      "nombre": "subject",
+      "tipo": "text"
+     },
+     {
+      "nombre": "hours",
+      "tipo": "integer"
+     },
+     {
+      "nombre": "grade",
+      "tipo": "numeric(3,1)"
+     }
+    ],
+    "filas": [
+     [
+      "Aisha",
+      "2B",
+      "morning",
+      "Chemistry",
+      "3",
+      "9.5"
+     ],
+     [
+      "Aisha",
+      "2B",
+      "morning",
+      "Physics",
+      "3",
+      "8.8"
+     ],
+     [
+      "Aisha",
+      "2B",
+      "morning",
+      "Math",
+      "4",
+      "9.2"
+     ],
+     [
+      "Elena",
+      "2A",
+      "morning",
+      "Math",
+      "4",
+      "7.1"
+     ],
+     [
+      "Elena",
+      "2A",
+      "morning",
+      "Chemistry",
+      "3",
+      "6.8"
+     ],
+     [
+      "Hugo",
+      "2B",
+      "morning",
+      "Math",
+      "4",
+      "5.5"
+     ],
+     [
+      "Hugo",
+      "2B",
+      "morning",
+      "Physics",
+      "3",
+      "4.5"
+     ],
+     [
+      "Iker",
+      "2B",
+      "morning",
+      "Math",
+      "4",
+      "6.7"
+     ],
+     [
+      "Iker",
+      "2B",
+      "morning",
+      "Physics",
+      "3",
+      "7.0"
+     ],
+     [
+      "Lucía",
+      "2A",
+      "morning",
+      "Math",
+      "4",
+      "8.5"
+     ],
+     [
+      "Lucía",
+      "2A",
+      "morning",
+      "Physics",
+      "3",
+      "7.9"
+     ],
+     [
+      "Marc",
+      "2A",
+      "morning",
+      "Chemistry",
+      "3",
+      "5.2"
+     ],
+     [
+      "Marc",
+      "2A",
+      "morning",
+      "Math",
+      "4",
+      "6.0"
+     ],
+     [
+      "Nora",
+      "2A",
+      "morning",
+      "Physics",
+      "3",
+      "6.4"
+     ],
+     [
+      "Nora",
+      "2A",
+      "morning",
+      "Chemistry",
+      "3",
+      "8.1"
+     ],
+     [
+      "Pau",
+      "2B",
+      "morning",
+      "Physics",
+      "3",
+      "5.6"
+     ],
+     [
+      "Pau",
+      "2B",
+      "morning",
+      "Math",
+      "4",
+      "4.8"
+     ]
+    ],
+    "total": 17
+   }
+  },
+  {
+   "inicio": 245,
+   "fin": 313,
+   "salida": "SELECT 3\n",
+   "tipo": "create",
+   "tramos": {
+    "SELECT": [
+     272,
+     302
+    ],
+    "FROM": [
+     303,
+     313
+    ]
+   },
+   "tabla": "p_subjects",
+   "filas_afectadas": 3,
+   "estado": "SELECT 3",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "subject",
+      "tipo": "text"
+     },
+     {
+      "nombre": "hours",
+      "tipo": "integer"
+     }
+    ],
+    "filas": [
+     [
+      "Chemistry",
+      "3"
+     ],
+     [
+      "Math",
+      "4"
+     ],
+     [
+      "Physics",
+      "3"
+     ]
+    ],
+    "total": 3
+   }
+  },
+  {
+   "inicio": 315,
+   "fin": 383,
+   "salida": "SELECT 8\n",
+   "tipo": "create",
+   "tramos": {
+    "SELECT": [
+     342,
+     372
+    ],
+    "FROM": [
+     373,
+     383
+    ]
+   },
+   "tabla": "p_students",
+   "filas_afectadas": 8,
+   "estado": "SELECT 8",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "student",
+      "tipo": "text"
+     },
+     {
+      "nombre": "class",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Aisha",
+      "2B"
+     ],
+     [
+      "Elena",
+      "2A"
+     ],
+     [
+      "Hugo",
+      "2B"
+     ],
+     [
+      "Iker",
+      "2B"
+     ],
+     [
+      "Lucía",
+      "2A"
+     ],
+     [
+      "Marc",
+      "2A"
+     ],
+     [
+      "Nora",
+      "2A"
+     ],
+     [
+      "Pau",
+      "2B"
+     ]
+    ],
+    "total": 8
+   }
+  },
+  {
+   "inicio": 385,
+   "fin": 450,
+   "salida": "SELECT 2\n",
+   "tipo": "create",
+   "tramos": {
+    "SELECT": [
+     411,
+     439
+    ],
+    "FROM": [
+     440,
+     450
+    ]
+   },
+   "tabla": "p_classes",
+   "filas_afectadas": 2,
+   "estado": "SELECT 2",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "class",
+      "tipo": "text"
+     },
+     {
+      "nombre": "shift",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "2A",
+      "morning"
+     ],
+     [
+      "2B",
+      "morning"
+     ]
+    ],
+    "total": 2
+   }
+  },
+  {
+   "inicio": 452,
+   "fin": 518,
+   "salida": "SELECT 17\n",
+   "tipo": "create",
+   "tramos": {
+    "SELECT": [
+     477,
+     507
+    ],
+    "FROM": [
+     508,
+     518
+    ]
+   },
+   "tabla": "p_grades",
+   "filas_afectadas": 17,
+   "estado": "SELECT 17",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "student",
+      "tipo": "text"
+     },
+     {
+      "nombre": "subject",
+      "tipo": "text"
+     },
+     {
+      "nombre": "grade",
+      "tipo": "numeric(3,1)"
+     }
+    ],
+    "filas": [
+     [
+      "Aisha",
+      "Chemistry",
+      "9.5"
+     ],
+     [
+      "Aisha",
+      "Physics",
+      "8.8"
+     ],
+     [
+      "Aisha",
+      "Math",
+      "9.2"
+     ],
+     [
+      "Elena",
+      "Math",
+      "7.1"
+     ],
+     [
+      "Elena",
+      "Chemistry",
+      "6.8"
+     ],
+     [
+      "Hugo",
+      "Math",
+      "5.5"
+     ],
+     [
+      "Hugo",
+      "Physics",
+      "4.5"
+     ],
+     [
+      "Iker",
+      "Math",
+      "6.7"
+     ],
+     [
+      "Iker",
+      "Physics",
+      "7.0"
+     ],
+     [
+      "Lucía",
+      "Math",
+      "8.5"
+     ],
+     [
+      "Lucía",
+      "Physics",
+      "7.9"
+     ],
+     [
+      "Marc",
+      "Chemistry",
+      "5.2"
+     ],
+     [
+      "Marc",
+      "Math",
+      "6.0"
+     ],
+     [
+      "Nora",
+      "Physics",
+      "6.4"
+     ],
+     [
+      "Nora",
+      "Chemistry",
+      "8.1"
+     ],
+     [
+      "Pau",
+      "Physics",
+      "5.6"
+     ],
+     [
+      "Pau",
+      "Math",
+      "4.8"
+     ]
+    ],
+    "total": 17
+   }
+  },
+  {
+   "inicio": 520,
+   "fin": 756,
+   "salida": " student | class | shift | subject | hours | grade \n---------+-------+-------+---------+-------+-------\n(0 rows)\n\n",
+   "tipo": "select",
+   "conjunto": true,
+   "tramos": {
+    "CONSULTA·1": [
+     520,
+     729
+    ],
+    "OP·1": [
+     730,
+     736
+    ],
+    "CONSULTA·2": [
+     737,
+     756
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "CONSULTA",
+     "consulta": "SELECT g.student, s.class, c.shift, g.subject, sub.hours, g.grade FROM p_grades AS g JOIN p_students AS s ON s.student = g.student JOIN p_classes AS c ON c.class = s.class JOIN p_subjects AS sub ON sub.subject = g.subject",
+     "rama": 1,
+     "columnas": [
+      {
+       "nombre": "student",
+       "tipo": "text"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "shift",
+       "tipo": "text"
+      },
+      {
+       "nombre": "subject",
+       "tipo": "text"
+      },
+      {
+       "nombre": "hours",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "2B",
+       "morning",
+       "Physics",
+       "3",
+       "8.8"
+      ],
+      [
+       "Aisha",
+       "2B",
+       "morning",
+       "Math",
+       "4",
+       "9.2"
+      ],
+      [
+       "Aisha",
+       "2B",
+       "morning",
+       "Chemistry",
+       "3",
+       "9.5"
+      ],
+      [
+       "Elena",
+       "2A",
+       "morning",
+       "Chemistry",
+       "3",
+       "6.8"
+      ],
+      [
+       "Elena",
+       "2A",
+       "morning",
+       "Math",
+       "4",
+       "7.1"
+      ],
+      [
+       "Hugo",
+       "2B",
+       "morning",
+       "Math",
+       "4",
+       "5.5"
+      ],
+      [
+       "Hugo",
+       "2B",
+       "morning",
+       "Physics",
+       "3",
+       "4.5"
+      ],
+      [
+       "Iker",
+       "2B",
+       "morning",
+       "Math",
+       "4",
+       "6.7"
+      ],
+      [
+       "Iker",
+       "2B",
+       "morning",
+       "Physics",
+       "3",
+       "7.0"
+      ],
+      [
+       "Lucía",
+       "2A",
+       "morning",
+       "Math",
+       "4",
+       "8.5"
+      ],
+      [
+       "Lucía",
+       "2A",
+       "morning",
+       "Physics",
+       "3",
+       "7.9"
+      ],
+      [
+       "Marc",
+       "2A",
+       "morning",
+       "Math",
+       "4",
+       "6.0"
+      ],
+      [
+       "Marc",
+       "2A",
+       "morning",
+       "Chemistry",
+       "3",
+       "5.2"
+      ],
+      [
+       "Nora",
+       "2A",
+       "morning",
+       "Physics",
+       "3",
+       "6.4"
+      ],
+      [
+       "Nora",
+       "2A",
+       "morning",
+       "Chemistry",
+       "3",
+       "8.1"
+      ],
+      [
+       "Pau",
+       "2B",
+       "morning",
+       "Physics",
+       "3",
+       "5.6"
+      ],
+      [
+       "Pau",
+       "2B",
+       "morning",
+       "Math",
+       "4",
+       "4.8"
+      ]
+     ],
+     "total": 17
+    },
+    {
+     "etapa": "CONSULTA",
+     "consulta": "SELECT * FROM sheet",
+     "rama": 2,
+     "columnas": [
+      {
+       "nombre": "student",
+       "tipo": "text"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "shift",
+       "tipo": "text"
+      },
+      {
+       "nombre": "subject",
+       "tipo": "text"
+      },
+      {
+       "nombre": "hours",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "2A",
+       "morning",
+       "Math",
+       "4",
+       "8.5"
+      ],
+      [
+       "Marc",
+       "2A",
+       "morning",
+       "Math",
+       "4",
+       "6.0"
+      ],
+      [
+       "Aisha",
+       "2B",
+       "morning",
+       "Math",
+       "4",
+       "9.2"
+      ],
+      [
+       "Pau",
+       "2B",
+       "morning",
+       "Math",
+       "4",
+       "4.8"
+      ],
+      [
+       "Elena",
+       "2A",
+       "morning",
+       "Math",
+       "4",
+       "7.1"
+      ],
+      [
+       "Hugo",
+       "2B",
+       "morning",
+       "Math",
+       "4",
+       "5.5"
+      ],
+      [
+       "Iker",
+       "2B",
+       "morning",
+       "Math",
+       "4",
+       "6.7"
+      ],
+      [
+       "Lucía",
+       "2A",
+       "morning",
+       "Physics",
+       "3",
+       "7.9"
+      ],
+      [
+       "Aisha",
+       "2B",
+       "morning",
+       "Physics",
+       "3",
+       "8.8"
+      ],
+      [
+       "Pau",
+       "2B",
+       "morning",
+       "Physics",
+       "3",
+       "5.6"
+      ],
+      [
+       "Hugo",
+       "2B",
+       "morning",
+       "Physics",
+       "3",
+       "4.5"
+      ],
+      [
+       "Nora",
+       "2A",
+       "morning",
+       "Physics",
+       "3",
+       "6.4"
+      ],
+      [
+       "Iker",
+       "2B",
+       "morning",
+       "Physics",
+       "3",
+       "7.0"
+      ],
+      [
+       "Marc",
+       "2A",
+       "morning",
+       "Chemistry",
+       "3",
+       "5.2"
+      ],
+      [
+       "Aisha",
+       "2B",
+       "morning",
+       "Chemistry",
+       "3",
+       "9.5"
+      ],
+      [
+       "Elena",
+       "2A",
+       "morning",
+       "Chemistry",
+       "3",
+       "6.8"
+      ],
+      [
+       "Nora",
+       "2A",
+       "morning",
+       "Chemistry",
+       "3",
+       "8.1"
+      ]
+     ],
+     "total": 17
+    },
+    {
+     "etapa": "CONJUNTO",
+     "consulta": "SELECT q.*, 1 AS \"__de\" FROM (SELECT g.student, s.class, c.shift, g.subject, sub.hours, g.grade FROM p_grades AS g JOIN p_students AS s ON s.student = g.student JOIN p_classes AS c ON c.class = s.class JOIN p_subjects AS sub ON sub.subject = g.subject) AS q UNION ALL SELECT q.*, 2 AS \"__de\" FROM (SELECT * FROM sheet) AS q",
+     "op": "EXCEPT",
+     "ramas": 2,
+     "columnas": [
+      {
+       "nombre": "student",
+       "tipo": "text"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "shift",
+       "tipo": "text"
+      },
+      {
+       "nombre": "subject",
+       "tipo": "text"
+      },
+      {
+       "nombre": "hours",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "__de",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__queda",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "2B",
+       "morning",
+       "Physics",
+       "3",
+       "8.8",
+       "1",
+       "f"
+      ],
+      [
+       "Aisha",
+       "2B",
+       "morning",
+       "Math",
+       "4",
+       "9.2",
+       "1",
+       "f"
+      ],
+      [
+       "Aisha",
+       "2B",
+       "morning",
+       "Chemistry",
+       "3",
+       "9.5",
+       "1",
+       "f"
+      ],
+      [
+       "Elena",
+       "2A",
+       "morning",
+       "Chemistry",
+       "3",
+       "6.8",
+       "1",
+       "f"
+      ],
+      [
+       "Elena",
+       "2A",
+       "morning",
+       "Math",
+       "4",
+       "7.1",
+       "1",
+       "f"
+      ],
+      [
+       "Hugo",
+       "2B",
+       "morning",
+       "Math",
+       "4",
+       "5.5",
+       "1",
+       "f"
+      ],
+      [
+       "Hugo",
+       "2B",
+       "morning",
+       "Physics",
+       "3",
+       "4.5",
+       "1",
+       "f"
+      ],
+      [
+       "Iker",
+       "2B",
+       "morning",
+       "Math",
+       "4",
+       "6.7",
+       "1",
+       "f"
+      ],
+      [
+       "Iker",
+       "2B",
+       "morning",
+       "Physics",
+       "3",
+       "7.0",
+       "1",
+       "f"
+      ],
+      [
+       "Lucía",
+       "2A",
+       "morning",
+       "Math",
+       "4",
+       "8.5",
+       "1",
+       "f"
+      ],
+      [
+       "Lucía",
+       "2A",
+       "morning",
+       "Physics",
+       "3",
+       "7.9",
+       "1",
+       "f"
+      ],
+      [
+       "Marc",
+       "2A",
+       "morning",
+       "Math",
+       "4",
+       "6.0",
+       "1",
+       "f"
+      ],
+      [
+       "Marc",
+       "2A",
+       "morning",
+       "Chemistry",
+       "3",
+       "5.2",
+       "1",
+       "f"
+      ],
+      [
+       "Nora",
+       "2A",
+       "morning",
+       "Physics",
+       "3",
+       "6.4",
+       "1",
+       "f"
+      ],
+      [
+       "Nora",
+       "2A",
+       "morning",
+       "Chemistry",
+       "3",
+       "8.1",
+       "1",
+       "f"
+      ],
+      [
+       "Pau",
+       "2B",
+       "morning",
+       "Physics",
+       "3",
+       "5.6",
+       "1",
+       "f"
+      ],
+      [
+       "Pau",
+       "2B",
+       "morning",
+       "Math",
+       "4",
+       "4.8",
+       "1",
+       "f"
+      ],
+      [
+       "Lucía",
+       "2A",
+       "morning",
+       "Math",
+       "4",
+       "8.5",
+       "2",
+       "f"
+      ],
+      [
+       "Marc",
+       "2A",
+       "morning",
+       "Math",
+       "4",
+       "6.0",
+       "2",
+       "f"
+      ],
+      [
+       "Aisha",
+       "2B",
+       "morning",
+       "Math",
+       "4",
+       "9.2",
+       "2",
+       "f"
+      ],
+      [
+       "Pau",
+       "2B",
+       "morning",
+       "Math",
+       "4",
+       "4.8",
+       "2",
+       "f"
+      ],
+      [
+       "Elena",
+       "2A",
+       "morning",
+       "Math",
+       "4",
+       "7.1",
+       "2",
+       "f"
+      ],
+      [
+       "Hugo",
+       "2B",
+       "morning",
+       "Math",
+       "4",
+       "5.5",
+       "2",
+       "f"
+      ],
+      [
+       "Iker",
+       "2B",
+       "morning",
+       "Math",
+       "4",
+       "6.7",
+       "2",
+       "f"
+      ],
+      [
+       "Lucía",
+       "2A",
+       "morning",
+       "Physics",
+       "3",
+       "7.9",
+       "2",
+       "f"
+      ],
+      [
+       "Aisha",
+       "2B",
+       "morning",
+       "Physics",
+       "3",
+       "8.8",
+       "2",
+       "f"
+      ],
+      [
+       "Pau",
+       "2B",
+       "morning",
+       "Physics",
+       "3",
+       "5.6",
+       "2",
+       "f"
+      ],
+      [
+       "Hugo",
+       "2B",
+       "morning",
+       "Physics",
+       "3",
+       "4.5",
+       "2",
+       "f"
+      ],
+      [
+       "Nora",
+       "2A",
+       "morning",
+       "Physics",
+       "3",
+       "6.4",
+       "2",
+       "f"
+      ],
+      [
+       "Iker",
+       "2B",
+       "morning",
+       "Physics",
+       "3",
+       "7.0",
+       "2",
+       "f"
+      ],
+      [
+       "Marc",
+       "2A",
+       "morning",
+       "Chemistry",
+       "3",
+       "5.2",
+       "2",
+       "f"
+      ],
+      [
+       "Aisha",
+       "2B",
+       "morning",
+       "Chemistry",
+       "3",
+       "9.5",
+       "2",
+       "f"
+      ],
+      [
+       "Elena",
+       "2A",
+       "morning",
+       "Chemistry",
+       "3",
+       "6.8",
+       "2",
+       "f"
+      ],
+      [
+       "Nora",
+       "2A",
+       "morning",
+       "Chemistry",
+       "3",
+       "8.1",
+       "2",
+       "f"
+      ]
+     ],
+     "total": 34,
+     "quedan": 0
+    },
+    {
+     "etapa": "RESULTADO",
+     "consulta": "SELECT g.student, s.class, c.shift, g.subject, sub.hours, g.grade FROM p_grades AS g JOIN p_students AS s ON s.student = g.student JOIN p_classes AS c ON c.class = s.class JOIN p_subjects AS sub ON sub.subject = g.subject EXCEPT SELECT * FROM sheet",
+     "op": "EXCEPT",
+     "columnas": [
+      {
+       "nombre": "student",
+       "tipo": "text"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "shift",
+       "tipo": "text"
+      },
+      {
+       "nombre": "subject",
+       "tipo": "text"
+      },
+      {
+       "nombre": "hours",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [],
+     "total": 0
+    }
+   ]
+  }
+ ]
+}

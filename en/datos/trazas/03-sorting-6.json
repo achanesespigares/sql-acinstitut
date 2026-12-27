@@ -1,0 +1,199 @@
+{
+ "codigo": "SELECT x\nFROM (VALUES ('Zoe'), ('Álex'), ('ana'), ('Óscar')) AS t(x)\nORDER BY x;\nSELECT x\nFROM (VALUES ('Zoe'), ('Álex'), ('ana'), ('Óscar')) AS t(x)\nORDER BY x COLLATE \"unicode\";\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 79,
+   "salida": "   x   \n-------\n Zoe\n ana\n Álex\n Óscar\n(4 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     8
+    ],
+    "FROM": [
+     9,
+     68
+    ],
+    "ORDER BY": [
+     69,
+     79
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM (VALUES ('Zoe'), ('Álex'), ('ana'), ('Óscar')) AS t(x)",
+     "columnas": [
+      {
+       "nombre": "x",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Zoe"
+      ],
+      [
+       "Álex"
+      ],
+      [
+       "ana"
+      ],
+      [
+       "Óscar"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT x FROM (VALUES ('Zoe'), ('Álex'), ('ana'), ('Óscar')) AS t(x)",
+     "columnas": [
+      {
+       "nombre": "x",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Zoe"
+      ],
+      [
+       "Álex"
+      ],
+      [
+       "ana"
+      ],
+      [
+       "Óscar"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT x FROM (VALUES ('Zoe'), ('Álex'), ('ana'), ('Óscar')) AS t(x) ORDER BY x",
+     "columnas": [
+      {
+       "nombre": "x",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Zoe"
+      ],
+      [
+       "ana"
+      ],
+      [
+       "Álex"
+      ],
+      [
+       "Óscar"
+      ]
+     ],
+     "total": 4
+    }
+   ]
+  },
+  {
+   "inicio": 81,
+   "fin": 178,
+   "salida": "   x   \n-------\n Álex\n ana\n Óscar\n Zoe\n(4 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     81,
+     89
+    ],
+    "FROM": [
+     90,
+     149
+    ],
+    "ORDER BY": [
+     150,
+     178
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM (VALUES ('Zoe'), ('Álex'), ('ana'), ('Óscar')) AS t(x)",
+     "columnas": [
+      {
+       "nombre": "x",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Zoe"
+      ],
+      [
+       "Álex"
+      ],
+      [
+       "ana"
+      ],
+      [
+       "Óscar"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT x FROM (VALUES ('Zoe'), ('Álex'), ('ana'), ('Óscar')) AS t(x)",
+     "columnas": [
+      {
+       "nombre": "x",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Zoe"
+      ],
+      [
+       "Álex"
+      ],
+      [
+       "ana"
+      ],
+      [
+       "Óscar"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT x FROM (VALUES ('Zoe'), ('Álex'), ('ana'), ('Óscar')) AS t(x) ORDER BY x COLLATE \"unicode\"",
+     "columnas": [
+      {
+       "nombre": "x",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Álex"
+      ],
+      [
+       "ana"
+      ],
+      [
+       "Óscar"
+      ],
+      [
+       "Zoe"
+      ]
+     ],
+     "total": 4
+    }
+   ]
+  }
+ ]
+}

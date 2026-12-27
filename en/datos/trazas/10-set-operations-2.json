@@ -1,0 +1,167 @@
+{
+ "codigo": "SELECT city FROM students WHERE class = '2A'\nINTERSECT\nSELECT city FROM students WHERE class = '2B'\nORDER BY city;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 113,
+   "salida": "   city    \n-----------\n Badalona\n Barcelona\n(2 rows)\n\n",
+   "tipo": "select",
+   "conjunto": true,
+   "tramos": {
+    "CONSULTA·1": [
+     0,
+     44
+    ],
+    "OP·1": [
+     45,
+     54
+    ],
+    "CONSULTA·2": [
+     55,
+     99
+    ],
+    "ORDER BY": [
+     100,
+     113
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "CONSULTA",
+     "consulta": "SELECT city FROM students WHERE class = '2A'",
+     "rama": 1,
+     "columnas": [
+      {
+       "nombre": "city",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Barcelona"
+      ],
+      [
+       "Badalona"
+      ],
+      [
+       null
+      ],
+      [
+       "Barcelona"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "CONSULTA",
+     "consulta": "SELECT city FROM students WHERE class = '2B'",
+     "rama": 2,
+     "columnas": [
+      {
+       "nombre": "city",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Barcelona"
+      ],
+      [
+       "Sabadell"
+      ],
+      [
+       "Terrassa"
+      ],
+      [
+       "Badalona"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "CONJUNTO",
+     "consulta": "SELECT q.*, 1 AS \"__de\" FROM (SELECT city FROM students WHERE class = '2A') AS q UNION ALL SELECT q.*, 2 AS \"__de\" FROM (SELECT city FROM students WHERE class = '2B') AS q",
+     "op": "INTERSECT",
+     "ramas": 2,
+     "columnas": [
+      {
+       "nombre": "city",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__de",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__queda",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "Barcelona",
+       "1",
+       "t"
+      ],
+      [
+       "Badalona",
+       "1",
+       "t"
+      ],
+      [
+       null,
+       "1",
+       "f"
+      ],
+      [
+       "Barcelona",
+       "1",
+       "f"
+      ],
+      [
+       "Barcelona",
+       "2",
+       "f"
+      ],
+      [
+       "Sabadell",
+       "2",
+       "f"
+      ],
+      [
+       "Terrassa",
+       "2",
+       "f"
+      ],
+      [
+       "Badalona",
+       "2",
+       "f"
+      ]
+     ],
+     "total": 8,
+     "quedan": 2
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT city FROM students WHERE class = '2A' INTERSECT SELECT city FROM students WHERE class = '2B' ORDER BY city",
+     "columnas": [
+      {
+       "nombre": "city",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Badalona"
+      ],
+      [
+       "Barcelona"
+      ]
+     ],
+     "total": 2
+    }
+   ]
+  }
+ ]
+}

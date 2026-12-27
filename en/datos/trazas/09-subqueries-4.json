@@ -1,0 +1,505 @@
+{
+ "codigo": "SELECT name, city\nFROM students\nWHERE city NOT IN (SELECT city FROM students WHERE class = '2A')\nORDER BY name;\nSELECT name, city\nFROM students\nWHERE city NOT IN (SELECT city FROM students\n                     WHERE class = '2A' AND city IS NOT NULL)\nORDER BY name;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 110,
+   "salida": " name | city \n------+------\n(0 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     17
+    ],
+    "FROM": [
+     18,
+     31
+    ],
+    "WHERE": [
+     32,
+     96
+    ],
+    "ORDER BY": [
+     97,
+     110
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "SUBCONSULTA",
+     "sub": 1,
+     "tipo": "lista",
+     "consulta": "SELECT city FROM students WHERE class = '2A'",
+     "columnas": [
+      {
+       "nombre": "city",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Barcelona"
+      ],
+      [
+       "Badalona"
+      ],
+      [
+       null
+      ],
+      [
+       "Barcelona"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, NOT city IN (SELECT city FROM students WHERE class = '2A') AS \"__where\" FROM students",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "age",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "city",
+       "tipo": "text"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "f"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "f"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "f"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       null
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       null
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       null
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "f"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "f"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM students WHERE NOT city IN (SELECT city FROM students WHERE class = '2A')",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "age",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "city",
+       "tipo": "text"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [],
+     "total": 0
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT name, city FROM students WHERE NOT city IN (SELECT city FROM students WHERE class = '2A')",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "city",
+       "tipo": "text"
+      }
+     ],
+     "filas": [],
+     "total": 0
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT name, city FROM students WHERE NOT city IN (SELECT city FROM students WHERE class = '2A') ORDER BY name",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "city",
+       "tipo": "text"
+      }
+     ],
+     "filas": [],
+     "total": 0
+    }
+   ],
+   "subconsultas": [
+    {
+     "inicio": 50,
+     "fin": 96,
+     "tipo": "lista",
+     "correlacionada": false
+    }
+   ]
+  },
+  {
+   "inicio": 112,
+   "fin": 264,
+   "salida": " name |   city   \n------+----------\n Hugo | Terrassa\n Pau  | Sabadell\n(2 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     112,
+     129
+    ],
+    "FROM": [
+     130,
+     143
+    ],
+    "WHERE": [
+     144,
+     250
+    ],
+    "ORDER BY": [
+     251,
+     264
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "SUBCONSULTA",
+     "sub": 1,
+     "tipo": "lista",
+     "consulta": "SELECT city FROM students\n                     WHERE class = '2A' AND city IS NOT NULL",
+     "columnas": [
+      {
+       "nombre": "city",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Barcelona"
+      ],
+      [
+       "Badalona"
+      ],
+      [
+       "Barcelona"
+      ]
+     ],
+     "total": 3
+    },
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT *, NOT city IN (SELECT city FROM students WHERE class = '2A' AND city IS NOT NULL) AS \"__where\" FROM students",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "age",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "city",
+       "tipo": "text"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "f"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "f"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "f"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "t"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       null
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "t"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "f"
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "f"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM students WHERE NOT city IN (SELECT city FROM students WHERE class = '2A' AND city IS NOT NULL)",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "age",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "city",
+       "tipo": "text"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5"
+      ]
+     ],
+     "total": 2
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT name, city FROM students WHERE NOT city IN (SELECT city FROM students WHERE class = '2A' AND city IS NOT NULL)",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "city",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Pau",
+       "Sabadell"
+      ],
+      [
+       "Hugo",
+       "Terrassa"
+      ]
+     ],
+     "total": 2
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT name, city FROM students WHERE NOT city IN (SELECT city FROM students WHERE class = '2A' AND city IS NOT NULL) ORDER BY name",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "city",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Hugo",
+       "Terrassa"
+      ],
+      [
+       "Pau",
+       "Sabadell"
+      ]
+     ],
+     "total": 2
+    }
+   ],
+   "subconsultas": [
+    {
+     "inicio": 162,
+     "fin": 250,
+     "tipo": "lista",
+     "correlacionada": false
+    }
+   ]
+  }
+ ]
+}

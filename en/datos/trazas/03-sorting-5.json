@@ -1,0 +1,246 @@
+{
+ "codigo": "SELECT name, grade,\n       CASE WHEN grade >= 9 THEN 'excellent'\n            WHEN grade >= 7 THEN 'good'\n            WHEN grade >= 6 THEN 'fair'\n            WHEN grade >= 5 THEN 'sufficient'\n            WHEN grade < 5 THEN 'fail'\n            ELSE 'no grade'\n       END AS grade_label\nFROM students\nORDER BY grade DESC NULLS LAST;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 328,
+   "salida": " name  | grade | grade_label \n-------+-------+-------------\n Aisha |   9.2 | excellent\n Lucía |   8.5 | good\n Elena |   7.1 | good\n Iker  |   6.7 | fair\n Marc  |   6.0 | fair\n Hugo  |   5.5 | sufficient\n Pau   |   4.8 | fail\n Nora  |       | no grade\n(8 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     283
+    ],
+    "FROM": [
+     284,
+     297
+    ],
+    "ORDER BY": [
+     298,
+     328
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM students",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "age",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "city",
+       "tipo": "text"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5"
+      ],
+      [
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0"
+      ],
+      [
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2"
+      ],
+      [
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8"
+      ],
+      [
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1"
+      ],
+      [
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5"
+      ],
+      [
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null
+      ],
+      [
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT name, grade, CASE WHEN grade >= 9 THEN 'excellent' WHEN grade >= 7 THEN 'good' WHEN grade >= 6 THEN 'fair' WHEN grade >= 5 THEN 'sufficient' WHEN grade < 5 THEN 'fail' ELSE 'no grade' END AS grade_label FROM students",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "grade_label",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "8.5",
+       "good"
+      ],
+      [
+       "Marc",
+       "6.0",
+       "fair"
+      ],
+      [
+       "Aisha",
+       "9.2",
+       "excellent"
+      ],
+      [
+       "Pau",
+       "4.8",
+       "fail"
+      ],
+      [
+       "Elena",
+       "7.1",
+       "good"
+      ],
+      [
+       "Hugo",
+       "5.5",
+       "sufficient"
+      ],
+      [
+       "Nora",
+       null,
+       "no grade"
+      ],
+      [
+       "Iker",
+       "6.7",
+       "fair"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT name, grade, CASE WHEN grade >= 9 THEN 'excellent' WHEN grade >= 7 THEN 'good' WHEN grade >= 6 THEN 'fair' WHEN grade >= 5 THEN 'sufficient' WHEN grade < 5 THEN 'fail' ELSE 'no grade' END AS grade_label FROM students ORDER BY grade DESC NULLS LAST",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      },
+      {
+       "nombre": "grade_label",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "9.2",
+       "excellent"
+      ],
+      [
+       "Lucía",
+       "8.5",
+       "good"
+      ],
+      [
+       "Elena",
+       "7.1",
+       "good"
+      ],
+      [
+       "Iker",
+       "6.7",
+       "fair"
+      ],
+      [
+       "Marc",
+       "6.0",
+       "fair"
+      ],
+      [
+       "Hugo",
+       "5.5",
+       "sufficient"
+      ],
+      [
+       "Pau",
+       "4.8",
+       "fail"
+      ],
+      [
+       "Nora",
+       null,
+       "no grade"
+      ]
+     ],
+     "total": 8
+    }
+   ]
+  }
+ ]
+}

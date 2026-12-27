@@ -1,0 +1,287 @@
+{
+ "codigo": "CREATE TABLE registered (\n    email  text PRIMARY KEY,\n    name   text NOT NULL,\n    grade  numeric(3, 1)\n);\nINSERT INTO registered (email, name, grade)\nSELECT lower(trim(email)),\n       initcap(regexp_replace(trim(name), '\\s+', ' ', 'g')),\n       CASE WHEN pg_input_is_valid(replace(trim(grade), ',', '.'), 'numeric')\n            THEN replace(trim(grade), ',', '.')::numeric END\nFROM signups\nORDER BY row_no DESC\nON CONFLICT (email) DO NOTHING;\nSELECT * FROM registered ORDER BY name;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 107,
+   "salida": "CREATE TABLE\n",
+   "tipo": "create",
+   "tramos": {},
+   "tabla": "registered",
+   "filas_afectadas": -1,
+   "estado": "CREATE TABLE",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "email",
+      "tipo": "text"
+     },
+     {
+      "nombre": "name",
+      "tipo": "text"
+     },
+     {
+      "nombre": "grade",
+      "tipo": "numeric(3,1)"
+     }
+    ],
+    "filas": [],
+    "total": 0
+   }
+  },
+  {
+   "inicio": 109,
+   "fin": 444,
+   "salida": "INSERT 0 5\n",
+   "tipo": "insert",
+   "tramos": {
+    "SELECT": [
+     153,
+     379
+    ],
+    "FROM": [
+     380,
+     392
+    ],
+    "ORDER BY": [
+     393,
+     444
+    ]
+   },
+   "tabla": "registered",
+   "antes": {
+    "columnas": [
+     {
+      "nombre": "email",
+      "tipo": "text"
+     },
+     {
+      "nombre": "name",
+      "tipo": "text"
+     },
+     {
+      "nombre": "grade",
+      "tipo": "numeric(3,1)"
+     }
+    ],
+    "filas": [],
+    "total": 0
+   },
+   "filas_afectadas": 5,
+   "estado": "INSERT 0 5",
+   "despues": {
+    "columnas": [
+     {
+      "nombre": "email",
+      "tipo": "text"
+     },
+     {
+      "nombre": "name",
+      "tipo": "text"
+     },
+     {
+      "nombre": "grade",
+      "tipo": "numeric(3,1)"
+     },
+     {
+      "nombre": "__nueva",
+      "tipo": "boolean"
+     }
+    ],
+    "filas": [
+     [
+      "bruno.vidal@school.test",
+      "Bruno Vidal",
+      "6.8",
+      "t"
+     ],
+     [
+      "julia.roca@mail.test",
+      "Júlia Roca",
+      "9.0",
+      "t"
+     ],
+     [
+      "laia.font@edu.test",
+      "Laia Font",
+      null,
+      "t"
+     ],
+     [
+      "omar.haddad@school.test",
+      "Omar Haddad",
+      null,
+      "t"
+     ],
+     [
+      "sara.gil@school.test",
+      "Sara Gil",
+      "7.5",
+      "t"
+     ]
+    ],
+    "total": 5
+   }
+  },
+  {
+   "inicio": 446,
+   "fin": 484,
+   "salida": "          email          |    name     | grade \n-------------------------+-------------+-------\n bruno.vidal@school.test | Bruno Vidal |   6.8\n julia.roca@mail.test    | Júlia Roca  |   9.0\n laia.font@edu.test      | Laia Font   |      \n omar.haddad@school.test | Omar Haddad |      \n sara.gil@school.test    | Sara Gil    |   7.5\n(5 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     446,
+     454
+    ],
+    "FROM": [
+     455,
+     470
+    ],
+    "ORDER BY": [
+     471,
+     484
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM registered",
+     "columnas": [
+      {
+       "nombre": "email",
+       "tipo": "text"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "bruno.vidal@school.test",
+       "Bruno Vidal",
+       "6.8"
+      ],
+      [
+       "julia.roca@mail.test",
+       "Júlia Roca",
+       "9.0"
+      ],
+      [
+       "sara.gil@school.test",
+       "Sara Gil",
+       "7.5"
+      ],
+      [
+       "omar.haddad@school.test",
+       "Omar Haddad",
+       null
+      ],
+      [
+       "laia.font@edu.test",
+       "Laia Font",
+       null
+      ]
+     ],
+     "total": 5
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT * FROM registered",
+     "columnas": [
+      {
+       "nombre": "email",
+       "tipo": "text"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "bruno.vidal@school.test",
+       "Bruno Vidal",
+       "6.8"
+      ],
+      [
+       "julia.roca@mail.test",
+       "Júlia Roca",
+       "9.0"
+      ],
+      [
+       "sara.gil@school.test",
+       "Sara Gil",
+       "7.5"
+      ],
+      [
+       "omar.haddad@school.test",
+       "Omar Haddad",
+       null
+      ],
+      [
+       "laia.font@edu.test",
+       "Laia Font",
+       null
+      ]
+     ],
+     "total": 5
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT * FROM registered ORDER BY name",
+     "columnas": [
+      {
+       "nombre": "email",
+       "tipo": "text"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)"
+      }
+     ],
+     "filas": [
+      [
+       "bruno.vidal@school.test",
+       "Bruno Vidal",
+       "6.8"
+      ],
+      [
+       "julia.roca@mail.test",
+       "Júlia Roca",
+       "9.0"
+      ],
+      [
+       "laia.font@edu.test",
+       "Laia Font",
+       null
+      ],
+      [
+       "omar.haddad@school.test",
+       "Omar Haddad",
+       null
+      ],
+      [
+       "sara.gil@school.test",
+       "Sara Gil",
+       "7.5"
+      ]
+     ],
+     "total": 5
+    }
+   ]
+  }
+ ]
+}

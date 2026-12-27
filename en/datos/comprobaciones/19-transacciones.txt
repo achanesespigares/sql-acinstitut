@@ -1,0 +1,298 @@
+[A] SELECT round(avg(grade), 2) AS average, count(*) AS grades FROM grades WHERE subject_id = 2;
+ average | grades 
+---------+--------
+    6.70 |      6
+(1 row)
+
+[A] SELECT round((sum(grade) - 4.5 + 5.0) / count(*), 2) AS con_5, round((sum(grade) - 4.5 + 5.5) / count(*), 2) AS con_5_5 FROM grades WHERE subject_id = 2;
+ con_5 | con_5_5 
+-------+---------
+  6.78 |    6.87
+(1 row)
+
+[A] SELECT * FROM classes ORDER BY name;
+ name |   shift   | seats 
+------+-----------+-------
+ 2A   | morning   |     0
+ 2B   | morning   |     0
+ 2C   | afternoon |     1
+(3 rows)
+
+[A] SHOW deadlock_timeout;
+ deadlock_timeout 
+------------------
+ 1s
+(1 row)
+
+[A] UPDATE grades SET grade = 6.1 WHERE student_id = 4 AND subject_id = 2;
+UPDATE 1
+
+[B] SELECT grade FROM grades WHERE student_id = 4 AND subject_id = 2;
+ grade 
+-------
+   6.1
+(1 row)
+
+[A] UPDATE grades SET grade = 5.6 WHERE student_id = 4 AND subject_id = 2;
+UPDATE 1
+
+[A] BEGIN;
+BEGIN
+
+[A] UPDATE grades SET grade = 6.1 WHERE student_id = 4 AND subject_id = 2;
+UPDATE 1
+
+[A] SELECT grade FROM grades WHERE student_id = 4 AND subject_id = 2;
+ grade 
+-------
+   6.1
+(1 row)
+
+[A] ROLLBACK;
+ROLLBACK
+
+[A] SELECT grade FROM grades WHERE student_id = 4 AND subject_id = 2;
+ grade 
+-------
+   5.6
+(1 row)
+
+[B] SELECT grade FROM grades WHERE student_id = 4 AND subject_id = 2;
+ grade 
+-------
+   5.6
+(1 row)
+
+[A] BEGIN;
+BEGIN
+
+[A] UPDATE grades SET grade = 6.1 WHERE student_id = 4 AND subject_id = 2;
+UPDATE 1
+
+[B] UPDATE grades SET grade = 5.0 WHERE student_id = 4 AND subject_id = 1;
+UPDATE 1
+
+[A] ROLLBACK;
+ROLLBACK
+
+[A] SELECT subject_id, grade FROM grades WHERE student_id = 4 ORDER BY subject_id;
+ subject_id | grade 
+------------+-------
+          1 |   5.0
+          2 |   5.6
+(2 rows)
+
+[A] UPDATE grades SET grade = 4.8 WHERE student_id = 4 AND subject_id = 1;
+UPDATE 1
+
+[B] BEGIN ISOLATION LEVEL REPEATABLE READ;
+BEGIN
+
+[B] SELECT count(*) FROM grades WHERE subject_id = 2;
+ count 
+-------
+     6
+(1 row)
+
+[A] INSERT INTO grades VALUES (2, 2, 7.5);
+INSERT 0 1
+
+[B] SELECT count(*) FROM grades WHERE subject_id = 2;
+ count 
+-------
+     6
+(1 row)
+
+[B] COMMIT;
+COMMIT
+
+[B] SELECT count(*) FROM grades WHERE subject_id = 2;
+ count 
+-------
+     7
+(1 row)
+
+[A] DELETE FROM grades WHERE student_id = 2 AND subject_id = 2;
+DELETE 1
+
+[A] SHOW transaction_isolation;
+ transaction_isolation 
+-----------------------
+ read committed
+(1 row)
+
+[A] BEGIN ISOLATION LEVEL REPEATABLE READ;
+BEGIN
+
+[A] SHOW transaction_isolation;
+ transaction_isolation 
+-----------------------
+ repeatable read
+(1 row)
+
+[A] COMMIT;
+COMMIT
+
+[A] SHOW transaction_isolation;
+ transaction_isolation 
+-----------------------
+ read committed
+(1 row)
+
+[A] BEGIN;
+BEGIN
+
+[A] SELECT seats FROM classes WHERE name = '2C' FOR UPDATE;
+ seats 
+-------
+     1
+(1 row)
+
+[B] SELECT seats FROM classes WHERE name = '2C' FOR UPDATE NOWAIT;
+ERROR:  could not obtain lock on row in relation "classes"
+
+[B] SELECT seats FROM classes WHERE name = '2C';
+ seats 
+-------
+     1
+(1 row)
+
+[A] COMMIT;
+COMMIT
+
+[A] BEGIN;
+BEGIN
+
+[A] UPDATE grades SET grade = 6.1 WHERE student_id = 4 AND subject_id = 2;
+UPDATE 1
+
+[B] BEGIN;
+BEGIN
+
+[B] UPDATE grades SET grade = 5.0 WHERE student_id = 4 AND subject_id = 1;
+UPDATE 1
+
+[A] UPDATE grades SET grade = 5.0 WHERE student_id = 4 AND subject_id = 1;
+[A] … espera
+
+[B] UPDATE grades SET grade = 6.1 WHERE student_id = 4 AND subject_id = 2;
+ERROR:  deadlock detected
+[A] … termina:
+UPDATE 1
+
+[B] ROLLBACK;
+ROLLBACK
+
+[A] COMMIT;
+COMMIT
+
+[A] SELECT subject_id, grade FROM grades WHERE student_id = 4 ORDER BY subject_id;
+ subject_id | grade 
+------------+-------
+          1 |   5.0
+          2 |   6.1
+(2 rows)
+
+[A] UPDATE grades SET grade = 4.8 WHERE student_id = 4 AND subject_id = 1;
+UPDATE 1
+
+[A] UPDATE grades SET grade = 5.6 WHERE student_id = 4 AND subject_id = 2;
+UPDATE 1
+
+[A] UPDATE classes SET seats = 1 WHERE shift = 'morning';
+UPDATE 2
+
+[A] BEGIN ISOLATION LEVEL REPEATABLE READ;
+BEGIN
+
+[A] SELECT sum(seats) FROM classes WHERE shift = 'morning';
+ sum 
+-----
+   2
+(1 row)
+
+[B] BEGIN ISOLATION LEVEL REPEATABLE READ;
+BEGIN
+
+[B] SELECT sum(seats) FROM classes WHERE shift = 'morning';
+ sum 
+-----
+   2
+(1 row)
+
+[A] UPDATE classes SET seats = 0 WHERE name = '2A';
+UPDATE 1
+
+[B] UPDATE classes SET seats = 0 WHERE name = '2B';
+UPDATE 1
+
+[A] COMMIT;
+COMMIT
+
+[B] COMMIT;
+COMMIT
+
+[A] SELECT sum(seats) FROM classes WHERE shift = 'morning';
+ sum 
+-----
+   0
+(1 row)
+
+[A] UPDATE classes SET seats = 1 WHERE shift = 'morning';
+UPDATE 2
+
+[A] BEGIN ISOLATION LEVEL SERIALIZABLE;
+BEGIN
+
+[A] SELECT sum(seats) FROM classes WHERE shift = 'morning';
+ sum 
+-----
+   2
+(1 row)
+
+[B] BEGIN ISOLATION LEVEL SERIALIZABLE;
+BEGIN
+
+[B] SELECT sum(seats) FROM classes WHERE shift = 'morning';
+ sum 
+-----
+   2
+(1 row)
+
+[A] UPDATE classes SET seats = 0 WHERE name = '2A';
+UPDATE 1
+
+[B] UPDATE classes SET seats = 0 WHERE name = '2B';
+UPDATE 1
+
+[A] COMMIT;
+COMMIT
+
+[B] COMMIT;
+ERROR:  could not serialize access due to read/write dependencies among transactions
+
+[A] SELECT sum(seats) FROM classes WHERE shift = 'morning';
+ sum 
+-----
+   1
+(1 row)
+
+[A] SELECT * FROM classes ORDER BY name;
+ name |   shift   | seats 
+------+-----------+-------
+ 2A   | morning   |     0
+ 2B   | morning   |     1
+ 2C   | afternoon |     1
+(3 rows)
+
+[A] UPDATE classes SET seats = seats - 1 WHERE name = '2C';
+UPDATE 1
+
+[A] UPDATE classes SET seats = seats - 1 WHERE name = '2C';
+UPDATE 1
+
+[A] SELECT seats FROM classes WHERE name = '2C';
+ seats 
+-------
+    -1
+(1 row)

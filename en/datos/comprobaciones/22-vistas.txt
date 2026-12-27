@@ -1,0 +1,272 @@
+ name  | grade 
+-------+-------
+ Lucía |   8.5
+ Marc  |   6.0
+ Aisha |   9.2
+ Pau   |   4.8
+ Elena |   7.1
+ Hugo  |   5.5
+ Nora  |      
+ Iker  |   6.7
+(8 rows)
+
+    relname     | relkind | bytes 
+----------------+---------+-------
+ students_grade | v       |     0
+(1 row)
+
+                                pg_get_viewdef                                 
+-------------------------------------------------------------------------------
+  SELECT s.id,                                                                +
+     s.name,                                                                  +
+     s.class,                                                                 +
+     g.grade                                                                  +
+    FROM (students s                                                          +
+      LEFT JOIN grades g ON (((g.student_id = s.id) AND (g.subject_id = 1))));
+(1 row)
+
+psql:14: ERROR:  cannot update view "students_grade"
+DETAIL:  Views that do not select from a single table or view are not automatically updatable.
+HINT:  To enable updating the view, provide an INSTEAD OF UPDATE trigger or an unconditional ON UPDATE DO INSTEAD rule.
+ id | name | age |   city   | class | grade 
+----+------+-----+----------+-------+-------
+  9 | Sara |     | Terrassa | 2B    |      
+(1 row)
+
+ in_the_view 
+-------------
+           4
+(1 row)
+
+ sara_sigue 
+------------
+          1
+(1 row)
+
+ name  | grade | grade_label 
+-------+-------+-------------
+ Lucía |   8.5 | good
+ Marc  |   6.0 | fair
+ Aisha |   9.2 | excellent
+ Pau   |   4.8 | fail
+ Elena |   7.1 | good
+ Hugo  |   5.5 | sufficient
+ Nora  |       | no grade
+ Iker  |   6.7 | fair
+(8 rows)
+
+ grade | grade_label 
+-------+-------------
+   4.5 | fail
+   4.8 | fail
+   5.2 | sufficient
+   5.5 | sufficient
+   5.6 | sufficient
+   6.0 | fair
+   6.4 | fair
+   6.7 | fair
+   6.8 | fair
+   7.0 | good
+   7.1 | good
+   7.9 | good
+   8.1 | good
+   8.5 | good
+   8.8 | good
+   9.2 | excellent
+   9.5 | excellent
+(17 rows)
+
+ notables 
+----------
+        6
+(1 row)
+
+ sin_strict 
+------------
+ no grade
+(1 row)
+
+ con_strict_da_null 
+--------------------
+ t
+(1 row)
+
+ provolatile | proisstrict 
+-------------+-------------
+ i           | t
+(1 row)
+
+ subject | grade 
+---------+-------
+ Math    |   8.5
+ Physics |   7.9
+(2 rows)
+
+ name  | grades 
+-------+--------
+ Aisha |      3
+ Elena |      2
+ Hugo  |      2
+ Iker  |      2
+ Lucía |      2
+ Marc  |      2
+ Nora  |      2
+ Pau   |      2
+(8 rows)
+
+ dependencias_apuntadas 
+------------------------
+                      0
+(1 row)
+
+ dependencias_apuntadas 
+------------------------
+ t
+(1 row)
+
+psql:62: ERROR:  cannot drop table grades because other objects depend on it
+DETAIL:  function notas_de2(text) depends on table grades
+HINT:  Use DROP ... CASCADE to drop the dependent objects too.
+psql:69: ERROR:  relation "grades" does not exist
+LINE 1:  SELECT sub.name, g.grade FROM grades g JOIN students s ON s...
+                                       ^
+QUERY:   SELECT sub.name, g.grade FROM grades g JOIN students s ON s.id = g.student_id
+      JOIN subjects sub ON sub.id = g.subject_id WHERE s.name = who 
+CONTEXT:  SQL function "grades_of" during inlining
+ id | name  | age |   city    | class | birth_date |          email           |   phone   | grade 
+----+-------+-----+-----------+-------+------------+--------------------------+-----------+-------
+  1 | Lucía |  17 | Barcelona | 2A    | 2009-03-12 | lucia.martin@school.test | 612345678 |   8.5
+(1 row)
+
+                              QUERY PLAN                              
+----------------------------------------------------------------------
+ Nested Loop Left Join
+   ->  Seq Scan on records r
+         Filter: (class = '2A'::text)
+   ->  Memoize
+         Cache Key: r.id
+         Cache Mode: logical
+         ->  Index Scan using grades_pkey on grades g
+               Index Cond: ((student_id = r.id) AND (subject_id = 1))
+(8 rows)
+
+                              QUERY PLAN                              
+----------------------------------------------------------------------
+ Nested Loop Left Join
+   ->  Seq Scan on records r
+         Filter: (class = '2A'::text)
+   ->  Memoize
+         Cache Key: r.id
+         Cache Mode: logical
+         ->  Index Scan using grades_pkey on grades g
+               Index Cond: ((student_id = r.id) AND (subject_id = 1))
+(8 rows)
+
+        conname         
+------------------------
+ students_class_fkey
+ students_id_not_null
+ students_name_not_null
+ students_pkey
+(4 rows)
+
+ count 
+-------
+    15
+(1 row)
+
+ name  | grade 
+-------+-------
+ Aisha |   8.8
+ Lucía |   7.9
+ Iker  |   7.0
+ Nora  |   6.4
+ Pau   |   5.6
+(5 rows)
+
+ average 
+---------
+    5.00
+(1 row)
+
+ average 
+---------
+    5.25
+(1 row)
+
+psql:100: ERROR:  cannot update view "averages"
+DETAIL:  Views containing GROUP BY are not automatically updatable.
+HINT:  To enable updating the view, provide an INSTEAD OF UPDATE trigger or an unconditional ON UPDATE DO INSTEAD rule.
+ name  | age | hoy | en_marzo 
+-------+-----+-----+----------
+ Lucía |  17 |  17 |       18
+ Marc  |  18 |  18 |       18
+ Aisha |  17 |  17 |       18
+ Pau   |  19 |  19 |       20
+ Elena |  18 |  18 |       19
+ Hugo  |  17 |  17 |       18
+ Nora  |  18 |  18 |       18
+ Iker  |  20 |  20 |       20
+(8 rows)
+
+ cambian 
+---------
+       5
+(1 row)
+
+psql:115: ERROR:  cannot drop column grade of table grades because other objects depend on it
+DETAIL:  view students_grade depends on column grade of table grades
+HINT:  Use DROP ... CASCADE to drop the dependent objects too.
+ columnas_de_notas 
+-------------------
+                 2
+(1 row)
+
+ antes_del_refresh 
+-------------------
+              5.00
+(1 row)
+
+ despues_del_refresh 
+---------------------
+                5.25
+(1 row)
+
+ relkind | ocupa_sitio 
+---------+-------------
+ m       | t
+(1 row)
+
+ name |   shift   | seats 
+------+-----------+-------
+ 2A   | morning   |     0
+ 2B   | morning   |     0
+ 2C   | afternoon |     1
+(3 rows)
+
+  pg_get_viewdef  
+------------------
+  SELECT name,   +
+     shift,      +
+     seats       +
+    FROM classes;
+(1 row)
+
+psql:140: ERROR:  cannot drop column seats of table classes because other objects depend on it
+DETAIL:  view v_grupos depends on column seats of table classes
+HINT:  Use DROP ... CASCADE to drop the dependent objects too.
+ distintas_en_notas 
+--------------------
+                  0
+(1 row)
+
+ distintas_en_alumnos 
+----------------------
+                    0
+(1 row)
+
+ bien_hecha | con_el_error 
+------------+--------------
+ excellent  | good
+(1 row)
+

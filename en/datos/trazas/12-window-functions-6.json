@@ -1,0 +1,1627 @@
+{
+ "codigo": "SELECT s.name, g.grade,\n       lag(g.grade) OVER (ORDER BY g.grade DESC) AS previous,\n       g.grade - lag(g.grade) OVER (ORDER BY g.grade DESC) AS difference\nFROM grades AS g\nJOIN students AS s ON s.id = g.student_id\nWHERE g.subject_id = 2\nORDER BY g.grade DESC;\nEXPLAIN (COSTS OFF)\nSELECT name, class, grade,\n       round(avg(grade) OVER (PARTITION BY class), 2) AS class_average\nFROM students\nORDER BY class, grade DESC;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 262,
+   "salida": " name  | grade | previous | difference \n-------+-------+----------+------------\n Aisha |   8.8 |          |           \n Lucía |   7.9 |      8.8 |       -0.9\n Iker  |   7.0 |      7.9 |       -0.9\n Nora  |   6.4 |      7.0 |       -0.6\n Pau   |   5.6 |      6.4 |       -0.8\n Hugo  |   4.5 |      5.6 |       -1.1\n(6 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     158
+    ],
+    "FROM": [
+     159,
+     175
+    ],
+    "JOIN·1": [
+     176,
+     194
+    ],
+    "ON·1": [
+     195,
+     217
+    ],
+    "WHERE": [
+     218,
+     240
+    ],
+    "ORDER BY": [
+     241,
+     262
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM grades AS g",
+     "columnas": [
+      {
+       "nombre": "student_id",
+       "tipo": "integer",
+       "origen": "grades"
+      },
+      {
+       "nombre": "subject_id",
+       "tipo": "integer",
+       "origen": "grades"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)",
+       "origen": "grades"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "1",
+       "8.5"
+      ],
+      [
+       "2",
+       "1",
+       "6.0"
+      ],
+      [
+       "3",
+       "1",
+       "9.2"
+      ],
+      [
+       "4",
+       "1",
+       "4.8"
+      ],
+      [
+       "5",
+       "1",
+       "7.1"
+      ],
+      [
+       "6",
+       "1",
+       "5.5"
+      ],
+      [
+       "8",
+       "1",
+       "6.7"
+      ],
+      [
+       "1",
+       "2",
+       "7.9"
+      ],
+      [
+       "3",
+       "2",
+       "8.8"
+      ],
+      [
+       "4",
+       "2",
+       "5.6"
+      ],
+      [
+       "6",
+       "2",
+       "4.5"
+      ],
+      [
+       "7",
+       "2",
+       "6.4"
+      ],
+      [
+       "8",
+       "2",
+       "7.0"
+      ],
+      [
+       "2",
+       "3",
+       "5.2"
+      ],
+      [
+       "3",
+       "3",
+       "9.5"
+      ],
+      [
+       "5",
+       "3",
+       "6.8"
+      ],
+      [
+       "7",
+       "3",
+       "8.1"
+      ]
+     ],
+     "total": 17
+    },
+    {
+     "etapa": "JOIN",
+     "consulta": "SELECT *, s.id = g.student_id AS \"__on\" FROM grades AS g CROSS JOIN students AS s",
+     "join": 1,
+     "tabla": "students AS s",
+     "columnas": [
+      {
+       "nombre": "student_id",
+       "tipo": "integer",
+       "origen": "grades"
+      },
+      {
+       "nombre": "subject_id",
+       "tipo": "integer",
+       "origen": "grades"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)",
+       "origen": "grades"
+      },
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "students"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "age",
+       "tipo": "integer",
+       "origen": "students"
+      },
+      {
+       "nombre": "city",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)",
+       "origen": "students"
+      },
+      {
+       "nombre": "__on",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "1",
+       "8.5",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "t"
+      ],
+      [
+       "1",
+       "1",
+       "8.5",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "f"
+      ],
+      [
+       "1",
+       "1",
+       "8.5",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "f"
+      ],
+      [
+       "1",
+       "1",
+       "8.5",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "f"
+      ],
+      [
+       "1",
+       "1",
+       "8.5",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "f"
+      ],
+      [
+       "1",
+       "1",
+       "8.5",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "f"
+      ],
+      [
+       "1",
+       "1",
+       "8.5",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "f"
+      ],
+      [
+       "1",
+       "1",
+       "8.5",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "f"
+      ],
+      [
+       "2",
+       "1",
+       "6.0",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "f"
+      ],
+      [
+       "2",
+       "1",
+       "6.0",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "t"
+      ],
+      [
+       "2",
+       "1",
+       "6.0",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "f"
+      ],
+      [
+       "2",
+       "1",
+       "6.0",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "f"
+      ],
+      [
+       "2",
+       "1",
+       "6.0",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "f"
+      ],
+      [
+       "2",
+       "1",
+       "6.0",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "f"
+      ],
+      [
+       "2",
+       "1",
+       "6.0",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "f"
+      ],
+      [
+       "2",
+       "1",
+       "6.0",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "f"
+      ],
+      [
+       "3",
+       "1",
+       "9.2",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "f"
+      ],
+      [
+       "3",
+       "1",
+       "9.2",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "f"
+      ],
+      [
+       "3",
+       "1",
+       "9.2",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "t"
+      ],
+      [
+       "3",
+       "1",
+       "9.2",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "f"
+      ],
+      [
+       "3",
+       "1",
+       "9.2",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "f"
+      ],
+      [
+       "3",
+       "1",
+       "9.2",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "f"
+      ],
+      [
+       "3",
+       "1",
+       "9.2",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "f"
+      ],
+      [
+       "3",
+       "1",
+       "9.2",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "f"
+      ],
+      [
+       "4",
+       "1",
+       "4.8",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "f"
+      ],
+      [
+       "4",
+       "1",
+       "4.8",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "f"
+      ],
+      [
+       "4",
+       "1",
+       "4.8",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "f"
+      ],
+      [
+       "4",
+       "1",
+       "4.8",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "t"
+      ],
+      [
+       "4",
+       "1",
+       "4.8",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "f"
+      ],
+      [
+       "4",
+       "1",
+       "4.8",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "f"
+      ],
+      [
+       "4",
+       "1",
+       "4.8",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "f"
+      ],
+      [
+       "4",
+       "1",
+       "4.8",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "f"
+      ],
+      [
+       "5",
+       "1",
+       "7.1",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "f"
+      ],
+      [
+       "5",
+       "1",
+       "7.1",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "f"
+      ],
+      [
+       "5",
+       "1",
+       "7.1",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "f"
+      ],
+      [
+       "5",
+       "1",
+       "7.1",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "f"
+      ],
+      [
+       "5",
+       "1",
+       "7.1",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "t"
+      ],
+      [
+       "5",
+       "1",
+       "7.1",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "f"
+      ],
+      [
+       "5",
+       "1",
+       "7.1",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "f"
+      ],
+      [
+       "5",
+       "1",
+       "7.1",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "f"
+      ],
+      [
+       "6",
+       "1",
+       "5.5",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "f"
+      ],
+      [
+       "6",
+       "1",
+       "5.5",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "f"
+      ],
+      [
+       "6",
+       "1",
+       "5.5",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "f"
+      ],
+      [
+       "6",
+       "1",
+       "5.5",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "f"
+      ],
+      [
+       "6",
+       "1",
+       "5.5",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "f"
+      ],
+      [
+       "6",
+       "1",
+       "5.5",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "t"
+      ],
+      [
+       "6",
+       "1",
+       "5.5",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "f"
+      ],
+      [
+       "6",
+       "1",
+       "5.5",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "f"
+      ],
+      [
+       "8",
+       "1",
+       "6.7",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "f"
+      ],
+      [
+       "8",
+       "1",
+       "6.7",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "f"
+      ],
+      [
+       "8",
+       "1",
+       "6.7",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "f"
+      ],
+      [
+       "8",
+       "1",
+       "6.7",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "f"
+      ],
+      [
+       "8",
+       "1",
+       "6.7",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "f"
+      ],
+      [
+       "8",
+       "1",
+       "6.7",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "f"
+      ],
+      [
+       "8",
+       "1",
+       "6.7",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "f"
+      ],
+      [
+       "8",
+       "1",
+       "6.7",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "t"
+      ],
+      [
+       "1",
+       "2",
+       "7.9",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "t"
+      ],
+      [
+       "1",
+       "2",
+       "7.9",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "f"
+      ],
+      [
+       "1",
+       "2",
+       "7.9",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "f"
+      ],
+      [
+       "1",
+       "2",
+       "7.9",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "f"
+      ]
+     ],
+     "total": 136,
+     "recuentos": {
+      "__on": {
+       "t": 17,
+       "f": 119,
+       "nulo": 0
+      }
+     }
+    },
+    {
+     "etapa": "ON",
+     "consulta": "SELECT *, g.subject_id = 2 AS \"__where\" FROM grades AS g JOIN students AS s ON s.id = g.student_id",
+     "join": 1,
+     "tabla": "students AS s",
+     "cruzado": false,
+     "columnas": [
+      {
+       "nombre": "student_id",
+       "tipo": "integer",
+       "origen": "grades"
+      },
+      {
+       "nombre": "subject_id",
+       "tipo": "integer",
+       "origen": "grades"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)",
+       "origen": "grades"
+      },
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "students"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "age",
+       "tipo": "integer",
+       "origen": "students"
+      },
+      {
+       "nombre": "city",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)",
+       "origen": "students"
+      },
+      {
+       "nombre": "__where",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "1",
+       "8.5",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "f"
+      ],
+      [
+       "2",
+       "1",
+       "6.0",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "f"
+      ],
+      [
+       "3",
+       "1",
+       "9.2",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "f"
+      ],
+      [
+       "4",
+       "1",
+       "4.8",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "f"
+      ],
+      [
+       "5",
+       "1",
+       "7.1",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "f"
+      ],
+      [
+       "6",
+       "1",
+       "5.5",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "f"
+      ],
+      [
+       "8",
+       "1",
+       "6.7",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "f"
+      ],
+      [
+       "1",
+       "2",
+       "7.9",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5",
+       "t"
+      ],
+      [
+       "3",
+       "2",
+       "8.8",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "t"
+      ],
+      [
+       "4",
+       "2",
+       "5.6",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8",
+       "t"
+      ],
+      [
+       "6",
+       "2",
+       "4.5",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5",
+       "t"
+      ],
+      [
+       "7",
+       "2",
+       "6.4",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "t"
+      ],
+      [
+       "8",
+       "2",
+       "7.0",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7",
+       "t"
+      ],
+      [
+       "2",
+       "3",
+       "5.2",
+       "2",
+       "Marc",
+       "18",
+       "Badalona",
+       "2A",
+       "6.0",
+       "f"
+      ],
+      [
+       "3",
+       "3",
+       "9.5",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2",
+       "f"
+      ],
+      [
+       "5",
+       "3",
+       "6.8",
+       "5",
+       "Elena",
+       "18",
+       null,
+       "2A",
+       "7.1",
+       "f"
+      ],
+      [
+       "7",
+       "3",
+       "8.1",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null,
+       "f"
+      ]
+     ],
+     "total": 17
+    },
+    {
+     "etapa": "WHERE",
+     "consulta": "SELECT * FROM grades AS g JOIN students AS s ON s.id = g.student_id WHERE g.subject_id = 2",
+     "columnas": [
+      {
+       "nombre": "student_id",
+       "tipo": "integer",
+       "origen": "grades"
+      },
+      {
+       "nombre": "subject_id",
+       "tipo": "integer",
+       "origen": "grades"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)",
+       "origen": "grades"
+      },
+      {
+       "nombre": "id",
+       "tipo": "integer",
+       "origen": "students"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "age",
+       "tipo": "integer",
+       "origen": "students"
+      },
+      {
+       "nombre": "city",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)",
+       "origen": "students"
+      }
+     ],
+     "filas": [
+      [
+       "1",
+       "2",
+       "7.9",
+       "1",
+       "Lucía",
+       "17",
+       "Barcelona",
+       "2A",
+       "8.5"
+      ],
+      [
+       "3",
+       "2",
+       "8.8",
+       "3",
+       "Aisha",
+       "17",
+       "Barcelona",
+       "2B",
+       "9.2"
+      ],
+      [
+       "4",
+       "2",
+       "5.6",
+       "4",
+       "Pau",
+       "19",
+       "Sabadell",
+       "2B",
+       "4.8"
+      ],
+      [
+       "6",
+       "2",
+       "4.5",
+       "6",
+       "Hugo",
+       "17",
+       "Terrassa",
+       "2B",
+       "5.5"
+      ],
+      [
+       "7",
+       "2",
+       "6.4",
+       "7",
+       "Nora",
+       "18",
+       "Barcelona",
+       "2A",
+       null
+      ],
+      [
+       "8",
+       "2",
+       "7.0",
+       "8",
+       "Iker",
+       "20",
+       "Badalona",
+       "2B",
+       "6.7"
+      ]
+     ],
+     "total": 6
+    },
+    {
+     "etapa": "VENTANA",
+     "ventana": 1,
+     "ventanas": 1,
+     "consulta": "SELECT t.*, t.\"__rn\" + (-1) AS \"__desde\", t.\"__rn\" + (-1) AS \"__hasta\" FROM (SELECT s.name AS name, g.grade AS grade, LAG(g.grade) OVER (ORDER BY g.grade DESC) AS \"previous\", g.grade - LAG(g.grade) OVER (ORDER BY g.grade DESC) AS \"difference\", 1 AS \"__particion\", ROW_NUMBER() OVER (ORDER BY g.grade DESC) AS \"__rn\", DENSE_RANK() OVER (ORDER BY g.grade DESC) AS \"__pares\" FROM grades AS g JOIN students AS s ON s.id = g.student_id WHERE g.subject_id = 2) AS t ORDER BY t.\"__particion\", t.\"__rn\"",
+     "trozos": [
+      [
+       31,
+       72
+      ],
+      [
+       103,
+       144
+      ]
+     ],
+     "particion": [],
+     "orden": "ORDER BY g.grade DESC",
+     "marco": null,
+     "tipo": "desplaza",
+     "funciones": [
+      "previous",
+      "difference"
+     ],
+     "texto": [
+      "LAG(g.grade) OVER (ORDER BY g.grade DESC) AS previous",
+      "g.grade - LAG(g.grade) OVER (ORDER BY g.grade DESC) AS difference"
+     ],
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)",
+       "origen": "grades"
+      },
+      {
+       "nombre": "previous",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "difference",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "__particion",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__rn",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__pares",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__desde",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "__hasta",
+       "tipo": "bigint"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "8.8",
+       null,
+       null,
+       "1",
+       "1",
+       "1",
+       "0",
+       "0"
+      ],
+      [
+       "Lucía",
+       "7.9",
+       "8.8",
+       "-0.9",
+       "1",
+       "2",
+       "2",
+       "1",
+       "1"
+      ],
+      [
+       "Iker",
+       "7.0",
+       "7.9",
+       "-0.9",
+       "1",
+       "3",
+       "3",
+       "2",
+       "2"
+      ],
+      [
+       "Nora",
+       "6.4",
+       "7.0",
+       "-0.6",
+       "1",
+       "4",
+       "4",
+       "3",
+       "3"
+      ],
+      [
+       "Pau",
+       "5.6",
+       "6.4",
+       "-0.8",
+       "1",
+       "5",
+       "5",
+       "4",
+       "4"
+      ],
+      [
+       "Hugo",
+       "4.5",
+       "5.6",
+       "-1.1",
+       "1",
+       "6",
+       "6",
+       "5",
+       "5"
+      ]
+     ],
+     "total": 6
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT s.name, g.grade, LAG(g.grade) OVER (ORDER BY g.grade DESC) AS previous, g.grade - LAG(g.grade) OVER (ORDER BY g.grade DESC) AS difference FROM grades AS g JOIN students AS s ON s.id = g.student_id WHERE g.subject_id = 2",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)",
+       "origen": "grades"
+      },
+      {
+       "nombre": "previous",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "difference",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "8.8",
+       null,
+       null
+      ],
+      [
+       "Lucía",
+       "7.9",
+       "8.8",
+       "-0.9"
+      ],
+      [
+       "Iker",
+       "7.0",
+       "7.9",
+       "-0.9"
+      ],
+      [
+       "Nora",
+       "6.4",
+       "7.0",
+       "-0.6"
+      ],
+      [
+       "Pau",
+       "5.6",
+       "6.4",
+       "-0.8"
+      ],
+      [
+       "Hugo",
+       "4.5",
+       "5.6",
+       "-1.1"
+      ]
+     ],
+     "total": 6
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT s.name, g.grade, LAG(g.grade) OVER (ORDER BY g.grade DESC) AS previous, g.grade - LAG(g.grade) OVER (ORDER BY g.grade DESC) AS difference FROM grades AS g JOIN students AS s ON s.id = g.student_id WHERE g.subject_id = 2 ORDER BY g.grade DESC",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "students"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric(3,1)",
+       "origen": "grades"
+      },
+      {
+       "nombre": "previous",
+       "tipo": "numeric"
+      },
+      {
+       "nombre": "difference",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "Aisha",
+       "8.8",
+       null,
+       null
+      ],
+      [
+       "Lucía",
+       "7.9",
+       "8.8",
+       "-0.9"
+      ],
+      [
+       "Iker",
+       "7.0",
+       "7.9",
+       "-0.9"
+      ],
+      [
+       "Nora",
+       "6.4",
+       "7.0",
+       "-0.6"
+      ],
+      [
+       "Pau",
+       "5.6",
+       "6.4",
+       "-0.8"
+      ],
+      [
+       "Hugo",
+       "4.5",
+       "5.6",
+       "-1.1"
+      ]
+     ],
+     "total": 6
+    }
+   ]
+  },
+  {
+   "inicio": 264,
+   "fin": 422,
+   "salida": "                 QUERY PLAN                 \n--------------------------------------------\n Incremental Sort\n   Sort Key: class, grade DESC\n   Presorted Key: class\n   ->  WindowAgg\n         Window: w1 AS (PARTITION BY class)\n         ->  Sort\n               Sort Key: class\n               ->  Seq Scan on students\n(8 rows)\n\n",
+   "tipo": "explain",
+   "tramos": {},
+   "filas_afectadas": 8,
+   "estado": "EXPLAIN",
+   "devuelve": {
+    "columnas": [
+     {
+      "nombre": "QUERY PLAN",
+      "tipo": "text"
+     }
+    ],
+    "filas": [
+     [
+      "Incremental Sort"
+     ],
+     [
+      "  Sort Key: class, grade DESC"
+     ],
+     [
+      "  Presorted Key: class"
+     ],
+     [
+      "  ->  WindowAgg"
+     ],
+     [
+      "        Window: w1 AS (PARTITION BY class)"
+     ],
+     [
+      "        ->  Sort"
+     ],
+     [
+      "              Sort Key: class"
+     ],
+     [
+      "              ->  Seq Scan on students"
+     ]
+    ],
+    "total": 8
+   }
+  }
+ ]
+}

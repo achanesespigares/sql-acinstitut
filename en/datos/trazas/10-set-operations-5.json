@@ -1,0 +1,208 @@
+{
+ "codigo": "SELECT name, age FROM students\nUNION\nSELECT name FROM classes;\nSELECT name FROM students\nUNION\nSELECT age FROM students;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 61,
+   "salida": "ERROR:  each UNION query must have the same number of columns\nLINE 3: SELECT name FROM classes;\n               ^\n",
+   "tipo": "select",
+   "conjunto": true,
+   "tramos": {
+    "CONSULTA·1": [
+     0,
+     30
+    ],
+    "OP·1": [
+     31,
+     36
+    ],
+    "CONSULTA·2": [
+     37,
+     61
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "CONSULTA",
+     "consulta": "SELECT name, age FROM students",
+     "rama": 1,
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "age",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía",
+       "17"
+      ],
+      [
+       "Marc",
+       "18"
+      ],
+      [
+       "Aisha",
+       "17"
+      ],
+      [
+       "Pau",
+       "19"
+      ],
+      [
+       "Elena",
+       "18"
+      ],
+      [
+       "Hugo",
+       "17"
+      ],
+      [
+       "Nora",
+       "18"
+      ],
+      [
+       "Iker",
+       "20"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "CONSULTA",
+     "consulta": "SELECT name FROM classes",
+     "rama": 2,
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "2A"
+      ],
+      [
+       "2B"
+      ],
+      [
+       "2C"
+      ]
+     ],
+     "total": 3
+    }
+   ],
+   "error": {
+    "etapa": "UNION",
+    "mensaje": "each UNION query must have the same number of columns"
+   }
+  },
+  {
+   "inicio": 63,
+   "fin": 119,
+   "salida": "ERROR:  UNION types text and integer cannot be matched\nLINE 3: SELECT age FROM students;\n               ^\n",
+   "tipo": "select",
+   "conjunto": true,
+   "tramos": {
+    "CONSULTA·1": [
+     63,
+     88
+    ],
+    "OP·1": [
+     89,
+     94
+    ],
+    "CONSULTA·2": [
+     95,
+     119
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "CONSULTA",
+     "consulta": "SELECT name FROM students",
+     "rama": 1,
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "Lucía"
+      ],
+      [
+       "Marc"
+      ],
+      [
+       "Aisha"
+      ],
+      [
+       "Pau"
+      ],
+      [
+       "Elena"
+      ],
+      [
+       "Hugo"
+      ],
+      [
+       "Nora"
+      ],
+      [
+       "Iker"
+      ]
+     ],
+     "total": 8
+    },
+    {
+     "etapa": "CONSULTA",
+     "consulta": "SELECT age FROM students",
+     "rama": 2,
+     "columnas": [
+      {
+       "nombre": "age",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [
+      [
+       "17"
+      ],
+      [
+       "18"
+      ],
+      [
+       "17"
+      ],
+      [
+       "19"
+      ],
+      [
+       "18"
+      ],
+      [
+       "17"
+      ],
+      [
+       "18"
+      ],
+      [
+       "20"
+      ]
+     ],
+     "total": 8
+    }
+   ],
+   "error": {
+    "etapa": "UNION",
+    "mensaje": "UNION types text and integer cannot be matched"
+   }
+  }
+ ]
+}

@@ -1,0 +1,247 @@
+{
+ "codigo": "CREATE FUNCTION grades_of(who text)\nRETURNS TABLE (subject text, grade numeric)\nLANGUAGE sql STABLE\nBEGIN ATOMIC\n  SELECT sub.name, g.grade\n  FROM grades g\n  JOIN students s ON s.id = g.student_id\n  JOIN subjects sub ON sub.id = g.subject_id\n  WHERE s.name = who\n  ORDER BY sub.id;\nEND;\nSELECT * FROM grades_of('Aisha');\nSELECT count(*) AS grades, round(avg(grade), 2) AS average\nFROM grades_of('Nora');\nSELECT * FROM grades_of('Zoe');\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 285,
+   "salida": "CREATE FUNCTION\n",
+   "tipo": "create",
+   "tramos": {
+    "SELECT": [
+     115,
+     139
+    ],
+    "FROM": [
+     142,
+     155
+    ],
+    "JOIN·1": [
+     158,
+     173
+    ],
+    "ON·1": [
+     174,
+     196
+    ],
+    "JOIN·2": [
+     199,
+     216
+    ],
+    "ON·2": [
+     217,
+     241
+    ],
+    "WHERE": [
+     244,
+     262
+    ],
+    "ORDER BY": [
+     265,
+     285
+    ]
+   },
+   "filas_afectadas": -1,
+   "estado": "CREATE FUNCTION"
+  },
+  {
+   "inicio": 287,
+   "fin": 319,
+   "salida": "  subject  | grade \n-----------+-------\n Math      |   9.2\n Physics   |   8.8\n Chemistry |   9.5\n(3 rows)\n\n",
+   "funciones": [
+    "grades_of"
+   ],
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     287,
+     295
+    ],
+    "FROM": [
+     296,
+     319
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM GRADES_OF('Aisha')",
+     "columnas": [
+      {
+       "nombre": "subject",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "Math",
+       "9.2"
+      ],
+      [
+       "Physics",
+       "8.8"
+      ],
+      [
+       "Chemistry",
+       "9.5"
+      ]
+     ],
+     "total": 3
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT * FROM GRADES_OF('Aisha')",
+     "columnas": [
+      {
+       "nombre": "subject",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "Math",
+       "9.2"
+      ],
+      [
+       "Physics",
+       "8.8"
+      ],
+      [
+       "Chemistry",
+       "9.5"
+      ]
+     ],
+     "total": 3
+    }
+   ]
+  },
+  {
+   "inicio": 321,
+   "fin": 402,
+   "salida": " grades | average \n--------+---------\n      2 |    7.25\n(1 row)\n\n",
+   "funciones": [
+    "grades_of"
+   ],
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     321,
+     379
+    ],
+    "FROM": [
+     380,
+     402
+    ]
+   },
+   "agrega": true,
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM GRADES_OF('Nora')",
+     "columnas": [
+      {
+       "nombre": "subject",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "Physics",
+       "6.4"
+      ],
+      [
+       "Chemistry",
+       "8.1"
+      ]
+     ],
+     "total": 2
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT COUNT(*) AS grades, ROUND(CAST(AVG(grade) AS DECIMAL), 2) AS average FROM GRADES_OF('Nora')",
+     "columnas": [
+      {
+       "nombre": "grades",
+       "tipo": "bigint"
+      },
+      {
+       "nombre": "average",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [
+      [
+       "2",
+       "7.25"
+      ]
+     ],
+     "total": 1
+    }
+   ]
+  },
+  {
+   "inicio": 404,
+   "fin": 434,
+   "salida": " subject | grade \n---------+-------\n(0 rows)\n\n",
+   "funciones": [
+    "grades_of"
+   ],
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     404,
+     412
+    ],
+    "FROM": [
+     413,
+     434
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM GRADES_OF('Zoe')",
+     "columnas": [
+      {
+       "nombre": "subject",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [],
+     "total": 0
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT * FROM GRADES_OF('Zoe')",
+     "columnas": [
+      {
+       "nombre": "subject",
+       "tipo": "text"
+      },
+      {
+       "nombre": "grade",
+       "tipo": "numeric"
+      }
+     ],
+     "filas": [],
+     "total": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,664 @@
+{
+ "codigo": "WITH RECURSIVE before (id, name, prerequisite, step) AS (\n    SELECT id, name, prerequisite, 0\n    FROM topics WHERE name = 'Integrals'\n    UNION ALL\n    SELECT t.id, t.name, t.prerequisite, a.step + 1\n    FROM topics AS t JOIN before AS a ON t.id = a.prerequisite\n)\nSELECT step, name\nFROM before\nORDER BY step;\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 310,
+   "salida": " step |    name     \n------+-------------\n    0 | Integrals\n    1 | Derivatives\n    2 | Functions\n    3 | Equations\n    4 | Fractions\n    5 | Numbers\n(6 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     267,
+     284
+    ],
+    "FROM": [
+     285,
+     296
+    ],
+    "ORDER BY": [
+     297,
+     310
+    ],
+    "WITH·1": [
+     15,
+     266
+    ],
+    "ANCLA·1": [
+     62,
+     135
+    ],
+    "UNION·1": [
+     140,
+     149
+    ],
+    "RECURSIVA·1": [
+     154,
+     264
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "VUELTA",
+     "cte": 1,
+     "nombre": "before",
+     "vuelta": 0,
+     "nuevas": 1,
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "prerequisite",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "step",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__vuelta",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__nueva",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "6",
+       "Integrals",
+       "5",
+       "0",
+       "0",
+       "t"
+      ]
+     ],
+     "total": 1,
+     "todo": true
+    },
+    {
+     "etapa": "VUELTA",
+     "cte": 1,
+     "nombre": "before",
+     "vuelta": 1,
+     "nuevas": 1,
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "prerequisite",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "step",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__vuelta",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__nueva",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "6",
+       "Integrals",
+       "5",
+       "0",
+       "0",
+       "f"
+      ],
+      [
+       "5",
+       "Derivatives",
+       "4",
+       "1",
+       "1",
+       "t"
+      ]
+     ],
+     "total": 2,
+     "todo": true
+    },
+    {
+     "etapa": "VUELTA",
+     "cte": 1,
+     "nombre": "before",
+     "vuelta": 2,
+     "nuevas": 1,
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "prerequisite",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "step",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__vuelta",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__nueva",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "6",
+       "Integrals",
+       "5",
+       "0",
+       "0",
+       "f"
+      ],
+      [
+       "5",
+       "Derivatives",
+       "4",
+       "1",
+       "1",
+       "f"
+      ],
+      [
+       "4",
+       "Functions",
+       "3",
+       "2",
+       "2",
+       "t"
+      ]
+     ],
+     "total": 3,
+     "todo": true
+    },
+    {
+     "etapa": "VUELTA",
+     "cte": 1,
+     "nombre": "before",
+     "vuelta": 3,
+     "nuevas": 1,
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "prerequisite",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "step",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__vuelta",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__nueva",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "6",
+       "Integrals",
+       "5",
+       "0",
+       "0",
+       "f"
+      ],
+      [
+       "5",
+       "Derivatives",
+       "4",
+       "1",
+       "1",
+       "f"
+      ],
+      [
+       "4",
+       "Functions",
+       "3",
+       "2",
+       "2",
+       "f"
+      ],
+      [
+       "3",
+       "Equations",
+       "2",
+       "3",
+       "3",
+       "t"
+      ]
+     ],
+     "total": 4,
+     "todo": true
+    },
+    {
+     "etapa": "VUELTA",
+     "cte": 1,
+     "nombre": "before",
+     "vuelta": 4,
+     "nuevas": 1,
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "prerequisite",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "step",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__vuelta",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__nueva",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "6",
+       "Integrals",
+       "5",
+       "0",
+       "0",
+       "f"
+      ],
+      [
+       "5",
+       "Derivatives",
+       "4",
+       "1",
+       "1",
+       "f"
+      ],
+      [
+       "4",
+       "Functions",
+       "3",
+       "2",
+       "2",
+       "f"
+      ],
+      [
+       "3",
+       "Equations",
+       "2",
+       "3",
+       "3",
+       "f"
+      ],
+      [
+       "2",
+       "Fractions",
+       "1",
+       "4",
+       "4",
+       "t"
+      ]
+     ],
+     "total": 5,
+     "todo": true
+    },
+    {
+     "etapa": "VUELTA",
+     "cte": 1,
+     "nombre": "before",
+     "vuelta": 5,
+     "nuevas": 1,
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "prerequisite",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "step",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__vuelta",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__nueva",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "6",
+       "Integrals",
+       "5",
+       "0",
+       "0",
+       "f"
+      ],
+      [
+       "5",
+       "Derivatives",
+       "4",
+       "1",
+       "1",
+       "f"
+      ],
+      [
+       "4",
+       "Functions",
+       "3",
+       "2",
+       "2",
+       "f"
+      ],
+      [
+       "3",
+       "Equations",
+       "2",
+       "3",
+       "3",
+       "f"
+      ],
+      [
+       "2",
+       "Fractions",
+       "1",
+       "4",
+       "4",
+       "f"
+      ],
+      [
+       "1",
+       "Numbers",
+       null,
+       "5",
+       "5",
+       "t"
+      ]
+     ],
+     "total": 6,
+     "todo": true
+    },
+    {
+     "etapa": "VUELTA",
+     "cte": 1,
+     "nombre": "before",
+     "vuelta": 6,
+     "nuevas": 0,
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "prerequisite",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "step",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__vuelta",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "__nueva",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "6",
+       "Integrals",
+       "5",
+       "0",
+       "0",
+       "f"
+      ],
+      [
+       "5",
+       "Derivatives",
+       "4",
+       "1",
+       "1",
+       "f"
+      ],
+      [
+       "4",
+       "Functions",
+       "3",
+       "2",
+       "2",
+       "f"
+      ],
+      [
+       "3",
+       "Equations",
+       "2",
+       "3",
+       "3",
+       "f"
+      ],
+      [
+       "2",
+       "Fractions",
+       "1",
+       "4",
+       "4",
+       "f"
+      ],
+      [
+       "1",
+       "Numbers",
+       null,
+       "5",
+       "5",
+       "f"
+      ]
+     ],
+     "total": 6,
+     "todo": true
+    },
+    {
+     "etapa": "FROM",
+     "consulta": "WITH RECURSIVE before(id, name, prerequisite, step) AS (SELECT id, name, prerequisite, 0 FROM topics WHERE name = 'Integrals' UNION ALL SELECT t.id, t.name, t.prerequisite, a.step + 1 FROM topics AS t JOIN before AS a ON t.id = a.prerequisite) SELECT * FROM before",
+     "columnas": [
+      {
+       "nombre": "id",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      },
+      {
+       "nombre": "prerequisite",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "step",
+       "tipo": "integer"
+      }
+     ],
+     "filas": [
+      [
+       "6",
+       "Integrals",
+       "5",
+       "0"
+      ],
+      [
+       "5",
+       "Derivatives",
+       "4",
+       "1"
+      ],
+      [
+       "4",
+       "Functions",
+       "3",
+       "2"
+      ],
+      [
+       "3",
+       "Equations",
+       "2",
+       "3"
+      ],
+      [
+       "2",
+       "Fractions",
+       "1",
+       "4"
+      ],
+      [
+       "1",
+       "Numbers",
+       null,
+       "5"
+      ]
+     ],
+     "total": 6
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "WITH RECURSIVE before(id, name, prerequisite, step) AS (SELECT id, name, prerequisite, 0 FROM topics WHERE name = 'Integrals' UNION ALL SELECT t.id, t.name, t.prerequisite, a.step + 1 FROM topics AS t JOIN before AS a ON t.id = a.prerequisite) SELECT step, name FROM before",
+     "columnas": [
+      {
+       "nombre": "step",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "0",
+       "Integrals"
+      ],
+      [
+       "1",
+       "Derivatives"
+      ],
+      [
+       "2",
+       "Functions"
+      ],
+      [
+       "3",
+       "Equations"
+      ],
+      [
+       "4",
+       "Fractions"
+      ],
+      [
+       "5",
+       "Numbers"
+      ]
+     ],
+     "total": 6
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "WITH RECURSIVE before(id, name, prerequisite, step) AS (SELECT id, name, prerequisite, 0 FROM topics WHERE name = 'Integrals' UNION ALL SELECT t.id, t.name, t.prerequisite, a.step + 1 FROM topics AS t JOIN before AS a ON t.id = a.prerequisite) SELECT step, name FROM before ORDER BY step",
+     "columnas": [
+      {
+       "nombre": "step",
+       "tipo": "integer"
+      },
+      {
+       "nombre": "name",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "0",
+       "Integrals"
+      ],
+      [
+       "1",
+       "Derivatives"
+      ],
+      [
+       "2",
+       "Functions"
+      ],
+      [
+       "3",
+       "Equations"
+      ],
+      [
+       "4",
+       "Fractions"
+      ],
+      [
+       "5",
+       "Numbers"
+      ]
+     ],
+     "total": 6
+    }
+   ],
+   "ctes": [
+    "before"
+   ]
+  }
+ ]
+}

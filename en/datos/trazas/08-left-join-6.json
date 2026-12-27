@@ -1,0 +1,313 @@
+{
+ "codigo": "SELECT c.name AS class, c.shift, t.tutor\nFROM classes AS c\nFULL JOIN (VALUES ('2A', 'Marta'), ('2B', 'Jordi'), ('2D', 'Laia'))\n    AS t(class, tutor) ON t.class = c.name\nORDER BY coalesce(c.name, t.class);\n",
+ "pasos": [
+  {
+   "inicio": 0,
+   "fin": 204,
+   "salida": " class |   shift   | tutor \n-------+-----------+-------\n 2A    | morning   | Marta\n 2B    | morning   | Jordi\n 2C    | afternoon | \n       |           | Laia\n(4 rows)\n\n",
+   "tipo": "select",
+   "tramos": {
+    "SELECT": [
+     0,
+     40
+    ],
+    "FROM": [
+     41,
+     58
+    ],
+    "JOIN·1": [
+     59,
+     149
+    ],
+    "ON·1": [
+     150,
+     169
+    ],
+    "ORDER BY": [
+     170,
+     204
+    ]
+   },
+   "etapas": [
+    {
+     "etapa": "FROM",
+     "consulta": "SELECT * FROM classes AS c",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "classes"
+      },
+      {
+       "nombre": "shift",
+       "tipo": "text",
+       "origen": "classes"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "morning"
+      ],
+      [
+       "2B",
+       "morning"
+      ],
+      [
+       "2C",
+       "afternoon"
+      ]
+     ],
+     "total": 3
+    },
+    {
+     "etapa": "JOIN",
+     "consulta": "SELECT *, t.class = c.name AS \"__on\" FROM classes AS c CROSS JOIN (VALUES ('2A', 'Marta'), ('2B', 'Jordi'), ('2D', 'Laia')) AS t(class, tutor)",
+     "join": 1,
+     "tabla": "(VALUES ('2A', 'Marta'), ('2B', 'Jordi'), ('2D', 'Laia')) AS t(class, tutor)",
+     "lado": "FULL",
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "classes"
+      },
+      {
+       "nombre": "shift",
+       "tipo": "text",
+       "origen": "classes"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "tutor",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__on",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "morning",
+       "2A",
+       "Marta",
+       "t"
+      ],
+      [
+       "2A",
+       "morning",
+       "2B",
+       "Jordi",
+       "f"
+      ],
+      [
+       "2A",
+       "morning",
+       "2D",
+       "Laia",
+       "f"
+      ],
+      [
+       "2B",
+       "morning",
+       "2A",
+       "Marta",
+       "f"
+      ],
+      [
+       "2B",
+       "morning",
+       "2B",
+       "Jordi",
+       "t"
+      ],
+      [
+       "2B",
+       "morning",
+       "2D",
+       "Laia",
+       "f"
+      ],
+      [
+       "2C",
+       "afternoon",
+       "2A",
+       "Marta",
+       "f"
+      ],
+      [
+       "2C",
+       "afternoon",
+       "2B",
+       "Jordi",
+       "f"
+      ],
+      [
+       "2C",
+       "afternoon",
+       "2D",
+       "Laia",
+       "f"
+      ]
+     ],
+     "total": 9
+    },
+    {
+     "etapa": "ON",
+     "consulta": "SELECT * FROM classes AS c FULL JOIN (VALUES ('2A', 'Marta'), ('2B', 'Jordi'), ('2D', 'Laia')) AS t(class, tutor) ON t.class = c.name",
+     "join": 1,
+     "tabla": "(VALUES ('2A', 'Marta'), ('2B', 'Jordi'), ('2D', 'Laia')) AS t(class, tutor)",
+     "lado": "FULL",
+     "cruzado": false,
+     "columnas": [
+      {
+       "nombre": "name",
+       "tipo": "text",
+       "origen": "classes"
+      },
+      {
+       "nombre": "shift",
+       "tipo": "text",
+       "origen": "classes"
+      },
+      {
+       "nombre": "class",
+       "tipo": "text"
+      },
+      {
+       "nombre": "tutor",
+       "tipo": "text"
+      },
+      {
+       "nombre": "__sin_pareja",
+       "tipo": "boolean"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "morning",
+       "2A",
+       "Marta",
+       "f"
+      ],
+      [
+       "2B",
+       "morning",
+       "2B",
+       "Jordi",
+       "f"
+      ],
+      [
+       "2C",
+       "afternoon",
+       null,
+       null,
+       "t"
+      ],
+      [
+       null,
+       null,
+       "2D",
+       "Laia",
+       "t"
+      ]
+     ],
+     "total": 4,
+     "sin_pareja": 2
+    },
+    {
+     "etapa": "SELECT",
+     "consulta": "SELECT c.name AS class, c.shift, t.tutor FROM classes AS c FULL JOIN (VALUES ('2A', 'Marta'), ('2B', 'Jordi'), ('2D', 'Laia')) AS t(class, tutor) ON t.class = c.name",
+     "columnas": [
+      {
+       "nombre": "class",
+       "tipo": "text",
+       "origen": "classes"
+      },
+      {
+       "nombre": "shift",
+       "tipo": "text",
+       "origen": "classes"
+      },
+      {
+       "nombre": "tutor",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "morning",
+       "Marta"
+      ],
+      [
+       "2B",
+       "morning",
+       "Jordi"
+      ],
+      [
+       "2C",
+       "afternoon",
+       null
+      ],
+      [
+       null,
+       null,
+       "Laia"
+      ]
+     ],
+     "total": 4
+    },
+    {
+     "etapa": "ORDER BY",
+     "consulta": "SELECT c.name AS class, c.shift, t.tutor FROM classes AS c FULL JOIN (VALUES ('2A', 'Marta'), ('2B', 'Jordi'), ('2D', 'Laia')) AS t(class, tutor) ON t.class = c.name ORDER BY COALESCE(c.name, t.class)",
+     "columnas": [
+      {
+       "nombre": "class",
+       "tipo": "text",
+       "origen": "classes"
+      },
+      {
+       "nombre": "shift",
+       "tipo": "text",
+       "origen": "classes"
+      },
+      {
+       "nombre": "tutor",
+       "tipo": "text"
+      }
+     ],
+     "filas": [
+      [
+       "2A",
+       "morning",
+       "Marta"
+      ],
+      [
+       "2B",
+       "morning",
+       "Jordi"
+      ],
+      [
+       "2C",
+       "afternoon",
+       null
+      ],
+      [
+       null,
+       null,
+       "Laia"
+      ]
+     ],
+     "total": 4
+    }
+   ]
+  }
+ ]
+}

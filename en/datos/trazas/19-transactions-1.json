@@ -1,0 +1,183 @@
+{
+ "codigo": "-- Session A\nBEGIN;\nUPDATE grades SET grade = 6.1\nWHERE student_id = 4 AND subject_id = 2;\nSELECT grade FROM grades\nWHERE student_id = 4 AND subject_id = 2;\n-- Session B\nSELECT grade FROM grades\nWHERE student_id = 4 AND subject_id = 2;\n-- Session A\nCOMMIT;\n-- Session B\nSELECT grade FROM grades\nWHERE student_id = 4 AND subject_id = 2;\n",
+ "sesiones": true,
+ "pasos": [
+  {
+   "sesion": "A",
+   "inicio": 13,
+   "fin": 18,
+   "estado": "hecho",
+   "tag": "BEGIN",
+   "salida": "BEGIN\n",
+   "guardado": {
+    "tabla": "grades",
+    "columnas": [
+     "student_id",
+     "subject_id",
+     "grade"
+    ],
+    "filas": [
+     [
+      "4",
+      "2",
+      "5.6"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "A",
+   "inicio": 20,
+   "fin": 89,
+   "estado": "hecho",
+   "tag": "UPDATE 1",
+   "salida": "UPDATE 1\n",
+   "guardado": {
+    "tabla": "grades",
+    "columnas": [
+     "student_id",
+     "subject_id",
+     "grade"
+    ],
+    "filas": [
+     [
+      "4",
+      "2",
+      "5.6"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "A",
+   "inicio": 91,
+   "fin": 155,
+   "estado": "hecho",
+   "tag": "SELECT 1",
+   "columnas": [
+    "grade"
+   ],
+   "filas": [
+    [
+     "6.1"
+    ]
+   ],
+   "salida": " grade \n-------\n   6.1\n(1 row)\n",
+   "guardado": {
+    "tabla": "grades",
+    "columnas": [
+     "student_id",
+     "subject_id",
+     "grade"
+    ],
+    "filas": [
+     [
+      "4",
+      "2",
+      "5.6"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 170,
+   "fin": 234,
+   "estado": "hecho",
+   "tag": "SELECT 1",
+   "columnas": [
+    "grade"
+   ],
+   "filas": [
+    [
+     "5.6"
+    ]
+   ],
+   "salida": " grade \n-------\n   5.6\n(1 row)\n",
+   "guardado": {
+    "tabla": "grades",
+    "columnas": [
+     "student_id",
+     "subject_id",
+     "grade"
+    ],
+    "filas": [
+     [
+      "4",
+      "2",
+      "5.6"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "A",
+   "inicio": 249,
+   "fin": 255,
+   "estado": "hecho",
+   "tag": "COMMIT",
+   "salida": "COMMIT\n",
+   "guardado": {
+    "tabla": "grades",
+    "columnas": [
+     "student_id",
+     "subject_id",
+     "grade"
+    ],
+    "filas": [
+     [
+      "4",
+      "2",
+      "6.1"
+     ]
+    ]
+   }
+  },
+  {
+   "sesion": "B",
+   "inicio": 270,
+   "fin": 334,
+   "estado": "hecho",
+   "tag": "SELECT 1",
+   "columnas": [
+    "grade"
+   ],
+   "filas": [
+    [
+     "6.1"
+    ]
+   ],
+   "salida": " grade \n-------\n   6.1\n(1 row)\n",
+   "guardado": {
+    "tabla": "grades",
+    "columnas": [
+     "student_id",
+     "subject_id",
+     "grade"
+    ],
+    "filas": [
+     [
+      "4",
+      "2",
+      "6.1"
+     ]
+    ]
+   }
+  }
+ ],
+ "guardado_inicial": {
+  "tabla": "grades",
+  "columnas": [
+   "student_id",
+   "subject_id",
+   "grade"
+  ],
+  "filas": [
+   [
+    "4",
+    "2",
+    "5.6"
+   ]
+  ]
+ }
+}
