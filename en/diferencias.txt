@@ -21,3 +21,4 @@
 26-open-data-project.md | texto | La ESO, cuarto de ESO, repetir curso, el año natural y la Generalitat se explican en una frase. Los nombres catalanes de las columnas se quedan, con su significado.
 27-academy-project.md | texto | «Clase» se reparte en course (la tabla), lesson (una hora del horario) y class (el grupo).
 index.md | texto | La cita es la de la edición original en español, y se dice.
+07-join.md | cifras | Las dos primeras filas del resultado son otras (Chemistry 9.5 y Math 9.2): Chemistry va antes que Math y Physics.

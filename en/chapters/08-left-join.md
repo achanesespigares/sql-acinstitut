@@ -170,7 +170,7 @@ ORDER BY coalesce(c.name, t.class);
 {"archivo":"datos/trazas/08-left-join-6.json","config":{"etiqueta":"FULL JOIN","idea":"FULL JOIN keeps the rows with no match from both sides: what is in one list and not in the other.","titulo":"Classes and tutors"}}
 ```
 
-2A and 2B have a tutor. 2C has no tutor assigned: it comes out with `NULL` in `tutor`. And Laia has been assigned a 2D that doesn't exist: she comes out with `NULL` in `class` and in `shift`. The two amber rows are the two problems that management has to solve.
+2A and 2B have a tutor. 2C has no tutor assigned: it comes out with `NULL` in `tutor`. And Laia has been assigned a 2D that doesn't exist: her row has `NULL` in `class` and in `shift`. The two amber rows are the two problems that management has to solve.
 
 With `coalesce(c.name, t.class)`, the rows are sorted by class, wherever the class comes from: in Laia's row, `c.name` is `NULL`, so `t.class`, 2D, is used instead.
 

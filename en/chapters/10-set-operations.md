@@ -25,7 +25,7 @@ Three words combine two queries that give columns of the same type, as if their 
 
 PostgreSQL runs each query separately, with all its stages, and then combines the results. For that to work, the two queries have to give **the same number of columns, of compatible types**. The columns are matched by position, not by name, and the result keeps the names from the first query. An `ORDER BY` at the end sorts the whole result.
 
-:::{important} To compare rows, NULL is just another value
+:::{important} When rows are compared, NULL is just another value
 In a `WHERE`, `NULL = NULL` isn't true: it gives `NULL`. But when they remove repeats or compare rows, `UNION`, `INTERSECT` and `EXCEPT` do what `DISTINCT` and `GROUP BY` do: a `NULL` is equal to another `NULL` and different from everything else.
 :::
 
@@ -192,7 +192,7 @@ When you combine more than two queries with different operations, `INTERSECT` co
 | In both | `INTERSECT` | `a.merge(b).drop_duplicates()` | `intersect(a, b)` |
 | In one and not in the other | `EXCEPT` | `merge(…, how="left", indicator=True)` and keep `"left_only"` | `setdiff(a, b)` |
 
-Checked with PostgreSQL 19, Python 3.13 with pandas 3.0 and R with dplyr 1.1, using the cities of 2A and 2B. This time the three agree, even about what is missing: they all give 5 cities, counting the missing one; Badalona and Barcelona in both; and, in 2A and not in 2B, the missing one. When you compare whole rows, in all three languages a missing value is equal to another missing value. Be careful, though: pandas does the same in a normal `merge`. It matches `NaN` with `NaN`, something a SQL `JOIN` never does.
+Checked with PostgreSQL 19, Python 3.13 with pandas 3.0 and R with dplyr 1.1, using the cities of 2A and 2B. This time the three agree, even about what is missing: they all give 5 cities, counting the missing one; Badalona and Barcelona in both; and, in 2A and not in 2B, the missing one. When you compare whole rows, in all three languages a missing value is equal to another missing value. Be careful, though: pandas does the same in a normal `merge`, and dplyr does it in its joins. In pandas, `NaN` matches `NaN`, something that never happens in a SQL `JOIN` with an equals sign.
 :::
 
 ## Connections

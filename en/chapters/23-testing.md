@@ -82,7 +82,7 @@ WHERE grade_label(grade) IS DISTINCT FROM expected;
 ```
 
 - With the right function, the test gives **0 rows**: all eight cases give what they should.
-- `CREATE OR REPLACE FUNCTION` puts in the mistake from chapter 22. The same test, without touching it, gives **1 row**: the **9.0**, which should be *excellent* and gives *good*.
+- `CREATE OR REPLACE FUNCTION` puts in the mistake from chapter 22. The same test, unchanged, gives **1 row**: the **9.0**, which should be *excellent* and gives *good*.
 
 The real data wouldn't have found it. With the 17 grades, there is **no** difference between the right function and the wrong one; with the 8 cases, there is **one** (checked). That is how you choose the cases: on each side of each boundary, at the extremes and at NULL.
 
@@ -120,8 +120,8 @@ END $$;
 {"archivo":"datos/trazas/23-testing-2.json","config":{"etiqueta":"ASSERT","idea":"ASSERT checks a condition. If it is true, nothing happens; if not, the block stops right there with an error, and the message says what failed.","titulo":"Checks that only speak up when they fail"}}
 ```
 
-- The conditions in the first two `ASSERT`s are true, and they say nothing.
-- The third one isn't: **`grade_label(9.0) gives good`**. The message was built with the actual value, and that is why it says what needs fixing.
+- The first two `ASSERT`s pass, and say nothing.
+- The third one fails: **`grade_label(9.0) gives good`**. The message was built with the actual value, and that is why it says what needs fixing.
 - The fourth one is **never checked**: `ASSERT` stops the block at the first failure.
 
 The `CONTEXT` says where it stopped: `line 5 at ASSERT`, line 5 of the block, counting from the `$$`. That is line 14 of the program. An `ASSERT` without a message of its own gives one that tells you nothing, `assertion failed` (checked).
@@ -134,7 +134,7 @@ The PostgreSQL documentation says that `ASSERT` is for finding bugs in the progr
 
 ### 3 · Testing the data
 
-It isn't only code that can be wrong: data can too. A data test is a query that looks for what **shouldn't be there**: a grade outside 0 to 10, or a Math grade in `students`, which keeps its own copy, that doesn't match the one in `grades`. That is the anomaly from chapter 21.
+It isn't only code that can be wrong: data can too. A data test is a query that looks for what **shouldn't be there**: a grade outside 0 to 10, or a copy of a Math grade in `students` that doesn't match the one in `grades`. That is the anomaly from chapter 21.
 
 Each test has its name in the first column, and they all go together with `UNION ALL`. That way, a single query says which test fails and on which rows.
 
@@ -238,7 +238,7 @@ WHERE student_id = 6 AND subject_id = 2;
 {"archivo":"datos/trazas/23-testing-5.json","config":{"etiqueta":"BEGIN … ROLLBACK","idea":"A test that needs to change data does it inside a transaction, and ends the transaction with ROLLBACK: it checks what it wants and leaves the database as it was.","titulo":"A test that leaves no trace"}}
 ```
 
-- Inside the transaction, Hugo has a 5.0 in Physics, and the view gives **5.25**: the condition is true and psql writes `DO`.
+- Inside the transaction, Hugo has a 5.0 in Physics, and the view gives **5.25**: the `ASSERT` passes and psql writes `DO`.
 - `ROLLBACK` undoes everything: Hugo has a **4.5** again.
 
 An `ASSERT` can contain a whole query, in parentheses, as long as it gives a single value. It is a subquery in place of a value, like the ones in chapter 9.
@@ -291,7 +291,7 @@ UNION ALL
 ```
 
 - `CREATE TABLE expected AS` saves the **4** rows of 2A, with their grades, before touching anything.
-- With the plain `JOIN`, the test shows **Nora**, with no grade: she was in the expected result and now she is gone. Nora has no Math grade, and a plain `JOIN` leaves out any row with no match (chapter 8). Nobody would have noticed just by looking at the view: its 3 rows look fine.
+- With the plain `JOIN`, the test shows **Nora**, with no grade: she was in the expected result and now she is gone. Nora has no Math grade, and a plain `JOIN` leaves out any row with no match (chapter 8). Nobody would have noticed just by looking at the result: its 3 rows look fine.
 - With the `LEFT JOIN`, **0 rows**: the view gives exactly the same as the old table.
 
 It is `EXCEPT ALL`, not `EXCEPT`, because `EXCEPT` removes the repeated rows (chapter 10). A row that used to be there twice and is now there once would go unnoticed (exercise 8).
@@ -301,7 +301,7 @@ This is how this very book is tested. Every time something changes in the origin
 
 :::{admonition} pgTAP: a testing system for PostgreSQL
 :class: seealso
-What this chapter does by hand is also done by an extension, **pgTAP**, with functions like `is(what_it_gives, what_is_expected, 'name of the test')` or `throws_ok('statement', 'error code')`. It counts the tests that pass and the ones that don't, and writes the result in a standard format, TAP ([pgTAP documentation](https://pgtap.org/documentation.html)).
+An extension, **pgTAP**, has functions for what this chapter does by hand, such as `is(what_it_gives, what_is_expected, 'name of the test')` or `throws_ok('statement', 'error code')`. It counts the tests that pass and the ones that don't, and writes the result in a standard format, TAP ([pgTAP documentation](https://pgtap.org/documentation.html)).
 
 With pgTAP 1.3.4 and the wrong function, a test for the 9.0 gives `not ok 1 - a 9.0 is excellent`, with `have: good` and `want: excellent`, and at the end, `# Looks like you failed 1 test of 3` (checked). You have to install it on the server, and this book's lab doesn't have it.
 :::
@@ -345,11 +345,11 @@ Every exercise starts with the usual database: if you need a function, a view or
 
 3. **A message that says it all.** Rewrite the third `ASSERT` in section 2 with the message `format('grade_label(9.0) gives %s and should give %s', grade_label(9.0), 'excellent')`. What does the error say?
 
-4. **A test that passes for a different reason.** As in section 4, write the test that Chemistry (`id` 3) can't be deleted, because it has grades: the error is `foreign_key_violation`. Do the same test with English (`id` 4), which has no grades at all. Does it pass? Why? To find out which rule stopped it, save the rule's name inside the `EXCEPTION` with `GET STACKED DIAGNOSTICS rule = CONSTRAINT_NAME` (with `DECLARE rule text;` before the `BEGIN`).
+4. **A test that passes for a different reason.** As in section 4, write a test to check that Chemistry (`id` 3) can't be deleted, because it has grades: the error is `foreign_key_violation`. Do the same test with English (`id` 4), which has no grades at all. Does it pass? Why? To find out which rule stopped it, save the rule's name inside the `EXCEPTION` with `GET STACKED DIAGNOSTICS rule = CONSTRAINT_NAME` (with `DECLARE rule text;` before the `BEGIN`).
 
 5. **The tests for `grades_of`.** Create the function `grades_of` from section 5 of chapter 22. Write a `DO` block with three `ASSERT`s: Aisha has 3 grades, Zoe doesn't have any, and Nora's average is 7.25.
 
-6. **The view that doesn't let you in.** Create the view `students_2a` with `WITH CHECK OPTION`, as in section 3 of chapter 22. Write the test that Bruno, from 2B, can't get in through it. In the table of error codes, find the name of the error you have to catch. How many students are there afterward?
+6. **The view that doesn't let you in.** Create the view `students_2a` with `WITH CHECK OPTION`, as in section 3 of chapter 22. Write a test to check that Bruno, from 2B, can't get in through it. In the table of error codes, find the name of the error you have to catch. How many students are there afterward?
 
 ::::{div}
 :class: afondo

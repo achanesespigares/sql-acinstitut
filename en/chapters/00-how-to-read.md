@@ -33,14 +33,14 @@ All the programs work with the same database: that of a small academy, a private
 Below the key programs there is a viewer. This is how you use it:
 
 - **Step ▶** moves forward one stage; **◀** goes back; **Play** moves on by itself.
-- A query isn't run in the order in which it is written. You write it starting with `SELECT`, but PostgreSQL starts with `FROM`. The row of labels above the table (**FROM → WHERE → SELECT…**) shows that real order, and in the program you see the piece being done highlighted.
-- The **table** is what there is after each stage. Below its name, each column has its **type**: `integer`, `text`, `numeric(3,1)`… A missing value isn't a zero or an empty string: it is `NULL`, and it has a mark of its own.
+- A query isn't run in the order in which it is written. You write it starting with `SELECT`, but PostgreSQL starts with `FROM`. The row of labels above the table (**FROM → WHERE → SELECT…**) shows that real order, and the part of the program being run is highlighted.
+- The **table** shows what you have after each stage. Below its name, each column has its **type**: `integer`, `text`, `numeric(3,1)`… A missing value isn't a zero or an empty string: it is `NULL`, and it has a mark of its own.
 - When there is a condition, next to each row you see what the condition gives for it: **true**, **false** or **NULL**. Only the true ones pass.
 - The **psql window** shows what psql, PostgreSQL's program for the terminal, writes when the query ends. It is what you will see on your computer.
 
 ## Checked in PostgreSQL
 
-All the code in the book has been run in **PostgreSQL 19**. Every time the Spanish edition, the original, changes, GitHub installs PostgreSQL, runs all its programs again and checks that they give the same results the viewers show. The programs in this edition are the same ones with the names in English, and they have been run in that same version. Each table at each stage is a result from PostgreSQL: the viewer doesn't calculate anything, it only tells you about it.
+All the code in the book has been run in **PostgreSQL 19**. Every time the Spanish edition, the original, changes, GitHub installs PostgreSQL, runs all its programs again and checks that they give the same results the viewers show. The programs in this edition are the same ones with the names in English, and they have been run in that same version. Each table at each stage is a result from PostgreSQL: the viewer doesn't calculate anything; it only presents it.
 
 ## The same idea in three languages
 

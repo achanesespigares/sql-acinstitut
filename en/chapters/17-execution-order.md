@@ -33,7 +33,7 @@ A query is written in one order and runs in another. You start by writing the `S
 | 8 | `ORDER BY` | Sorts |
 | 9 | `LIMIT` and `OFFSET` | Keeps just a few |
 
-It is the order of the pipes in the viewer. The PostgreSQL documentation describes it, step by step, on the [`SELECT` page](https://www.postgresql.org/docs/19/sql-select.html), except for windows, which it explains separately. A simple rule follows from it: **each step can only use what already exists**. A name given in the `SELECT` (step 6) doesn't exist yet in the `WHERE` (step 2) or in the `HAVING` (step 4). In the `ORDER BY` (step 8), it does.
+It is the order of the stages in the viewer. The PostgreSQL documentation describes it, step by step, on the [`SELECT` page](https://www.postgresql.org/docs/19/sql-select.html), except for windows, which it explains separately. A simple rule follows from it: **each step can only use what already exists**. A name given in the `SELECT` (step 6) doesn't exist yet in the `WHERE` (step 2) or in the `HAVING` (step 4). In the `ORDER BY` (step 8), it does.
 
 :::{important} Logical doesn't mean physical
 This order says **what a query means**: which rows come out and why. It doesn't say how PostgreSQL calculates it internally: it can do the steps in a different way, or mix them, as long as the result is the same. You can see that physical order with `EXPLAIN` (section 6), and it is the subject of chapter 18.
@@ -99,7 +99,7 @@ PostgreSQL also accepts names from the `SELECT` in the `GROUP BY`, even though i
 
 ### 3 · A name that already existed
 
-What if the name you give in the `SELECT` is the name of a column in the table? Here the grade is converted to a scale of 100, and the new column is still called `grade`.
+What if the name you give in the `SELECT` is the name of a column in the table? Here the grade is converted to a 100-point scale, and the new column is still called `grade`.
 
 :::{tip} Predict
 `WHERE grade > 7`: how many students come out, if the grade is out of 100?
@@ -176,7 +176,7 @@ The place is also the one within 2B, not among all the students: Iker is **2nd**
 :class: afondo
 ### 6 · The physical order
 
-The logical order says what comes out. How PostgreSQL calculates it is in the **plan**, which you can see with `EXPLAIN` (chapter 7). You read the plan from the inside out: whatever is indented furthest to the right is done first.
+The logical order says what comes out. How PostgreSQL calculates it is in the **plan**, which you can see with `EXPLAIN` (chapter 7). You read the plan from the inside out: each step works with the rows it gets from the steps indented below it.
 
 ```sql
 EXPLAIN (COSTS OFF)
@@ -222,7 +222,7 @@ Checked with PostgreSQL 19, pandas 3.0 and dplyr 1.1: bucket 4 (7 grades), 2A wi
 
 ## Connections
 
-- The pipe of stages in the viewer, since chapter 1, is the logical order in this chapter.
+- The row of stages in the viewer, since chapter 1, is the logical order in this chapter.
 - `aggregate functions are not allowed in WHERE` (chapter 4) and `window functions are not allowed in WHERE` (chapter 12) are the same mistake as the one in this chapter: the groups and the windows don't exist yet in the `WHERE`.
 - `DISTINCT ON` (chapter 15) works differently from the `DISTINCT` in section 4: it keeps the first row of each group, so the order is decided before any rows are removed. That is why it requires an `ORDER BY` that starts with its columns.
 - A `WITH` (chapter 11) or a subquery in the `FROM` (chapter 9) puts one whole query before another: that is how you can use a name in the outer `WHERE`.
@@ -257,7 +257,7 @@ The plan in section 6 said `Seq Scan on students`: read the whole table, row by 
 1. The `WHERE` comes before the `SELECT`, and `age_next_year` doesn't exist yet: `column "age_next_year" does not exist`. With `WHERE age + 1 >= 19`, **5** come out: Marc, Pau, Elena, Nora and Iker.
 2. `average` doesn't exist in the `WHERE`: it is a name from the `SELECT`. With `avg(grade)`, the error changes to `aggregate functions are not allowed in WHERE`: the `WHERE` comes before the `GROUP BY`, and the groups that `avg` would have to summarize haven't been made yet. The fix is `HAVING`: `SELECT class, round(avg(grade), 2) AS average FROM students GROUP BY class HAVING avg(grade) > 6 ORDER BY class;` gives 2A 7.20 and 2B 6.55.
 3. `SELECT name FROM students ORDER BY grade DESC NULLS LAST LIMIT 3;` gives Aisha, Lucía and Elena. Without `DISTINCT`, each row of the result is still a row of the table, with its grade: the `ORDER BY` can look at it even if it isn't shown.
-4. `GROUP BY bucket` works and gives the same, 3: 5, 4: 7, 5: 5: PostgreSQL accepts a name from the `SELECT` in the `GROUP BY`. With `HAVING bucket >= 4`, you get `column "bucket" does not exist`: the `HAVING` doesn't accept it. With `HAVING width_bucket(grade, 0, 10, 5) >= 4`, buckets 4 and 5 are left.
+4. `GROUP BY bucket` works and gives the same (3: 5, 4: 7, 5: 5). PostgreSQL accepts a name from the `SELECT` in the `GROUP BY`. With `HAVING bucket >= 4`, you get `column "bucket" does not exist`: the `HAVING` doesn't accept it. With `HAVING width_bucket(grade, 0, 10, 5) >= 4`, buckets 4 and 5 are left.
 5. `WITH places AS (SELECT name, class, grade, rank() OVER (ORDER BY grade DESC NULLS LAST) AS place FROM students) SELECT name, grade, place FROM places WHERE class = '2B' ORDER BY place;` gives Aisha 1, Iker **4**, Hugo 6 and Pau 7. The window sees all 8; the outer `WHERE` comes later.
 6. `FROM`: 8 rows. `WHERE age < 20`: 7 (Iker, who is 20, is out). `GROUP BY city`: 5 groups (Barcelona 3, Badalona 1, Sabadell 1, Terrassa 1 and Elena's `NULL` 1). `HAVING`: all 5. `SELECT`: 5 rows with `n`. `ORDER BY n DESC, city`: Barcelona first, and then the ones with 1 in alphabetical order. `LIMIT 2`: **Barcelona 3** and **Badalona 1**.
 

@@ -9,11 +9,11 @@ subtitle: ORDER BY, LIMIT, DISTINCT and CASE
 
 ## Starting point
 
-It's time to hand out the grades, and the homeroom teacher wants three things. The list of students from the highest grade to the lowest, to see at a glance how it went. The top three, for the honor roll. And, next to each grade, the word that goes with it in Spain: *excellent*, *good*, *fair*… In a spreadsheet, that's three clicks.
+It's time to hand out the grades, and the homeroom teacher wants three things. The list of students from the highest grade to the lowest, to see at a glance how they did. The top three, for the honor roll. And, next to each grade, the word that goes with it in Spain: *excellent*, *good*, *fair*… In a spreadsheet, that's three clicks.
 
 ## The question
 
-How do you ask a database for an order? How do you keep just the first rows? And how do you calculate a column that depends on a condition?
+How do you ask a database to put the rows in order? How do you keep just the first rows? And how do you calculate a column that depends on a condition?
 
 ## The idea
 
@@ -69,7 +69,7 @@ ORDER BY class, grade DESC NULLS LAST;
 {"archivo":"datos/trazas/03-sorting-2.json","config":{"etiqueta":"two criteria","idea":"First, the rows are sorted by class. Within each class, by grade from highest to lowest, with the NULLs at the end.","titulo":"By class and by grade"}}
 ```
 
-2A comes first and then 2B, because `class` goes from lowest to highest. Within each class, the grades go from highest to lowest, with Nora at the end of hers. Each criterion has its own `DESC` or `ASC`: the `DESC` on `grade` doesn't affect `class`.
+2A comes first and then 2B, because `class` goes from lowest to highest. Within each class, the grades go from highest to lowest, with Nora in the last row of her class. Each criterion has its own `DESC` or `ASC`: the `DESC` on `grade` doesn't affect `class`.
 
 ### 3 · The top three, and the next page
 
@@ -168,7 +168,7 @@ With the `C` collation you get Zoe, ana, Álex and Óscar: the uppercase *Z* goe
 
 `VALUES` makes a table with the values you give it, without storing it anywhere: it's handy for trying things out. `AS t(x)` names that table `t` and its column `x`.
 
-The names of our students all start with an uppercase letter with no accent, and that's why, in this book, the `C` collation sorts them like a dictionary. In a real database, you choose the collation when you create it, and changing it later is hard work.
+The names of our students all start with an unaccented uppercase letter, and that's why, in this book, the `C` collation sorts them like a dictionary. In a real database, you choose the collation when you create it, and changing it later is hard work.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -201,7 +201,7 @@ We now know how to sort, cut and calculate columns row by row. But now the homer
 
 3. **The two lowest grades.** Which students have the two lowest grades? Is Nora one of them? Why, or why not?
 
-4. **The classes.** Write a query that gives the classes there are, without repeats. What order do they come out in?
+4. **The classes.** Write a query that lists the classes, without repeats. What order do they come out in?
 
 5. **Adult or minor.** Write a query with the name of each student and a column that says *adult* or *minor*.
 

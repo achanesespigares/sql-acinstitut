@@ -9,7 +9,7 @@ subtitle: One query inside another
 
 ## Starting point
 
-For the grading meeting, the tutor has two more questions. The first: which students are above the Math average? In chapter 4 we saw that `WHERE grade > avg(grade)` gives an error, because the `WHERE` comes before grouping. The second: which students don't have a Chemistry grade? In chapter 8 we answered it with a `LEFT JOIN`, but the question wasn't asking us to join anything: it was asking for the students for whom that grade **doesn't exist**.
+For the grading meeting, the homeroom teacher has two more questions. The first: which students are above the Math average? In chapter 4 we saw that `WHERE grade > avg(grade)` gives an error, because the `WHERE` comes before grouping. The second: which students don't have a Chemistry grade? In chapter 8 we answered it with a `LEFT JOIN`, but the question wasn't asking us to join anything: it was asking for the students for whom that grade **doesn't exist**.
 
 ## The question
 
@@ -28,7 +28,7 @@ And **`EXISTS (SELECT …)`** is true if the subquery gives **any** row at all, 
 There are two kinds of subquery, and the viewer shows them differently:
 
 - **Independent**: it uses nothing from the outer query. PostgreSQL calculates it **just once**, before everything else, and uses its result.
-- **Correlated**: it uses a column from the outer row, such as `s.id`. It can't be calculated in one go: it is calculated **again for each row**.
+- **Correlated**: it uses a column from the outer row, such as `s.id`. It can't be calculated just once: it is calculated **again for each row**.
 
 :::{important} A subquery that stands in for a value has to give a single value
 If it gives more than one row, PostgreSQL stops: `more than one row returned by a subquery used as an expression`. And if it gives none, its value is `NULL`.
@@ -95,7 +95,7 @@ ORDER BY s.name;
 {"archivo":"datos/trazas/09-subqueries-3.json","config":{"etiqueta":"correlated","idea":"A subquery that uses the outer row is calculated once per row. EXISTS only asks whether it gives any row.","titulo":"No Chemistry grade"}}
 ```
 
-This time there is no “subquery” step: it can't be calculated in one go, because each student has their own `s.id`. For each row, PostgreSQL looks for a Chemistry grade belonging to that student, and the verdict of the `WHERE` is true for the ones who don't have one: Hugo, Iker, Lucía and Pau. It is the same result as in chapter 8, without joining any tables.
+This time there is no “subquery” step: it can't be calculated just once, because each student has their own `s.id`. For each row, PostgreSQL looks for a Chemistry grade belonging to that student, and the verdict of the `WHERE` is true for the ones who don't have one: Hugo, Iker, Lucía and Pau. It is the same result as in chapter 8, without joining any tables.
 
 `SELECT 1` is a convention: `EXISTS` doesn't care about the columns, only about whether there is a row. You could write `SELECT *` or `SELECT g.grade`, and the result would be the same.
 
@@ -125,7 +125,7 @@ ORDER BY name;
 
 The first one gives **no rows**. The subquery's list is Barcelona, Badalona, `NULL` and Barcelona. For Pau, `'Sabadell' NOT IN (…)` means “it isn't Barcelona, and it isn't Badalona, and it isn't `NULL`”. The first two are true, but the third, `'Sabadell' <> NULL`, gives `NULL`, and in the three-valued logic of chapter 2, true `AND NULL` is `NULL`. For every row, it gives `NULL` or false.
 
-The second one takes the `NULL` out of the list, and Hugo and Pau come out. The rule: **if the list in a `NOT IN` might contain a `NULL`, don't use `NOT IN`**. `NOT EXISTS` doesn't have this problem, because it only asks whether there are rows.
+The second one takes the `NULL` out of the list, and you get Hugo and Pau. The rule: **if the list in a `NOT IN` might contain a `NULL`, don't use `NOT IN`**. `NOT EXISTS` doesn't have this problem, because it only asks whether there are rows.
 
 ### 5 · A table made with a query
 
@@ -180,7 +180,7 @@ WHERE NOT EXISTS (SELECT 1 FROM grades AS g
 
 The first query gives each student with their number of grades: Aisha has 3, and everyone else has 2. The three plans say how PostgreSQL works:
 
-- The average from section 1 is an **`InitPlan`**: a plan that runs once, at the start, and whose result the `Filter` uses (`grade > (InitPlan expr_1).col1`).
+- The average from section 1 is an **`InitPlan`**: a plan that runs only once, the first time the `Filter` needs its result (`grade > (InitPlan expr_1).col1`).
 - The count of grades in the `SELECT` is a **`SubPlan`**: it runs once for each row of `students`, with its `s.id`. With 8 students it doesn't matter; with a million, that is a million searches, which is why PostgreSQL uses the index of the primary key of `grades` (`Bitmap Index Scan on grades_pkey`).
 - The `NOT EXISTS` from section 3 isn't a `SubPlan` at all: PostgreSQL has turned it into a **`Hash Anti Join`**, the same plan as the `LEFT JOIN … IS NULL` from chapter 8. They are two ways of writing the same question, and PostgreSQL knows it.
 
@@ -207,7 +207,7 @@ Checked with PostgreSQL 19, Python 3.13 with pandas 3.0 and R with dplyr 1.1. In
 
 ## What is still missing
 
-So far, each query gave one table, and when we wanted to put two results together, we did it by columns, with `JOIN`. But sometimes you need to put them **one below the other**: the students with a Physics grade and the students with a Chemistry grade, in a single list; or the ones who are in one list and not in the other. That is chapter 10, *`UNION`, `INTERSECT`, `EXCEPT`*.
+So far, each query has given one table, and when we wanted to put two results together, we did it by columns, with `JOIN`. But sometimes you need to put them **one below the other**: the students with a Physics grade and the students with a Chemistry grade, in a single list; or the ones who are in one list and not in the other. That is chapter 10, *`UNION`, `INTERSECT`, `EXCEPT`*.
 
 ## Exercises
 

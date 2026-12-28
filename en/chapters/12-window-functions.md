@@ -117,7 +117,7 @@ ORDER BY class;
 
 The first query gives the places: Lucía is 1st in 2A and Aisha is 1st in 2B. The `NULLS LAST` matters: without it, with `DESC`, Nora's `NULL` would go first (chapter 3) and Nora would be 1st in her class without having a grade (exercise 3).
 
-The second one fails: `window functions are not allowed in WHERE`. The `WHERE` comes before the windows. The third fixes it with chapter 11: the `WITH` calculates the places, and the outer query filters them like any other column. Out come Lucía and Aisha.
+The second one fails: `window functions are not allowed in WHERE`. The `WHERE` comes before the windows. The third one fixes it with what you learned in chapter 11: the `WITH` calculates the places, and the outer query filters them like any other column. Out come Lucía and Aisha.
 
 ### 4 · The average while grading
 
@@ -161,7 +161,7 @@ ORDER BY age, name;
 
 With the default frame, the three 17-year-olds get 3, and the three 18-year-olds get 6. The default frame is `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`, and in `RANGE` the “current row” includes all the rows that **tie** with it in the order: for PostgreSQL, the three 17-year-olds are in the same position. Tap the first row of the first window stage: its window reaches as far as the third.
 
-With `ROWS`, the count goes row by row: 1, 2, 3, 4… But among tied rows, which goes first? `ORDER BY age` doesn't say, and in the result, sorted by name, Aisha gets 3, Hugo gets 1 and Lucía gets 2: another day, with other data, it could be the other way around. With `ROWS` and ties, the order needs a tiebreaker, like the one `row_number` had in section 2.
+With `ROWS`, the count goes row by row: 1, 2, 3, 4… But among tied rows, which goes first? `ORDER BY age` doesn't say, and in the result, sorted by name, Aisha gets 3, Hugo gets 1 and Lucía gets 2: on another day, with other data, the order could be different. With `ROWS` and ties, the order needs a tiebreaker, like the one `row_number` had in section 2.
 
 ::::{div}
 :class: afondo

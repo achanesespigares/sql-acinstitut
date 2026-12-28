@@ -212,7 +212,7 @@ SELECT * FROM grades WHERE student_id = 6;
 
 - On March 15, the `age` column will be wrong for **five** of the eight: Lucía, Aisha and Hugo will be 18, Pau 20 and Elena 19.
 - The generated column for age can't be created: **`generation expression is not immutable`**. A generated column always has to give the same result for the same row, and `age(birth_date)` changes every day. Age is calculated in the query, as in chapter 13.
-- `passed` can: `grade >= 5`, a passing grade in Spain, depends only on the row. When the review raises Hugo's Physics grade from 4.5 to 5.0, `passed` goes from `f` to `t` without anyone touching it.
+- `passed` can: `grade >= 5` depends only on the row. (In Spain, five is a passing grade.) When the review raises Hugo's Physics grade from 4.5 to 5.0, `passed` goes from `f` to `t` without anyone touching it.
 
 The [PostgreSQL documentation](https://www.postgresql.org/docs/19/ddl-generated-columns.html) explains it: the expression can only use immutable functions, and it can't look at anything outside the row. A generated column can be **virtual**, which takes up no space and is calculated when it is read, or **stored** (`STORED`), which is calculated when the row is written. Since PostgreSQL 18, if you don't say which, it is virtual ([release notes for version 18](https://www.postgresql.org/docs/release/18.0/)).
 
@@ -257,7 +257,7 @@ Normalizing at the start is cheap; normalizing late, when there are already quer
 
 Checked with pandas 3.0.5, dplyr 1.1.4 and tidyr 1.3.1 on the tutoring table and the sheet: you get the same 6 different days (with `Thrusday`, and with Monday twice), the same 3 subjects with their hours and a 1 for each subject, just as in SQL.
 
-Data science has a name for this, **tidy data**: one variable per column, one observation per row and each type of observational unit in its own table. Hadley Wickham proposed it in *Tidy Data* (Journal of Statistical Software 59(10), 2014), where he also says that its principles are closely tied to those of relational databases. The first two rules are, in other words, first normal form; the third is splitting the sheet.
+Data science has a name for this, **tidy data**: one variable per column, one observation per row and each type of observational unit in its own table. Hadley Wickham proposed it in *Tidy Data* (Journal of Statistical Software 59(10), 2014), where he also says that its principles are closely tied to those of relational databases. The three rules together, he adds, are third normal form in the language of statistics. The third rule is splitting the sheet.
 :::
 
 ## Connections
@@ -286,7 +286,7 @@ The `sheet` table is the one from section 2, freshly created. Do every exercise 
 
 5. **A stored average.** Store each student's average with `CREATE TABLE averages AS SELECT student_id, round(avg(grade), 2) AS average FROM grades GROUP BY student_id`. Raise Hugo's Physics grade from 4.5 to 5.0. Which average is stored for Hugo, and which is the real one?
 
-6. **A column you don't write.** With the `passed` column from section 5, try to insert a grade and say yourself whether it is a pass (`INSERT INTO grades (student_id, subject_id, grade, passed) VALUES (2, 2, 6.5, true)`), and to change `passed` with an `UPDATE`. How many grades are passes, and how many aren't?
+6. **A column you don't write.** Do this one outside a transaction, so that an error doesn't stop the rest. With the `passed` column from section 5, try to insert a grade and say yourself whether it is a pass (`INSERT INTO grades (student_id, subject_id, grade, passed) VALUES (2, 2, 6.5, true)`), and to change `passed` with an `UPDATE`. How many grades are passes, and how many aren't?
 
 ::::{div}
 :class: afondo

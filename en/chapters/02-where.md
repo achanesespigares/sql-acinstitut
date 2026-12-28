@@ -9,7 +9,7 @@ subtitle: Conditions, true, false and the unknown
 
 ## Starting point
 
-The term is over, and the office has to send out two lists: the students who passed, to the families, and the students who failed, to the homeroom teacher. With the sheet in front of you it's easy: you look at each student's grade and write the name down on one list or the other. Every student ends up on one of the two.
+The term is over, and the office has to send out two lists: one of the students who passed, for the families, and one of the students who failed, for the homeroom teacher. With the sheet in front of you it's easy: you look at each student's grade and write the name down on one list or the other. Every student ends up on one of the two.
 
 Every student? Nora has no grade: she didn't take the exam, or her grade hasn't arrived yet. A person sees it right away and sets her aside. What about a database?
 
@@ -59,7 +59,7 @@ There are 6. Pau doesn't get through, because his 4.8 doesn't reach 5: the condi
 
 ### 2 · The list of students who failed
 
-To get the students who failed, it looks as if you only have to turn the condition around. `NOT` changes true to false and false to true.
+To get the students who failed, it looks as if you only have to reverse the condition. `NOT` changes true to false and false to true.
 
 :::{tip} Predict
 If 6 students passed, how many will you get now?
@@ -72,10 +72,10 @@ WHERE NOT (grade >= 5);
 ```
 
 ```{anywidget} ../widgets/traza-sql.mjs
-{"archivo":"datos/trazas/02-where-2.json","config":{"etiqueta":"NOT","idea":"NOT turns true and false around, but not NULL: the opposite of “unknown” is still “unknown”.","titulo":"The students who failed"}}
+{"archivo":"datos/trazas/02-where-2.json","config":{"etiqueta":"NOT","idea":"NOT swaps true and false, but it can't swap NULL: the opposite of “unknown” is still “unknown”.","titulo":"The students who failed"}}
 ```
 
-You get only Pau. The 6 who passed and the 1 who failed make 7: **Nora is missing**, and she isn't on either list. `NOT` turns true and false around, but the opposite of `NULL` is still `NULL`: if you don't know whether somebody passed, you don't know whether they failed either.
+You get only Pau. The 6 who passed and the 1 who failed make 7: **Nora is missing**. She isn't on either list. `NOT` swaps true and false, but the opposite of `NULL` is still `NULL`: if you don't know whether somebody passed, you don't know whether they failed either.
 
 This is the most important thing in the chapter. Together, a condition and its opposite **don't always cover all the rows**: the ones that give `NULL` are left out of both.
 
@@ -219,7 +219,7 @@ Checked with PostgreSQL 19, Python 3.13 with pandas 3.0 and R with dplyr 1.1. In
 
 ## What is still missing
 
-We now know how to keep some of the rows. But they come out in the order they're stored in, and nobody promises that order: if the office wants the list of students who passed from the highest grade to the lowest, or only the top three, there's no way to do it. And sorting text has a surprise of its own: does “Álex” go before or after “Zoe”? It depends on the database. Both things are in chapter 3.
+We now know how to keep some of the rows. But they come out in the order they're stored in, and nobody promises that order: if the office wants the list of students who passed from the highest grade to the lowest, or only the top three, we can't do it yet. And sorting text has a surprise of its own: does “Álex” go before or after “Zoe”? It depends on the database. Chapter 3 deals with both.
 
 ## Exercises
 
@@ -253,6 +253,6 @@ We now know how to keep some of the rows. But they come out in the order they're
 
 ::::{div}
 :class: afondo
-7. They give 6 and 1. Nora doesn't count in either of them, because for her both conditions are `NULL`. With `WHERE grade >= 5 OR grade < 5 OR grade IS NULL` you get all 8.
+7. They give 6 and 1. Nora isn't counted in either of them, because for her both conditions are `NULL`. With `WHERE grade >= 5 OR grade < 5 OR grade IS NULL` you get all 8.
 8. `NULL`, `NULL`, true and true. `=` and `<>` can't compare what isn't known; `IS NULL` and `IS NOT DISTINCT FROM` can.
 ::::

@@ -11,13 +11,13 @@ subtitle: Rules the table always enforces, whoever is writing
 
 Chapter 19 ended with a threat. The `UPDATE` that takes away a seat is only safe if it has `AND seats > 0`. All it takes is for someone, some other day, to forget that condition twice in a row, and 2C ends up with **−1** seats without anyone complaining.
 
-It isn't the only rule that the academy has only in its head:
+The academy has other rules that it keeps only in its head:
 
 - A grade goes from 0 to 10, as in Spain.
 - An email address has to look like an email address. Chapter 14 found two that don't, Pau's and Iker's.
 - Chapter 15 cleaned a whole table, and ended with a warning: cleaning once isn't enough if more data arrives tomorrow.
 
-And chapter 6 left a promise: there are more ways to delete a row that others point to, besides forbidding it or deleting everything in a cascade.
+And chapter 6 made a promise: when you delete a row that others point to, there are more options than forbidding it or deleting everything in a cascade.
 
 ## The question
 
@@ -31,7 +31,7 @@ You already know four: `NOT NULL` and `PRIMARY KEY` (chapter 5), `UNIQUE` and `R
 
 - **`CHECK (condition)`**: any condition on the row, like the ones in a `WHERE`. You can add it when you create the table or later, with `ALTER TABLE … ADD CONSTRAINT name CHECK (…)`.
 - **What happens to the existing data**: when you add a rule, PostgreSQL checks all the rows that are already there. If any of them breaks it, the rule isn't added, unless you ask for it with **`NOT VALID`**.
-- **What happens when you delete what others point to**: `ON DELETE` chooses between forbidding it (the default), deleting in a cascade (chapter 6) or leaving the gap as `NULL` (**`SET NULL`**).
+- **What happens when you delete what others point to**: with `ON DELETE` you can forbid it (the default), delete in a cascade (chapter 6) or put `NULL` in the rows that pointed to it (**`SET NULL`**).
 
 :::{important} A CHECK lets NULL through
 The condition of a `CHECK` is met if it gives true **or NULL**. The [PostgreSQL documentation](https://www.postgresql.org/docs/19/ddl-constraints.html) says so. It is the three-valued logic from chapter 2, but the other way around from `WHERE`: a `WHERE` only lets through what is true, and a `CHECK` only stops what is false. To keep NULL out as well, you also need `NOT NULL`.
@@ -72,7 +72,7 @@ SELECT * FROM classes ORDER BY name;
 In chapter 19, two desks in the office were fighting over the last seat. We repeat the fight with the rule in place and without the condition in the `UPDATE`.
 
 :::{tip} Predict
-B waits for A to finish. When it continues, how many seats does it start its calculation from?
+B waits for A to finish. When it continues, what number of seats does it start from?
 :::
 
 ```sql
@@ -126,10 +126,10 @@ That is exactly what we want here: Sara doesn't have a grade yet, and that isn't
 
 ### 4 · The rule and the existing data
 
-Now, the email. In chapter 14 we wrote a pattern to recognize a well-written email address. Before turning it into a rule, it is worth looking at who breaks it.
+Now, the email. In chapter 14 we wrote a pattern to recognize a correctly written email address. Before turning it into a rule, it is worth looking at who breaks it.
 
 :::{tip} Predict
-If two students already have a badly written email, what does PostgreSQL do when you add the rule?
+If two students already have a badly written email address, what does PostgreSQL do when you add the rule?
 :::
 
 ```sql
@@ -149,7 +149,7 @@ ALTER TABLE students VALIDATE CONSTRAINT valid_email;
 ```
 
 ```{anywidget} ../widgets/traza-sql.mjs
-{"archivo":"datos/trazas/20-constraints-4.json","config":{"etiqueta":"NOT VALID","idea":"A new rule is checked against all the rows that are already there. With NOT VALID, only against the ones saved from now on, until VALIDATE checks the whole table.","titulo":"Fixing without stopping"}}
+{"archivo":"datos/trazas/20-constraints-4.json","config":{"etiqueta":"NOT VALID","idea":"A new rule is checked against all the rows that are already there. With NOT VALID, only against the ones saved from now on, until VALIDATE checks the whole table.","titulo":"Fixing as you go"}}
 ```
 
 Step by step:
@@ -161,7 +161,7 @@ Step by step:
 5. The next two fix the emails.
 6. **`VALIDATE CONSTRAINT`** now checks the whole table, and from then on the rule holds for every row.
 
-`NOT VALID` is the way to add the rule **right now**, so that no more bad emails get in, and to fix the old ones without rushing. The [`ALTER TABLE` documentation](https://www.postgresql.org/docs/19/sql-altertable.html) explains it like this: the rule applies to whatever is inserted or changed afterward, but PostgreSQL doesn't assume that every row follows it until the `VALIDATE`.
+`NOT VALID` is the way to add the rule **right now**, so that no more bad addresses get in, and to fix the old ones without rushing. The [`ALTER TABLE` documentation](https://www.postgresql.org/docs/19/sql-altertable.html) explains it like this: the rule applies to whatever is inserted or changed afterward, but PostgreSQL doesn't assume that every row follows it until the `VALIDATE`.
 
 ### 5 · Deleting what others point to: SET NULL
 
@@ -226,7 +226,7 @@ WHERE g.student_id = 9;
 {"archivo":"datos/trazas/20-constraints-6.json","config":{"etiqueta":"DEFERRABLE","idea":"A deferred constraint isn't checked at each statement, but at the COMMIT: what matters is how the transaction ends up, not the order of the steps.","titulo":"The grade before the student"}}
 ```
 
-- With nothing else, the grade for student 9 fails: `Key (student_id)=(9) is not present in table "students"`.
+- With the ordinary foreign key, the grade for student 9 fails: `Key (student_id)=(9) is not present in table "students"`.
 - **`DEFERRABLE`** says that this foreign key **can be deferred**, and **`SET CONSTRAINTS … DEFERRED`** defers it in this transaction: it isn't checked until the `COMMIT`.
 - Inside the transaction, the grade goes in without its student, for a moment. By the `COMMIT`, Sara is there, and the rule is met.
 
@@ -258,7 +258,7 @@ The real difference is in the second row. An `assert` checks the data **once**, 
 
 ## What is still missing
 
-With the rules in place, the table no longer accepts a grade of 11 or an email without a dot. But there are mistakes that no rule can see. Since chapter 6, each student's Math grade has been stored **twice**: in `students.grade` and in `grades`. If someone corrects one and forgets the other, the two contradict each other, and both follow all the rules. And `age` is calculated from `birth_date`: storing it separately means storing something that goes out of date, as chapter 13 showed. How do you design the tables so that a contradiction like that can't even be written? That is chapter 21, *Designing tables: normalization*.
+With the rules in place, the table no longer accepts a grade of 11 or an email address without a dot in its domain. But there are mistakes that no rule can see. Since chapter 6, each student's Math grade has been stored **twice**: in `students.grade` and in `grades`. If someone corrects one and forgets the other, the two contradict each other, and both follow all the rules. And `age` is calculated from `birth_date`: storing it separately means storing something that goes out of date, as chapter 13 showed. How do you design the tables so that a contradiction like that can't even be written? That is chapter 21, *Designing tables: normalization*.
 
 ## Exercises
 
@@ -280,12 +280,12 @@ Each exercise starts with the chapter's database. To avoid having to load it aga
 :class: afondo
 7. **NO ACTION or RESTRICT.** Change `exams_class_fkey` to `ON DELETE NO ACTION DEFERRABLE INITIALLY DEFERRED`. Inside a transaction, delete 2C and create it again (`INSERT INTO classes VALUES ('2C', 'afternoon', 1)`) before the `COMMIT`. Does it work? Do it again with `ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED`. And what if, with `NO ACTION`, you don't create 2C again?
 
-8. **A type with its own rule.** `CREATE DOMAIN grade10 AS numeric(3, 1) CHECK (VALUE BETWEEN 0 AND 10);` creates a **domain**: a type with a rule inside. Create a table `retakes (student_id integer REFERENCES students (id), grade grade10)` and insert, one by one, (4, 5.5), (6, NULL) and (8, 10.5). What gets in? What does `SELECT 11::grade10` give?
+8. **A type with its own rule.** Do this one outside a transaction, so that an error doesn't stop the rest. `CREATE DOMAIN grade10 AS numeric(3, 1) CHECK (VALUE BETWEEN 0 AND 10);` creates a **domain**: a type with a rule inside. Create a table `retakes (student_id integer REFERENCES students (id), grade grade10)` and insert, one by one, (4, 5.5), (6, NULL) and (8, 10.5). What gets in? What does `SELECT 11::grade10` give?
 ::::
 
 ## Answers
 
-1. `new row for relation "subjects" violates check constraint "subjects_hours_check"`. Without a name, PostgreSQL builds one from the table, the column and `check`, as it did with `_fkey` and `_key` (chapter 6).
+1. `new row for relation "subjects" violates check constraint "subjects_hours_check"`. Without a name, PostgreSQL builds one from the table, the column and `check`, as it did with `_fkey` (chapter 6) and as it does with `_key`, for values that can't repeat.
 2. It can be added: for Numbers, `NULL <> 1` gives NULL, and NULL gets through. The `UPDATE` fails with `violates check constraint "not_its_own_prerequisite"` (if that is what you called it), with the row `(3, Equations, 3)`.
 3. The ones who break it are **Marc** (`622 345 678`), **Aisha** (`+34 699 112 233`, with the country code for Spain), **Elena** (`61234567`, eight digits) and **Hugo** (`655-443-322`). Iker doesn't appear, because his phone number is NULL. The rule can't be added: `check constraint "students_phone_check" of relation "students" is violated by some row`. You would have to clean the phone numbers first, as in chapter 14, or add it with `NOT VALID`.
 4. The two students without an email get in: with them and Nora, there are 3 without an email. For `UNIQUE`, two NULLs aren't equal. The one with Lucía's email doesn't get in: `duplicate key value violates unique constraint "students_email_key"`, with `Key (email)=(lucia.martin@school.test) already exists`. With **`NULLS NOT DISTINCT`**, which has existed since PostgreSQL 15 ([release notes for version 15](https://www.postgresql.org/docs/release/15.0/)), NULLs count as equal: the student without an email clashes with Nora, `Key (email)=(null) already exists`.

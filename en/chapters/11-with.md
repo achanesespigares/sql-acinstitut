@@ -28,14 +28,14 @@ WITH name AS (query)
 SELECT … FROM name …
 ```
 
-PostgreSQL calculates the inner query, and in the rest, `name` is used like any other table. There can be several, separated by commas, and each one can use the ones before it. Outside that query, the name doesn't exist.
+PostgreSQL calculates the inner query, and the rest of the statement uses `name` like any other table. There can be several named queries, separated by commas, and each one can use the ones before it. Outside that statement, the name doesn't exist.
 
 **`WITH RECURSIVE`** lets the inner query use itself. It always has two parts, which we will join with `UNION ALL`:
 
 1. **The top part** doesn't use itself: it gives the first rows. This is **pass 0**.
 2. **The bottom part** does use itself. On each pass, PostgreSQL runs it with the rows from **the previous pass**, not with all of them, and the rows it gives are the ones the next pass will use.
 
-When a pass gives no rows, it stops. The result is the rows from all the passes, one below the other.
+When a pass gives no rows, the query stops. The result is the rows from all the passes, one below the other.
 
 :::{important} A recursive query has to be able to stop
 If the bottom part always gives a row, the query never ends. What stops it is a condition, such as `WHERE n < 5`, or running out of data, as when there is no prerequisite left.
@@ -77,18 +77,18 @@ WITH averages AS (
     FROM grades
     GROUP BY student_id
 )
-SELECT s.name, round(m.average, 2) AS average
-FROM averages AS m
-JOIN students AS s ON s.id = m.student_id
-WHERE m.average > (SELECT avg(average) FROM averages)
-ORDER BY m.average DESC;
+SELECT s.name, round(a.average, 2) AS average
+FROM averages AS a
+JOIN students AS s ON s.id = a.student_id
+WHERE a.average > (SELECT avg(average) FROM averages)
+ORDER BY a.average DESC;
 ```
 
 ```{anywidget} ../widgets/traza-sql.mjs
 {"archivo":"datos/trazas/11-with-2.json","config":{"etiqueta":"two uses","idea":"A WITH can be used several times: in the FROM, in a JOIN or in a subquery.","titulo":"Above average"}}
 ```
 
-Five of them: Aisha, Lucía, Nora, Elena and Iker, who only just beats the 6.78 with his 6.85. The subquery `(SELECT avg(average) FROM averages)` uses the `WITH` just as the `FROM` does. Since it doesn't depend on any outer row, it is calculated once, before the `FROM` (chapter 9).
+Five of them: Aisha, Lucía, Nora, Elena and Iker, who just barely beats the 6.78 with his 6.85. The subquery `(SELECT avg(average) FROM averages)` uses the `WITH` just as the `FROM` does. Since it doesn't depend on any outer row, it is calculated once, before the `FROM` (chapter 9).
 
 ### 3 · One step that uses another
 
@@ -101,9 +101,9 @@ WITH averages AS (
     GROUP BY student_id
 ),
 by_class AS (
-    SELECT s.class, count(*) AS students, round(avg(m.average), 2) AS average
-    FROM averages AS m
-    JOIN students AS s ON s.id = m.student_id
+    SELECT s.class, count(*) AS students, round(avg(a.average), 2) AS average
+    FROM averages AS a
+    JOIN students AS s ON s.id = a.student_id
     GROUP BY s.class
 )
 SELECT class, students, average
@@ -158,8 +158,8 @@ WITH RECURSIVE before (id, name, prerequisite, step) AS (
     SELECT id, name, prerequisite, 0
     FROM topics WHERE name = 'Integrals'
     UNION ALL
-    SELECT t.id, t.name, t.prerequisite, a.step + 1
-    FROM topics AS t JOIN before AS a ON t.id = a.prerequisite
+    SELECT t.id, t.name, t.prerequisite, b.step + 1
+    FROM topics AS t JOIN before AS b ON t.id = b.prerequisite
 )
 SELECT step, name
 FROM before
@@ -185,8 +185,8 @@ WITH RECURSIVE after (id, name, path) AS (
     SELECT id, name, name
     FROM topics WHERE name = 'Fractions'
     UNION ALL
-    SELECT t.id, t.name, d.path || ' → ' || t.name
-    FROM topics AS t JOIN after AS d ON t.prerequisite = d.id
+    SELECT t.id, t.name, a.path || ' → ' || t.name
+    FROM topics AS t JOIN after AS a ON t.prerequisite = a.id
 )
 SELECT name, path
 FROM after
@@ -196,8 +196,8 @@ WITH RECURSIVE before (id, name, prerequisite, step) AS (
     SELECT id, name, prerequisite, 0
     FROM topics WHERE name = 'Integrals'
     UNION ALL
-    SELECT t.id, t.name, t.prerequisite, a.step + 1
-    FROM topics AS t JOIN before AS a ON t.id = a.prerequisite
+    SELECT t.id, t.name, t.prerequisite, b.step + 1
+    FROM topics AS t JOIN before AS b ON t.id = b.prerequisite
 )
 SELECT step, name FROM before;
 EXPLAIN (COSTS OFF)
@@ -252,7 +252,7 @@ To find out which students are above average, in section 2 we had to calculate t
 
 4. **Before Statistics.** What do you need to know before Statistics? Change the query from section 5.
 
-5. **No brakes.** What happens if you remove the `WHERE n < 5` from the query in section 4? And if you also add `LIMIT 5` to the outer query?
+5. **No brakes.** What happens if you remove the `WHERE n < 5` from the query in section 4? And what if you also add `LIMIT 5` to the outer query?
 
 6. **The best in Physics, again.** Rewrite exercise 2 of chapter 9 with `WITH`: who has the highest Physics grade?
 
@@ -260,7 +260,7 @@ To find out which students are above average, in section 2 we had to calculate t
 :class: afondo
 7. **Fibonacci.** Each number in the Fibonacci sequence is the sum of the two before it: 0, 1, 1, 2, 3… Write the first ten with `WITH RECURSIVE`. Hint: each row can carry two numbers, the current one and the next one.
 
-8. **A cycle.** Inside a transaction, set the prerequisite of Numbers to 6 (Integrals) and run the query from section 5 with `CYCLE id SET is_cycle USING path` after the closing parenthesis of the `WITH`. What does it give? Undo the change with `ROLLBACK`.
+8. **A cycle.** Inside a transaction, set the prerequisite of Numbers to 6 (Integrals) and run the query from section 5 with `CYCLE id SET is_cycle USING path` after the closing parenthesis of the `WITH`, and show the new column that marks the cycle too. What does it give? Undo the change with `ROLLBACK`.
 ::::
 
 ## Answers

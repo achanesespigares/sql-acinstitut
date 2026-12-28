@@ -5,16 +5,16 @@ subtitle: how your code thinks
 
 A book for learning SQL by watching how each query thinks: stage by stage, with the table in view. (*Mirar y ver* is Spanish for “to look and to see”.) It is the seventh in the collection, after the ones on Python, R, Julia, SageMath, Lean 4 and MATLAB, and it is made with the same method. Each idea starts from an everyday situation, is built with code and is checked by watching it run.
 
-SQL isn't like the other languages in the collection. In Python or MATLAB you tell the computer **how** to do things, step by step. In SQL you tell it **what** you want: “the names of the students who are 18 or older, in order”. The database decides how to get it. That is why this book doesn't show lines that run one after another, but something you hardly ever see: the order in which the database really does each part of the query, and the table there is after each one.
+SQL isn't like the other languages in the collection. In Python or MATLAB you tell the computer **how** to do things, step by step. In SQL you tell it **what** you want: “the names of the students who are 18 or older, in order”. The database decides how to get it. That is why this book doesn't show lines that run one after another, but something you hardly ever see: the order in which the database really does each part of the query, and the table you have after each one.
 
-The whole book uses **PostgreSQL**, the most complete of the free databases, and the standard SQL it shares with the others.
+The whole book uses **PostgreSQL**, the most complete open-source database, and the standard SQL it shares with the others.
 
 ## One book, two routes
 
 Like the IB programs, with their standard level and their higher level, this book has **two routes** that live side by side on the same pages.
 
 - The **core route** is the one everyone follows: the idea with a worked example, the query shown stage by stage and the exercises. It works for class and for learning on your own.
-- The **In depth** sections carry a black label. They explain how PostgreSQL works inside and how professionals work with it. You can skip them without losing the thread.
+- The **In depth** sections carry a black label. They explain how PostgreSQL works internally and how professionals work with it. You can skip them without losing the thread.
 
 Choose your route here. The whole book remembers your choice, and you can change it whenever you like from any chapter.
 

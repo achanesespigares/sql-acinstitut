@@ -19,7 +19,7 @@ CREATE TABLE teachers (
   email text NOT NULL UNIQUE CONSTRAINT valid_email CHECK (email ~ '^[^@ ]+@[^@ ]+\.[a-z]+$')
 );
 
--- Whatever has a name that isn't repeated and doesn't change, with its name.
+-- Things with a name that isn't repeated and doesn't change: the name is the key.
 CREATE TABLE subjects (
   name text PRIMARY KEY,
   hours integer NOT NULL CHECK (hours > 0)          -- hours of class per week

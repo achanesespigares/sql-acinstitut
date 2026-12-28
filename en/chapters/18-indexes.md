@@ -203,7 +203,7 @@ WHERE NOT EXISTS (SELECT 1 FROM history h WHERE h.subject_id = sub.id);
 
 - **`Nested Loop`**: for each row on the outside, it looks for its match on the inside. With Pupil #2468's 5 grades, it needs the subject 5 times, and it looks it up in the index of `subjects` (`subjects_pkey`). **`Memoize`** remembers the ones it has already looked up: Pupil #2468 has two grades in subject 1 and two in subject 3, and the second time it doesn't look them up again.
 - **`Hash Join`**: with the 20,000 grades, looking up 20,000 subjects one by one would be expensive. First it reads the small table, `subjects`, and stores it in memory in a **hash table** (`Hash`), where each id is found right away, as in a Python dictionary. Then it reads `history` once and, for each grade, looks in the hash table.
-- **`Hash Right Anti Join`**: `NOT EXISTS` (chapter 9) and `LEFT JOIN … IS NULL` (chapter 8) are both an *anti join*: it keeps whatever has **no** match. It builds the hash table with `subjects`, goes through `history` marking the ones it finds, and at the end gives the ones that nobody has marked: English, which has no grades in the history.
+- **`Hash Right Anti Join`**: `NOT EXISTS` (chapter 9) and `LEFT JOIN … IS NULL` (chapter 8) are both an *anti join*: it keeps whatever has **no** match. It builds the hash table with `subjects`, goes through `history` marking the ones it finds, and at the end gives the ones left unmarked: English, which has no grades in the history.
 
 There is a third method, **`Merge Join`**, which joins two lists already sorted by the column in the `JOIN`, like someone merging two piles of exams sorted by last name.
 ::::
@@ -222,7 +222,7 @@ The underlying difference: in pandas and R, the person writing the code chooses 
 
 ## Connections
 
-- The plans in chapters 7 to 12 (`Hash Join`, `Hash Anti Join`, `Bitmap Index Scan on grades_pkey`, `Index Scan using topics_name_key`) used the indexes that primary keys and the `UNIQUE` constraints from chapter 6 create by themselves.
+- In chapters 7 to 12, the `Hash Join` read its tables in full, but other plans already used the indexes that primary keys and the `UNIQUE` constraints from chapter 6 create by themselves: the `Hash Anti Join`, with its `Bitmap Index Scan on grades_pkey`, and the one with `Index Scan using topics_name_key`.
 - The physical order from chapter 17 is decided by the planner, and this chapter shows what it uses to decide: statistics, indexes and an estimate of the cost.
 - The `ORDER BY … LIMIT` from chapter 3 may not have to sort anything if there is an index on that column.
 - The `NOT EXISTS` from chapter 9 and the `LEFT JOIN … IS NULL` from chapter 8 end up as the same *anti join*.

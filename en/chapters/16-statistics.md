@@ -235,7 +235,7 @@ The second `WITH`, `line`, summarizes the 5 pairs in a single row: slope 0.85 an
 
 For the students who have both grades, the predicted one is close to the real one: Aisha got 8.8 and the line says 8.7. For Marc and Elena, who have no Physics grade, it is an **estimate**: 6.0 and 6.9. Nora has no predicted grade: without a Math grade, `intercept + slope × NULL` is `NULL`.
 
-**`regr_r2`** says how much of the difference between the Physics grades is explained by the line: 0.85, the square of the correlation. And the order of the arguments matters: in all these functions, what you want to predict (`y`) goes first, and what you use to predict it (`x`) goes second. `regr_slope(math, physics)` gives a different line, with slope 1.01. The order makes no difference to `corr` and `regr_count`, or to the square of the correlation.
+**`regr_r2`** says what share of the differences between the Physics grades is explained by the line: 0.85, the square of the correlation. And the order of the arguments matters: in all these functions, what you want to predict (`y`) goes first, and what you use to predict it (`x`) goes second. `regr_slope(math, physics)` gives a different line, with slope 1.01. The order makes no difference to `corr` and `regr_count`, or to the square of the correlation.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -262,7 +262,7 @@ Three traps. The first: in pandas, `s.std()` divides by n − 1, like `stddev_sa
 
 ## What is still missing
 
-In the histogram, the column is called `bucket`, and `ORDER BY bucket` finds it without any trouble. But if you want to keep only the grades in bucket 4, `WHERE bucket = 4` gives an error: `column "bucket" does not exist`. It is the same query, and the same name. Why does `ORDER BY` know it when `WHERE` doesn't? Throughout the book, the viewer has shown the stages in one order: FROM, WHERE, GROUP BY, SELECT, ORDER BY. That order explains this error, and many more. It is the subject of chapter 17, *The order in which a query runs*, the first one in part IV.
+In the histogram, the column is called `bucket`, and `ORDER BY bucket` finds it without any trouble. But if you want to keep only the grades in bucket 4, `WHERE bucket = 4` gives an error: `column "bucket" does not exist`. It is the same query, and the same name. Why does `ORDER BY` know it when `WHERE` doesn't? Throughout the book, the viewer has shown the stages in one order: FROM, WHERE, GROUP BY, SELECT, ORDER BY. That order explains this error, and many more. It is the subject of chapter 17, *The order in which a query runs*, the first one in Part IV.
 
 ## Exercises
 

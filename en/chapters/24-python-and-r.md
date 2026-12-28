@@ -136,7 +136,7 @@ print(passed)
 
 `%s` is not the `%` Python uses to format a string. It is psycopg's placeholder, and you use it for **every** type: text, numbers, dates. The psycopg documentation is blunt: **never** use `%` or `+` to put values into a query ([“Passing parameters to SQL queries”](https://www.psycopg.org/psycopg3/docs/basic/params.html)). And if someone tries to sneak in another statement, PostgreSQL won't even accept it: `cannot insert multiple commands into a prepared statement` (checked).
 
-### 4 · The same from R
+### 4 · The same thing from R
 
 In R, the **DBI** package provides the usual functions (`dbConnect`, `dbGetQuery`, `dbExecute`), and **RPostgres** makes them work with PostgreSQL.
 
@@ -161,7 +161,7 @@ dbDisconnect(con)
 {"archivo":"datos/trazas/24-python-and-r-4.json","config":{"etiqueta":"DBI and RPostgres","idea":"From R it is the same idea: the statement with $1, and the values separately, in params. The rows arrive as a data.frame.","titulo":"R asks PostgreSQL","notas":{"1":"SET TIMEZONE = 'UTC' means that, on this connection, dates with a time are given in UTC, not in Madrid time (exercise 5).","3":"In R, placeholders are written as in PostgreSQL, $1, $2…, and the values go in params. And there is no BEGIN: RPostgres doesn't open transactions on its own, and each statement is saved as soon as it runs (exercise 6).","4":"two_a is a data.frame, with one row for each row of the answer. Nora's NULL arrives as NA.","5":"The grades arrive as num, R's floating-point numbers."}}}
 ```
 
-- **`dbConnect`** doesn't arrive quietly: RPostgres sends **4** statements of its own to set up the connection. One of them is `SET TIMEZONE = 'UTC'`.
+- **`dbConnect`** isn't silent: RPostgres sends **4** statements of its own to set up the connection. One of them is `SET TIMEZONE = 'UTC'`.
 - The placeholders are **`$1`**, `$2`…, the same ones PostgreSQL uses, and the values go in **`params`**. `$1 = '2A'` arrives separately.
 - `two_a` is a **`data.frame`**, with **`NA`** as Nora's grade. And the grades are `num`.
 - Each `dbGetQuery` runs and is saved on its own. RPostgres doesn't send `BEGIN`: it works in *autocommit* mode.
@@ -285,7 +285,7 @@ Exercises 1 to 3 are in SQL, and you can do them in the lab. The rest need Pytho
 
 5. **The types on arrival.** What Python types do `avg(grade)` and `count(*)` from `grades` arrive as? And `starts_at` from `exams`? In R, with RPostgres, ask for the exams of class 2A from January 1, 2027 onward with `params = list("2A", as.Date("2027-01-01"))`. What time do you get for exam 7, which is at 9:00 Madrid time in the database? Why?
 
-6. **Transactions in R.** With RPostgres, run `dbBegin(con)`, the `UPDATE` that changes Hugo's Physics grade to 5.0 (with `$1`), and `dbRollback(con)`. What grade does Hugo have afterward? And if you run the same `UPDATE` without `dbBegin`, close the connection and connect again?
+6. **Transactions in R.** With RPostgres, run `dbBegin(con)`, the `UPDATE` that changes Hugo's Physics grade to 5.0 (with `$1`), and `dbRollback(con)`. What grade does Hugo have afterward? And what if you run the same `UPDATE` without `dbBegin`, close the connection and connect again?
 
 ::::{div}
 :class: afondo

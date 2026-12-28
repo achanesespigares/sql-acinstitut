@@ -4,7 +4,7 @@ Project 1 of the book *Mirar y ver · SQL · how your code thinks* (chapter 26):
 https://sql.antonychanes.com/en/chapters/open-data-project
 
 With the results of the skills tests that students in Catalonia take in the fourth and last year of ESO,
-Spain's compulsory secondary school (2012 to 2025), one row per student, it asks whether the month of
+Spain's compulsory secondary school (2012 to 2025), one row per student, the project asks whether the month of
 birth has anything to do with being behind at school (having repeated a year) and with the math grade.
 
 ## What is in the folder

@@ -15,7 +15,7 @@ TROZO = re.compile(r"(--[^\n]*)|('(?:[^']|'')*')|(\"[^\"\n]*\")|([A-Za-z_áéí�
 # el alias de una letra o dos de cada tabla
 ALIAS = {"alumnos": "s", "notas": "g", "asignaturas": "sub", "grupos": "c", "matriculas": "en", "clases": "co", "horario": "sc",
          "franjas": "sl", "aulas": "r", "fichas": "r", "profesores": "te", "p_alumnos": "s", "p_notas": "g", "p_asignaturas": "sub",
-         "p_grupos": "c", "historico": "h", "examenes": "e", "temas": "t", "alumnos_nota": "v", "hoja": "sh"}
+         "p_grupos": "c", "medias": "a", "antes": "b", "despues": "a", "historico": "h", "examenes": "e", "temas": "t", "alumnos_nota": "v", "hoja": "sh"}
 AS = re.compile(r"\b(" + "|".join(ALIAS) + r")\s+(?:AS\s+)?([a-z]{1,2}\d?)\b(?!\s*\()(?<!\bon)(?<!\bas)", re.I)
 
 

@@ -79,7 +79,7 @@ ORDER BY class;
 {"archivo":"datos/trazas/04-grouping-2.json","config":{"etiqueta":"GROUP BY","idea":"GROUP BY comes after WHERE and before SELECT: first the rows are split into groups, and then one row is calculated for each group.","titulo":"2A and 2B"}}
 ```
 
-In the `GROUP BY` step you can see the two groups, each with its four students. In the `SELECT`, each group becomes one row. 2A has the higher average, 7.20 against 6.55, although the highest grade, Aisha's 9.2, is in 2B. To get the average of 2A you divide by 3, not by 4: Nora is in the group, but her grade doesn't count.
+In the `GROUP BY` stage you can see the two groups, each with its four students. In the `SELECT`, each group becomes one row. 2A has the higher average, 7.20 against 6.55, although the highest grade, Aisha's 9.2, is in 2B. To get the average of 2A you divide by 3, not by 4: Nora is in the group, but she has no grade to count.
 
 ### 3 · The group of the NULLs
 
@@ -175,7 +175,7 @@ GROUP BY class;
 
 Without `GROUP BY` you get **one row**: `count(*)` gives 0, but `sum` and `avg` give `NULL`, not 0. For PostgreSQL, the sum of no numbers at all isn't defined: if you want it to be 0, write `coalesce(sum(grade), 0)`.
 
-With `GROUP BY` you get **no rows**. The groups come from the rows there are, and if there are no rows, there are no groups. That's why a report “by class” doesn't show the empty classes: to see them you need another table with all the classes, and that's chapter 8, the one about `LEFT JOIN`.
+With `GROUP BY` you get **no rows**. The groups are made from the rows, and if there are no rows, there are no groups. That's why a report “by class” doesn't show the empty classes: to see them you need another table with all the classes, and that's chapter 8, the one about `LEFT JOIN`.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -234,6 +234,6 @@ We now know a thousand ways to read the table: choosing rows, sorting them and s
 
 ::::{div}
 :class: afondo
-7. `SELECT class, count(*) FILTER (WHERE grade >= 5) AS passed, count(*) FILTER (WHERE grade < 5) AS failed FROM students GROUP BY class ORDER BY class;` gives 3 and 0 in 2A, and 3 and 1 in 2B. In 2A they add up to 3, not 4: for Nora, both conditions are `NULL`, and she doesn't count in either.
-8. It gives 5.9750000000000000: the sum, 47.8, divided by the 8 rows. It isn't the average grade, which is divided by the 7 students who have one: with `sum(grade) / count(grade)` you get 6.8285714285714286, the same as `avg(grade)`.
+7. `SELECT class, count(*) FILTER (WHERE grade >= 5) AS passed, count(*) FILTER (WHERE grade < 5) AS failed FROM students GROUP BY class ORDER BY class;` gives 3 and 0 in 2A, and 3 and 1 in 2B. In 2A they add up to 3, not 4: for Nora, both conditions are `NULL`, and she isn't counted in either.
+8. It gives 5.9750000000000000: the sum, 47.8, divided by the 8 rows. It isn't the average grade: for that, you divide by the 7 students who have one. With `sum(grade) / count(grade)` you get 6.8285714285714286, the same as `avg(grade)`.
 ::::

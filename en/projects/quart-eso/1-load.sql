@@ -1,5 +1,5 @@
 -- 1 · Load the file just as it comes
--- One text column for each column in the CSV, with its usual name (in quotation marks,
+-- One text column for each column in the CSV, with its original name (in quotation marks,
 -- because ANY is an SQL keyword and others have accents or spaces). Nothing is converted yet:
 -- if something isn't what it seems, we'll see it later, with SQL.
 DROP TABLE IF EXISTS results, raw;

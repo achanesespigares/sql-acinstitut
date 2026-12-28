@@ -17,7 +17,7 @@ So that the results don't change from one day to the next, in this chapter **tod
 
 ## The question
 
-How do you count the days that are left, someone's exact age or the exams in each month, when months don't all have the same number of days, some years are leap years and, twice a year, the clocks change?
+How do you work out the days that are left, someone's exact age or the number of exams in each month, when months don't all have the same number of days, some years are leap years and, twice a year, the clocks change?
 
 ## The idea
 
@@ -38,10 +38,10 @@ You can add and subtract with them, but each operation gives its own type:
 | `timestamptz` − `timestamptz` | an `interval` | `4 days 23:00:00` |
 | date + `interval` | a `timestamp` | `DATE '2027-01-31' + interval '1 month'` |
 
-To get one part of a date, use **`extract`**: `extract(month FROM starts_at)`, or `extract(isodow FROM starts_at)` for the day of the week, from 1, Monday, to 7, Sunday. To cut a date down, use **`date_trunc`**: `date_trunc('month', starts_at)` is the first day of its month. **`age(a, b)`** gives the time from `b` to `a` in years, months and days, and `::date` keeps only the day of an instant.
+To get one part of a date, use **`extract`**: `extract(month FROM starts_at)`, or `extract(isodow FROM starts_at)` for the day of the week, from 1, Monday, to 7, Sunday. To round a date down, use **`date_trunc`**: `date_trunc('month', starts_at)` is the first day of its month. **`age(a, b)`** gives the time from `b` to `a` in years, months and days, and `::date` keeps only the day of an instant.
 
 :::{important} A timestamptz is stored in UTC and shown in your time zone
-PostgreSQL stores each `timestamptz` as an instant in UTC, universal time, and doesn't remember the time zone it was written in. To show it, it converts it to the session's time zone, the `timezone` setting. The book's database is set to **`Europe/Madrid`**: that is why the exams come out with `+01` (winter time) or `+02` (summer time, which the US calls daylight saving time). The [PostgreSQL documentation on date types](https://www.postgresql.org/docs/current/datatype-datetime.html#DATATYPE-TIMEZONES) explains it.
+PostgreSQL stores each `timestamptz` as an instant in UTC, universal time, and doesn't remember the time zone it was written in. To show it, PostgreSQL converts it to the session's time zone, the `timezone` setting. The book's database is set to **`Europe/Madrid`**: that is why the exams come out with `+01` (winter time) or `+02` (summer time, which the US calls daylight saving time). The [PostgreSQL documentation on date types](https://www.postgresql.org/docs/current/datatype-datetime.html#DATATYPE-TIMEZONES) explains it.
 :::
 
 PostgreSQL also knows what day it is, `current_date`, and the instant we are in right now, `now()`. The viewers in this book don't use them, because they would give something different every day. Try them in the lab.
@@ -73,7 +73,7 @@ ORDER BY e.starts_at;
 
 There are 8 days left until 2A's Chemistry exam, and 9 until 2B's. The October Math exam gives **−55**: the number is negative because the exam has already happened, 55 days ago. Subtracting two dates gives an `integer`, which you can compare, sort or add like any other number.
 
-The `starts_at` column comes out with its offset: `+02` in October, still on summer time, and `+01` from November on. In Spain, the clocks went back on October 25, 2026.
+The `starts_at` column comes out with its offset from UTC: `+02` in October, still on summer time, and `+01` from November on. In Spain, the clocks went back on October 25, 2026.
 
 ### 2 · Exact age on the day of the exam
 
@@ -113,7 +113,7 @@ ORDER BY month;
 ```
 
 ```{anywidget} ../widgets/traza-sql.mjs
-{"archivo":"datos/trazas/13-dates-3.json","config":{"etiqueta":"date_trunc","idea":"date_trunc cuts a date down: every day in a month gives the first day of that month, so you can group them.","titulo":"Month by month"}}
+{"archivo":"datos/trazas/13-dates-3.json","config":{"etiqueta":"date_trunc","idea":"date_trunc rounds a date down: every day in a month gives the first day of that month, so you can group them.","titulo":"Month by month"}}
 ```
 
 March has **2** exams, like October, November and December; April and May have 1 each. That makes 6 months, but the exam calendar runs from October to May, which is 8: **January and February are missing**. `GROUP BY` only makes groups out of the rows there are, and there are no exams in January or February.
@@ -174,7 +174,7 @@ The third one calculates when each of 2A's exams ends: `minutes * interval '1 mi
 :class: afondo
 ### 6 · When the clocks change
 
-Exam 7 is on Thursday, March 25, at 9:00, and exam 8 is on Tuesday, March 30, at 9:00. Between the two, on the night from Saturday the 27th to Sunday the 28th, the clocks go forward in Spain: 2:00 becomes 3:00. How many days are there between the exams?
+Exam 7 is on Thursday, March 25, at 9:00, and exam 8 is on Tuesday, March 30, at 9:00. In between, overnight from Saturday the 27th to Sunday the 28th, the clocks go forward in Spain: 2:00 becomes 3:00. How many days are there between the exams?
 
 ```sql
 SELECT e8.starts_at - e7.starts_at AS gap,
@@ -193,7 +193,7 @@ WHERE id IN (7, 8);
 {"archivo":"datos/trazas/13-dates-6.json","config":{"etiqueta":"time zones","idea":"A day doesn't always have 24 hours: the day the clocks go forward has 23. interval '5 days' counts days on the calendar; '120 hours' counts hours that actually go by.","titulo":"The hour that goes missing"}}
 ```
 
-Between the two exams there aren't 5 days, but **`4 days 23:00:00`**: 119 hours, because Sunday the 28th only has 23. That is also why the two additions don't give the same result. `interval '5 days'` adds 5 days on the calendar: five days later, at the same time, **9:00**. `interval '120 hours'` adds 120 hours that actually go by and, since one is skipped, it gets to **10:00**. An `interval` stores months, days and time separately, precisely because a month doesn't always have the same number of days, or a day the same number of hours ([PostgreSQL documentation](https://www.postgresql.org/docs/current/datatype-datetime.html#DATATYPE-INTERVAL-INPUT)).
+The gap between the two exams isn't 5 days, but **`4 days 23:00:00`**: 119 hours, because Sunday the 28th only has 23. That is also why the two additions don't give the same result. `interval '5 days'` adds 5 days on the calendar: five days later, at the same time, **9:00**. `interval '120 hours'` adds 120 hours that actually go by and, since one is skipped, it gets to **10:00**. An `interval` stores months, days and time separately, precisely because months don't all have the same number of days, and days don't all have the same number of hours ([PostgreSQL documentation](https://www.postgresql.org/docs/current/datatype-datetime.html#DATATYPE-INTERVAL-INPUT)).
 
 `SET TIME ZONE 'UTC'` changes the time zone of the session, and the last query shows the same two instants in UTC: 8:00 and 7:00. The data hasn't changed, only the way you see it: in Barcelona exam 8 starts at 9:00, like exam 7, but in universal time it starts one hour earlier in the day.
 
@@ -222,7 +222,7 @@ The difference is in the months and days left over in an age. For Marc, PostgreS
 
 ## What is still missing
 
-So far, text has only been compared as a whole: `city = 'Barcelona'`. But sometimes you need to look inside it: the students whose name starts with a certain letter, everyone's initials, a well-written email address or a phone number with nine digits. For that you need text functions and **patterns**, which describe the shape a string must have. That is chapter 14, *Text and regular expressions*.
+So far, text has only been compared as a whole: `city = 'Barcelona'`. But sometimes you need to look inside it: the students whose name starts with a certain letter, everyone's initials, a correctly written email address or a phone number with nine digits. For that you need text functions and **patterns**, which describe the shape a string must have. That is chapter 14, *Text and regular expressions*.
 
 ## Exercises
 
@@ -252,10 +252,10 @@ So far, text has only been compared as a whole: `city = 'Barcelona'`. But someti
 3. `SELECT count(*) FROM exams WHERE starts_at::time < TIME '12:00';` gives **9**. Only the English exam for 2C, the afternoon class, starts later, at 16:00.
 4. `SELECT id, class, starts_at FROM exams WHERE starts_at >= DATE '2026-12-14' AND starts_at < DATE '2026-12-21' ORDER BY starts_at;` gives exams **5 and 6**, the Chemistry ones. When you compare it with an instant, `DATE '2026-12-20'` counts as 0:00 on the 20th: with `BETWEEN`, an exam on Sunday the 20th at 10:00 would be left out. With `>=` the first day and `<` the day after the last one, the whole last day is included.
 5. `SELECT DATE '2027-03-19' - DATE '2026-12-08' AS days_left;` gives **101** days. `SELECT count(*) FROM exams WHERE starts_at >= DATE '2027-03-20';` gives **4**: exams 7, 8, 9 and 10.
-6. `DATE '2008-02-29' + interval '19 years'` gives `2027-02-28 00:00:00`: since the 29th doesn't exist, it uses the last day of February. But `age(DATE '2027-02-28', DATE '2008-02-29')` gives `18 years 11 mons 28 days`: on that day, as far as `age` is concerned, Elena is still 18. On March 1, `age` gives `19 years 1 day`. The two don't agree: if you add, she turns 19 on February 28; for `age`, on March 1. With February 29, you have to decide which rule to follow and write it down.
+6. `DATE '2008-02-29' + interval '19 years'` gives `2027-02-28 00:00:00`: since the 29th doesn't exist, it uses the last day of February. But `age(DATE '2027-02-28', DATE '2008-02-29')` gives `18 years 11 mons 28 days`: on that day, as far as `age` is concerned, Elena is still 18. On March 1, `age` gives `19 years 1 day`. The two don't agree: if you add, she turns 19 on February 28; if you ask `age`, it happens on March 1. With February 29, you have to decide which rule to follow and write it down.
 
 ::::{div}
 :class: afondo
 7. `SELECT round(extract(epoch FROM e8.starts_at - e7.starts_at) / 3600) AS hours FROM exams AS e7 JOIN exams AS e8 ON e8.id = 8 WHERE e7.id = 7;` gives **119**: 5 days of 24 hours minus the hour that is skipped on Sunday, March 28.
-8. `SELECT id, starts_at AT TIME ZONE 'America/New_York' AS new_york FROM exams WHERE id IN (7, 8);` gives **4:00** for exam 7 and **3:00** for exam 8. New York is normally 6 hours behind Barcelona. But the United States moves its clocks forward on March 14, two weeks before Europe: between March 14 and March 28, the difference is 5 hours. Exam 7, on March 25, falls in those two weeks. `AT TIME ZONE` gives a `timestamp` with no time zone: what the clock on the wall says there.
+8. `SELECT id, starts_at AT TIME ZONE 'America/New_York' AS new_york FROM exams WHERE id IN (7, 8);` gives **4:00** for exam 7 and **3:00** for exam 8. New York is normally 6 hours behind Barcelona. But that year the United States moves its clocks forward on March 14, two weeks before Europe: between March 14 and March 28, the difference is 5 hours. Exam 7, on March 25, falls in those two weeks. `AT TIME ZONE` gives a `timestamp` with no time zone: what the clock on the wall says there.
 ::::

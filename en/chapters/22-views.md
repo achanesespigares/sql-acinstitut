@@ -105,7 +105,7 @@ Never going out of date has a price: every time you use the view, its query has 
 
 You can also use a simple view to change data. It has to read a single table, with no `GROUP BY`, `DISTINCT`, aggregates or set operations. PostgreSQL then passes the `INSERT`, the `UPDATE` or the `DELETE` on to that table: it is an **updatable** view ([`CREATE VIEW` documentation](https://www.postgresql.org/docs/19/sql-createview.html)).
 
-The tutor of 2A has a view with just the students in that class. The homeroom teacher uses it to fill in Elena's city, which was blank, and then to add Sara, who is in 2B.
+2A's homeroom teacher has a view with just the students in that class, and uses it to fill in Elena's city, which was blank, and then to add Sara, who is in 2B.
 
 :::{tip} Predict
 Does PostgreSQL let you add Sara through the view of 2A? If she gets in, can you see her in the view?
@@ -167,7 +167,7 @@ ORDER BY min(grade) DESC;
 {"archivo":"datos/trazas/22-views-4.json","config":{"etiqueta":"CREATE FUNCTION","idea":"A function saves a calculation with a name and parameters. You use it wherever you would use an expression, and you change it in just one place.","titulo":"The grade in words, written just once"}}
 ```
 
-The first line tells you everything about the function: it is called `grade_label`, it takes one parameter, `n`, of type `numeric`, and it returns a `text`. After that:
+The first line tells you everything about the function: it is called `grade_label`, it takes one parameter, `n`, of type `numeric`, and it returns `text`. After that:
 
 - **`LANGUAGE sql`**: the body is written in SQL.
 - **`IMMUTABLE`**: with the same values, it always gives the same result, because it doesn't read any table or look at the date. If you don't say anything, PostgreSQL assumes the opposite, `VOLATILE`, and doesn't dare to simplify anything ([`CREATE FUNCTION` documentation](https://www.postgresql.org/docs/19/sql-createfunction.html)).
@@ -245,7 +245,7 @@ DROP TABLE records;
 - `students` doesn't appear in the plan: `records` and `grades` do. PostgreSQL replaced the view with its query **before** planning. Using a view costs the same as writing the `JOIN` by hand.
 - `DROP TABLE records` fails: **`cannot drop table records because other objects depend on it`**. psql gives the details: the `students` view reads from it, and the foreign key in `grades` points to it. With `CASCADE`, both of them would be dropped too.
 
-Not everything stays the same. `SELECT * FROM students` gives the columns in a different order, with `grade` at the end. The `r.*` was frozen as the columns `records` had when the view was created (exercise 8). And you can't use the view to change data, because it has a `JOIN`: for that you would need *triggers*, which this book doesn't cover.
+Not everything stays the same. `SELECT * FROM students` gives the columns in a different order, with `grade` at the end. The `r.*` was frozen into the list of columns that `records` had when the view was created (exercise 8). And you can't use the view to change data, because it has a `JOIN`: for that you would need *triggers*, which this book doesn't cover.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -266,7 +266,7 @@ There is a difference with missing values. `case_when` gives `"no grade"` for an
 ## Connections
 
 - `CREATE TABLE … AS` (chapter 21) stores the rows; `CREATE VIEW` stores the query.
-- `WITH` (chapter 11) gives a query a name inside a single query. A view gives it a name for good, for all of them.
+- `WITH` (chapter 11) gives a query a name inside a single query. A view gives it a name for good, for every query.
 - `grade_label` is the `CASE` from chapter 3, and you use `grades_of` in the `FROM` like `generate_series` in chapter 13.
 - A view's dependencies work like the foreign keys in chapter 6: PostgreSQL doesn't let you drop something that others use.
 - `IMMUTABLE` is what the generated column in chapter 21 required. A function that gives the age can be `IMMUTABLE` if the day is a parameter (exercise 4).
@@ -296,7 +296,7 @@ Every exercise starts with the usual database: if you need a view or a function 
 
 ::::{div}
 :class: afondo
-7. **A view that does store its rows.** Create `averages_m` like the view in exercise 2, but with `CREATE MATERIALIZED VIEW`. Raise Hugo's grade to 5.0 and look at his average. Then run `REFRESH MATERIALIZED VIEW averages_m` and look at it again. Does it take up space on disk, according to `pg_relation_size`? And `students_grade`?
+7. **A view that does store its rows.** Create `averages_m` like the view in exercise 2, but with `CREATE MATERIALIZED VIEW`. Raise Hugo's grade to 5.0 and look at his average. Then run `REFRESH MATERIALIZED VIEW averages_m` and look at it again. Does the materialized view take up space on disk, according to `pg_relation_size`? And `students_grade`?
 
 8. **The frozen asterisk.** Run `CREATE VIEW v_classes AS SELECT * FROM classes`. Add a column `room text` to `classes`. Does it appear in `SELECT * FROM v_classes`? Look at the query PostgreSQL saved, with `pg_get_viewdef('v_classes')`. Try to drop the `seats` column from `classes`.
 ::::

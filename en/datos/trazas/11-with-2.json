@@ -1,5 +1,5 @@
 {
- "codigo": "WITH averages AS (\n    SELECT student_id, avg(grade) AS average\n    FROM grades\n    GROUP BY student_id\n)\nSELECT s.name, round(m.average, 2) AS average\nFROM averages AS m\nJOIN students AS s ON s.id = m.student_id\nWHERE m.average > (SELECT avg(average) FROM averages)\nORDER BY m.average DESC;\n",
+ "codigo": "WITH averages AS (\n    SELECT student_id, avg(grade) AS average\n    FROM grades\n    GROUP BY student_id\n)\nSELECT s.name, round(a.average, 2) AS average\nFROM averages AS a\nJOIN students AS s ON s.id = a.student_id\nWHERE a.average > (SELECT avg(average) FROM averages)\nORDER BY a.average DESC;\n",
  "pasos": [
   {
    "inicio": 0,
@@ -108,7 +108,7 @@
     },
     {
      "etapa": "FROM",
-     "consulta": "WITH averages AS (SELECT student_id, AVG(grade) AS average FROM grades GROUP BY student_id) SELECT * FROM averages AS m",
+     "consulta": "WITH averages AS (SELECT student_id, AVG(grade) AS average FROM grades GROUP BY student_id) SELECT * FROM averages AS a",
      "columnas": [
       {
        "nombre": "student_id",
@@ -158,7 +158,7 @@
     },
     {
      "etapa": "JOIN",
-     "consulta": "WITH averages AS (SELECT student_id, AVG(grade) AS average FROM grades GROUP BY student_id) SELECT *, s.id = m.student_id AS \"__on\" FROM averages AS m CROSS JOIN students AS s",
+     "consulta": "WITH averages AS (SELECT student_id, AVG(grade) AS average FROM grades GROUP BY student_id) SELECT *, s.id = a.student_id AS \"__on\" FROM averages AS a CROSS JOIN students AS s",
      "join": 1,
      "tabla": "students AS s",
      "columnas": [
@@ -879,7 +879,7 @@
     },
     {
      "etapa": "ON",
-     "consulta": "WITH averages AS (SELECT student_id, AVG(grade) AS average FROM grades GROUP BY student_id) SELECT *, m.average > (SELECT AVG(average) FROM averages) AS \"__where\" FROM averages AS m JOIN students AS s ON s.id = m.student_id",
+     "consulta": "WITH averages AS (SELECT student_id, AVG(grade) AS average FROM grades GROUP BY student_id) SELECT *, a.average > (SELECT AVG(average) FROM averages) AS \"__where\" FROM averages AS a JOIN students AS s ON s.id = a.student_id",
      "join": 1,
      "tabla": "students AS s",
      "cruzado": false,
@@ -1022,7 +1022,7 @@
     },
     {
      "etapa": "WHERE",
-     "consulta": "WITH averages AS (SELECT student_id, AVG(grade) AS average FROM grades GROUP BY student_id) SELECT * FROM averages AS m JOIN students AS s ON s.id = m.student_id WHERE m.average > (SELECT AVG(average) FROM averages)",
+     "consulta": "WITH averages AS (SELECT student_id, AVG(grade) AS average FROM grades GROUP BY student_id) SELECT * FROM averages AS a JOIN students AS s ON s.id = a.student_id WHERE a.average > (SELECT AVG(average) FROM averages)",
      "columnas": [
       {
        "nombre": "student_id",
@@ -1120,7 +1120,7 @@
     },
     {
      "etapa": "SELECT",
-     "consulta": "WITH averages AS (SELECT student_id, AVG(grade) AS average FROM grades GROUP BY student_id) SELECT s.name, ROUND(m.average, 2) AS average FROM averages AS m JOIN students AS s ON s.id = m.student_id WHERE m.average > (SELECT AVG(average) FROM averages)",
+     "consulta": "WITH averages AS (SELECT student_id, AVG(grade) AS average FROM grades GROUP BY student_id) SELECT s.name, ROUND(a.average, 2) AS average FROM averages AS a JOIN students AS s ON s.id = a.student_id WHERE a.average > (SELECT AVG(average) FROM averages)",
      "columnas": [
       {
        "nombre": "name",
@@ -1158,7 +1158,7 @@
     },
     {
      "etapa": "ORDER BY",
-     "consulta": "WITH averages AS (SELECT student_id, AVG(grade) AS average FROM grades GROUP BY student_id) SELECT s.name, ROUND(m.average, 2) AS average FROM averages AS m JOIN students AS s ON s.id = m.student_id WHERE m.average > (SELECT AVG(average) FROM averages) ORDER BY m.average DESC",
+     "consulta": "WITH averages AS (SELECT student_id, AVG(grade) AS average FROM grades GROUP BY student_id) SELECT s.name, ROUND(a.average, 2) AS average FROM averages AS a JOIN students AS s ON s.id = a.student_id WHERE a.average > (SELECT AVG(average) FROM averages) ORDER BY a.average DESC",
      "columnas": [
       {
        "nombre": "name",

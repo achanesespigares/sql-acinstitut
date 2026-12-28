@@ -1,5 +1,5 @@
 {
- "codigo": "WITH averages AS (\n    SELECT student_id, avg(grade) AS average\n    FROM grades\n    GROUP BY student_id\n),\nby_class AS (\n    SELECT s.class, count(*) AS students, round(avg(m.average), 2) AS average\n    FROM averages AS m\n    JOIN students AS s ON s.id = m.student_id\n    GROUP BY s.class\n)\nSELECT class, students, average\nFROM by_class\nORDER BY average DESC;\n",
+ "codigo": "WITH averages AS (\n    SELECT student_id, avg(grade) AS average\n    FROM grades\n    GROUP BY student_id\n),\nby_class AS (\n    SELECT s.class, count(*) AS students, round(avg(a.average), 2) AS average\n    FROM averages AS a\n    JOIN students AS s ON s.id = a.student_id\n    GROUP BY s.class\n)\nSELECT class, students, average\nFROM by_class\nORDER BY average DESC;\n",
  "pasos": [
   {
    "inicio": 0,
@@ -84,7 +84,7 @@
      "etapa": "WITH",
      "cte": 2,
      "nombre": "by_class",
-     "consulta": "WITH averages AS (SELECT student_id, AVG(grade) AS average FROM grades GROUP BY student_id), by_class AS (SELECT s.class, COUNT(*) AS students, ROUND(CAST(AVG(m.average) AS DECIMAL), 2) AS average FROM averages AS m JOIN students AS s ON s.id = m.student_id GROUP BY s.class) SELECT * FROM by_class",
+     "consulta": "WITH averages AS (SELECT student_id, AVG(grade) AS average FROM grades GROUP BY student_id), by_class AS (SELECT s.class, COUNT(*) AS students, ROUND(CAST(AVG(a.average) AS DECIMAL), 2) AS average FROM averages AS a JOIN students AS s ON s.id = a.student_id GROUP BY s.class) SELECT * FROM by_class",
      "columnas": [
       {
        "nombre": "class",
@@ -115,7 +115,7 @@
     },
     {
      "etapa": "FROM",
-     "consulta": "WITH averages AS (SELECT student_id, AVG(grade) AS average FROM grades GROUP BY student_id), by_class AS (SELECT s.class, COUNT(*) AS students, ROUND(CAST(AVG(m.average) AS DECIMAL), 2) AS average FROM averages AS m JOIN students AS s ON s.id = m.student_id GROUP BY s.class) SELECT * FROM by_class",
+     "consulta": "WITH averages AS (SELECT student_id, AVG(grade) AS average FROM grades GROUP BY student_id), by_class AS (SELECT s.class, COUNT(*) AS students, ROUND(CAST(AVG(a.average) AS DECIMAL), 2) AS average FROM averages AS a JOIN students AS s ON s.id = a.student_id GROUP BY s.class) SELECT * FROM by_class",
      "columnas": [
       {
        "nombre": "class",
@@ -146,7 +146,7 @@
     },
     {
      "etapa": "SELECT",
-     "consulta": "WITH averages AS (SELECT student_id, AVG(grade) AS average FROM grades GROUP BY student_id), by_class AS (SELECT s.class, COUNT(*) AS students, ROUND(CAST(AVG(m.average) AS DECIMAL), 2) AS average FROM averages AS m JOIN students AS s ON s.id = m.student_id GROUP BY s.class) SELECT class, students, average FROM by_class",
+     "consulta": "WITH averages AS (SELECT student_id, AVG(grade) AS average FROM grades GROUP BY student_id), by_class AS (SELECT s.class, COUNT(*) AS students, ROUND(CAST(AVG(a.average) AS DECIMAL), 2) AS average FROM averages AS a JOIN students AS s ON s.id = a.student_id GROUP BY s.class) SELECT class, students, average FROM by_class",
      "columnas": [
       {
        "nombre": "class",
@@ -177,7 +177,7 @@
     },
     {
      "etapa": "ORDER BY",
-     "consulta": "WITH averages AS (SELECT student_id, AVG(grade) AS average FROM grades GROUP BY student_id), by_class AS (SELECT s.class, COUNT(*) AS students, ROUND(CAST(AVG(m.average) AS DECIMAL), 2) AS average FROM averages AS m JOIN students AS s ON s.id = m.student_id GROUP BY s.class) SELECT class, students, average FROM by_class ORDER BY average DESC",
+     "consulta": "WITH averages AS (SELECT student_id, AVG(grade) AS average FROM grades GROUP BY student_id), by_class AS (SELECT s.class, COUNT(*) AS students, ROUND(CAST(AVG(a.average) AS DECIMAL), 2) AS average FROM averages AS a JOIN students AS s ON s.id = a.student_id GROUP BY s.class) SELECT class, students, average FROM by_class ORDER BY average DESC",
      "columnas": [
       {
        "nombre": "class",

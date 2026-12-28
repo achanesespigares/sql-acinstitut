@@ -92,7 +92,7 @@ FROM (SELECT DISTINCT student FROM history) a;
 
 It doesn't disappear: there are still **4000 passes**. What changes is each pass. Instead of a `Seq Scan` of 20,000 rows, there is an **`Index Scan using history_student_idx`** that goes straight to the student's 5 grades. `Index Searches: 4000` counts how many times it has gone down the index tree: once per pass.
 
-Now the loop takes about **11 milliseconds**: from more than 2 seconds to twice as long as the `GROUP BY` (checked). And the Python loop, with the same index, takes about **260** milliseconds: now it really is the 4000 round trips to the server that take up the time in Python.
+Now the loop takes about **11 milliseconds**: down from more than 2 seconds, and only about twice as long as the `GROUP BY` (checked). And the Python loop, with the same index, takes about **260** milliseconds: now it really is the 4000 round trips to the server that take up the time in Python.
 
 These are two different fixes for the same problem. The index makes each pass cheap; the `GROUP BY` removes the passes.
 
@@ -198,13 +198,13 @@ ORDER BY id LIMIT 10;
 
 Both give rows 19,991 to 20,000 (checked). The documentation warns you: the rows that an `OFFSET` skips still have to be computed inside the server, and that is why a large `OFFSET` can be slow ([PostgreSQL documentation, “LIMIT and OFFSET”](https://www.postgresql.org/docs/19/queries-limit.html)).
 
-This way of paging, by the key, asks for two things. You have to sort by something that doesn't repeat, like the `id`, so that no row gets lost between two pages. And you have to remember where the previous page ended: you can't jump to page 1000 without going through the others. That is why online stores have “next” buttons, and many of them don't say how many pages there are.
+This way of paging, by the key, requires two things. You have to sort by something that doesn't repeat, like the `id`, so that no row gets lost between two pages. And you have to remember where the previous page ended: you can't jump to page 1000 without going through the others. That is why online stores have “next” buttons, and many of them don't say how many pages there are.
 
 ::::{div}
 :class: afondo
 ### 6 · When the planner counts wrong
 
-The planner chooses a plan based on what it **thinks** will come out of each step. If it thinks wrong, it can choose wrong. Here, without `COSTS OFF`, you can see what it expected for the grades of student 0042 in the 2006 school year.
+The planner chooses a plan based on what it **thinks** will come out of each step. If it gets that wrong, it can choose the wrong plan. Here, without `COSTS OFF`, you can see what it expected for the grades of student 0042 in the 2006 school year.
 
 :::{tip} Predict
 Student 0042 has all 5 of their grades in 2006. How many rows does the planner expect?
@@ -227,7 +227,7 @@ SELECT * FROM history WHERE student = 'Pupil #0042' AND school_year = 2006;
 - Before, it expects **`rows=1`**, and **5** come out.
 - After `CREATE STATISTICS` and `ANALYZE`, it expects **5**.
 
-The planner assumes that the conditions are **independent**: that knowing the student tells you nothing about the school year. With 4000 students and 20 school years, the math is 20,000 × 1/4000 × 1/20 = 0.25 rows, and since it never expects fewer than one, 1. But here the school year **depends** on the student: each student has all 5 grades in a single school year (checked: none of them is in two). Once you know the student, the condition on the school year doesn't remove anything.
+The planner assumes that the conditions are **independent**: that knowing the student tells you nothing about the school year. With 4000 students and 20 school years, the math is 20,000 × 1/4000 × 1/20 = 0.25 rows, and since it never expects fewer than one, it says 1. But here the school year **depends** on the student: each student has all 5 grades in a single school year (checked: none of them is in two). Once you know the student, the condition on the school year doesn't remove anything.
 
 `CREATE STATISTICS … (dependencies)` asks it to measure that dependency, and `ANALYZE` measures it: a degree of **1.0**, because the student fully determines the school year. The documentation explains it with ZIP codes and cities, and warns about its limits: it only works for equality conditions with a fixed value, and for `IN` with fixed values ([PostgreSQL documentation, “Functional Dependencies”](https://www.postgresql.org/docs/19/planner-stats.html#PLANNER-STATS-EXTENDED-FUNCTIONAL-DEPS)).
 

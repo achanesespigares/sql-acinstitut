@@ -65,7 +65,7 @@ LINE 1: SELECT * FROM averages;
                         QUERY PLAN                        
 ----------------------------------------------------------
  Hash Join
-   Hash Cond: (s.id = m.student_id)
+   Hash Cond: (s.id = a.student_id)
    CTE averages
      ->  HashAggregate
            Group Key: grades.student_id
@@ -75,7 +75,7 @@ LINE 1: SELECT * FROM averages;
            ->  CTE Scan on averages
    ->  Seq Scan on students s
    ->  Hash
-         ->  CTE Scan on averages m
+         ->  CTE Scan on averages a
                Filter: (average > (InitPlan expr_1).col1)
 (13 rows)
 

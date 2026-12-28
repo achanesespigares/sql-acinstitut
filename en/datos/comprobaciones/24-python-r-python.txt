@@ -37,4 +37,4 @@ SyntaxError · cannot insert multiple commands into a prepared statement
 [] · grades: 17
 students 4000 · en el bucle llegan 4000 instrucciones · de una vez llegan 1
 mismas averages: True
-~ bucle 3.081 s · una query 0.007 s · 437 times más
+~ bucle 3.638 s · una query 0.010 s · 379 times más

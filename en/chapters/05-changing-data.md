@@ -9,7 +9,7 @@ subtitle: CREATE TABLE, INSERT, UPDATE and DELETE
 
 ## Starting point
 
-So far, the `students` table was already there, and all we have done is read it. But an academy changes every week. A new student, Sara, arrives. Nora, who was sick, takes the exam and gets a 7.5. A mistake turns up in the grading of 2B's exam. Two students from Badalona leave. And the academy also wants to keep a record of its rooms, in a table that doesn't exist yet.
+Until now, the `students` table was already there, and all we did was read it. But an academy changes every week. A new student, Sara, arrives. Nora, who was sick, takes the exam and gets a 7.5. A mistake turns up in the grading of 2B's exam. Two students from Badalona leave. And the academy also wants to keep a record of its rooms, in a table that doesn't exist yet.
 
 ## The question
 
@@ -74,10 +74,10 @@ ORDER BY class;
 ```
 
 ```{anywidget} ../widgets/traza-sql.mjs
-{"archivo":"datos/trazas/05-changing-data-2.json","config":{"etiqueta":"INSERT","idea":"The columns you leave out of an INSERT end up as NULL: not known.","titulo":"A new student"}}
+{"archivo":"datos/trazas/05-changing-data-2.json","config":{"etiqueta":"INSERT","idea":"Here, the columns you leave out of the INSERT end up as NULL: not known.","titulo":"A new student"}}
 ```
 
-Sara is in the table, with her row in color, and her grade is `NULL`. The columns you leave out end up as `NULL`: it is SQL's way of saying “not known yet”. That is why 2B now has 5 students, but only 4 with a grade.
+Sara is in the table, with her row in color, and her grade is `NULL`. In this table, the columns you leave out end up as `NULL`: it is SQL's way of saying “not known yet”. That is why 2B now has 5 students, but only 4 with a grade.
 
 What PostgreSQL doesn't fill in, somebody has to: we wrote the `id` by hand, a 9. In chapter 6 we will see how PostgreSQL can fill it in by itself.
 
@@ -167,7 +167,7 @@ All three statements fail, and the table doesn't change:
 - The name is missing, and `name` is `NOT NULL`. psql shows the row that was about to be stored, with a `null` where the name should be.
 - `'good'` isn't a number, and the `grade` column is `numeric`.
 
-These rules are called **constraints**. Without them, mistakes would get into the table without any warning and turn up much later, in an average that doesn't add up or in two students with the same number.
+The first two rules are **constraints**; the third is the type of the column. Without rules like these, mistakes would get into the table without any warning and turn up much later, in an average that doesn't add up or in two students with the same number.
 
 ::::{div}
 :class: afondo
@@ -189,7 +189,7 @@ SELECT count(*) AS students FROM students;
 
 Without a `WHERE`, the `DELETE` deletes all 8 rows, and `count(*)` gives 0. After the `ROLLBACK`, it gives 8 again: it is as if the `DELETE` had never happened.
 
-While the transaction is open, everyone else using the database still sees the 8 rows: only the person making the provisional changes can see them. How PostgreSQL lets many people change the same table at once is chapter 19, *Transactions and isolation*.
+While the transaction is open, everyone else using the database still sees the 8 rows: only the person making the provisional changes can see them. How PostgreSQL lets many people change the same table at once is the subject of chapter 19, *Transactions and isolation*.
 
 psql doesn't open a transaction unless you ask for one: each statement is saved as soon as it finishes. Before a risky `UPDATE` or `DELETE`, a good habit is to write `BEGIN`, make the change, check it with a `SELECT` and only then `COMMIT`.
 ::::
@@ -210,7 +210,7 @@ Checked with PostgreSQL 19, Python 3.13 with pandas 3.0 and R with dplyr 1.1. In
 ## Connections
 
 - `UPDATE` and `DELETE` find the rows with the same `WHERE` as a `SELECT`, with its three-valued logic. That is why it is a good idea to try the `WHERE` in a `SELECT` first: the rows it gives are the ones that are going to change.
-- The primary key, `NOT NULL` and the types are **constraints**. There are more (`UNIQUE`, `CHECK`, the keys that point to another table), and they have a chapter of their own, chapter 20.
+- The primary key and `NOT NULL` are **constraints**. There are more (`UNIQUE`, `CHECK`, the keys that point to another table), and they have a chapter of their own, chapter 20.
 - `BEGIN`, `COMMIT` and `ROLLBACK` are the way into chapter 19, *Transactions and isolation*.
 
 ## What is still missing

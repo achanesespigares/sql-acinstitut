@@ -23,7 +23,7 @@ Cleaning has four parts, and you can do almost all of it with what we already kn
 
 1. **Look.** Before fixing anything, see what is really there: you can't see spaces, and an empty cell isn't the same as a `NULL`.
 2. **Normalize the text:** remove spaces (`trim`) and choose a single way of writing things (`lower`, `initcap`). An empty cell, `''`, becomes a `NULL` with **`nullif(entry, '')`**, which gives `NULL` if the two values are equal.
-3. **Convert each column to its type:** numbers, dates. A `::numeric` on text that isn't a number stops the whole query with an error. **`pg_input_is_valid(entry, 'numeric')`** asks beforehand whether it can be done, with no error.
+3. **Convert each column to its type:** numbers, dates. A `::numeric` on text that isn't a number stops the whole query with an error. **`pg_input_is_valid(entry, 'numeric')`** asks beforehand whether it can be done, without causing an error.
 4. **Remove the repeated rows**, deciding which one stays.
 
 :::{important} Cleaning means deciding
@@ -173,7 +173,7 @@ ORDER BY email, row_no DESC;
 
 The `WITH` cleans the names and the email addresses. `regexp_replace(…, '\s+', ' ', 'g')` changes each run of spaces to a single one, so Omar loses his extra space. With the addresses in lowercase and with no spaces, Sara's two rows now say the same thing, and so do Bruno's.
 
-**`DISTINCT ON (email)`** doesn't remove identical rows, as `DISTINCT` does (chapter 3): from each group of rows with the same address, it keeps only **the first one**. And which one is first is decided by the `ORDER BY`, which in this case happens **before**: it sorts by address and, within each address, by row number from highest to lowest. That is why row 7 stays for Bruno and row 5 for Sara: the last ones they sent. From 7 rows, you get 5 people. The `ORDER BY` has to start with the columns in the `DISTINCT ON`; if it doesn't, PostgreSQL gives an error.
+**`DISTINCT ON (email)`** doesn't remove identical rows, as `DISTINCT` does (chapter 3): from each group of rows with the same address, it keeps only **the first one**. And which one is first is decided by the `ORDER BY`, which in this case happens **before**: it sorts by address and, within each address, by row number from highest to lowest. That is why the query keeps row 7 for Bruno and row 5 for Sara: the last ones they sent. From 7 rows, you get 5 people. The `ORDER BY` has to start with the columns in the `DISTINCT ON`; if it doesn't, PostgreSQL gives an error.
 
 ::::{div}
 :class: afondo
@@ -225,12 +225,12 @@ The date trap is in all three: `pd.to_datetime("01/12/2026")` also gives **Janua
 
 - `lower` and the regular expressions are the ones from chapter 14, now used to fix things; `trim` and `initcap` are two more text functions.
 - A `''` isn't a `NULL` (chapter 14); `nullif` turns one into the other, and then `count(column)` no longer counts it (chapter 4).
-- `DISTINCT ON` is a relative of the `DISTINCT` in chapter 3 and of “the first in each group” with `rank` in chapter 12.
+- `DISTINCT ON` is a relative of the `DISTINCT` in chapter 3 and of “The first in each class”, with `rank`, in chapter 12.
 - The primary key and the duplicate key error are the ones from chapters 5 and 6.
 
 ## What is still missing
 
-With clean data, you can start asking questions. But so far, the only answer we knew how to give to “how are the grades?” was the average. The average in Physics is 6.70, but are all the grades close to 6.70, or are some very high and others very low? What is the grade in the middle? What is the grade that 25% of the class falls below? Do the students who do better in Math also do better in Physics? That is chapter 16, *Statistics in SQL*.
+With clean data, you can start asking questions. But so far, the only answer we have had to “how are the grades?” is the average. The average in Physics is 6.70, but are all the grades close to 6.70, or are some very high and others very low? What is the grade in the middle? What is the grade that 25% of the students fall below? Do the students who do better in Math also do better in Physics? That is chapter 16, *Statistics in SQL*.
 
 ## Exercises
 
@@ -256,8 +256,8 @@ With clean data, you can start asking questions. But so far, the only answer we 
 ## Answers
 
 1. `SELECT count(DISTINCT name) AS before, count(DISTINCT initcap(regexp_replace(trim(name), '\s+', ' ', 'g'))) AS after FROM signups;` gives **6** before (Bruno's two rows were already the same) and **5** after: `  Sara Gil` and `sara gil` become the same name.
-2. `SELECT count(*) FILTER (WHERE grade = '') AS empty_cells, count(*) FILTER (WHERE grade IS NULL) AS nulls FROM signups;` gives **1** empty cell (Laia's) and **0** `NULL` values: what the file brings is empty strings, not `NULL`.
-3. `SELECT row_no, age, CASE WHEN pg_input_is_valid(trim(age), 'integer') THEN trim(age)::integer END AS clean_age FROM signups ORDER BY row_no;` Only row 3, Laia's, with `sixteen`, is left as `NULL`. The one in row 6, ` 18`, gives 18: `trim` removes the space and, besides, the conversion to `integer` accepts spaces at the start and at the end.
+2. `SELECT count(*) FILTER (WHERE grade = '') AS empty_cells, count(*) FILTER (WHERE grade IS NULL) AS nulls FROM signups;` gives **1** empty cell (Laia's) and **0** `NULL` values: what the file contains is empty strings, not `NULL`.
+3. `SELECT row_no, age, CASE WHEN pg_input_is_valid(trim(age), 'integer') THEN trim(age)::integer END AS clean_age FROM signups ORDER BY row_no;` Only row 3, Laia's, with `sixteen`, is left as `NULL`. The one in row 6, ` 18`, gives 18: `trim` removes the space and, in any case, the conversion to `integer` accepts spaces at the start and at the end.
 4. `SELECT lower(trim(email)) AS email, count(*) AS times FROM signups GROUP BY lower(trim(email)) HAVING count(*) > 1 ORDER BY email;` gives `bruno.vidal@school.test` 2 and `sara.gil@school.test` 2.
 5. All you need is `ORDER BY email, row_no` (without `DESC`): you get rows 1 (Sara), 2 (Bruno), 3, 4 and 6.
 6. `SELECT round(avg(CASE WHEN pg_input_is_valid(replace(trim(grade), ',', '.'), 'numeric') THEN replace(trim(grade), ',', '.')::numeric END), 2) AS average FROM signups;` gives **7.52**, the average of 5 grades (7.5, 6.8, 7.5, 9 and 6.8): `avg` skips the two `NULL` values. But Sara and Bruno count twice; with the 3 people who have a grade in `registered`, the average is 7.77.

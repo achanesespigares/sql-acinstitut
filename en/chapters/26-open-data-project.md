@@ -50,10 +50,10 @@ psql -d quart_eso -f all.sql
 On the computer used for the book it takes about 6 seconds, from start to finish.
 
 :::{important} No lab this time
-The file takes up 155 MB, 28 compressed, and the lab in the browser isn't made for that much. This project is done with PostgreSQL on your computer. The viewers in this chapter do run the queries on all 929,604 rows, but they only show the first rows of each table: underneath, the total.
+The file takes up 155 MB (28 compressed), and the lab in the browser isn't made for that much. This project is done with PostgreSQL on your computer. The viewers in this chapter do run the queries on all 929,604 rows, but they only show the first rows of each table, with the total underneath.
 :::
 
-The data is the set *Avaluació de quart d'Educació Secundària Obligatòria* (“Fourth-year assessment, compulsory secondary education”), from the Departament d'Educació i Formació Professional, on the [open data portal of Catalonia](https://analisi.transparenciacatalunya.cat/Educaci-/Avaluaci-de-quart-d-Educaci-Secund-ria-Obligat-ria/59vm-wwq7). It was downloaded on December 9, 2026. The Generalitat allows it to be reused under the terms of its open license, the Llicència oberta d'ús d'informació – Catalunya, as long as the source is cited ([the Generalitat's legal notice](https://tramits.gencat.cat/ca/ajuda/avis_legal/)). The file hasn't been touched: it has only been compressed.
+The data comes from the dataset *Avaluació de quart d'Educació Secundària Obligatòria* (“Fourth-year assessment, compulsory secondary education”), by the Departament d'Educació i Formació Professional, on the [open data portal of Catalonia](https://analisi.transparenciacatalunya.cat/Educaci-/Avaluaci-de-quart-d-Educaci-Secund-ria-Obligat-ria/59vm-wwq7). It was downloaded on December 9, 2026. The Generalitat allows it to be reused under the terms of its open license, the Llicència oberta d'ús d'informació – Catalunya, as long as the source is cited ([the Generalitat's legal notice](https://tramits.gencat.cat/ca/ajuda/avis_legal/)). The file hasn't been touched: it has only been compressed.
 
 ## Building it
 
@@ -82,7 +82,7 @@ ALTER TABLE raw ADD COLUMN row_no integer GENERATED ALWAYS AS IDENTITY PRIMARY K
 Three decisions, each with its reason:
 
 - **All text.** If a column were `integer` and a single row had something strange in it, the whole load would fail, and we would find out about that row only, not about the rest. With text everything gets in, and you look for what is strange later, with SQL.
-- **The original names, in quotation marks.** That way you always know which column of the file each one is. The quotation marks are necessary: `ANY` is an SQL word (without them, `SELECT ANY FROM raw` gives `syntax error at or near "ANY"`, checked), and other names have accents or spaces.
+- **The original names, in quotation marks.** That way you always know which column of the file each one is. The quotation marks are necessary: `ANY` is an SQL keyword (without them, `SELECT ANY FROM raw` gives `syntax error at or near "ANY"`, checked), and other names have accents or spaces.
 - **A number for each row.** `row_no` counts the rows in the order of the file: row 1 is line 2 (line 1 is the header). When something doesn't add up, you can go and look for it in the file.
 
 `\copy` isn't SQL: it is a psql command. It reads the file on your computer and passes it to the server. The SQL command, `COPY`, reads files on the server, and that is why it asks for special permissions; `\copy` uses the permissions of whoever runs it ([psql documentation, `\copy`](https://www.postgresql.org/docs/19/app-psql.html)). With `FROM PROGRAM`, psql runs `gzip -dc`, which decompresses the file on the fly. And in a CSV, an empty field without quotation marks arrives as `NULL` ([`COPY` documentation](https://www.postgresql.org/docs/19/sql-copy.html)).
@@ -167,10 +167,10 @@ ALTER TABLE results ADD PRIMARY KEY (row_no);
 ```
 
 - **From text to numbers**, with `::integer` and `::numeric`, as in chapter 15. None of them fails here: every year and every grade is a properly written number (checked with a regular expression).
-- **Gender**, from `D` (*dona*, “woman”) and `H` (*home*, “man”) to *girl* and *boy*.
-- **Impossible ages**, to `NULL`, and the year of birth too: the row stays, because its grades are still good.
+- **Gender** goes from `D` (*dona*, “woman”) and `H` (*home*, “man”) to *girl* and *boy*.
+- **Impossible ages** become `NULL`, and so does the year of birth: the row stays, because its grades are still good.
 - **The five overall grades.** The parts of each test, French and German stay in `raw`.
-- **Rows with no grade at all, out.** `num_nonnulls` counts how many of its arguments aren't `NULL`. The rows without a single grade don't answer anything: there are **1470**, all from 2019.
+- **Rows with no grade at all are left out.** `num_nonnulls` counts how many of its arguments aren't `NULL`. The rows without a single grade don't answer anything: there are **1470**, all from 2019.
 
 Did it work? With real data, a good check is another source that says the same thing. The averages for 2022 were published by the Consell Superior d'Avaluació del Sistema Educatiu, the council that evaluates Catalonia's schools, and the press reported them: Catalan 74.1, Spanish 75.2, English 68.4, math 61.2 and science 63.7 ([3Cat](https://www.3cat.cat/3catinfo/baixa-el-nivell-en-totes-les-proves-de-4t-deso-i-mates-registra-la-pitjor-nota-en-11-anys/noticia/3178826/), in Catalan).
 
@@ -198,7 +198,7 @@ WHERE test_year = 2022;
 
 ### 4 · Who is behind?
 
-Now we can answer. The first question: among students aged 16 or over, how many are behind, at 17 or more, depending on the month they were born in?
+Now we can answer. The first question: among students aged 16 or over, how many are behind, that is, 17 or older, depending on the month they were born in?
 
 :::{tip} Predict
 Of those born in January, what percentage are behind? And of those born in December?
@@ -244,7 +244,7 @@ ORDER BY test_year;
 ```
 
 ```{anywidget} ../widgets/traza-sql.mjs
-{"archivo":"datos/trazas/26-open-data-project-5.json","config":{"etiqueta":"January and December","idea":"A small difference can be down to chance. If it comes out the same year after year, with tens of thousands of students, it no longer looks that way.","titulo":"Month by month, year by year"}}
+{"archivo":"datos/trazas/26-open-data-project-5.json","config":{"etiqueta":"January and December","idea":"A small difference can be down to chance. If the same thing happens year after year, with tens of thousands of students, it no longer looks like chance.","titulo":"Month by month, year by year"}}
 ```
 
 - From January to May, the average is around **69.4**; from August to December, between **68.0** and **68.4**. January, 69.43; December, 68.16: a difference of **1.27 points**.
@@ -280,13 +280,13 @@ END $$;
 \copy (SELECT * FROM by_month ORDER BY month) TO 'by-month.csv' WITH (FORMAT csv, HEADER true)
 ```
 
-`all.sql` runs the four programs in order, with `\set ON_ERROR_STOP on`: if a test fails, psql stops right there, and doesn't write an answer based on data that hasn't passed the tests. On GitHub, every time the original Spanish edition of the book changes, its version of the whole project is run in a new database, just as you would run it, and what it gives is compared.
+`all.sql` runs the four programs in order, with `\set ON_ERROR_STOP on`: if a test fails, psql stops right there, and doesn't write an answer based on data that hasn't passed the tests. On GitHub, every time the original Spanish edition of the book changes, its version of the whole project is run in a new database, just as you would run it, and its results are compared with the ones saved in the repository.
 
 ::::{div}
 :class: afondo
 ### 7 · One code among 928,134 rows
 
-The file has no names, but the code brings together everything there is about one student: when they were born, their area, their grades each year and whether they repeated. With that, someone who knows them could recognize them. Data can be public, and that is still no reason to point at anyone. That is why the codes are hidden in the viewers of this chapter, and here we look for a made-up one, `0000000000`, which isn't in the file.
+The file has no names, but the code brings together everything there is about one student: when they were born, their area, their grades each year and whether they repeated. With that, someone who knows them could recognize them. The fact that data is public is no reason to single anyone out. That is why the codes are hidden in the viewers of this chapter, and here we look for a made-up one, `0000000000`, which isn't in the file.
 
 For PostgreSQL, the work is the same as with a real one: to find out whether it is there, it has to look at all 928,134 rows, unless there is an index. And to study those who take the tests more than once there is no need to follow any of them: counting them is enough.
 
@@ -328,7 +328,7 @@ Almost everyone who comes up two or three times does so in different years: that
 | The types | you decide them: here, all text | it guesses them | it guesses them |
 | Everything as text | `text` in every column | `pd.read_csv(…, dtype=str)` | `read_csv(…, col_types = cols(.default = col_character()))` |
 
-Checked with pandas 3.0 and readr 2.1: both read the 929,604 rows in a few seconds, and guessing the types comes at a price. pandas reads `CODI_ALUMNE` as a number with decimals, `1234567890.0` instead of `1234567890`, because a column of integers with gaps doesn't fit in its integer type, and a code isn't a number. And readr decides the type of each column by looking at the first 1000 rows: the German columns are empty at the beginning, so it takes them for logical values (true or false), and the **921** German grades are lost, with a warning. If you read everything as text, all 921 stay.
+Checked with pandas 3.0 and readr 2.1: both read the 929,604 rows in a few seconds, and guessing the types comes at a price. pandas reads `CODI_ALUMNE` as a number with decimals, `1234567890.0` instead of `1234567890`, because a column of integers with gaps doesn't fit in its integer type, and a code isn't a number. And readr decides the type of each column by looking at 1000 rows spread over the whole file: the German columns are almost empty, and none of those rows has a value in them, so it takes them for logical values (true or false), and the **921** German grades are lost, with a warning. If you read everything as text, all 921 stay.
 
 In SQL there is nothing to guess: the table says the type of each column before anything is loaded. That is why the first step is all text, and the second, the types you decide.
 :::
@@ -340,11 +340,11 @@ In SQL there is nothing to guess: the table says the type of each column before 
 - **The order of text** (chapter 3): as text, the months come out 1, 10, 11, 12, 2.
 - **Grouping and statistics** (chapters 4 and 16): `GROUP BY`, `FILTER`, averages and percentages; in “In depth”, the standard deviation.
 - **Views and tests** (chapters 22 and 23): the answer is a view, and the cleaning is tested with `ASSERT`.
-- **Indexes and performance** (chapters 18 and 25): with almost a million rows, the plan changes, and you can tell when there is an index.
+- **Indexes and performance** (chapters 18 and 25): with almost a million rows, the plan changes, and an index makes a visible difference.
 
 ## What is still missing
 
-Here someone else designed the table, to publish it: one row per student and test, with everything together, the student's code repeated every year and the names of the areas changing from one year to the next. That was fine for reading it. For running a real academy, with students, classes, subjects, teachers, exams and grades that change every day, it isn't.
+Here someone else designed the table, to publish it: one row per student and test, with everything together, the student's code repeated every year and the names of the areas changing from one year to the next. That was fine for reading it. For running a real academy, with students, classes, subjects, teachers, exams and grades that change every day, it won't do.
 
 How do you design a database from scratch, so that its tables don't contradict each other and the usual questions are easy? That is project 2, *Designing an academy's database*.
 
@@ -376,7 +376,7 @@ The exercises are done with the project's database, after `all.sql`: the tables 
 1. **74** rows, with ages from 3 to 13 and from 20 to 58. `results` has **1961** rows without an age: those 74, whose year of birth was removed by the cleaning, and 1887 that didn't have it in the file. The query: `SELECT count(*) FROM raw WHERE NOT ("ANY"::integer - "ANY_NAIXEMENT"::integer BETWEEN 14 AND 19);` (the rows with no year give `NULL`, and the `WHERE` doesn't let them through).
 2. Girls: math **64.22**, Catalan **76.55**, behind **12.7%**. Boys: **68.23**, **72.95** and **17.7%**. Boys score 4 points higher in math, girls 3.6 higher in Catalan, and more boys are behind. The percentage is calculated over `count(age)`, so as not to count those who have no age.
 3. Private (`Privada`): **71.48** in math, **77.91** in Catalan, **10.8%** behind. Public (`Pública`): **63.05**, **72.82** and **17.9%**. But you can't conclude that private schools teach better: the file says nothing about the families or about what happens outside school, and students aren't split at random between public and private schools. This data says that the two things go together, not why.
-4. “Barcelona Comarques” goes from **2012 to 2022**, and from **2023** on, “Barcelonès”, “Penedès” and “Alt Pirineu i Aran” appear. “Garraf” only comes up in **2017**, with **19** rows. The areas changed in 2023: comparing an area between 2022 and 2023 may mean comparing two different pieces of land. To compare years, it is better to take the whole of Catalonia, or areas that don't change.
+4. “Barcelona Comarques” goes from **2012 to 2022**, and from **2023** on, “Barcelonès”, “Penedès” and “Alt Pirineu i Aran” appear. “Garraf” only comes up in **2017**, with **19** rows. The areas changed in 2023: comparing an area between 2022 and 2023 may mean comparing two different territories. To compare years, it is better to take the whole of Catalonia, or areas that don't change.
 5. **6** students have two rows in the same year, all of them in **2019**. With no math grade: **1252** in 2018, **8037** in 2019 and **1448** in 2020. In 2019 there are also the 1470 rows with no grade at all that the cleaning removed: it is the year with the messiest data.
 6. January **76.96**, December **75.78**: 1.18 points. January wins in all **14** years.
 

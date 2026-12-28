@@ -13,7 +13,7 @@ So far, text has been compared as a whole: `city = 'Barcelona'`. The most we did
 
 On the first day of the school year, each student wrote down their **email** address and their family's **phone** number on a sheet of paper, and from this chapter on they are in the `students` table. They all wrote them in their own way: some phone numbers have spaces, hyphens or `+34`, Spain's country code, in front, and some email addresses are badly written. Nora didn't give an email address, and Iker didn't give a phone number.
 
-Which email addresses are well written? Which phone numbers are cell phones? You can't answer that with `=` and `LIKE`.
+Which email addresses are correctly written? Which phone numbers are cell phones? You can't answer that with `=` and `LIKE`.
 
 ## The question
 
@@ -101,7 +101,7 @@ The first one gives Aisha, Elena and Iker: `^` anchors the pattern to the start,
 
 The second one gives 6 students: the ones from Barcelona, Badalona and also **Sabadell**, which has “ba” in the middle. Without `^`, PostgreSQL looks for the pattern in the whole string, and with `~*` the capital “B” in Barcelona counts as a “b”. Elena doesn't come out: her city is `NULL`, and so is the result of the check.
 
-### 3 · Well-written email addresses
+### 3 · Correctly written email addresses
 
 An email address has a name (letters, digits, dots or underscores), an at sign, and a domain with at least one dot: `school.test`, `edu.test`. (The ones in this book end in `.test`, an ending reserved for testing: none of them can belong to anyone.) Written as a pattern:
 
@@ -127,7 +127,7 @@ ORDER BY name;
 ```
 
 ```{anywidget} ../widgets/traza-sql.mjs
-{"archivo":"datos/trazas/14-text-3.json","config":{"etiqueta":"validate","idea":"With ^ at the start and $ at the end, the pattern has to describe the whole string. A NULL neither matches nor fails to match.","titulo":"Is it well written?"}}
+{"archivo":"datos/trazas/14-text-3.json","config":{"etiqueta":"validate","idea":"With ^ at the start and $ at the end, the pattern has to describe the whole string. A NULL neither matches nor fails to match.","titulo":"Is it correctly written?"}}
 ```
 
 Five addresses match. Pau's, `pau.serra@school`, doesn't: it is missing the dot in the domain. Neither does Iker's, `iker.sanz@@mail.test`: after the first `@` comes another one, which isn't among the characters allowed. Since the pattern goes from `^` to `$`, it describes the **whole** address, and a single extra character breaks it.
@@ -151,7 +151,7 @@ ORDER BY students DESC, domain;
 {"archivo":"datos/trazas/14-text-4.json","config":{"etiqueta":"split_part","idea":"split_part splits a string at a separator. An empty string isn't NULL: it is a string with no characters, and its length is 0.","titulo":"The domains"}}
 ```
 
-`school.test` wins with 3. But two rows look empty in the psql window, and they aren't the same thing. Iker's is an **empty** string, `''`: his address has two at signs in a row, and the second piece is what lies between them, nothing. Nora's is **`NULL`**: she has no address, so there is nothing to split. psql writes both of them the same way; the viewer marks the `NULL` and writes the empty string as `''`. An empty string is a value, with a `length` of 0; `NULL` is the absence of a value. That is why they form two groups and why, among the domains with a single student, the empty string comes first and `NULL` comes last.
+`school.test` wins with 3. But two rows look empty in the psql window, and they aren't the same thing. Iker's is an **empty** string, `''`: his address has two at signs in a row, and the second piece is what lies between them: nothing. Nora's is **`NULL`**: she has no address, so there is nothing to split. psql writes both of them the same way; the viewer marks the `NULL` and writes the empty string as `''`. An empty string is a value, with a `length` of 0; `NULL` is the absence of a value. That is why they form two groups and why, among the domains with a single student, the empty string comes first and `NULL` comes last.
 
 ### 5 · Cleaning the phone numbers
 
@@ -185,7 +185,7 @@ The `WITH` (chapter 11) does the cleaning once, and the `CASE` uses `digits` thr
 
 The `'g'` at the end matters: without it, `regexp_replace` changes only the **first** match ([PostgreSQL documentation](https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP-REPLACE)), and `622 345 678` would become `622345 678`.
 
-You get 5 cell phones, one landline (Pau's) and one badly written number, Elena's, which has 8 digits. Iker gets “no phone”. Without that first line, his digits are `NULL`, both `~` give `NULL`, no condition in the `CASE` is true and he would end up in the `ELSE`: “badly written”, even though he didn't write anything.
+You get 5 cell phones, one landline (Pau's) and one badly written number, Elena's, which has 8 digits. Iker gets “no phone”. His digits are `NULL`: without that first line, both `~` would give `NULL`, no condition in the `CASE` would be true and he would end up in the `ELSE`: “badly written”, even though he didn't write anything.
 
 ::::{div}
 :class: afondo
@@ -223,7 +223,7 @@ The second query starts with 4 rows, the ones in 2A, and ends with **9**. `regex
 | Replace what matches | `regexp_replace(t, 'p', '', 'g')` | `t.str.replace(r"p", "", regex=True)` | `str_replace_all(t, "p", "")` |
 | One piece | `split_part(t, '@', 2)` | `t.str.split("@").str[1]` | `str_split_i(t, "@", 2)` |
 
-Checked with PostgreSQL 19, Python 3.13 with pandas 3.0 and R with stringr 1.5: the email pattern gives the same 5 well-written addresses, `split_part` and its counterparts give the empty string for Iker and a missing value for Nora, cleaning the phone numbers gives the same digits, and `(.*)@` and `(.*?)@` capture `iker.sanz@` and `iker.sanz` in all three. The three use almost the same syntax for patterns; the differences are in the details.
+Checked with PostgreSQL 19, Python 3.13 with pandas 3.0 and R with stringr 1.5: the email pattern gives the same 5 correctly written addresses, `split_part` and its counterparts give the empty string for Iker and a missing value for Nora, cleaning the phone numbers gives the same digits, and `(.*)@` and `(.*?)@` capture `iker.sanz@` and `iker.sanz` in all three. The three use almost the same syntax for patterns; the differences are in the details.
 
 Two of those differences matter here. The first is whether every match changes, or only the first one: in SQL, the `'g'` decides; in R, you choose between `str_replace` and `str_replace_all`; in pandas, `str.replace` changes them all. The second is missing data: in pandas 3, `str.contains` gives `False` for Nora's address, so when you ask for the ones that **don't** match, Nora comes out. SQL gives `NULL` and leaves her out, and so does `filter(!str_detect(...))` in dplyr.
 :::

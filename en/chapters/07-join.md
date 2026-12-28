@@ -54,7 +54,7 @@ CROSS JOIN subjects AS sub;
 {"archivo":"datos/trazas/07-join-1.json","config":{"etiqueta":"CROSS JOIN","idea":"CROSS JOIN pairs each row of one table with each row of the other: all the possible pairs.","titulo":"Every student with every subject"}}
 ```
 
-It gives 24 rows: 8 × 3. Each student appears three times, once with each subject. The header of the table shows, above the type, which table each column comes from: `students` or `subjects`. That is how both can be called `name`, and the `SELECT` renames them with `AS`.
+It gives 24 rows: 8 × 3. Each student appears three times, once with each subject. The header of the table shows, next to the type, which table each column comes from: `students` or `subjects`. That is how both can be called `name`, and the `SELECT` renames them with `AS`.
 
 Nothing in this table is a fact: it is the list of all the possible combinations, not of who takes what. For that we need the second step, the `ON`.
 
@@ -97,7 +97,7 @@ ORDER BY s.name, sub.name;
 
 The first `JOIN` makes 17 × 8 = 136 pairs (the viewer shows the first 60), and the `ON` keeps 17: each grade with its student. The second one pairs those 17 rows with the 3 subjects, 51 pairs, and its `ON` keeps 17 again. No grade is lost or repeated: each one has exactly one student and one subject.
 
-All 17 grades, with names at last: “Aisha, Math, 9.2”, “Aisha, Physics, 8.8” and so on.
+All 17 grades, with names at last: “Aisha, Chemistry, 9.5”, “Aisha, Math, 9.2” and so on.
 
 ### 4 · The average for each subject, with its name
 

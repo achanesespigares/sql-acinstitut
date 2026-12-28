@@ -36,7 +36,7 @@ It shows **two sessions** at once, like a conversation: session A on the left, i
 Below them, **what is saved**: the table as someone arriving now would see it, without a transaction, with the changes that already have their `COMMIT` marked in green. The traces come from PostgreSQL 19 with two real connections.
 :::
 
-:::{tip} To try it at home
+:::{tip} Trying it at home
 The lab has **only one session**: you can try `BEGIN`, `ROLLBACK` and `SHOW transaction_isolation` there, but not two people at once. For that you need two psql windows open on the same database. The exercises are designed for that.
 :::
 
@@ -44,10 +44,10 @@ The lab has **only one session**: you can try `BEGIN`, `ROLLBACK` and `SHOW tran
 
 ### 1 · What isn't saved can't be seen
 
-The academic director (A) corrects Pau's Physics grade, from 5.6 to 6.1. Meanwhile, a tutor (B) looks it up.
+The academic director (A) corrects Pau's Physics grade, from 5.6 to 6.1. Meanwhile, a homeroom teacher (B) looks it up.
 
 :::{tip} Predict
-Before the `COMMIT`, which grade does the tutor see: 5.6 or 6.1? Does she have to wait?
+Before the `COMMIT`, which grade does the teacher see: 5.6 or 6.1? Does she have to wait?
 :::
 
 ```sql
@@ -68,7 +68,7 @@ WHERE student_id = 4 AND subject_id = 2;
 ```
 
 ```{anywidget} ../widgets/sesiones-sql.mjs
-{"archivo":"datos/trazas/19-transactions-1.json","config":{"etiqueta":"visibility","idea":"A change without a COMMIT is only visible to whoever made it. Everyone else sees the saved version, and doesn't wait.","nombres":{"A":"director","B":"tutor"},"titulo":"Pau's grade"}}
+{"archivo":"datos/trazas/19-transactions-1.json","config":{"etiqueta":"visibility","idea":"A change without a COMMIT is only visible to whoever made it. Everyone else sees the saved version, and doesn't wait.","nombres":{"A":"director","B":"teacher"},"titulo":"Pau's grade"}}
 ```
 
 There are two versions of the same row at once:
@@ -160,7 +160,7 @@ Both read **1**: A hasn't changed anything yet. Then:
 - B's `UPDATE` **waits**: the row belongs to A until its transaction ends. PostgreSQL doesn't answer B.
 - With A's `COMMIT`, B continues, and its `UPDATE` changes the row: `UPDATE 1`. It puts a 0 where there was already a 0.
 
-The result: **two families enrolled and only one seat**. The lock didn't prevent it: B did wait, but then it wrote a 0 calculated from the 1 it had read earlier. This is a **lost update**: A's is covered up by B's, which knew nothing about it.
+The result: **two families enrolled and only one seat**. The lock didn't prevent it: B did wait, but then it wrote a 0 calculated from the 1 it had read earlier. This is a **lost update**: A's is overwritten by B's, which knew nothing about it.
 
 The fault isn't in PostgreSQL but in the program: it does the calculation (1 − 1 = 0) **outside** the database, with a value that may have changed.
 
@@ -220,7 +220,7 @@ ROLLBACK;
 ```
 
 ```{anywidget} ../widgets/sesiones-sql.mjs
-{"archivo":"datos/trazas/19-transactions-5.json","config":{"etiqueta":"FOR UPDATE","idea":"SELECT … FOR UPDATE locks the rows it reads. Whoever comes next already has to wait to read them, and then reads the right value.","nombres":{"A":"desk 1","B":"desk 2"},"titulo":"Asking for the row before looking at it"}}
+{"archivo":"datos/trazas/19-transactions-5.json","config":{"etiqueta":"FOR UPDATE","idea":"SELECT … FOR UPDATE locks the rows it reads. Whoever reads them the same way next has to wait first, and then reads the right value.","nombres":{"A":"desk 1","B":"desk 2"},"titulo":"Asking for the row before looking at it"}}
 ```
 
 Now B waits **at the `SELECT`**, not at the `UPDATE`: A has already asked for the row. When A saves, B's `SELECT` finishes and reads **0**, the right value. Desk 2 knows there is no seat left before doing anything, and closes with `ROLLBACK`.
@@ -297,7 +297,7 @@ All of them need two psql windows on the same database: session A and session B.
 
 4. **A row that doesn't appear.** In B: `BEGIN ISOLATION LEVEL REPEATABLE READ;` and count the Physics grades. In A: `INSERT INTO grades VALUES (2, 2, 7.5);`, Marc's first Physics grade. How many does B count before and after its `COMMIT`?
 
-5. **Which level am I at?** `SHOW transaction_isolation;` tells you the isolation level. Try it outside a transaction, inside one opened with `BEGIN ISOLATION LEVEL REPEATABLE READ` and after the `COMMIT`. You can do this one in the lab, with one catch: the lab sends all the statements of each run together, and the level can only be chosen before the first query. The `BEGIN ISOLATION LEVEL …` has to come first.
+5. **Which level am I at?** `SHOW transaction_isolation;` tells you the isolation level. Try it outside a transaction, inside one opened with `BEGIN ISOLATION LEVEL REPEATABLE READ` and after the `COMMIT`. You can do this one in the lab, with one catch: the lab sends all the statements of each run together, and the level can only be chosen before the first query. The `BEGIN ISOLATION LEVEL …` has to come before any query (showing the level doesn't count as one).
 
 6. **Not waiting.** In A: `BEGIN` and the 2C row with `FOR UPDATE`. In B, without `BEGIN`: `SELECT seats FROM classes WHERE name = '2C' FOR UPDATE NOWAIT;`. What happens? And with the same `SELECT` without `FOR UPDATE NOWAIT`?
 

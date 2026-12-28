@@ -1,5 +1,5 @@
 {
- "codigo": "WITH RECURSIVE before (id, name, prerequisite, step) AS (\n    SELECT id, name, prerequisite, 0\n    FROM topics WHERE name = 'Integrals'\n    UNION ALL\n    SELECT t.id, t.name, t.prerequisite, a.step + 1\n    FROM topics AS t JOIN before AS a ON t.id = a.prerequisite\n)\nSELECT step, name\nFROM before\nORDER BY step;\n",
+ "codigo": "WITH RECURSIVE before (id, name, prerequisite, step) AS (\n    SELECT id, name, prerequisite, 0\n    FROM topics WHERE name = 'Integrals'\n    UNION ALL\n    SELECT t.id, t.name, t.prerequisite, b.step + 1\n    FROM topics AS t JOIN before AS b ON t.id = b.prerequisite\n)\nSELECT step, name\nFROM before\nORDER BY step;\n",
  "pasos": [
   {
    "inicio": 0,
@@ -514,7 +514,7 @@
     },
     {
      "etapa": "FROM",
-     "consulta": "WITH RECURSIVE before(id, name, prerequisite, step) AS (SELECT id, name, prerequisite, 0 FROM topics WHERE name = 'Integrals' UNION ALL SELECT t.id, t.name, t.prerequisite, a.step + 1 FROM topics AS t JOIN before AS a ON t.id = a.prerequisite) SELECT * FROM before",
+     "consulta": "WITH RECURSIVE before(id, name, prerequisite, step) AS (SELECT id, name, prerequisite, 0 FROM topics WHERE name = 'Integrals' UNION ALL SELECT t.id, t.name, t.prerequisite, b.step + 1 FROM topics AS t JOIN before AS b ON t.id = b.prerequisite) SELECT * FROM before",
      "columnas": [
       {
        "nombre": "id",
@@ -575,7 +575,7 @@
     },
     {
      "etapa": "SELECT",
-     "consulta": "WITH RECURSIVE before(id, name, prerequisite, step) AS (SELECT id, name, prerequisite, 0 FROM topics WHERE name = 'Integrals' UNION ALL SELECT t.id, t.name, t.prerequisite, a.step + 1 FROM topics AS t JOIN before AS a ON t.id = a.prerequisite) SELECT step, name FROM before",
+     "consulta": "WITH RECURSIVE before(id, name, prerequisite, step) AS (SELECT id, name, prerequisite, 0 FROM topics WHERE name = 'Integrals' UNION ALL SELECT t.id, t.name, t.prerequisite, b.step + 1 FROM topics AS t JOIN before AS b ON t.id = b.prerequisite) SELECT step, name FROM before",
      "columnas": [
       {
        "nombre": "step",
@@ -616,7 +616,7 @@
     },
     {
      "etapa": "ORDER BY",
-     "consulta": "WITH RECURSIVE before(id, name, prerequisite, step) AS (SELECT id, name, prerequisite, 0 FROM topics WHERE name = 'Integrals' UNION ALL SELECT t.id, t.name, t.prerequisite, a.step + 1 FROM topics AS t JOIN before AS a ON t.id = a.prerequisite) SELECT step, name FROM before ORDER BY step",
+     "consulta": "WITH RECURSIVE before(id, name, prerequisite, step) AS (SELECT id, name, prerequisite, 0 FROM topics WHERE name = 'Integrals' UNION ALL SELECT t.id, t.name, t.prerequisite, b.step + 1 FROM topics AS t JOIN before AS b ON t.id = b.prerequisite) SELECT step, name FROM before ORDER BY step",
      "columnas": [
       {
        "nombre": "step",
