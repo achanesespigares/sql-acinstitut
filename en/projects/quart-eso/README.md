@@ -1,45 +1,46 @@
-# ¿Cuenta el mes en que naciste?
+# Does the month you were born in matter?
 
-Proyecto 1 del libro *Mirar y ver · SQL · cómo piensa tu código* (capítulo 26):
-https://sql.antonychanes.com/capitulos/proyecto-datos
+Project 1 of the book *Mirar y ver · SQL · how your code thinks* (chapter 26):
+https://sql.antonychanes.com/en/chapters/open-data-project
 
-Con los resultados de las pruebas de competencias de cuarto de ESO en Cataluña (2012 a 2025),
-una fila por alumno, se pregunta si el mes de nacimiento tiene que ver con ir con retraso y con la
-nota de matemáticas.
+With the results of the skills tests that students in Catalonia take in the fourth and last year of ESO,
+Spain's compulsory secondary school (2012 to 2025), one row per student, it asks whether the month of
+birth has anything to do with being behind at school (having repeated a year) and with the math grade.
 
-## Qué hay
+## What is in the folder
 
-- `datos/avaluacio-quart-eso.csv.gz`: el archivo, comprimido, tal como se descargó el 9 de
-  diciembre de 2026 (929 604 filas y 36 columnas).
-- `1-cargar.sql`: crea la tabla `crudo`, todo texto, y la llena con `\copy`.
-- `2-limpiar.sql`: crea la tabla `resultados`, con tipos, nombres claros y las decisiones a la vista.
-- `3-comprobar.sql`: las pruebas.
-- `4-responder.sql`: las preguntas, y la respuesta en `por-mes.csv`.
-- `todo.sql`: los cuatro, en orden.
+- `data/avaluacio-quart-eso.csv.gz`: the file, compressed, just as it was downloaded on December 9,
+  2026 (929,604 rows and 36 columns, with their names in Catalan).
+- `1-load.sql`: creates the table `raw`, all text, and fills it with `\copy`.
+- `2-clean.sql`: creates the table `results`, with types, clear names and the decisions in plain sight.
+- `3-check.sql`: the tests.
+- `4-answer.sql`: the questions, and the answer in `by-month.csv`.
+- `all.sql`: all four, in order.
 
-## Cómo se ejecuta
+## How to run it
 
-Con PostgreSQL instalado, desde esta carpeta:
+With PostgreSQL installed, from this folder:
 
 ```
 createdb quart_eso
-psql -d quart_eso -f todo.sql
+psql -d quart_eso -f all.sql
 ```
 
-Tarda unos segundos. `1-cargar.sql` descomprime el archivo con `gzip`, que traen macOS y Linux. En
-Windows, descomprímelo antes (con 7-Zip, por ejemplo) y cambia la línea del `\copy` por
-`\copy crudo FROM 'datos/avaluacio-quart-eso.csv' WITH (FORMAT csv, HEADER true)`.
+It takes a few seconds. `1-load.sql` decompresses the file with `gzip`, which comes with macOS and Linux.
+On Windows, decompress it first (with 7-Zip, for example) and replace the `\copy` line with
+`\copy raw FROM 'data/avaluacio-quart-eso.csv' WITH (FORMAT csv, HEADER true)`.
 
-## De dónde salen los datos
+## Where the data comes from
 
-*Avaluació de quart d'Educació Secundària Obligatòria*, Generalitat de Catalunya, Departament
-d'Educació i Formació Professional, en el portal de datos abiertos de Cataluña:
+*Avaluació de quart d'Educació Secundària Obligatòria* (“Fourth-year assessment, compulsory secondary
+education”), Generalitat de Catalunya, Departament d'Educació i Formació Professional, on the open data
+portal of Catalonia:
 https://analisi.transparenciacatalunya.cat/Educaci-/Avaluaci-de-quart-d-Educaci-Secund-ria-Obligat-ria/59vm-wwq7
 
-La copia del libro archivada en Zenodo y el .zip de cada versión en GitHub no llevan el archivo: hay una
-fila por alumno, y el sitio de esos datos es su portal. Para repetir el proyecto desde esa copia,
-descárgalo de ahí en CSV, comprímelo con `gzip` y guárdalo en `datos/` con el nombre de arriba. Si el
-portal ha añadido cursos después de diciembre de 2026, las cuentas darán otros números.
+The copy of the book archived on Zenodo and the .zip of each version on GitHub don't include the file: it
+has one row per student, and the place for that data is its own portal. To repeat the project from one of
+those copies, download it from there as CSV, compress it with `gzip` and save it in `data/` with the name
+above. If the portal has added school years after December 2026, the calculations will give other numbers.
 
-Fuente: Generalitat de Catalunya. Los datos se reutilizan en las condiciones de la Llicència oberta
-d'ús d'informació – Catalunya. El archivo no se ha cambiado: solo se ha comprimido.
+Source: Generalitat de Catalunya. The data is reused under the terms of its open license, the Llicència
+oberta d'ús d'informació – Catalunya. The file hasn't been changed: it has only been compressed.

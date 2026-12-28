@@ -18,7 +18,7 @@ SELECT name FROM students WHERE class = '2A' ORDER BY "grade" DESC NULLS LAST
 [(7, 1, datetime.datetime(2027, 3, 25, 9, 0, tzinfo=zoneinfo.ZoneInfo(key='Europe/Madrid'))), (9, 2, datetime.datetime(2027, 4, 20, 9, 0, tzinfo=zoneinfo.ZoneInfo(key='Europe/Madrid')))]
 -- signup_date
    execute <unnamed>: SELECT id, subject_id, starts_at FROM exams WHERE class = $1 AND starts_at >= $2 ORDER BY starts_at | Parameters: $1 = '2A', $2 = '2027-01-01'
--- seis veces
+-- seis times
    execute <unnamed>: SELECT name FROM students WHERE id = $1 | Parameters: $1 = '1'
    execute <unnamed>: SELECT name FROM students WHERE id = $1 | Parameters: $1 = '2'
    execute <unnamed>: SELECT name FROM students WHERE id = $1 | Parameters: $1 = '3'
@@ -37,4 +37,4 @@ SyntaxError · cannot insert multiple commands into a prepared statement
 [] · grades: 17
 students 4000 · en el bucle llegan 4000 instrucciones · de una vez llegan 1
 mismas averages: True
-~ bucle 3.244 s · una query 0.007 s · 438 veces más
+~ bucle 3.081 s · una query 0.007 s · 437 times más

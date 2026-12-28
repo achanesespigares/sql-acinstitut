@@ -1,0 +1,283 @@
+# widgets/traza-sql.mjs · una frase por línea: español⟹inglés. Los trozos son del código fuente tal cual, espacios incluidos.
+# ── La plantilla ──
+<span>Programa</span>⟹<span>Program</span>
+aria-label="Etapas de la consulta"⟹aria-label="Stages of the query"
+<span class="tq-tabla-tit">Tabla</span>⟹<span class="tq-tabla-tit">Table</span>
+<span>Ventana de psql</span><span>lo que escribe PostgreSQL</span>⟹<span>psql window</span><span>what PostgreSQL answers</span>
+aria-label="Paso atrás"⟹aria-label="Previous step"
+>Paso ▶<⟹>Step ▶<
+>Reproducir<⟹>Play<
+>Reiniciar<⟹>Restart<
+"Falta la traza: ejecuta herramientas/trazar.py sobre este programa."⟹"The trace is missing: run herramientas/trazar.py on this program."
+Cargando el visualizador…⟹Loading the viewer…
+"No se ha podido cargar el visualizador ("⟹"The viewer could not be loaded ("
+# ── Las etapas, en la fila de etiquetas ──
+"SUBCONSULTA": "subconsulta"⟹"SUBCONSULTA": "subquery"
+|| "subconsulta")⟹|| "subquery")
+"consulta " + e.rama :⟹"query " + e.rama :
+"resultado"⟹"result"
+"vuelta " + e.vuelta : e.etapa⟹"pass " + e.vuelta : e.etapa
+"ventana " + e.ventana : "ventana"⟹"window " + e.ventana : "window"
+# ── Números, plurales y listas: los millares con coma, desde 1,000; y dos ayudas que en español no hacen falta (enLista: a, b and c; quedan: 1 row is left) ──
+n >= 10000 ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f") : String(n);⟹n >= 1000 ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",") : String(n);
+" fila" : " filas");⟹" row" : " rows");
+const cols = n => n + (n === 1 ? " columna" : " columnas");⟹const cols = n => n + (n === 1 ? " column" : " columns"), areLeft = n => filas(n) + (n === 1 ? " is left" : " are left"), enLista = xs => xs.length < 3 ? xs.join(" and ") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1];
+# ── La fila elegida en una función de ventana (la columna que la nombra se llama name) ──
+c.nombre === "nombre"⟹c.nombre === "name"
+cq.nombre === "nombre" ? valor(f)⟹cq.nombre === "name" ? valor(f)
+(cq.nombre === "nombre" ? "La fila de " : "La fila con ") + quien + " (la " + r + ".ª de su partición): "⟹(cq.nombre === "name" ? "The row for " : "The row with ") + quien + " (row " + r + " of its partition): "
+"mira la fila " + d + ", " + (cq.nombre === "nombre" ? "la de " + valor(otra) : "la que tiene " + cq.nombre + " = " + valor(otra)) + "." : "no hay fila " + d + " en su partición, y por eso da NULL."⟹"it looks at row " + d + ", " + (cq.nombre === "name" ? "the one for " + valor(otra) : "the one with " + cq.nombre + " = " + valor(otra)) + "." : "there is no row " + d + " in its partition, so it gives NULL."
+"su puesto se cuenta con el orden de las " + tam + " filas de su partición."⟹"its place is counted using the order of " + (tam === 1 ? "the only row" : "the " + tam + " rows") + " in its partition."
+"su ventana es la partición entera, "⟹"its window is the whole partition, "
+"su ventana son las filas " + (d === h ? d : d + " a " + h) + " de su partición ("⟹"its window is " + (d === h ? "row " + d : "rows " + d + " to " + h) + " of its partition ("
+" Toca otra fila para ver la suya."⟹" Tap another row to see its window."
+# ── La tabla: lo que sale al lado de cada fila ──
+title="texto vacío"⟹title="empty string"
+<span class="ver t">verdadero</span>⟹<span class="ver t">true</span>
+<span class="ver f">falso</span>⟹<span class="ver f">false</span>
+"¿se borra?" : "¿se cambia?") : "¿pasa?"⟹"deleted?" : "changed?") : "passes?"
+<span class='nc'>partición</span>⟹<span class='nc'>partition</span>
+<span class='nc'>vuelta</span>⟹<span class='nc'>pass</span>
+<span class='tc'>¿queda?</span>⟹<span class='tc'>stays?</span>
+<span class='nc'>de</span>⟹<span class='nc'>from</span>
+<span class='tc'>¿encaja?</span>⟹<span class='tc'>matches?</span>
+<span class='tc'>¿pasa?</span>⟹<span class='tc'>passes?</span>
+<span class='nc'>grupo</span>⟹<span class='nc'>group</span>
+"partición " + esc(p)⟹"partition " + esc(p)
+"vuelta " + esc(v)⟹"pass " + esc(v)
+<span class="ver t">sí</span>⟹<span class="ver t">yes</span>
+"consulta " + esc(d)⟹"query " + esc(d)
+"grupo " + esc(g)⟹"group " + esc(g)
+Una tabla sin columnas.⟹A table with no columns.
+Ninguna fila.⟹No rows.
+# ── El título de la tabla ──
+" (todas las parejas)"⟹" (all pairs)"
+"Vista " + modo.tabla + ": lo que da ahora"⟹"View " + modo.tabla + ": what it returns now"
+(modo.vista ? "Vista " : "Tabla ") + modo.tabla + (modo.fase === "antes" ? " antes del " : modo.fase === "error" ? ", sin cambios" : " después del ")⟹(modo.vista ? "View " : "Table ") + modo.tabla + (modo.fase === "antes" ? " before the " : modo.fase === "error" ? ", unchanged" : " after the ")
+"Resultado de la subconsulta" : e.etapa === "CONSULTA" ? "Resultado de la consulta "⟹"Result of the subquery" : e.etapa === "CONSULTA" ? "Result of query "
+"Las " + e.ramas + " consultas, una debajo de otra" : e.etapa === "RESULTADO" ? "Resultado de "⟹"The " + e.ramas + " queries, one below " + (e.ramas === 2 ? "the other" : "another") : e.etapa === "RESULTADO" ? "Result of "
+"Las filas, cada una con su ventana" + (e.ventanas > 1 ? " (" + e.ventana + " de " + e.ventanas + ")" : "")⟹"The rows, each with its window" + (e.ventanas > 1 ? " (" + e.ventana + " of " + e.ventanas + ")" : "")
+"Resultado de WITH " + e.nombre⟹"Result of WITH " + e.nombre
+" después de la vuelta " + e.vuelta : ": la vuelta 0"⟹": up to pass " + e.vuelta : ": pass 0"
+"Tabla después de " + nombre⟹"Table after " + nombre
+num(e.total) + " grupos"⟹num(e.total) + (e.total === 1 ? " group" : " groups")
+"Se ven las " + e.filas.length + " primeras de " + num(e.total) + " filas."⟹"Showing the first " + e.filas.length + " of " + num(e.total) + " rows."
+# ── Una consulta que da error ──
+" en la etapa " + codigo(p.error.etapa)⟹" at the " + codigo(p.error.etapa) + " stage"
+"PostgreSQL se para" + en⟹"PostgreSQL stops" + en
+" es el nombre de una columna del SELECT, y el SELECT va después del " + p.error.etapa + ": en esta etapa ese nombre todavía no existe."⟹" is the name of a column in the SELECT, and the SELECT comes after the " + p.error.etapa + ": at this stage, that name doesn't exist yet."
+" El ORDER BY va después del DISTINCT, y el DISTINCT ya ha juntado las filas repetidas: de cada una solo quedan las columnas del SELECT, y no hay un solo valor de lo demás para ordenarla."⟹" The ORDER BY comes after the DISTINCT, and the DISTINCT has already merged the repeated rows: all that is left of each one is the columns in the SELECT, and there is no single value of anything else to sort it by."
+" No hay resultado, y psql escribe el error."⟹" There is no result, and psql writes the error."
+# ── Lo que vale la condición en cada fila, y las subconsultas ──
+" Al lado de cada fila, lo que vale para ella " + quien + ": " + pl(n("t"), "verdadera", "verdaderas") + ", " + pl(n("f"), "falsa", "falsas") +⟹" Next to each row, the value of " + quien + " for that row: " + pl(n("t"), "true", "true") + (n(null) ? ", " : " and ") + pl(n("f"), "false", "false") +
+" y " + num(n(null)) + " NULL (no se sabe)"⟹" and " + num(n(null)) + " NULL (unknown)"
+" La subconsulta mira la fila de fuera, así que no se puede calcular de una vez: PostgreSQL la calcula otra vez para cada fila, con los datos de esa fila."⟹" The subquery looks at the outer row, so it can't be calculated just once: PostgreSQL calculates it again for each row, with the data in that row."
+"Antes del FROM" : "Antes de nada") + ", PostgreSQL calcula la subconsulta, <b>una sola vez</b>: no depende de ninguna fila de fuera."⟹"Before the FROM" : "First of all") + ", PostgreSQL calculates the subquery, <b>just once</b>: it doesn't depend on any outer row."
+" Da un solo valor, " + codigo(vals[0] === null ? "NULL" : vals[0]) + ", y en el resto de la consulta la subconsulta vale eso."⟹" It returns a single value, " + codigo(vals[0] === null ? "NULL" : vals[0]) + ", and that is the value of the subquery in the rest of the query."
+" Da " + filas(e.total) + ", pero donde está hace falta un solo valor."⟹" It returns " + filas(e.total) + ", but where it stands, a single value is needed."
+" Da una lista de " + (e.total === 1 ? "un valor" : e.total + " valores")⟹" It returns a list of " + (e.total === 1 ? "one value" : num(e.total) + " values")
+". Para cada fila, se mira si su valor está en esa lista."⟹". For each row, PostgreSQL checks whether its value is in that list."
+" Ojo: <b>la lista tiene un NULL</b>."⟹" Careful: <b>the list has a NULL in it</b>."
+" Da " + filas(e.total) + ": a EXISTS solo le importa si hay alguna."⟹" It returns " + filas(e.total) + ": all EXISTS cares about is whether there are any."
+# ── UNION, INTERSECT y EXCEPT (la suma, con las filas de cada consulta: en español, una consulta sin filas no sale en ella) ──
+const suma = Object.values(cuantas).join(" + ");⟹const suma = p.etapas.filter(x => x.etapa === "CONSULTA").map(x => num(x.total)).join(" + ");
+(k === 1 ? "PostgreSQL hace primero cada consulta por separado, con todas sus etapas. La " : "La ") + (["", "primera", "segunda", "tercera", "cuarta", "quinta"][k] || "consulta " + k)⟹(k === 1 ? "PostgreSQL first runs each query separately, with all its stages. " : "") + (["", "The first query", "The second query", "The third query", "The fourth query", "The fifth query"][k] || "Query " + k)
+", sola, da " + filas(e.total) + " y " + cols(vis)⟹", on its own, returns " + filas(e.total) + " and " + cols(vis)
+" Las columnas del resultado se llamarán como las de esta primera consulta."⟹" The columns of the result will take their names from this first query."
+" Sus columnas se llaman distinto que las de la primera, pero da igual: se emparejan por su posición, la primera con la primera."⟹" Its columns have different names from those of the first query, but it doesn't matter: they are matched by position, the first one with the first one."
+": pone las filas de " + (e.ramas === 2 ? "las dos consultas" : "las " + e.ramas + " consultas") + " una debajo de otra ("⟹": puts the rows of " + (e.ramas === 2 ? "the two queries one below the other" : "the " + e.ramas + " queries one below another") + " ("
+". Con <b>ALL</b> no quita nada: se quedan todas." : " y quita las repetidas, como DISTINCT: de cada fila, se queda la primera vez que sale. Quedan " + e.quedan + "."⟹". With <b>ALL</b>, it removes nothing: they all stay." : " and removes the repeated ones, like DISTINCT: only the first copy of each row stays. " + areLeft(e.quedan) + "."
+". Se queda con las filas de la primera que también salen en la segunda" + (todo ? ": con ALL, tantas veces como salgan en las dos." : ", sin repetir.")⟹". It keeps the rows of the first query that also appear in the second" + (todo ? ": with ALL, as many times as they appear in both." : ", without repeating any.")
+" Las de la segunda solo sirven para comparar. Quedan " + e.quedan + "."⟹" The rows of the second are only there to compare with. " + areLeft(e.quedan) + "."
+". Se queda con las filas de la primera que <b>no</b> salen en la segunda" + (todo ? ": con ALL, cada vez que sale en la segunda se quita una copia." : ", sin repetir.")⟹". It keeps the rows of the first query that <b>don't</b> appear in the second" + (todo ? ": with ALL, each time a row appears in the second, one copy of it is removed." : ", without repeating any.")
+" Para comparar filas, " + codigo("NULL") + " cuenta como un valor más: es igual a otro " + codigo("NULL") + " y distinto de todo lo demás, como en DISTINCT. No es como " + codigo("=") + ", que daría NULL."⟹" When rows are compared, " + codigo("NULL") + " counts as just another value: it is equal to another " + codigo("NULL") + " and different from everything else, as in DISTINCT. It isn't like " + codigo("=") + ", which would give NULL."
+"Lo que da " + codigo(e.op)⟹"What " + codigo(e.op) + " returns"
+# ── Las funciones de ventana ──
+[...new Set(nombres)].map(codigo).join(" y ")⟹enLista([...new Set(nombres)].map(codigo)), una = new Set(nombres).size === 1
+(e.ventanas > 1 ? "Ventana " + e.ventana + " de " + e.ventanas + ". " : "") + "Las funciones de ventana (" + fn + ") se calculan ahora, después del FROM" + (p.tramos && p.tramos.WHERE ? " y el WHERE" : "") + " y antes del SELECT."⟹(e.ventanas > 1 ? "Window " + e.ventana + " of " + e.ventanas + ". " : "") + (una ? "The window function (" + fn + ") is" : "The window functions (" + fn + ") are") + " calculated now, after the FROM" + (p.tramos && p.tramos.WHERE ? " and the WHERE" : "") + " and before the SELECT."
+" reparte las filas en " + np + " particiones, pero <b>no las junta</b>: siguen siendo " + filas(e.total) + "."⟹" splits the rows into " + num(np) + (np === 1 ? " partition" : " partitions") + ", but <b>doesn't merge them</b>: there " + (e.total === 1 ? "is" : "are") + " still " + filas(e.total) + "."
+" Sin PARTITION BY, todas las filas forman una sola partición, y <b>no se juntan</b>: siguen siendo " + filas(e.total) + "."⟹" Without PARTITION BY, all the rows form a single partition, and they <b>aren't merged</b>: there " + (e.total === 1 ? "is" : "are") + " still " + filas(e.total) + "."
+" Dentro de cada partición, se ordenan: " : " Se ordenan: "⟹" Within each partition, they are sorted: " : " They are sorted: "
+" Sin ORDER BY, la ventana de cada fila es <b>su partición entera</b>: todas las filas de una partición reciben el mismo valor."⟹" Without ORDER BY, the window of each row is <b>its whole partition</b>: all the rows in a partition get the same value."
+" Estas funciones no resumen valores: dan a cada fila su <b>puesto</b> en ese orden."⟹(una ? " This function doesn't aggregate values: it gives" : " These functions don't aggregate values: they give") + " each row its <b>place</b> in that order."
+" No resumen nada: copian el valor de <b>otra fila</b> de la partición, en ese orden. Si esa fila no existe, dan NULL."⟹(una ? " It doesn't aggregate anything: it copies" : " They don't aggregate anything: they copy") + " the value from <b>another row</b> of the partition, in that order. If that row doesn't exist, the result is NULL."
+", la ventana de cada fila son esas filas de su partición, contadas una a una."⟹", the window of each row is those rows of its partition, counted one by one."
+" Con ORDER BY, la ventana de cada fila va <b>del principio de su partición hasta ella</b>, y también las que empatan con ella en el orden."⟹" With ORDER BY, the window of each row goes <b>from the start of its partition up to the row itself</b>, and also includes any rows tied with it in the order."
+" En color, las columnas de las funciones."⟹(e.funciones.length === 1 ? " The column with the function is in color." : " The columns with the functions are in color.")
+# ── WITH y las vueltas de WITH RECURSIVE ──
+": PostgreSQL calcula primero esta consulta, y su resultado se llama " + codigo(e.nombre) + ": " + filas(e.total) + " y " + cols(vis)⟹": PostgreSQL calculates this query first, and its result is called " + codigo(e.nombre) + ": " + filas(e.total) + " and " + cols(vis)
+" En lo que viene después, " + codigo(e.nombre) + " se usa como una tabla más" + (e.cte > 1 ? ", igual que los WITH de antes." : ".")⟹" In what comes next, " + codigo(e.nombre) + " is used like any other table" + (e.cte > 2 ? ", just like the earlier WITH results." : e.cte > 1 ? ", just like the earlier WITH result." : ".")
+" y las funciones " + codigo("regr_…") + " miran parejas de valores: una fila a la que le falte uno de los dos no cuenta."⟹" and the " + codigo("regr_…") + " functions look at pairs of values: a row that is missing one of the two doesn't count."
+": empieza por la parte de arriba del "⟹": it starts with the top part of the "
+", que no usa " + codigo(e.nombre) + ": da " + filas(e.nuevas) + ". Es la vuelta 0."⟹", which doesn't use " + codigo(e.nombre) + ": it returns " + filas(e.nuevas) + ". This is pass 0."
+"Vuelta " + e.vuelta + ": " + (e.vuelta === 1 ? "la parte de abajo, "⟹"Pass " + e.vuelta + ": " + (e.vuelta === 1 ? "the bottom part, "
+", se ejecuta con " + codigo(e.nombre) +⟹", runs with " + codigo(e.nombre) +
+" valiendo solo lo de la vuelta anterior (" + filas(ant) + "), no todo." : "otra vez la parte de abajo, ahora con " + codigo(e.nombre) + " valiendo las filas de la vuelta " + (e.vuelta - 1) + " (" + filas(ant) + ").") + " Da " + (e.nuevas === 1 ? "1 fila nueva" : e.nuevas + " filas nuevas") + ", en color" +⟹" holding only what came out of the previous pass (" + filas(ant) + "), not everything." : "the bottom part runs again, now with " + codigo(e.nombre) + " holding the rows from pass " + (e.vuelta - 1) + " (" + filas(ant) + ").") + " It returns " + (e.nuevas === 1 ? "1 new row" : num(e.nuevas) + " new rows") + ", in color" +
+" (con UNION, sin ALL, las que ya estaban no cuentan como nuevas)") + ". Ya van " + filas(e.total) + "."⟹" (with UNION, without ALL, the ones that were already there don't count as new)") + ". That makes " + filas(e.total) + " so far."
+"Vuelta " + e.vuelta + ": con " + (ant === 1 ? "la fila" : "las " + filas(ant)) + " de la vuelta anterior, la parte de abajo ya no da ninguna fila. Ahí se para. "⟹"Pass " + e.vuelta + ": with the " + (ant === 1 ? "row" : filas(ant)) + " from the previous pass, the bottom part no longer returns any rows. That is where it stops. "
+" tiene " + filas(e.total) + ": las de todas las vueltas, una debajo de otra."⟹" has " + filas(e.total) + (e.total === 1 ? ": the one from pass 0." : ": those from all the passes, one below another.")
+# ── FROM, JOIN y ON ──
+": PostgreSQL empieza por aquí, no por el SELECT. "⟹": PostgreSQL starts here, not with the SELECT. "
+"No lee ninguna tabla directamente: " + codigo(funcion) + " es una función creada con " + codigo("CREATE FUNCTION") + ". PostgreSQL ejecuta su consulta con los valores que van entre paréntesis, y lo que devuelve es la tabla que lee el resto: "⟹"It doesn't read any table directly: " + codigo(funcion) + " is a function created with " + codigo("CREATE FUNCTION") + ". PostgreSQL runs its query with the values in the parentheses, and what it returns is the table that the rest of the query reads: "
+"No lee ninguna tabla: la función " + codigo(funcion) + " fabrica " : (multi ? (esVista ? "Lee la primera vista" : "Lee la primera tabla") : (esVista ? "Lee la vista entera" : "Lee la tabla entera")) + ": ") + filas(e.total) + " y " + cols(vis)⟹"It doesn't read any table: the function " + codigo(funcion) + " makes " : (multi ? (esVista ? "It reads the first view" : "It reads the first table") : (esVista ? "It reads the whole view" : "It reads the whole table")) + ": ") + filas(e.total) + " and " + cols(vis)
+" no es una tabla guardada: es una <b>vista</b>. PostgreSQL pone en su lugar la consulta de la vista y la ejecuta ahora, con los datos de este momento."⟹" isn't a stored table: it is a <b>view</b>. PostgreSQL puts the view's query in its place and runs it now, with the data as it is at this moment."
+" no es una tabla guardada: es el resultado del WITH."⟹" isn't a stored table: it is the result of the WITH."
+" Lo que hay en el FROM es una subconsulta: PostgreSQL la calcula primero, y su resultado es la tabla que lee el resto de la consulta."⟹" What is in the FROM is a subquery: PostgreSQL calculates it first, and its result is the table that the rest of the query reads."
+"la condición del WHERE"⟹"the WHERE condition"
+" tiene una sola fila, y se pega a cada una de las " + filas(izq) + " que hay: " + izq + " × 1 = " + e.total + " parejas."⟹" has a single row, and it is attached to " + (izq === 1 ? "the only row" : "each of the " + filas(izq)) + " so far: " + num(izq) + " × 1 = " + num(e.total) + (e.total === 1 ? " pair." : " pairs.")
+": junta cada una de las " + filas(izq) + " que hay con cada una de las " + der + " de "⟹": pairs " + (izq === 1 ? "the only row" : "each of the " + filas(izq)) + " so far with each of the " + num(der) + " in "
+": " + izq + " × " + der + " = " + e.total + " parejas, todas las combinaciones."⟹": " + num(izq) + " × " + num(der) + " = " + num(e.total) + (e.total === 1 ? " pair" : " pairs") + ", all the combinations."
+" es una vista: sus filas salen de ejecutar ahora su consulta."⟹" is a view: its rows come from running its query now."
+" Sin ON, se quedan todas."⟹" Without ON, they all stay."
+"el ON"⟹"the ON condition"
+": de las " + antes + " parejas, se queda con las " + encajan + " en las que el ON es <b>verdadero</b>."⟹": of the " + num(antes) + (antes === 1 ? " pair" : " pairs") + ", it keeps " + (encajan === 1 ? "the only one" : "the " + num(encajan)) + " where the ON is <b>true</b>."
+{ LEFT: "de la izquierda (lo que había antes del JOIN)", RIGHT: "de " + codigo(nombreTabla(e.tabla)) + ", la tabla de la derecha", FULL: "de los dos lados" }⟹{ LEFT: "on the left (what was there before the JOIN)", RIGHT: "in " + codigo(nombreTabla(e.tabla)) + ", the table on the right,", FULL: "on both sides" }
+{ LEFT: "las columnas de " + codigo(nombreTabla(e.tabla)), RIGHT: "las columnas de la izquierda", FULL: "las columnas del otro lado" }⟹{ LEFT: "the columns of " + codigo(nombreTabla(e.tabla)), RIGHT: "the columns on the left", FULL: "the columns on the other side" }
+" Por ser " + codigo(e.lado + " JOIN") + ", añade además " + (solas === 1 ? "la fila " : "las " + solas + " filas ") + quien + " que no " + (solas === 1 ? "tiene" : "tienen") +⟹" Because it is a " + codigo(e.lado + " JOIN") + ", it also adds the " + (solas === 1 ? "row " : filas(solas) + " ") + quien + " that " + (solas === 1 ? "has" : "have") +
+" ninguna pareja, en color, con NULL en " + vacias + ". Quedan " + filas(e.total) + "."⟹" no match, in color, with NULL in " + vacias + ". That makes " + filas(e.total) + "."
+t.replace(/añade además .*? Quedan/, "no tiene que añadir nada: todas las filas tienen pareja. Quedan")⟹t.replace(/it also adds .*? That makes/, "it would also add the rows with no match, but there are none: every row has a match. That makes")
+" Las demás no llegan al resultado."⟹" The others don't make it into the result."
+# ── WHERE, GROUP BY y HAVING ──
+": se queda solo con las filas en las que la condición es <b>verdadera</b>: " + num(e.total) + " de " + num(antes) + "."⟹": keeps only the rows where the condition is <b>true</b>: " + num(e.total) + " of " + num(antes) + "."
+" Las que dan NULL tampoco pasan: NULL no es verdadero."⟹" A row that gives NULL doesn't pass either: NULL isn't true."
+": no queda ninguna fila que repartir. Sin filas no hay grupos, y sin grupos no habrá ninguna fila."⟹": there are no rows left to split up. With no rows there are no groups, and with no groups there won't be any rows."
+": reparte las " + filas(e.total) + " en " + (g === 1 ? "un solo grupo" : g + " grupos") + ", uno por cada valor distinto. A partir de aquí, cada grupo será una sola fila."⟹(e.total === 1 ? ": puts the only row in a single group." : g === 1 ? ": puts the " + filas(e.total) + " in a single group, because there is only one value." : ": splits the " + filas(e.total) + " into " + num(g) + " groups, one for each different value.") + " From here on, each group will be a single row."
+" Para saber de qué grupo es cada fila, PostgreSQL ejecuta " + enGB.map(codigo).join(" y ") + " con los valores de la fila: los grupos son los resultados distintos."⟹" To find out which group each row belongs to, PostgreSQL runs " + enLista(enGB.map(codigo)) + " with the values in the row: the groups are the different results."
+" Las filas con NULL en la clave van todas juntas, en un grupo propio: para agrupar, como en DISTINCT, todos los NULL cuentan como iguales."⟹" Rows with NULL in the key all go together, in a group of their own: for grouping, as in DISTINCT, all NULLs count as equal."
+": la condición se mira en cada grupo, no en cada fila. Pasan " + si + " de " + e.total + " grupos."⟹": the condition is checked for each group, not for each row. " + num(si) + " of " + num(e.total) + (e.total === 1 ? " group" : " groups") + (si === 1 ? " passes." : " pass.")
+# ── SELECT, DISTINCT, ORDER BY y LIMIT ──
+": sin FROM no hay tabla que leer. PostgreSQL calcula una sola fila con lo que le pides."⟹": without a FROM, there is no table to read. PostgreSQL calculates a single row with what you ask for."
+": ahora, y no antes, se calculan las columnas pedidas, una fila por grupo: las funciones como count o avg resumen las filas de cada grupo. " + (e.total === 1 ? "Queda " : "Quedan ") + filas(e.total) + " y " + cols(vis)⟹": only now does PostgreSQL calculate the columns you asked for, one row per group: functions like count or avg summarize the rows of each group. That leaves " + filas(e.total) + " and " + cols(vis)
+": las funciones de agregado (count, sum, avg…) resumen todas las filas en una. Sin GROUP BY, la tabla entera es un solo grupo, y sale una sola fila"⟹": the aggregate functions (count, sum, avg…) reduce all the rows to one. Without GROUP BY, the whole table is a single group, and a single row comes out"
+", aunque no quede ninguna: count da 0"⟹", even if there are no rows left: count gives 0"
+", y sum, avg, min o max dan NULL."⟹", and sum, avg, min or max give NULL."
+": ahora, y no antes, se calculan las columnas pedidas, fila a fila. " + (vis === 1 ? "Queda " : "Quedan ") + cols(vis)⟹": only now does PostgreSQL calculate the columns you asked for, row by row. That leaves " + cols(vis)
+" Las funciones con " + codigo("WITHIN GROUP (ORDER BY …)") + " ordenan antes las filas que resumen: la mediana, los percentiles y la moda necesitan ese orden para encontrar su valor."⟹" The functions with " + codigo("WITHIN GROUP (ORDER BY …)") + " first sort the rows they summarize: the median, the percentiles and the mode need that order to find their value."
+" Pero ahora hay más filas que antes: de " + previa.total + " salen " + e.total + ". Una función del SELECT devuelve varios valores para una misma fila, y cada valor sale en una fila propia, con el resto de la fila repetido."⟹" But now there are more rows than before: " + num(previa.total) + (previa.total === 1 ? " has" : " have") + " become " + num(e.total) + ". A function in the SELECT returns several values for the same row, and each value comes out in a row of its own, with the rest of the row repeated."
+enSel.map(codigo).join(" y ") + (enSel.length === 1 ? " es una función propia" : " son funciones propias") + ": para cada fila, PostgreSQL ejecuta su cuerpo con los valores de esa fila."⟹enLista(enSel.map(codigo)) + (enSel.length === 1 ? " is a function of our own" : " are functions of our own") + ": for each row, PostgreSQL runs " + (enSel.length === 1 ? "its body" : "their bodies") + " with the values in that row."
+": de cada grupo de filas con " + (e.en.length === 1 ? "el mismo " + e.en[0] : "las mismas " + e.en.join(", ")) +⟹": of each group of rows with the same " + enLista(e.en) +
+", se queda solo con la primera, la que el ORDER BY ha puesto delante. Las demás no tienen por qué ser iguales: se pierden igual. De " + (previa ? previa.total : "?") + " quedan " + e.total + "." :⟹", it keeps only the first one, the one the ORDER BY has put at the front. The others don't have to be equal to it: they are lost all the same. Of " + (previa ? filas(previa.total) : "?") + ", " + num(e.total) + (e.total === 1 ? " is" : " are") + " left." :
+": quita las filas repetidas. De " + (previa ? previa.total : "?") + " quedan " + e.total + "."⟹": removes the repeated rows. Of " + (previa ? filas(previa.total) : "?") + ", " + num(e.total) + (e.total === 1 ? " is" : " are") + " left."
+": ordena las filas. Hasta ahora, su orden no estaba garantizado."⟹": sorts the rows. Until now, their order wasn't guaranteed."
+" Va al final y ordena el resultado entero, no solo la última consulta."⟹" It goes at the end and sorts the whole result, not just the last query."
+", el ORDER BY va antes de quitar filas: decide cuál es la primera de cada grupo con " +⟹", the ORDER BY comes before any rows are removed: it decides which one is first in each group with the same " +
+(e.distinto_en.length === 1 ? "el mismo " + e.distinto_en[0] : "las mismas " + e.distinto_en.join(", ")) + ". Al lado, la que se queda."⟹enLista(e.distinto_en) + ". Next to each row, whether it stays."
+" Para ordenar, un NULL cuenta como mayor que cualquier valor: va al final de menor a mayor y al principio con DESC."⟹" For sorting, a NULL counts as larger than any value: from smallest to largest it goes last, and with DESC it goes first."
+": se queda con " + filas(e.total) + " de " + (previa ? previa.total : "?") + "."⟹": keeps " + num(e.total) + " of " + (previa ? filas(previa.total) : "?") + "."
+" Es el resultado: debajo, lo que escribe psql."⟹" This is the result: below is what psql writes."
+# ── DO: las pruebas del capítulo 23 ──
+" ejecuta un bloque de PL/pgSQL, el lenguaje de procedimientos de PostgreSQL, una sola vez y sin guardarlo. "⟹" runs a block of PL/pgSQL, PostgreSQL's procedural language, just once and without storing it. "
+"Un " + codigo("ASSERT") + " no se cumple, el de la línea " + ctx[1] + " del bloque, contando desde el " + codigo("$$") + (enPrograma ? " (la " + enPrograma + " del programa)" : "") + ": su condición es falsa, o NULL. PL/pgSQL para el bloque ahí, sin mirar lo que viene detrás, y da un error con el mensaje del "⟹"An " + codigo("ASSERT") + " fails, the one on line " + ctx[1] + " of the block, counting from the " + codigo("$$") + (enPrograma ? " (line " + enPrograma + " of the program)" : "") + ": its condition is false, or NULL. PL/pgSQL stops the block there, without looking at what comes next, and raises an error with the message of the "
+" Es el mensaje de siempre, porque ese " + codigo("ASSERT") + " no tiene uno propio."⟹" It is the default message, because that " + codigo("ASSERT") + " doesn't have one of its own."
+" psql escribe el error y un " + codigo("CONTEXT") + " que dice dónde ha saltado. <b>La prueba falla.</b>"⟹" psql writes the error and a " + codigo("CONTEXT") + " that says where it was raised. <b>The test fails.</b>"
+"La instrucción que debía fallar no ha fallado, así que el bloque ha seguido hasta " + codigo("RAISE EXCEPTION") + ", que da un error a propósito: <b>"⟹"The statement that was supposed to fail hasn't failed, so the block has gone on to the " + codigo("RAISE EXCEPTION") + ", which raises an error on purpose: <b>"
+" El " + codigo("EXCEPTION WHEN " + captura) + " no lo recoge, porque es otro error."⟹" The " + codigo("EXCEPTION WHEN " + captura) + " doesn't catch it, because it is a different error."
+" psql lo escribe con un " + codigo("CONTEXT") + " que dice la línea" + (enPrograma ? ": la " + ctx[1] + " del bloque, la " + enPrograma + " del programa" : "") + ". <b>La prueba falla.</b>"⟹" psql writes it with a " + codigo("CONTEXT") + " that gives the line" + (enPrograma ? ": line " + ctx[1] + " of the block, line " + enPrograma + " of the program" : "") + ". <b>The test fails.</b>"
+"Dentro del bloque, PostgreSQL da un error: <b>" + msg + "</b>. El bloque se para ahí y no cambia nada. psql escribe el error."⟹"Inside the block, PostgreSQL gives an error: <b>" + msg + "</b>. The block stops there and changes nothing. psql writes the error."
+"Dentro, la instrucción que se prueba falla con " + codigo(captura) + ", como debía. El "⟹"Inside it, the statement being tested fails with " + codigo(captura) + ", as it should. The "
+" recoge ese error: deshace lo que había hecho el bloque y termina sin error, así que el " + codigo("RAISE EXCEPTION") + " de después no llega a ejecutarse. psql escribe solo " + codigo("DO") + ": <b>la prueba pasa.</b>"⟹" catches that error: it undoes what the block had done and ends without an error, so the " + codigo("RAISE EXCEPTION") + " that comes next never runs. psql writes only " + codigo("DO") + ": <b>the test passes.</b>"
+"Su " + codigo("ASSERT") + " comprueba una condición" : "Cada uno de sus " + asserts + " " + codigo("ASSERT") + " comprueba una condición")⟹"Its " + codigo("ASSERT") + " checks a condition" : "Each of its " + asserts + " " + codigo("ASSERT") + " statements checks a condition")
+": si es falsa o NULL, el bloque se para con un error. " + (asserts === 1 ? "Se cumple" : "Se cumplen todas") + ", así que no pasa nada: psql escribe solo " + codigo("DO") + ". <b>La prueba pasa.</b>"⟹": if it is false or NULL, the block stops with an error. " + (asserts === 1 ? "It is true" : "They are all true") + ", so nothing happens: psql writes only " + codigo("DO") + ". <b>The test passes.</b>"
+"Termina sin error, y psql escribe " + codigo("DO")⟹"It ends without an error, and psql writes " + codigo("DO")
+# ── Una instrucción que PostgreSQL rechaza ──
+"PostgreSQL rechaza la instrucción: " + esc(p.error.mensaje) + ". No cambia nada" + (tabla ? " en " + tabla : "") + ", y psql escribe el error."⟹"PostgreSQL rejects the statement: " + esc(p.error.mensaje) + ". Nothing changes" + (tabla ? " in " + tabla : "") + ", and psql writes the error."
+" Como hay una transacción abierta, queda <b>rota</b>: PostgreSQL no hará nada más en ella hasta un "⟹" Since there is an open transaction, it is left <b>broken</b>: PostgreSQL won't do anything else in it until a "
+" Es una restricción de <b>exclusión</b>: no deja guardar una fila que choque con otra que ya está. Una clave con " + codigo("WITHOUT OVERLAPS") + " es una de ellas: la misma clave con dos rangos que se solapan, choca."⟹" This is an <b>exclusion</b> constraint: it doesn't allow saving a row that conflicts with one that is already there. A key with " + codigo("WITHOUT OVERLAPS") + " is one of these: the same key with two overlapping ranges is a conflict."
+" Una regla no se puede añadir si alguna fila de la tabla ya la incumple: PostgreSQL las mira todas antes de aceptarla."⟹" A rule can't be added if some row in the table already breaks it: PostgreSQL checks all the rows before accepting it."
+" Una columna calculada tiene que dar siempre lo mismo para la misma fila, y esta expresión depende de algo que cambia, como el día de hoy."⟹" A generated column always has to give the same result for the same row, and this expression depends on something that changes, such as today's date."
+" La vista se creó con " + codigo("WITH CHECK OPTION") + ": no deja guardar a través de ella una fila que ella misma no vería, porque no cumple su WHERE."⟹" The view was created with " + codigo("WITH CHECK OPTION") + ": it doesn't allow saving, through the view, a row that the view itself wouldn't see because it doesn't meet its WHERE."
+" Otros objetos dependen de ella, como una vista que lee de ella o una clave foránea que la señala, y PostgreSQL no deja borrar algo que otros usan. Con " + codigo("CASCADE") + " los borraría también: por eso hay que pensárselo antes."⟹" Other objects depend on it, such as a view that reads from it or a foreign key that points to it, and PostgreSQL doesn't allow dropping something that others use. With " + codigo("CASCADE") + ", it would drop them too: that is why you have to think it over first."
+# ── CREATE: vistas, funciones, tablas e índices ──
+" guarda la consulta con el nombre " + tabla + ": es una <b>vista</b>. No guarda ninguna fila: cada vez que se use " + tabla +⟹" saves the query under the name " + tabla + ": it is a <b>view</b>. It doesn't store any rows: each time " + tabla + " is used" +
+", PostgreSQL ejecutará la consulta con los datos de ese momento. Debajo, lo que da ahora: " + filas(p.despues ? p.despues.total : 0) + " y " +⟹", PostgreSQL will run the query with the data as it is at that moment. Below is what it returns now: " + filas(p.despues ? p.despues.total : 0) + " and " +
+" Con " + codigo("OR REPLACE") + ", cambia la vista que ya había con ese nombre."⟹" With " + codigo("OR REPLACE") + ", it replaces the view that already had that name."
+" Con " + codigo("WITH CHECK OPTION") + ", además, no dejará guardar a través de ella una fila que no cumpla su WHERE."⟹" And with " + codigo("WITH CHECK OPTION") + ", it won't allow saving, through the view, a row that doesn't meet its WHERE."
+" psql escribe "⟹" psql writes "
+". psql escribe "⟹". psql writes "
+" Con " + codigo(⟹" With " + codigo(
+": con " + codigo(⟹": with " + codigo(
+" cambia la función " + codigo(fn[1]) + " que ya había por esta otra, con el mismo nombre y los mismos parámetros. Desde ahora, todas las consultas que la usan usan la nueva, sin tocarlas."⟹" replaces the function " + codigo(fn[1]) + " that was already there with this one, with the same name and the same parameters. From now on, every query that uses it uses the new one, without having to be changed."
+" guarda la función " + codigo(fn[1]) + (params.length ? ", con " + (params.length === 1 ? "el parámetro " : "los parámetros ") + params.map(codigo).join(" y ") : "") +⟹" stores the function " + codigo(fn[1]) + (params.length ? ", with " + (params.length === 1 ? "the parameter " : "the parameters ") + enLista(params.map(codigo)) : "") +
+": un cálculo con nombre. No ejecuta nada todavía: se ejecutará cada vez que una consulta la use, con los valores que se le den."⟹": a calculation with a name. Nothing runs yet: the function will run each time a query uses it, with the values it is given."
+" Devuelve una tabla, así que se usará en el FROM, como una tabla con parámetros."⟹" It returns a table, so it will be used in the FROM, like a table with parameters."
+" promete que con los mismos valores da siempre lo mismo."⟹" promises that, with the same values, it always gives the same result."
+" dice que lee datos: dentro de una consulta da siempre lo mismo, pero puede cambiar si cambian las tablas."⟹" says that it reads data: within one query it always gives the same result, but the result can change if the tables change."
+" guarda el resultado de la consulta como una tabla nueva, " + tabla + ": " + filas(p.despues.total) + " y " +⟹" saves the result of the query as a new table, " + tabla + ": " + filas(p.despues.total) + " and " +
+". Desde ahora es una tabla más: si cambian las tablas de las que sale, ella no se entera. psql escribe " + codigo(p.estado) + ", las filas que ha guardado."⟹". From now on it is a table like any other: if the tables it comes from change, it doesn't notice. psql writes " + codigo(p.estado) + ", with the number of rows it has saved."
+" crea el índice " + codigo(ix[2]) + " sobre " + codigo(ix[3]) + ": una estructura aparte, ordenada por "⟹" creates the index " + codigo(ix[2]) + " on " + codigo(ix[3]) + ": a separate structure, sorted by "
+", que guarda para cada valor dónde están sus filas. No cambia ninguna fila de la tabla, pero ocupa sitio, y desde ahora cada cambio en la tabla tiene que cambiar también el índice. psql escribe "⟹", which stores, for each value, where its rows are. It doesn't change any row in the table, but it takes up space, and from now on changing the table takes extra work, to keep the index up to date. psql writes "
+"<code>CREATE TABLE</code> crea la tabla " + tabla + ", con " +⟹"<code>CREATE TABLE</code> creates the table " + tabla + ", with " +
+" y ninguna fila. Cada columna tiene un tipo, y PostgreSQL no dejará guardar en ella un valor de otro tipo."⟹" and no rows. Each column has a type, and PostgreSQL won't allow a value of another type to be saved in it."
+# ── INSERT ──
+" guarda " + de(n, "fila", "filas") + " a través de la vista " + tabla + ": " + (n === 1 ? "la guarda" : "las guarda") + " en " + p.vista_de.map(codigo).join(" y ") +⟹" saves " + filas(n) + " through the view " + tabla + ": it saves " + (n === 1 ? "it" : "them") + " in " + enLista(p.vista_de.map(codigo)) +
+", la tabla de la que sale. Pero la vista sigue con " + filas(p.despues ? p.despues.total : 0) + ": la fila nueva no cumple el WHERE de la vista, y desde ella no se ve. psql escribe "⟹", the table the view comes from. But the view still has " + filas(p.despues ? p.despues.total : 0) + ": " + (n === 1 ? "the new row doesn't" : "the new rows don't") + " meet the view's WHERE, and can't be seen from it. psql writes "
+"<code>INSERT</code> añade " + de(n, "fila", "filas") + " a " + tabla + ", en color. Ahora tiene "⟹"<code>INSERT</code> adds " + filas(n) + " to " + tabla + (n ? ", in color" : "") + ". It now has "
+" es una vista: la fila se guarda en " + p.vista_de.map(codigo).join(" y ") + ", la tabla de la que sale."⟹" is a view: " + (n === 1 ? "the row is" : "the rows are") + " saved in " + enLista(p.vista_de.map(codigo)) + ", the table it comes from."
+", cada fila que chocaría con la clave (una que ya está, o una que acaba de entrar en esta misma instrucción) se salta, sin error."⟹", each row whose key is already taken (by a row that was already there, or by one that has just gone in with this same statement) is skipped, without an error."
+" Un " + codigo("NULL") + " escrito en los " + codigo("VALUES") + " es un valor más: deja esa casilla vacía." : " Las columnas que no se dan quedan en NULL."⟹" A " + codigo("NULL") + " written in the " + codigo("VALUES") + " is just another value: it leaves that cell empty." : " The columns that aren't given are left as NULL."
+": el último número son las filas añadidas (el 0 de en medio es de versiones antiguas y ya no significa nada)."⟹": the last number is how many rows were added (the 0 in the middle comes from old versions and no longer means anything)."
+# ── UPDATE y DELETE ──
+"cambiar" : "borrar"⟹"change" : "delete"
+"Sin <code>WHERE</code>, la instrucción va a " + verbo + " <b>todas</b> las filas de " + tabla + ": " + p.antes.total + "."⟹"Without <code>WHERE</code>, the statement is going to " + verbo + " <b>all</b> the rows in " + tabla + ": " + num(p.antes.total) + "."
+": primero se buscan las filas que hay que " + verbo + ", como en un SELECT. La condición es verdadera en " +⟹": first, PostgreSQL looks for the rows to " + verbo + ", as in a SELECT. The condition is true for " +
+si + " de " + p.antes.total + "." + (nulos ? " Donde da NULL, la fila no se toca: NULL no es verdadero." : "")⟹num(si) + " of " + num(p.antes.total) + "." + (nulos ? " Where it gives NULL, the row isn't touched: NULL isn't true." : "")
+": cambia " + (n === 1 ? "esa fila" : "esas " + filas(n)) + ". En color, lo que ha cambiado; las demás filas siguen igual."⟹": changes " + (n === 1 ? "that row" : "those " + filas(n)) + ". What has changed is in color; the other rows stay the same."
+" Y cambia también " + [...solas].map(codigo).join(" y ") + ", que el " + codigo("SET") + " no nombra: " + (solas.size === 1 ? "es una columna calculada, y" : "son columnas calculadas, y") + " PostgreSQL la vuelve a calcular con la fila nueva."⟹" " + enLista([...solas].map(codigo)) + (solas.size === 1 ? " changes too, although the " : " change too, although the ") + codigo("SET") + (solas.size === 1 ? " doesn't mention it: it is a generated column, and PostgreSQL calculates it" : " doesn't mention them: they are generated columns, and PostgreSQL calculates them") + " again with the new row."
+" es una vista: el cambio se hace en " + p.vista_de.map(codigo).join(" y ") + ", la tabla de la que sale, y la vista lo ve porque lee de ella."⟹" is a view: the change is made in " + enLista(p.vista_de.map(codigo)) + ", the table it comes from, and the view sees the change because it reads from that table."
+(n === 1 ? "Se borra esa fila" : "Se borran esas " + filas(n)) + ": " + tabla + (quedan ? " se queda con " + filas(quedan) : " se queda vacía, sin ninguna fila")⟹(n === 1 ? "That row is deleted" : "Those " + filas(n) + " are deleted") + ": " + tabla + (quedan ? " is left with " + filas(quedan) : " is left empty, with no rows")
+" Pero además " + (otras === 1 ? "cambia otra fila, en color: señalaba" : "cambian otras " + filas(otras) + ", en color: señalaban") + " a la que se ha borrado, y su clave foránea dice qué hacer entonces"⟹" But " + (otras === 1 ? "another row changes too, in color: it" : num(otras) + " other rows change too, in color: they") + " pointed to " + (n === 1 ? "the deleted row" : "the deleted rows") + ", and " + (otras === 1 ? "its" : "their") + " foreign key says what to do in that case"
+", poner NULL" : "") + ". psql no lo cuenta: "⟹", put NULL" : "") + ". psql doesn't mention it: "
+# ── EXPLAIN ──
+" Aquí, el paso que más se repite se hace " + (vueltas >= 10000 ? String(vueltas).replace(/\B(?=(\d{3})+(?!\d))/g, " ") : String(vueltas)) + " veces ("⟹" Here, the step that is repeated the most runs " + num(vueltas) + " times ("
+" Aquí, cada paso se hace una sola vez ("⟹" Here, each step runs just once ("
+"Otra vez " + codigo("EXPLAIN ANALYZE") + ": ejecuta la consulta y escribe su plan con lo que pasó de verdad."⟹codigo("EXPLAIN ANALYZE") + " again: it runs the query and writes its plan with what really happened."
+"Con " + codigo("ANALYZE") + ", " + codigo("EXPLAIN") + " sí ejecuta la consulta, y en cada paso del plan escribe lo que pasó de verdad: " + codigo("actual rows") +⟹"With " + codigo("ANALYZE") + ", " + codigo("EXPLAIN") + " does run the query, and at each step of the plan it writes what really happened: " + codigo("actual rows") +
+" son las filas que salieron de ese paso, y " + codigo("loops") + " cuántas veces se hizo. psql lo escribe debajo, y se lee de las líneas más metidas hacia fuera."⟹" is the number of rows that came out of that step, and " + codigo("loops") + " is how many times it ran. psql writes it below, and you read it from the most indented lines outward."
+" Sin " + codigo("COSTS OFF") + ", cada paso lleva además lo que el planificador esperaba antes de empezar: " +⟹" Without " + codigo("COSTS OFF") + ", each step also shows what the planner expected before starting: " +
+", su cálculo del coste, y " + codigo("rows") + ", las filas que creía que saldrían. Se compara con " + codigo("actual rows")⟹", its estimate of the cost, and " + codigo("rows") + ", the number of rows it thought would come out. Compare it with " + codigo("actual rows")
+"<code>EXPLAIN</code> no ejecuta la consulta: enseña su <b>plan</b>, el camino que va a seguir PostgreSQL para encontrar las filas. psql lo escribe debajo, y se lee de las líneas más metidas hacia fuera."⟹"<code>EXPLAIN</code> doesn't run the query: it shows its <b>plan</b>, the route PostgreSQL is going to take to find the rows. psql writes it below, and you read it from the most indented lines outward."
+" En el plan no sale " + p.vistas.map(codigo).join(" ni ") + ": es una vista, y PostgreSQL la cambia por su consulta antes de planear. Por eso salen las tablas de las que lee."⟹" " + enLista(p.vistas.map(codigo)) + (p.vistas.length === 1 ? " doesn't appear in the plan: it is a view, and PostgreSQL replaces it with its query before planning. That is why you see the tables it reads from." : " don't appear in the plan: they are views, and PostgreSQL replaces them with their queries before planning. That is why you see the tables they read from.")
+# ── ALTER TABLE ──
+tabla ? " a " + tabla : ""⟹tabla ? " to " + tabla : ""
+" le pone" + en + " una regla" + (m[1] ? ", " + codigo(m[1]) : "") + ": una condición que PostgreSQL mirará en cada fila que se guarde. "⟹" adds a rule" + (m[1] ? ", " + codigo(m[1]) + "," : "") + en + ": a condition that PostgreSQL will check in every row that is saved. "
+"Con " + codigo("NOT VALID") + ", no mira las filas que ya hay: solo las que se guarden a partir de ahora."⟹"With " + codigo("NOT VALID") + ", it doesn't check the rows that are already there: only those saved from now on."
+"Antes de aceptarla, comprueba que la cumplen todas las filas que ya hay. No cambia ninguna."⟹"Before accepting it, PostgreSQL checks that all the rows already there meet it. It doesn't change any of them."
+{ "SET NULL": "poner NULL en las filas que la señalan", "SET DEFAULT": "poner su valor por defecto en las filas que la señalan",⟹{ "SET NULL": "will put NULL in the rows that point to it", "SET DEFAULT": "will put the default value in the rows that point to it",
+"CASCADE": "borrar también las filas que la señalan", "RESTRICT": "no dejarlo, sin esperar", "NO ACTION": "no dejarlo" }⟹"CASCADE": "will also delete the rows that point to it", "RESTRICT": "won't allow it, and won't wait to check", "NO ACTION": "won't allow it" }
+" le pone" + en + " una clave foránea" + (m[1] ? ", " + codigo(m[1]) : "") + ". Comprueba que las filas que ya hay la cumplen; no cambia ninguna."⟹" adds a foreign key" + (m[1] ? ", " + codigo(m[1]) + "," : "") + en + ". It checks that the rows already there meet it; it doesn't change any of them."
+", lo que hará al borrar una fila señalada es " + que + "."⟹", when a row that others point to is deleted, PostgreSQL " + que + "."
+" le añade" + en + " la columna " + codigo(m[1]) + ", <b>calculada</b>: PostgreSQL la saca de las otras columnas de la misma fila, y nadie puede escribirla a mano. "⟹" adds the column " + codigo(m[1]) + en + ", a <b>generated</b> column: PostgreSQL works it out from the other columns of the same row, and nobody can write it by hand. "
+"Con " + codigo("STORED") + ", la calcula al guardar cada fila y la guarda." : "Sin " + codigo("STORED") + ", es virtual: no se guarda, se calcula cada vez que se lee."⟹"With " + codigo("STORED") + ", PostgreSQL calculates it when it saves each row, and stores it." : "Without " + codigo("STORED") + ", it is virtual: it isn't stored, but calculated each time it is read."
+" le cambia el nombre a la tabla " + codigo(m[1]) + ": desde ahora se llama " + codigo(m[2]) + ". Las filas, las columnas, las reglas y las claves foráneas que la señalan siguen con ella. El nombre " +⟹" renames the table " + codigo(m[1]) + ": from now on it is called " + codigo(m[2]) + ". The rows, the columns, the rules and the foreign keys that point to it stay with it. The name " +
+" queda libre. psql escribe "⟹" is free again. psql writes "
+" le quita" + en + " la columna " + codigo(m[1]) + ", con todos sus valores. Las filas siguen ahí, con una columna menos. psql escribe "⟹" removes the column " + codigo(m[1]) + (tabla ? " from " + tabla : "") + ", with all its values. The rows are still there, with one column fewer. psql writes "
+" le quita" + en + " la regla " + codigo(m[1]) + ". No cambia ninguna fila: desde ahora, esa regla ya no se mira. psql escribe "⟹" removes the rule " + codigo(m[1]) + (tabla ? " from " + tabla : "") + ". It doesn't change any row: from now on, that rule is no longer checked. psql writes "
+" comprueba ahora todas las filas de " + tabla + " con la regla " + codigo(m[1]) + ", que se añadió con "⟹" now checks all the rows in " + tabla + " against the rule " + codigo(m[1]) + ", which was added with "
+". Todas la cumplen: desde ahora, la regla vale para la tabla entera. psql escribe "⟹". They all meet it: from now on, the rule holds for the whole table. psql writes "
+" dice que la regla " + codigo(m[1]) + " <b>se puede aplazar</b>: dentro de una transacción, se podrá pedir que no se mire hasta el "⟹" says that the rule " + codigo(m[1]) + " <b>can be deferred</b>: inside a transaction, you will be able to ask PostgreSQL not to check it until the "
+". Si nadie lo pide, se sigue mirando en cada instrucción. psql escribe "⟹". If nobody asks, it is still checked at every statement. psql writes "
+"<code>ALTER TABLE</code> cambia cómo es la tabla" + (tabla ? " " + tabla : "") + ": sus columnas o sus reglas. No toca ninguna fila. psql escribe "⟹"<code>ALTER TABLE</code> changes what the table " + (tabla ? tabla + " " : "") + "is like: its columns or its rules. It doesn't touch any row. psql writes "
+# ── SET, ANALYZE y las transacciones ──
+" aplaza la regla " + codigo(m[1]) + " en esta transacción: no se mirará en cada instrucción, sino al " + codigo("COMMIT")⟹" defers the rule " + codigo(m[1]) + " in this transaction: it won't be checked at every statement, but at the " + codigo("COMMIT")
+" le pide a PostgreSQL una estadística más sobre " + codigo(c[4]) + ", " + codigo(c[1]) + ": cuánto depende una columna de la otra entre " +⟹" asks PostgreSQL for one more statistic about " + codigo(c[4]) + ", " + codigo(c[1]) + ": how much one column depends on the other, for " +
+c[3].split(/\s*,\s*/).map(codigo).join(" y ") + ". Todavía no ha medido nada: lo medirá el próximo " + codigo("ANALYZE")⟹enLista(c[3].split(/\s*,\s*/).map(codigo)) + ". It hasn't measured anything yet: that is for the next " + codigo("ANALYZE")
+" cambia un ajuste del servidor, solo para esta sesión: " + codigo(c[1]) + " pasa a valer "⟹" changes a server setting, only for this session: " + codigo(c[1]) + " is now "
+" es la memoria que puede usar cada paso que ordena o prepara una tabla hash; si no le basta, usa el disco. Por defecto son 4MB."⟹" is the memory available to each step that sorts or builds a hash table; if it isn't enough, the step uses the disk. The default is 4MB."
+" devuelve " + codigo(c[1]) + " a su valor de siempre. psql escribe "⟹" sets " + codigo(c[1]) + " back to its usual value. psql writes "
+" mira las filas de " + (t ? codigo(t) : "la base de datos") + " y guarda sus <b>estadísticas</b>: cuántas filas hay, cuántos valores distintos tiene cada columna, cuáles se repiten más. "⟹" looks at the rows in " + (t ? codigo(t) : "the database") + " and saves their <b>statistics</b>: how many rows there are, how many different values each column has, which ones are repeated the most. "
+"Con ellas, el planificador calcula cuántas filas saldrán de cada paso. No cambia ninguna fila."⟹"With them, the planner estimates how many rows will come out of each step. It doesn't change any row."
+" Esta vez mide también la estadística que se le pidió con "⟹" This time it also measures the statistic it was asked for with "
+"<code>BEGIN</code> abre una transacción: desde aquí, los cambios son provisionales hasta un <code>COMMIT</code>, que los guarda, o un <code>ROLLBACK</code>, que los deshace."⟹"<code>BEGIN</code> opens a transaction: from here on, the changes are provisional until a <code>COMMIT</code>, which saves them, or a <code>ROLLBACK</code>, which undoes them."
+"<code>ROLLBACK</code> deshace todo lo hecho desde el <code>BEGIN</code>, como si no hubiera pasado nada."⟹"<code>ROLLBACK</code> undoes everything done since the <code>BEGIN</code>, as if nothing had happened."
+" También los cambios en las tablas: en PostgreSQL, un " + codigo("ALTER TABLE") + " o un " + codigo("CREATE") + " van dentro de la transacción, como un " + codigo("INSERT")⟹" That includes the changes to the tables themselves: in PostgreSQL, an " + codigo("ALTER TABLE") + " or a " + codigo("CREATE") + " is part of the transaction, like an " + codigo("INSERT")
+" Con una transacción rota, es lo único que se puede hacer."⟹" With a broken transaction, it is the only thing you can do."
+"<code>COMMIT</code> guarda para siempre todo lo hecho desde el <code>BEGIN</code>."⟹"<code>COMMIT</code> saves everything done since the <code>BEGIN</code> for good."
+" Antes, mira las reglas aplazadas con la base de datos tal como queda: ahora se cumplen."⟹" Before that, it checks the deferred rules against the database as it now stands: this time, they are met."
+"PostgreSQL ejecuta la instrucción. psql escribe "⟹"PostgreSQL runs the statement. psql writes "
+# ── La ventana de psql y los mandos ──
+(psql aún no ha escrito nada)⟹(psql hasn\'t written anything yet)
+"Pulsa <b>Paso ▶</b> para ejecutar la primera instrucción."⟹"Press <b>Step ▶</b> to run the first statement."
+"instrucción " + (paso.i + 1) + " · " + (l1 === l2 ? "línea " + l1 : "líneas " + l1⟹"statement " + (paso.i + 1) + " · " + (l1 === l2 ? "line " + l1 : "lines " + l1
+"paso " + (n + 1) + " de "⟹"step " + (n + 1) + " of "
+"Reproducir"⟹"Play"
+"Pausa"⟹"Pause"

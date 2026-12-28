@@ -50,16 +50,16 @@ Indexes:
  Marc  | Marc
 (2 rows)
 
- name  | redondeada 
--------+------------
- Lucía |          9
- Marc  |          6
- Aisha |          9
- Pau   |          5
- Elena |          7
- Hugo  |          6
- Nora  |           
- Iker  |          7
+ name  | rounded 
+-------+---------
+ Lucía |       9
+ Marc  |       6
+ Aisha |       9
+ Pau   |       5
+ Elena |       7
+ Hugo  |       6
+ Nora  |        
+ Iker  |       7
 (8 rows)
 
  ?column? |      ?column?      | ?column? 
@@ -67,7 +67,7 @@ Indexes:
         2 | 2.5000000000000000 |        2
 (1 row)
 
-        frase        
+      sentence       
 ---------------------
  Lucía tiene 17 años
  Marc tiene 18 años

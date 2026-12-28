@@ -1,46 +1,46 @@
 ---
 title: Mirar y ver · SQL
-subtitle: cómo piensa tu código
+subtitle: how your code thinks
 ---
 
-Un libro para aprender SQL viendo cómo piensa cada consulta: etapa a etapa, con la tabla a la vista. Es el séptimo de la colección, después de los de Python, R, Julia, SageMath, Lean 4 y MATLAB, y está hecho con el mismo método. Cada idea parte de una situación cotidiana, se construye con código y se comprueba visualizando la ejecución.
+A book for learning SQL by watching how each query thinks: stage by stage, with the table in view. (*Mirar y ver* is Spanish for “to look and to see”.) It is the seventh in the collection, after the ones on Python, R, Julia, SageMath, Lean 4 and MATLAB, and it is made with the same method. Each idea starts from an everyday situation, is built with code and is checked by watching it run.
 
-SQL no se parece a los otros lenguajes de la colección. En Python o en MATLAB le dices al ordenador **cómo** hacer las cosas, paso a paso. En SQL le dices **qué** quieres: «los nombres de los alumnos mayores de edad, ordenados». La base de datos decide cómo conseguirlo. Por eso este libro no enseña líneas que se ejecutan una detrás de otra, sino algo que casi nunca se ve: el orden en que la base de datos hace de verdad cada parte de la consulta, y la tabla que hay después de cada una.
+SQL isn't like the other languages in the collection. In Python or MATLAB you tell the computer **how** to do things, step by step. In SQL you tell it **what** you want: “the names of the students who are 18 or older, in order”. The database decides how to get it. That is why this book doesn't show lines that run one after another, but something you hardly ever see: the order in which the database really does each part of the query, and the table there is after each one.
 
-Todo el libro usa **PostgreSQL**, la base de datos libre más completa, y el SQL estándar que comparte con las demás.
+The whole book uses **PostgreSQL**, the most complete of the free databases, and the standard SQL it shares with the others.
 
-## Un libro, dos rutas
+## One book, two routes
 
-Como los programas del IB con su nivel medio y su nivel superior, este libro tiene **dos rutas** que conviven en las mismas páginas.
+Like the IB programs, with their standard level and their higher level, this book has **two routes** that live side by side on the same pages.
 
-- La **ruta base** es la que sigue todo el mundo: la idea con un ejemplo hecho, la consulta visualizada etapa a etapa y los ejercicios. Sirve para clase y para aprender solo.
-- Los apartados **A fondo** llevan una cápsula negra. Cuentan cómo funciona PostgreSQL por dentro y cómo se trabaja con él como profesional. Se pueden saltar sin perder el hilo.
+- The **core route** is the one everyone follows: the idea with a worked example, the query shown stage by stage and the exercises. It works for class and for learning on your own.
+- The **In depth** sections carry a black label. They explain how PostgreSQL works inside and how professionals work with it. You can skip them without losing the thread.
 
-Elige aquí tu ruta. La elección se recuerda en todo el libro, y puedes cambiarla cuando quieras desde cualquier capítulo.
+Choose your route here. The whole book remembers your choice, and you can change it whenever you like from any chapter.
 
 ```{anywidget} ./widgets/rutas.mjs
 {}
 ```
 
-## Lo que hay ahora
+## What is in it
 
-El libro está completo. Puedes leer [Cómo leer este libro](capitulos/00-como-leer.md) y la primera parte entera, [Una tabla y SELECT](capitulos/01-select.md), [Filtrar con WHERE y el NULL](capitulos/02-where.md), [Ordenar, limitar y calcular columnas](capitulos/03-ordenar.md), [Agrupar](capitulos/04-agrupar.md) y [Crear tablas y cambiar datos](capitulos/05-cambiar.md), y la segunda, también entera: [Claves y relaciones](capitulos/06-claves.md), [JOIN por dentro](capitulos/07-join.md), [LEFT JOIN y lo que falta](capitulos/08-left-join.md), [Subconsultas y EXISTS](capitulos/09-subconsultas.md) y [UNION, INTERSECT, EXCEPT](capitulos/10-conjuntos.md), y la tercera, también entera: [WITH y consultas recursivas](capitulos/11-with.md), [Funciones de ventana](capitulos/12-ventanas.md), [Fechas y horas](capitulos/13-fechas.md), [Texto y expresiones regulares](capitulos/14-texto.md), [Limpiar datos sucios](capitulos/15-limpiar.md) y [Estadística en SQL](capitulos/16-estadistica.md), y la cuarta, también entera: [El orden en que se ejecuta una consulta](capitulos/17-orden.md), [Índices y `EXPLAIN`](capitulos/18-indices.md), [Transacciones y aislamiento](capitulos/19-transacciones.md), [Restricciones e integridad](capitulos/20-restricciones.md) y [Diseñar tablas: normalización](capitulos/21-normalizacion.md), y la quinta, también entera: [Vistas y funciones](capitulos/22-vistas.md), [Probar una base de datos](capitulos/23-pruebas.md), [SQL desde Python y R](capitulos/24-python-r.md) y [Rendimiento](capitulos/25-rendimiento.md), y los dos proyectos, [Analizar datos abiertos reales](capitulos/26-proyecto-datos.md) y [Diseñar la base de datos de una academia](capitulos/27-proyecto-academia.md). También puedes abrir el [laboratorio](capitulos/laboratorio.md), con PostgreSQL de verdad dentro del navegador, para escribir y ejecutar tus propias consultas. El plan completo (en negrita, lo que ya está escrito):
+The book is complete. You can read [How to read this book](chapters/00-how-to-read.md) and all of Part I: [A table and SELECT](chapters/01-select.md), [Filtering with WHERE, and NULL](chapters/02-where.md), [Sorting, limiting and computing columns](chapters/03-sorting.md), [Grouping](chapters/04-grouping.md) and [Creating tables and changing data](chapters/05-changing-data.md). Part II is complete too: [Keys and relationships](chapters/06-keys.md), [JOIN from the inside](chapters/07-join.md), [LEFT JOIN and what is missing](chapters/08-left-join.md), [Subqueries and EXISTS](chapters/09-subqueries.md) and [UNION, INTERSECT, EXCEPT](chapters/10-set-operations.md). So is Part III: [WITH and recursive queries](chapters/11-with.md), [Window functions](chapters/12-window-functions.md), [Dates and times](chapters/13-dates.md), [Text and regular expressions](chapters/14-text.md), [Cleaning messy data](chapters/15-cleaning.md) and [Statistics in SQL](chapters/16-statistics.md). So is Part IV: [The order in which a query runs](chapters/17-execution-order.md), [Indexes and `EXPLAIN`](chapters/18-indexes.md), [Transactions and isolation](chapters/19-transactions.md), [Constraints and integrity](chapters/20-constraints.md) and [Designing tables: normalization](chapters/21-normalization.md). And so is Part V: [Views and functions](chapters/22-views.md), [Testing a database](chapters/23-testing.md), [SQL from Python and R](chapters/24-python-and-r.md) and [Performance](chapters/25-performance.md). To finish, there are two projects: [Analyzing real open data](chapters/26-open-data-project.md) and [Designing an academy's database](chapters/27-academy-project.md). You can also open the [lab](chapters/lab.md), with real PostgreSQL inside the browser, to write and run your own queries. The full plan:
 
-| Parte | Capítulos |
+| Part | Chapters |
 |---|---|
-| I · Primeros pasos | **Una tabla y `SELECT`** · **Filtrar con `WHERE` y el `NULL`** · **Ordenar, limitar y calcular columnas** · **Agrupar: `COUNT`, `SUM`, `GROUP BY`** · **Crear tablas y cambiar datos** |
-| II · Varias tablas | **Claves y relaciones** · **`JOIN` por dentro** · **`LEFT JOIN` y lo que falta** · **Subconsultas y `EXISTS`** · **`UNION`, `INTERSECT`, `EXCEPT`** |
-| III · Analizar datos | **`WITH` y consultas recursivas** · **Funciones de ventana** · **Fechas y horas** · **Texto y expresiones regulares** · **Limpiar datos sucios** · **Estadística en SQL** |
-| IV · El motor por dentro | **El orden en que se ejecuta una consulta** · **Índices y `EXPLAIN`** · **Transacciones y aislamiento** · **Restricciones e integridad** · **Diseñar tablas: normalización** |
-| V · Trabajar como profesional | **Vistas y funciones** · **Probar una base de datos** · **SQL desde Python y R** · **Rendimiento** |
-| Proyectos | **Analizar datos abiertos reales** · **Diseñar la base de datos de una academia** |
+| I · First steps | **A table and `SELECT`** · **Filtering with `WHERE`, and `NULL`** · **Sorting, limiting and computing columns** · **Grouping: `COUNT`, `SUM`, `GROUP BY`** · **Creating tables and changing data** |
+| II · Several tables | **Keys and relationships** · **`JOIN` from the inside** · **`LEFT JOIN` and what is missing** · **Subqueries and `EXISTS`** · **`UNION`, `INTERSECT`, `EXCEPT`** |
+| III · Analyzing data | **`WITH` and recursive queries** · **Window functions** · **Dates and times** · **Text and regular expressions** · **Cleaning messy data** · **Statistics in SQL** |
+| IV · Inside the engine | **The order in which a query runs** · **Indexes and `EXPLAIN`** · **Transactions and isolation** · **Constraints and integrity** · **Designing tables: normalization** |
+| V · Working like a professional | **Views and functions** · **Testing a database** · **SQL from Python and R** · **Performance** |
+| Projects | **Analyzing real open data** · **Designing an academy's database** |
 
-:::{note} Cómo citar este libro
-Chanes Espigares, A. (2026). *Mirar y ver · SQL · cómo piensa tu código* (versión 0.1.0). AC Institut. [https://doi.org/10.5281/zenodo.25642293](https://zenodo.org/records/25642293)
+:::{note} How to cite this book
+Chanes Espigares, A. (2026). *Mirar y ver · SQL · cómo piensa tu código* (version 0.1.0). AC Institut. [https://doi.org/10.5281/zenodo.25642293](https://zenodo.org/records/25642293)
 
-Esa versión está guardada en Zenodo y no cambia. Para recomendar el libro, usa [https://doi.org/10.5281/zenodo.25642292](https://zenodo.org/records/25642292), que lleva siempre a la última.
+That reference is for the original Spanish edition; you're reading its English translation. The version cited is stored on Zenodo and doesn't change. To recommend the book, use [https://doi.org/10.5281/zenodo.25642292](https://zenodo.org/records/25642292), which always leads to the latest one.
 :::
 
-:::{note} Licencia
-Texto, diagramas, diseño y laboratorio: [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es) © Antonio Chanes Espigares. Además, los programas de ejemplo del libro y del laboratorio pueden copiarse, modificarse y compartirse libremente para aprender o enseñar.
+:::{note} License
+Text, diagrams, design and lab: [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.en) © Antonio Chanes Espigares. In addition, the example programs in the book and the lab may be freely copied, changed and shared for learning or teaching.
 :::

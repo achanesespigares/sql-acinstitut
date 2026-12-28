@@ -273,13 +273,13 @@ CONTEXT:  PL/pgSQL function inline_code_block line 24 at ASSERT
  Chemistry | 2B    |     3
 (2 rows)
 
- exam | student | class |    day     |         cuando          
+ exam | student | class |    day     |         on_day          
 ------+---------+-------+------------+-------------------------
     2 |       6 | 2A    | 2027-01-27 | [2027-01-27,2027-01-28)
 (1 row)
 
-psql:183: ERROR:  insert or update on table "grades" violates foreign key constraint "grades_student_class_cuando_fkey"
-DETAIL:  Key (student, class, cuando)=(6, 2B, [2027-01-28,2027-01-29)) is not present in table "enrollments".
+psql:183: ERROR:  insert or update on table "grades" violates foreign key constraint "grades_student_class_on_day_fkey"
+DETAIL:  Key (student, class, on_day)=(6, 2B, [2027-01-28,2027-01-29)) is not present in table "enrollments".
 psql:186: ERROR:  insert or update on table "grades" violates foreign key constraint "grades_exam_class_day_fkey"
 DETAIL:  Key (exam, class, day)=(8, 2A, 2027-01-28) is not present in table "exams".
 psql:192: ERROR:  unsupported ON DELETE action for foreign key constraint using PERIOD
@@ -299,6 +299,7 @@ psql:192: ERROR:  unsupported ON DELETE action for foreign key constraint using 
               11
 (1 row)
 
+psql:207: NOTICE:  database "academy_test" does not exist, skipping
  grades 
 --------
      46

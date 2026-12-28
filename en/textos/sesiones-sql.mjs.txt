@@ -1,0 +1,62 @@
+# widgets/sesiones-sql.mjs · una frase por línea: español⟹inglés. Los trozos son del código fuente tal cual, espacios incluidos.
+# ── La plantilla ──
+<span>Programa</span>⟹<span>Program</span>
+<span>Las dos sesiones</span><span>A a la izquierda · B a la derecha</span>⟹<span>The two sessions</span><span>A on the left · B on the right</span>
+<span class="ss-gtit">Lo guardado</span><span>lo que ve quien llega ahora</span>⟹<span class="ss-gtit">Saved data</span><span>what anyone arriving now sees</span>
+aria-label="Paso atrás"⟹aria-label="Previous step"
+>Paso ▶<⟹>Step ▶<
+>Reproducir<⟹>Play<
+>Reiniciar<⟹>Restart<
+"Falta la traza: ejecuta herramientas/trazar.py sobre este programa."⟹"The trace is missing: run herramientas/trazar.py on this program."
+Cargando el visualizador…⟹Loading the viewer…
+"No se ha podido cargar el visualizador ("⟹"The viewer could not be loaded ("
+"Sesión " + s⟹"Session " + s
+"Dos sesiones"⟹"Two sessions"
+"transacciones"⟹"transactions"
+# en los programas, de quién es cada trozo: «-- Session A»
+/^\s*--\s*Sesión\s+([AB])\s*$/⟹/^\s*--\s*Session\s+([AB])\s*$/
+# ── Cómo termina la sesión que esperaba ──
+"Al seguir, hace la cuenta con la fila tal como ha quedado, y la fila nueva no cumple la regla " + codigo("CHECK") + " de la tabla. PostgreSQL la rechaza: "⟹"It does the calculation with the row as it is now, and the new row breaks the table's " + codigo("CHECK") + " rule. PostgreSQL rejects it: "
+"Pero no puede: "⟹"But it can't: "
+"Al seguir, vuelve a mirar el " + codigo("WHERE") + " en la fila tal como ha quedado, y ya no lo cumple: " + codigo(r.tag) + ", no cambia nada."⟹"It checks the " + codigo("WHERE") + " again on the row as it is now, and the row no longer meets it: " + codigo(r.tag) + ", nothing changes."
+"Al seguir, vuelve a mirar el " + codigo("WHERE") + " en la fila tal como ha quedado; la sigue cumpliendo, y la cambia otra vez: "⟹"It checks the " + codigo("WHERE") + " again on the row as it is now; the row still meets it, so it is changed again: "
+"Su " + codigo("SELECT") + " termina y lee la fila tal como ha quedado."⟹"Its " + codigo("SELECT") + " finishes and reads the row as it is now."
+"Su instrucción termina: "⟹"Its statement finishes: "
+# ── La narración de cada paso ──
+"Tiene que <b>esperar</b>: quiere bloquear una fila que la sesión " + otra(s) + " ya tiene bloqueada, y su transacción no ha terminado."⟹"It has to <b>wait</b>: it wants to lock a row that session " + otra(s) + " has already locked, and " + otra(s) + "'s transaction hasn't finished."
+"Tiene que <b>esperar</b>: la sesión " + otra(s) + " ha cambiado o bloqueado esa fila, y su transacción no ha terminado. PostgreSQL no le contesta hasta entonces."⟹"It has to <b>wait</b>: session " + otra(s) + " has changed or locked that row, and " + otra(s) + "'s transaction hasn't finished. PostgreSQL doesn't answer until then."
+"PostgreSQL rechaza la instrucción: "⟹"PostgreSQL rejects the statement: "
+" Con " + codigo(ea.nivel) + ", la sesión no puede cambiar una fila que otra sesión ha cambiado y guardado después de empezar la suya: su foto ya no vale, y tendría que volver a empezar."⟹" With " + codigo(ea.nivel) + ", the session can't change a row that another session has changed and saved since its own transaction began: its snapshot is out of date, and it would have to start over."
+" Después de un error, la transacción está rota: no hará nada más hasta el "⟹" After an error, the transaction is broken: it won't do anything else until the "
+" Las dos sesiones se esperaban la una a la otra, y ninguna podía seguir: PostgreSQL lo detecta y anula la transacción de una."⟹" The two sessions were waiting for each other, and neither could go on: PostgreSQL detects it and cancels the transaction of one of them."
+"Abre una transacción. Desde aquí, sus cambios son provisionales: solo los ve ella, hasta el "⟹"It opens a transaction. From here on, its changes are provisional: only this session sees them, until the "
+" Con " + codigo(/SERIALIZABLE/.test(sql) ? "SERIALIZABLE" : "REPEATABLE READ") + ", toda la transacción verá la base de datos como estaba en su primera consulta."⟹" With " + codigo(/SERIALIZABLE/.test(sql) ? "SERIALIZABLE" : "REPEATABLE READ") + ", the whole transaction will see the database as it was at its first query."
+"Su transacción estaba rota por un error: el " + codigo("COMMIT") + " no guarda nada, la deshace (psql escribe ROLLBACK)."⟹"Its transaction was broken by an error: the " + codigo("COMMIT") + " saves nothing, it undoes the transaction (psql writes ROLLBACK)."
+"Cierra su transacción. No había cambiado ninguna fila, así que no hay nada nuevo que guardar."⟹"It closes its transaction. It hadn't changed any rows, so there is nothing new to save."
+"Confirma: sus cambios quedan guardados, y desde ahora los ve todo el mundo. Suelta sus bloqueos."⟹"It commits: its changes are saved, and from now on everyone sees them. It releases its locks."
+"Deshace todo lo que había hecho desde el " + codigo("BEGIN") + " y suelta sus bloqueos. Lo guardado no cambia."⟹"It undoes everything it had done since the " + codigo("BEGIN") + " and releases its locks. The saved data doesn't change."
+"No cambia ninguna fila: ninguna cumple el " + codigo("WHERE")⟹"It doesn't change any rows: none of them meets the " + codigo("WHERE")
+"Cambia " + (n === 1 ? "1 fila" : n + " filas") + ", pero dentro de su transacción: ella ya ve el cambio, y la sesión " + otra(s) + " sigue viendo lo de antes. Lo guardado todavía no cambia. Y la fila queda <b>bloqueada</b>: nadie más puede cambiarla hasta que esta sesión termine."⟹"It changes " + (n === 1 ? "1 row" : n + " rows") + ", but inside its transaction: this session already sees the change, and session " + otra(s) + " still sees what was there before. The saved data doesn't change yet. And " + (n === 1 ? "the row is" : "the rows are") + " <b>locked</b>: nobody else can change " + (n === 1 ? "it" : "them") + " until this session finishes."
+"Sin " + codigo("BEGIN") + ", cada instrucción es una transacción entera: el cambio se guarda en el acto, y lo guardado cambia."⟹"Without " + codigo("BEGIN") + ", each statement is a whole transaction: the change is saved right away, and the saved data changes."
+"Lee. "⟹"It reads. "
+"Con " + codigo("FOR UPDATE") + ", además, <b>bloquea</b> las filas que lee, como si fuera a cambiarlas: nadie más podrá cambiarlas ni bloquearlas hasta que esta sesión termine."⟹"With " + codigo("FOR UPDATE") + ", it also <b>locks</b> the rows it reads, as if it were going to change them: nobody else will be able to change them or lock them until this session finishes."
+"Con " + codigo(ea.nivel) + ", ve la base de datos como estaba en la primera consulta de su transacción, aunque después otra sesión haya guardado cambios."⟹"With " + codigo(ea.nivel) + ", it sees the database as it was at the first query of its transaction, even if another session has saved changes since then."
+"Con " + codigo("READ COMMITTED") + ", el nivel de siempre, cada consulta ve lo guardado en ese momento, más los cambios propios sin guardar."⟹"With " + codigo("READ COMMITTED") + ", the default level, each query sees what is saved at that moment, plus the session's own unsaved changes."
+"Ve lo guardado en este momento."⟹"It sees what is saved at this moment."
+"Cambia la tabla"⟹"It changes the table"
+": le pone una regla que PostgreSQL mirará en cada fila que se guarde, venga de la sesión que venga"⟹": it adds a rule that PostgreSQL will check in every row that is saved, whichever session it comes from"
+" Sin " + codigo("BEGIN") + ", se guarda en el acto."⟹" Without " + codigo("BEGIN") + ", it is saved right away."
+"psql escribe "⟹"psql writes "
+" <b>Entonces, la sesión " + r.sesion + "</b>, que esperaba, sigue. "⟹" <b>Then session " + r.sesion + "</b>, which was waiting, goes on. "
+# ── La conversación y lo guardado ──
+Pulsa <b>Paso ▶</b>: la primera instrucción es de la sesión ⟹Press <b>Step ▶</b>: the first statement belongs to session 
+"Esperó… (sigue más abajo)" : "Espera…"⟹"It waited… (continues below)" : "Waiting…"
+" · sigue"⟹" · continues"
+"Lo guardado · "⟹"Saved data · "
+"Antes de empezar."⟹"Before starting."
+"Ha cambiado en este paso: en verde." : "No ha cambiado en este paso."⟹"It changed in this step: in green." : "It didn't change in this step."
+" · instrucción "⟹" · statement "
+"Dos sesiones, dos conexiones a la misma base de datos: como dos personas en dos ordenadores. Cada paso es una instrucción de una de las dos."⟹"Two sessions, two connections to the same database: like two people at two computers. Each step is a statement from one of the two."
+"paso " + (n + 1) + " de "⟹"step " + (n + 1) + " of "
+"Reproducir"⟹"Play"
+"Pausa"⟹"Pause"

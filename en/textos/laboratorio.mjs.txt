@@ -1,0 +1,15 @@
+# widgets/laboratorio.mjs · una frase por línea: español⟹inglés. Los trozos son del código fuente tal cual, espacios incluidos.
+"SELECT nombre, edad, nota\nFROM alumnos;"⟹"SELECT name, age, grade\nFROM students;"
+["academia.sql", "academia-06.sql", "academia-08.sql", "academia-11.sql", "academia-13.sql", "academia-14.sql", "academia-15.sql", "academia-18.sql", "academia-19.sql"]⟹["academy.sql", "academy-06.sql", "academy-08.sql", "academy-11.sql", "academy-13.sql", "academy-14.sql", "academy-15.sql", "academy-18.sql", "academy-19.sql"]
+<span>Tu programa</span><span>PostgreSQL en el navegador</span>⟹<span>Your program</span><span>PostgreSQL in the browser</span>
+aria-label="Escribe aquí tus instrucciones de SQL"⟹aria-label="Write your SQL statements here"
+>Ejecutar<⟹>Run<
+>Datos como al principio<⟹>Reset the data<
+Cargando PostgreSQL…⟹Loading PostgreSQL…
+<span>Hecho</span>⟹<span>Done</span>
+r.affectedRows + " filas afectadas"⟹r.affectedRows + (r.affectedRows === 1 ? " row affected" : " rows affected")
+<span>Resultado</span>⟹<span>Result</span>
+" fila" : " filas"⟹" row" : " rows"
+No hay ninguna instrucción que ejecutar.⟹There is no statement to run.
+" · base de datos del libro cargada"⟹" · the book's database is loaded"
+"No se ha podido cargar PostgreSQL: "⟹"PostgreSQL could not be loaded: "

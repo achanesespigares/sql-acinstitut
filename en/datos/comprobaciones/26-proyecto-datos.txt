@@ -61,7 +61,7 @@ LINE 1: SELECT ANY FROM raw LIMIT 1;
     12 |    60892 |   68.16 |     20.46 |        0.083
 (2 rows)
 
- error_diferencia | veces 
+ error_diferencia | times 
 ------------------+-------
             0.115 |  11.1
 (1 row)

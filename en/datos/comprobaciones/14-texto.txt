@@ -96,18 +96,18 @@
 
  sin_barra | con_barra 
 -----------+-----------
- f         | f
+ t         | f
 (1 row)
 
- name  | vocales 
--------+---------
- Aisha |       3
- Elena |       3
- Lucía |       3
- Hugo  |       2
- Iker  |       2
- Nora  |       2
- Pau   |       2
- Marc  |       1
+ name  | vowels 
+-------+--------
+ Aisha |      3
+ Elena |      3
+ Lucía |      3
+ Hugo  |      2
+ Iker  |      2
+ Nora  |      2
+ Pau   |      2
+ Marc  |      1
 (8 rows)
 

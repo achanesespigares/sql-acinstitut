@@ -1,5 +1,5 @@
 {
- "codigo": "CREATE INDEX history_student_idx ON history (student);\nEXPLAIN (COSTS OFF)\nSELECT * FROM history WHERE lower(student) = 'pupil #2468';\nCREATE INDEX historico_lower_idx ON history (lower(student));\nEXPLAIN (COSTS OFF)\nSELECT * FROM history WHERE lower(student) = 'pupil #2468';\n",
+ "codigo": "CREATE INDEX history_student_idx ON history (student);\nEXPLAIN (COSTS OFF)\nSELECT * FROM history WHERE lower(student) = 'pupil #2468';\nCREATE INDEX history_lower_idx ON history (lower(student));\nEXPLAIN (COSTS OFF)\nSELECT * FROM history WHERE lower(student) = 'pupil #2468';\n",
  "pasos": [
   {
    "inicio": 0,
@@ -38,7 +38,7 @@
   },
   {
    "inicio": 135,
-   "fin": 195,
+   "fin": 193,
    "salida": "CREATE INDEX\n",
    "tipo": "create",
    "tramos": {},
@@ -46,9 +46,9 @@
    "estado": "CREATE INDEX"
   },
   {
-   "inicio": 197,
-   "fin": 275,
-   "salida": "                         QUERY PLAN                         \n------------------------------------------------------------\n Bitmap Heap Scan on history\n   Recheck Cond: (lower(student) = 'pupil #2468'::text)\n   ->  Bitmap Index Scan on historico_lower_idx\n         Index Cond: (lower(student) = 'pupil #2468'::text)\n(4 rows)\n\n",
+   "inicio": 195,
+   "fin": 273,
+   "salida": "                         QUERY PLAN                         \n------------------------------------------------------------\n Bitmap Heap Scan on history\n   Recheck Cond: (lower(student) = 'pupil #2468'::text)\n   ->  Bitmap Index Scan on history_lower_idx\n         Index Cond: (lower(student) = 'pupil #2468'::text)\n(4 rows)\n\n",
    "tipo": "explain",
    "tramos": {},
    "filas_afectadas": 4,
@@ -68,7 +68,7 @@
       "  Recheck Cond: (lower(student) = 'pupil #2468'::text)"
      ],
      [
-      "  ->  Bitmap Index Scan on historico_lower_idx"
+      "  ->  Bitmap Index Scan on history_lower_idx"
      ],
      [
       "        Index Cond: (lower(student) = 'pupil #2468'::text)"

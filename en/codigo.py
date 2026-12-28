@@ -52,6 +52,8 @@ def alias_de(texto):
             (a,) = s
             if len(a) <= 2 and not a[-1].isdigit():
                 out[a] = ALIAS[t]
+    if "FROM …" in texto:                          # una consulta cortada con «…» usa los alias de siempre
+        out |= {"a": "s", "n": "g"}
     # si dos alias acaban siendo el mismo, el segundo se queda como estaba
     vistos = set()
     for a in list(out):

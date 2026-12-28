@@ -1,40 +1,40 @@
-# La base de datos de una academia
+# An academy's database
 
-Proyecto 2 del libro *Mirar y ver · SQL · cómo piensa tu código* (capítulo 27):
-https://sql.antonychanes.com/capitulos/proyecto-academia
+Project 2 of the book *Mirar y ver · SQL · how your code thinks* (chapter 27):
+https://sql.antonychanes.com/en/chapters/academy-project
 
-Una base de datos diseñada desde cero para una academia pequeña: alumnos, profesores, grupos,
-asignaturas, aulas, el horario de la semana, las matrículas (con sus fechas), los exámenes y las
-notas. Cada regla que se puede escribir en una tabla está en la tabla; las demás, en las pruebas.
+A database designed from scratch for a small academy: students, teachers, classes, subjects, rooms, the
+weekly schedule, the enrollments (with their dates), the exams and the grades. Every rule that can be
+written in a table is in the table; the rest are in the tests.
 
-## Qué hay
+## What is in the folder
 
-- `1-tablas.sql`: las once tablas y sus reglas.
-- `2-datos.sql`: los datos del curso 2026-2027, tal como están el 1 de febrero de 2027.
-- `3-vistas.sql`: las preguntas de siempre, con nombre: el boletín y el horario de cada grupo.
-- `4-pruebas.sql`: las reglas que no caben en una tabla. Si todo va bien, no dicen nada.
-- `todo.sql`: los cuatro, en orden.
-- `5-no-presentado.sql`: un cambio de reglas con el curso empezado (el examen al que no te
-  presentas cuenta como un 0), en una transacción, y las pruebas otra vez.
+- `1-tables.sql`: the eleven tables and their rules.
+- `2-data.sql`: the data for school year 2026-2027, as it stands on February 1, 2027.
+- `3-views.sql`: the usual questions, with a name: the report card and each class's schedule.
+- `4-tests.sql`: the rules that don't fit in a table. If all is well, they say nothing.
+- `all.sql`: all four, in order.
+- `5-absent.sql`: a change of rules with the school year under way (an exam you don't show up for
+  counts as a 0), in one transaction, and the tests again.
 
-## Cómo se ejecuta
+## How to run it
 
-Hace falta PostgreSQL 18 o posterior (por `WITHOUT OVERLAPS`), con la extensión `btree_gist`, que
-viene con PostgreSQL. Desde esta carpeta:
-
-```
-createdb academia
-psql -d academia -f todo.sql
-```
-
-Y, si quieres, el cambio de reglas:
+You need PostgreSQL 18 or later (because of `WITHOUT OVERLAPS`), with the extension `btree_gist`, which
+comes with PostgreSQL. From this folder:
 
 ```
-psql -d academia -f 5-no-presentado.sql
+createdb academy
+psql -d academy -f all.sql
 ```
 
-Tarda menos de un segundo.
+And, if you like, the change of rules:
 
-## Los datos
+```
+psql -d academy -f 5-absent.sql
+```
 
-Inventados para el libro: son los alumnos de todos sus capítulos. No hay datos de personas reales.
+It takes less than a second.
+
+## The data
+
+Made up for the book: these are the students from all of its chapters. There is no data about real people.

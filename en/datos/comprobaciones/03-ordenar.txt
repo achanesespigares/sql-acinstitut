@@ -81,9 +81,9 @@
  Aisha |   9.2
 (1 row)
 
- different | con_ciudad | row_count 
------------+------------+-----------
-         4 |          7 |         8
+ different | with_city | row_count 
+-----------+-----------+-----------
+         4 |         7 |         8
 (1 row)
 
  name  | grade 

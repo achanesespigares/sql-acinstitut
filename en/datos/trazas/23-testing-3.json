@@ -1,34 +1,34 @@
 {
- "codigo": "SELECT 'grade outside 0..10' AS test_year, student_id, subject_id\nFROM grades WHERE grade NOT BETWEEN 0 AND 10\nUNION ALL\nSELECT 'grade in students differs from grades', s.id, 1\nFROM students s JOIN grades g ON g.student_id = s.id AND g.subject_id = 1\nWHERE s.grade IS DISTINCT FROM g.grade;\nUPDATE grades SET grade = 9.0\nWHERE student_id = 1 AND subject_id = 1;\nSELECT 'grade outside 0..10' AS test_year, student_id, subject_id\nFROM grades WHERE grade NOT BETWEEN 0 AND 10\nUNION ALL\nSELECT 'grade in students differs from grades', s.id, 1\nFROM students s JOIN grades g ON g.student_id = s.id AND g.subject_id = 1\nWHERE s.grade IS DISTINCT FROM g.grade;\n",
+ "codigo": "SELECT 'grade outside 0..10' AS test, student_id, subject_id\nFROM grades WHERE grade NOT BETWEEN 0 AND 10\nUNION ALL\nSELECT 'grade in students differs from grades', s.id, 1\nFROM students s JOIN grades g ON g.student_id = s.id AND g.subject_id = 1\nWHERE s.grade IS DISTINCT FROM g.grade;\nUPDATE grades SET grade = 9.0\nWHERE student_id = 1 AND subject_id = 1;\nSELECT 'grade outside 0..10' AS test, student_id, subject_id\nFROM grades WHERE grade NOT BETWEEN 0 AND 10\nUNION ALL\nSELECT 'grade in students differs from grades', s.id, 1\nFROM students s JOIN grades g ON g.student_id = s.id AND g.subject_id = 1\nWHERE s.grade IS DISTINCT FROM g.grade;\n",
  "pasos": [
   {
    "inicio": 0,
-   "fin": 289,
-   "salida": " test_year | student_id | subject_id \n-----------+------------+------------\n(0 rows)\n\n",
+   "fin": 284,
+   "salida": " test | student_id | subject_id \n------+------------+------------\n(0 rows)\n\n",
    "tipo": "select",
    "conjunto": true,
    "tramos": {
     "CONSULTA·1": [
      0,
-     110
+     105
     ],
     "OP·1": [
-     111,
-     120
+     106,
+     115
     ],
     "CONSULTA·2": [
-     121,
-     289
+     116,
+     284
     ]
    },
    "etapas": [
     {
      "etapa": "CONSULTA",
-     "consulta": "SELECT 'grade outside 0..10' AS test_year, student_id, subject_id FROM grades WHERE NOT grade BETWEEN 0 AND 10",
+     "consulta": "SELECT 'grade outside 0..10' AS test, student_id, subject_id FROM grades WHERE NOT grade BETWEEN 0 AND 10",
      "rama": 1,
      "columnas": [
       {
-       "nombre": "test_year",
+       "nombre": "test",
        "tipo": "text"
       },
       {
@@ -66,12 +66,12 @@
     },
     {
      "etapa": "CONJUNTO",
-     "consulta": "SELECT q.*, 1 AS \"__de\" FROM (SELECT 'grade outside 0..10' AS test_year, student_id, subject_id FROM grades WHERE NOT grade BETWEEN 0 AND 10) AS q UNION ALL SELECT q.*, 2 AS \"__de\" FROM (SELECT 'grade in students differs from grades', s.id, 1 FROM students AS s JOIN grades AS g ON g.student_id = s.id AND g.subject_id = 1 WHERE s.grade IS DISTINCT FROM g.grade) AS q",
+     "consulta": "SELECT q.*, 1 AS \"__de\" FROM (SELECT 'grade outside 0..10' AS test, student_id, subject_id FROM grades WHERE NOT grade BETWEEN 0 AND 10) AS q UNION ALL SELECT q.*, 2 AS \"__de\" FROM (SELECT 'grade in students differs from grades', s.id, 1 FROM students AS s JOIN grades AS g ON g.student_id = s.id AND g.subject_id = 1 WHERE s.grade IS DISTINCT FROM g.grade) AS q",
      "op": "UNION ALL",
      "ramas": 2,
      "columnas": [
       {
-       "nombre": "test_year",
+       "nombre": "test",
        "tipo": "text"
       },
       {
@@ -97,11 +97,11 @@
     },
     {
      "etapa": "RESULTADO",
-     "consulta": "SELECT 'grade outside 0..10' AS test_year, student_id, subject_id FROM grades WHERE NOT grade BETWEEN 0 AND 10 UNION ALL SELECT 'grade in students differs from grades', s.id, 1 FROM students AS s JOIN grades AS g ON g.student_id = s.id AND g.subject_id = 1 WHERE s.grade IS DISTINCT FROM g.grade",
+     "consulta": "SELECT 'grade outside 0..10' AS test, student_id, subject_id FROM grades WHERE NOT grade BETWEEN 0 AND 10 UNION ALL SELECT 'grade in students differs from grades', s.id, 1 FROM students AS s JOIN grades AS g ON g.student_id = s.id AND g.subject_id = 1 WHERE s.grade IS DISTINCT FROM g.grade",
      "op": "UNION ALL",
      "columnas": [
       {
-       "nombre": "test_year",
+       "nombre": "test",
        "tipo": "text"
       },
       {
@@ -119,18 +119,18 @@
    ]
   },
   {
-   "inicio": 291,
-   "fin": 360,
+   "inicio": 286,
+   "fin": 355,
    "salida": "UPDATE 1\n",
    "tipo": "update",
    "tramos": {
     "SET": [
-     305,
-     320
+     300,
+     315
     ],
     "WHERE": [
-     321,
-     360
+     316,
+     355
     ]
    },
    "tabla": "grades",
@@ -389,33 +389,33 @@
    }
   },
   {
-   "inicio": 362,
-   "fin": 651,
-   "salida": "               test_year               | student_id | subject_id \n---------------------------------------+------------+------------\n grade in students differs from grades |          1 |          1\n(1 row)\n\n",
+   "inicio": 357,
+   "fin": 641,
+   "salida": "                 test                  | student_id | subject_id \n---------------------------------------+------------+------------\n grade in students differs from grades |          1 |          1\n(1 row)\n\n",
    "tipo": "select",
    "conjunto": true,
    "tramos": {
     "CONSULTA·1": [
-     362,
-     472
+     357,
+     462
     ],
     "OP·1": [
-     473,
-     482
+     463,
+     472
     ],
     "CONSULTA·2": [
-     483,
-     651
+     473,
+     641
     ]
    },
    "etapas": [
     {
      "etapa": "CONSULTA",
-     "consulta": "SELECT 'grade outside 0..10' AS test_year, student_id, subject_id FROM grades WHERE NOT grade BETWEEN 0 AND 10",
+     "consulta": "SELECT 'grade outside 0..10' AS test, student_id, subject_id FROM grades WHERE NOT grade BETWEEN 0 AND 10",
      "rama": 1,
      "columnas": [
       {
-       "nombre": "test_year",
+       "nombre": "test",
        "tipo": "text"
       },
       {
@@ -459,12 +459,12 @@
     },
     {
      "etapa": "CONJUNTO",
-     "consulta": "SELECT q.*, 1 AS \"__de\" FROM (SELECT 'grade outside 0..10' AS test_year, student_id, subject_id FROM grades WHERE NOT grade BETWEEN 0 AND 10) AS q UNION ALL SELECT q.*, 2 AS \"__de\" FROM (SELECT 'grade in students differs from grades', s.id, 1 FROM students AS s JOIN grades AS g ON g.student_id = s.id AND g.subject_id = 1 WHERE s.grade IS DISTINCT FROM g.grade) AS q",
+     "consulta": "SELECT q.*, 1 AS \"__de\" FROM (SELECT 'grade outside 0..10' AS test, student_id, subject_id FROM grades WHERE NOT grade BETWEEN 0 AND 10) AS q UNION ALL SELECT q.*, 2 AS \"__de\" FROM (SELECT 'grade in students differs from grades', s.id, 1 FROM students AS s JOIN grades AS g ON g.student_id = s.id AND g.subject_id = 1 WHERE s.grade IS DISTINCT FROM g.grade) AS q",
      "op": "UNION ALL",
      "ramas": 2,
      "columnas": [
       {
-       "nombre": "test_year",
+       "nombre": "test",
        "tipo": "text"
       },
       {
@@ -498,11 +498,11 @@
     },
     {
      "etapa": "RESULTADO",
-     "consulta": "SELECT 'grade outside 0..10' AS test_year, student_id, subject_id FROM grades WHERE NOT grade BETWEEN 0 AND 10 UNION ALL SELECT 'grade in students differs from grades', s.id, 1 FROM students AS s JOIN grades AS g ON g.student_id = s.id AND g.subject_id = 1 WHERE s.grade IS DISTINCT FROM g.grade",
+     "consulta": "SELECT 'grade outside 0..10' AS test, student_id, subject_id FROM grades WHERE NOT grade BETWEEN 0 AND 10 UNION ALL SELECT 'grade in students differs from grades', s.id, 1 FROM students AS s JOIN grades AS g ON g.student_id = s.id AND g.subject_id = 1 WHERE s.grade IS DISTINCT FROM g.grade",
      "op": "UNION ALL",
      "columnas": [
       {
-       "nombre": "test_year",
+       "nombre": "test",
        "tipo": "text"
       },
       {

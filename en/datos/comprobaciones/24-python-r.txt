@@ -13,9 +13,9 @@
 ---------+-------
 (0 rows)
 
-       name       | parameter_types 
-------------------+-----------------
- notas_de_alguien | {text}
+       name        | parameter_types 
+-------------------+-----------------
+ grades_of_someone | {text}
 (1 row)
 
               con_s               |                con_l                

@@ -1,0 +1,63 @@
+# widgets/conexion-sql.mjs · una frase por línea: español⟹inglés. Los trozos son del código fuente tal cual, espacios incluidos.
+# ── La plantilla ──
+<span class="cx-leng">Programa</span>⟹<span class="cx-leng">Program</span>
+<span>Lo que recibe PostgreSQL</span><span>lo cuenta el propio servidor</span>⟹<span>What PostgreSQL receives</span><span>as told by the server itself</span>
+<span>Lo que escribe el programa</span>⟹<span>What the program prints</span>
+aria-label="Paso atrás"⟹aria-label="Previous step"
+>Paso ▶<⟹>Step ▶<
+>Reproducir<⟹>Play<
+>Reiniciar<⟹>Restart<
+xs.slice(0, -1).join(", ") + " y " + xs[xs.length - 1]⟹xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1]
+"Falta la traza: ejecuta herramientas/conexion.py sobre este programa."⟹"The trace is missing: run herramientas/conexion.py on this program."
+Cargando el visualizador…⟹Loading the viewer…
+"No se ha podido cargar el visualizador ("⟹"The viewer could not be loaded ("
+"Un programa y PostgreSQL"⟹"A program and PostgreSQL"
+"Programa · "⟹"Program · "
+"línea " + p.lineas[0] : "líneas " + p.lineas[0]⟹"line " + p.lineas[0] : "lines " + p.lineas[0]
+# ── Lo que le llega a PostgreSQL ──
+"No la entiende"⟹"Not understood"
+"Preparada · "⟹"Prepared · "
+"Instrucción y valores aparte"⟹"Statement, and values separately"
+"Instrucción, sin valores"⟹"Statement, no values"
+"Texto entero"⟹"Whole text"
+<span class="suya">la envía ' + lib + " por su cuenta</span>"⟹<span class="suya">sent by ' + lib + " on its own</span>"
+<span class="rot">aparte</span>⟹<span class="rot">separately</span>
+Todavía no ha llegado nada.⟹Nothing has arrived yet.
+# ── La narración: conexión, funciones y líneas del propio lenguaje ──
+" abre una <b>conexión</b> con PostgreSQL: el canal por el que el programa le manda instrucciones y recibe las respuestas. Al abrirla no envía ninguna instrucción."⟹" opens a <b>connection</b> to PostgreSQL: the channel through which the program sends it statements and receives the answers. Opening it doesn't send any statements."
+" abre una <b>conexión</b> con PostgreSQL. Y RPostgres, por su cuenta, envía " + deSuyo.length + " instrucciones para prepararla: "⟹" opens a <b>connection</b> to PostgreSQL. And RPostgres, on its own, sends " + deSuyo.length + (deSuyo.length === 1 ? " statement" : " statements") + " to get it ready: "
+" cierra la conexión. No envía ninguna instrucción."⟹" closes the connection. It doesn't send any statements."
+" La transacción que había abierto psycopg se queda sin " + codigo("COMMIT") + ": al cerrarse la conexión, PostgreSQL la deshace."⟹" The transaction that psycopg had opened is left without a " + codigo("COMMIT") + ": when the connection closes, PostgreSQL undoes it."
+" define la función "⟹" defines the function "
+"Se define una función"⟹"A function is defined"
+": guarda sus instrucciones, que no se ejecutan hasta que alguien la llame. Todavía no habla con PostgreSQL."⟹": it stores its instructions, which don't run until someone calls it. It doesn't talk to PostgreSQL yet."
+"Esta línea no habla con PostgreSQL: es " + L + " de siempre."⟹(p.lineas[0] === p.lineas[1] ? "This line doesn't" : "These lines don't") + " talk to PostgreSQL: " + (p.lineas[0] === p.lineas[1] ? "it is" : "they are") + " ordinary " + L + "."
+" El programa escribe lo que se ve abajo."⟹" The program prints what you see below."
+# ── Las transacciones que abre psycopg ──
+"psycopg vuelve a enviar " + codigo("BEGIN") + " por su cuenta: abre otra transacción."⟹"psycopg sends " + codigo("BEGIN") + " on its own again: it opens another transaction."
+"Antes, psycopg envía " + codigo("BEGIN") + " por su cuenta: abre una transacción (capítulo 19). Desde aquí, lo que cambie esta conexión es provisional hasta un "⟹"First, psycopg sends " + codigo("BEGIN") + " on its own: it opens a transaction (chapter 19). From here on, whatever this connection changes is provisional until a "
+"Al terminar el " + codigo("with") + ", psycopg envía " + codigo("COMMIT") + ": guarda lo hecho, y cierra la conexión."⟹"At the end of the " + codigo("with") + ", psycopg sends " + codigo("COMMIT") + ": it saves what was done, and closes the connection."
+" envía " + codigo("ROLLBACK") + ": deshace la transacción, y la conexión queda lista para otra."⟹" sends " + codigo("ROLLBACK") + ": it undoes the transaction, and the connection is ready for another one."
+# ── El texto entero, o los valores aparte ──
+"PostgreSQL recibe el <b>texto entero</b> de la instrucción"⟹"PostgreSQL receives the <b>whole text</b> of the statement"
+", con el valor ya pegado dentro: "⟹", with the value already pasted into it: "
+"PostgreSQL recibe " + texto.length + " instrucciones, cada una con su texto entero."⟹"PostgreSQL receives " + texto.length + " statements, each one as a whole text."
+"RPostgres la envía por el camino de los parámetros aunque no lleve ninguno."⟹"RPostgres sends " + (texto.length === 1 ? "it" : "them") + " the way it sends parameters, even though there are none."
+"Otra vez, la instrucción con " + lista(conParam[0].parametros.map(x => codigo(x[0]))) + ", y aparte "⟹"Once again, the statement with " + lista(conParam[0].parametros.map(x => codigo(x[0]))) + ", and separately, "
+"PostgreSQL recibe la instrucción con " : "PostgreSQL recibe " + conParam.length + " veces la misma instrucción, con "⟹"PostgreSQL receives the statement with " : "PostgreSQL receives the same statement " + conParam.length + " times, with "
+e.parametros.map(x => codigo(x[0])).join(", ") + " en el lugar de " + (e.parametros.length === 1 ? "cada valor" : "los valores") + ", y " +⟹lista(e.parametros.map(x => codigo(x[0]))) + " in place of " + (e.parametros.length === 1 ? "the value" : "the values") + ", and " +
+(conParam.length === 1 ? (e.parametros.length === 1 ? "el valor" : "los valores") : "cada vez su valor") + " <b>aparte</b>: "⟹(conParam.length === 1 ? "" : "each time, ") + (e.parametros.length === 1 ? "the value" : "the values") + " <b>separately</b>: "
+". PostgreSQL entiende primero la instrucción, y solo después pone cada valor en su sitio: un valor nunca puede cambiar la instrucción."⟹". PostgreSQL understands the statement first, and only then puts each value in its place: a value can never change the statement."
+" Los " + codigo("%s") + " del programa los ha cambiado psycopg por "⟹" psycopg has changed each " + codigo("%s") + " in the program into "
+"Ya no va como " + codigo("<unnamed>") + ": psycopg ha pedido a PostgreSQL que la prepare y la guarde con un nombre, "⟹"It no longer goes as " + codigo("<unnamed>") + ": psycopg has asked PostgreSQL to prepare the statement and store it under a name, "
+# ── Lo que contesta PostgreSQL ──
+"PostgreSQL recibe " + codigo(e.sql) + " y no la entiende: <b>" + esc(e.error || "error de sintaxis") + "</b>. No llega a ejecutarla. Ni siquiera la apunta en su registro, por eso aquí sale el texto que mandó el programa."⟹"PostgreSQL receives " + codigo(e.sql) + " and doesn't understand it: <b>" + esc(e.error || "syntax error") + "</b>. It never gets to run it. It doesn't even write it down in its log, which is why the text shown here is the one the program sent."
+"PostgreSQL contesta " + codigo(resp[0].respuesta)⟹"PostgreSQL answers " + codigo(resp[0].respuesta)
+"Contesta " + resp.map(e => codigo(e.respuesta)).join(", ")⟹"It answers " + lista(resp.map(e => codigo(e.respuesta)))
+"PostgreSQL contesta con un error: <b>"⟹"PostgreSQL answers with an error: <b>"
+L + " se para aquí, con el error " + codigo(p.error.tipo) + ", y el resto del programa no se ejecuta."⟹L + " stops here, with the error " + codigo(p.error.tipo) + ", and the rest of the program doesn't run."
+" Abajo, lo que escribe Python, sin las líneas de dentro de psycopg."⟹" Below is what Python prints, without the lines from inside psycopg."
+"El programa, de " + L + ", habla con PostgreSQL a través de " + lib + ". Cada paso es una instrucción del programa; arriba se marca, y en medio sale lo que de verdad le llega a PostgreSQL."⟹"The program, written in " + L + ", talks to PostgreSQL through " + lib + ". Each step is a statement of the program; it is highlighted above, and in the middle you see what really reaches PostgreSQL."
+"paso " + (n + 1) + " de "⟹"step " + (n + 1) + " of "
+"Reproducir"⟹"Play"
+"Pausa"⟹"Pause"

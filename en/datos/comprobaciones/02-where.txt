@@ -3,9 +3,9 @@
       6
 (1 row)
 
- suspensos 
------------
-         1
+ failed 
+--------
+      1
 (1 row)
 
  con_not 

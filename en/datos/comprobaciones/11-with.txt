@@ -141,8 +141,8 @@ LINE 1: SELECT * FROM averages;
  34
 (10 rows)
 
- step |    name     | ciclo 
-------+-------------+-------
+ step |    name     | is_cycle 
+------+-------------+----------
     0 | Integrals   | f
     1 | Derivatives | f
     2 | Functions   | f

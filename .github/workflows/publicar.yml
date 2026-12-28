@@ -45,6 +45,12 @@ jobs:
           cd _build/html/datos/proyectos
           for d in */; do zip -qr "${d%/}.zip" "$d"; done
           ls -la
+      - name: Edición en inglés, en /en
+        # Un solo código: en/construye.py genera los visualizadores en inglés y construye la web con la
+        # dirección /en. Si el inglés va atrasado, en/publica.py deja un aviso y no para el español.
+        run: |
+          python3 en/publica.py
+          sed -i "s#http://pre.render#${SITIO}/en#g" _build/html/en/sitemap.xml _build/html/en/robots.txt
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./_build/html

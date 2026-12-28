@@ -1,0 +1,23 @@
+# Lo que se ha adaptado en vez de traducir, y por qué. Formato de compara.py: «archivo inglés | qué | por qué».
+# Con «qué» = una de las cuentas de compara.py (cifras, avisos…), esa cuenta deja de comprobarse en ese capítulo; con «texto», solo se anota.
+# Los nombres de tablas, columnas y valores están en nombres.txt; los errores del original no se repiten en inglés: se le dicen a Tony.
+00-how-to-read.md | texto | Lo que ejecuta GitHub cada vez es la edición en español; la inglesa son los mismos programas con otros nombres, grabados con PostgreSQL 19. Igual en los capítulos 23, 26 y 27.
+01-select.md | texto | «Academia» se explica: una escuela privada pequeña a la que se va a clases de repaso. Las notas van de cero a diez, como en España, y con un cinco se aprueba (en letra, para no cambiar las cifras). Se repite donde hace falta: 5, 9, 15, 20, 21, 22, 23 y 27.
+01-select.md | texto | Se quita que los mensajes de PostgreSQL salen en inglés: en inglés no dice nada. Igual en 4, 13 y 24.
+03-sorting.md | texto | La calificación con palabras (excellent, good, fair…) se dice que es la de España.
+04-grouping.md | texto | «La clase entera» son los ocho alumnos de dos grupos; como class es el grupo (2A), se dice all the students o the overall average. Igual en 9, 11 y 12.
+05-changing-data.md | texto | «Elena se apunta a Sabadell» → Elena's city: el ejercicio es poner su ciudad.
+07-join.md | texto | Matemáticas, Física y Química → Math, Physics y Chemistry: se ordenan de otra manera, y el texto cuenta el orden inglés. Igual en 10, 14, 16, 18, 21 y 27.
+07-join.md | texto | «El tutor» → homeroom teacher: en Estados Unidos, tutor es un profesor particular. En el 8 se explica la columna tutor.
+10-set-operations.md | texto | La fila del total (All) sale la primera, y no la última; el ejercicio 6 enseña a ponerla abajo.
+13-dates.md | texto | La hora de verano, el cambio de hora y las 0:00 se explican como cosa de España. De las palabras que escribe PostgreSQL solo hay que explicar mons.
+14-text.md | texto | Los teléfonos de 9 cifras y el prefijo +34 se dicen que son de España. aulaxtest → schoolxtest, para que el punto siga encajando con la x.
+15-cleaning.md | texto | La coma decimal y las fechas con el día delante se cuentan como lo que llega de España. dieciséis → sixteen, NS → N/A.
+18-indexes.md | texto | La guía de teléfonos va por apellido y nombre, no por dos apellidos. 'Alumno 2468' → 'Pupil #2468', con las mismas letras, para que páginas, costes y tamaños sean idénticos.
+19-transactions.md | texto | «Jefatura de estudios» → the academic director.
+20-constraints.md | texto | El teléfono de nueve cifras se dice que es el de España.
+21-normalization.md | texto | La frase de Kent se cita con sus palabras: the key, the whole key, and nothing but the key. La errata 'juves' → 'Thrusday'.
+22-views.md | texto | La función edad() se llama age_on(): age() ya existe en PostgreSQL, y la propia solución la usa.
+26-open-data-project.md | texto | La ESO, cuarto de ESO, repetir curso, el año natural y la Generalitat se explican en una frase. Los nombres catalanes de las columnas se quedan, con su significado.
+27-academy-project.md | texto | «Clase» se reparte en course (la tabla), lesson (una hora del horario) y class (el grupo).
+index.md | texto | La cita es la de la edición original en español, y se dice.

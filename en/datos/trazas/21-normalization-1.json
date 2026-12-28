@@ -1,5 +1,5 @@
 {
- "codigo": "UPDATE grades SET grade = 9.0\nWHERE student_id = 1 AND subject_id = 1;\nSELECT s.name, s.grade AS en_alumnos, g.grade AS en_notas\nFROM students s\nJOIN grades g ON g.student_id = s.id AND g.subject_id = 1\nWHERE s.grade <> g.grade;\n",
+ "codigo": "UPDATE grades SET grade = 9.0\nWHERE student_id = 1 AND subject_id = 1;\nSELECT s.name, s.grade AS in_students, g.grade AS in_grades\nFROM students s\nJOIN grades g ON g.student_id = s.id AND g.subject_id = 1\nWHERE s.grade <> g.grade;\n",
  "pasos": [
   {
    "inicio": 0,
@@ -273,29 +273,29 @@
   },
   {
    "inicio": 71,
-   "fin": 227,
-   "salida": " name  | en_alumnos | en_notas \n-------+------------+----------\n Lucía |        8.5 |      9.0\n(1 row)\n\n",
+   "fin": 229,
+   "salida": " name  | in_students | in_grades \n-------+-------------+-----------\n Lucía |         8.5 |       9.0\n(1 row)\n\n",
    "tipo": "select",
    "tramos": {
     "SELECT": [
      71,
-     128
+     130
     ],
     "FROM": [
-     129,
-     144
+     131,
+     146
     ],
     "JOIN·1": [
-     145,
-     158
+     147,
+     160
     ],
     "ON·1": [
-     159,
-     202
+     161,
+     204
     ],
     "WHERE": [
-     203,
-     227
+     205,
+     229
     ]
    },
    "etapas": [
@@ -1689,7 +1689,7 @@
     },
     {
      "etapa": "SELECT",
-     "consulta": "SELECT s.name, s.grade AS en_alumnos, g.grade AS en_notas FROM students AS s JOIN grades AS g ON g.student_id = s.id AND g.subject_id = 1 WHERE s.grade <> g.grade",
+     "consulta": "SELECT s.name, s.grade AS in_students, g.grade AS in_grades FROM students AS s JOIN grades AS g ON g.student_id = s.id AND g.subject_id = 1 WHERE s.grade <> g.grade",
      "columnas": [
       {
        "nombre": "name",
@@ -1697,12 +1697,12 @@
        "origen": "students"
       },
       {
-       "nombre": "en_alumnos",
+       "nombre": "in_students",
        "tipo": "numeric(3,1)",
        "origen": "students"
       },
       {
-       "nombre": "en_notas",
+       "nombre": "in_grades",
        "tipo": "numeric(3,1)",
        "origen": "grades"
       }

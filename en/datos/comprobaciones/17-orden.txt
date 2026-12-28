@@ -40,16 +40,16 @@
                Index Cond: (student_id = s.id)
 (7 rows)
 
-psql:10: ERROR:  column "edad_que_viene" does not exist
-LINE 1: ...me, age + 1 AS edad_que_viene FROM students WHERE edad_que_v...
+psql:10: ERROR:  column "age_next_year" does not exist
+LINE 1: ...ame, age + 1 AS age_next_year FROM students WHERE age_next_y...
                                                              ^
- name  | edad_que_viene 
--------+----------------
- Elena |             19
- Iker  |             21
- Marc  |             19
- Nora  |             19
- Pau   |             20
+ name  | age_next_year 
+-------+---------------
+ Elena |            19
+ Iker  |            21
+ Marc  |            19
+ Nora  |            19
+ Pau   |            20
 (5 rows)
 
 psql:12: ERROR:  column "average" does not exist

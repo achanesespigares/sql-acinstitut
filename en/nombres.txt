@@ -66,7 +66,8 @@ viernes⟹friday
 academia⟹academy
 crudo⟹raw
 resultados⟹results
-prueba⟹test_year
+[26] prueba⟹test_year
+prueba⟹test
 pruebas⟹tests
 genero⟹gender
 [26] nacimiento⟹birth_year
@@ -198,6 +199,35 @@ cambio⟹change
 mira⟹look
 dos_a⟹two_a
 total⟹total
+# ── nombres que solo salen en un programa, en un ejercicio o en las comprobaciones ──
+en_alumnos⟹in_students
+en_notas⟹in_grades
+fisica_tabla⟹physics_table
+historico_lower_idx⟹history_lower_idx
+[27] cuando⟹on_day
+con_ciudad⟹with_city
+suspensos⟹failed
+redondeada⟹rounded
+frase⟹sentence
+nuevas⟹new_rows
+otros⟹others
+cuantas⟹counts
+potencias⟹powers
+ciclo⟹is_cycle
+siguiente⟹next_grade
+centrada⟹centered
+nueva_york⟹new_york
+edad_limpia⟹clean_age
+edad_que_viene⟹age_next_year
+nota10⟹grade10
+recuperaciones⟹retakes
+previo_distinto⟹not_its_own_prerequisite
+telefono_nueve⟹phone_nine
+notas_de_alguien⟹grades_of_someone
+veces⟹times
+vacias⟹empty_cells
+nulas⟹nulls
+vocales⟹vowels
 # ── los textos ──
 'Matemáticas'⟹'Math'
 'Física'⟹'Physics'
@@ -265,3 +295,4 @@ total⟹total
 'un grupo con más alumnos que plazas'⟹'a class with more students than seats'
 'un grupo que no cabe en su aula'⟹'a class that doesn''t fit in its room'
 'un examen en un día sin clase de su asignatura'⟹'an exam on a day when its subject isn''t taught'
+'pau@aulaxtest'⟹'pau@schoolxtest'

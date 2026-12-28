@@ -28,9 +28,9 @@
          0 |             0
 (1 row)
 
- students | con_ciudad 
-----------+------------
-        8 |          7
+ students | with_city 
+----------+-----------
+        8 |         7
 (1 row)
 
  max | min 
@@ -66,10 +66,10 @@ LINE 1: SELECT class FROM students WHERE avg(grade) > 7 GROUP BY cla...
  2B    |     4
 (2 rows)
 
- class | passed | suspensos 
--------+--------+-----------
- 2A    |      3 |         0
- 2B    |      3 |         1
+ class | passed | failed 
+-------+--------+--------
+ 2A    |      3 |      0
+ 2B    |      3 |      1
 (2 rows)
 
       dividir       |      average       

@@ -36,7 +36,7 @@
                            0
 (1 row)
 
-  subject  | hours | veces 
+  subject  | hours | times 
 -----------+-------+-------
  Chemistry |     3 |     4
  Math      |     4 |     7
