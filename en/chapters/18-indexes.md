@@ -34,7 +34,7 @@ It takes up space, and the changes you make with `INSERT`, `UPDATE` or `DELETE` 
 
 ### 1 · Reading the whole table
 
-The five grades of Pupil #2468, first with a `SELECT` and then with `EXPLAIN ANALYZE`. The options `COSTS OFF`, `TIMING OFF`, `SUMMARY OFF` and `BUFFERS OFF` leave out of the plan whatever changes from one computer to another (estimated costs, times, memory), so that the book and the lab show the same thing. `BUFFERS OFF` has been necessary since PostgreSQL 18, which adds that information to `ANALYZE` on its own ([release notes for version 18](https://www.postgresql.org/docs/release/18.0/)).
+The five grades of Pupil #2468, first with a `SELECT` and then with `EXPLAIN ANALYZE`. The options `COSTS OFF`, `TIMING OFF`, `SUMMARY OFF` and `BUFFERS OFF` leave out of the plan whatever changes from one server to another (estimated costs, times, memory), so that the book and the lab show the same thing. `BUFFERS OFF` has been necessary since PostgreSQL 18, which adds that information to `ANALYZE` on its own ([release notes for version 18](https://www.postgresql.org/docs/release/18.0/)).
 
 :::{tip} Predict
 To find 5 rows, how many does PostgreSQL have to look at?

@@ -3,7 +3,7 @@
     python3 en/compara.py            (los capítulos se emparejan por el número o por en/parejas.txt)
 
 Tienen que coincidir: títulos por nivel, celdas y bloques de código, visualizadores, avisos, filas de tabla,
-elementos de lista, imágenes y las cifras del texto. Sale con error si algo no cuadra. Una diferencia hecha
+elementos de lista, párrafos, imágenes y las cifras del texto. Sale con error si algo no cuadra. Una diferencia hecha
 a propósito (un ejemplo adaptado) se apunta en en/diferencias.txt: «archivo inglés | qué | por qué».
 """
 import re
@@ -27,8 +27,11 @@ def huella(t):
     for n in (2, 3, 4):
         r[f"títulos de nivel {n}"] = len(re.findall(rf"^{'#' * n} ", prosa, re.M))
     r["filas de tabla"] = len(re.findall(r"^\s*\|", prosa, re.M))
+    trozos = re.split(r"\n\s*\n", re.sub(r"^\s*(?::{3,}|`{3,}).*$", "\n", prosa, flags=re.M))
+    r["párrafos"] = sum(bool(x.strip()) and not re.match(r"\s*(?:\||#|[-*+] |\d+\. |%|<|:\w+:)", x) for x in trozos)
     r["elementos de lista"] = len(re.findall(r"^\s*(?:[-*]|\d+\.) ", prosa, re.M))
     sin = re.sub(r"\]\([^)]*\)|https?://\S+", " ", prosa)
+    sin = re.sub(r"\bg?(?=[0-9a-f]*[a-f])(?=[0-9a-f]*\d)[0-9a-f]{7,40}\b|(?<=git show )\d{7}\b", " ", sin)     # identificadores de Git: cambian con el texto
     sin = re.sub(r"(?<=\d)[\u00a0\u202f\u2009 ](?=\d{3}(?!\d))", ".", sin)        # 10 000 en español = 10,000 en inglés
     cifras = Counter(x.replace(",", ".").rstrip(".") for x in re.findall(r"\d+(?:[.,]\d+)*", sin))
     return r, cifras
