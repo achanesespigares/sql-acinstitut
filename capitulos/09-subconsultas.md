@@ -148,7 +148,7 @@ FROM (
 
 La media de las 17 notas es 6.92. La media de los 8 alumnos es 6.78. No dan lo mismo porque Aisha, que tiene la media más alta, tiene tres notas: en la primera cuenta tres veces, y en la segunda, una. Ninguna de las dos está mal: responden a preguntas distintas.
 
-En la segunda consulta, la etapa `FROM` ya es la tabla de la subconsulta, `m`, con una fila por alumno. Una subconsulta en el `FROM` necesita un alias (`AS m`), como cualquier tabla.
+En la segunda consulta, la etapa `FROM` ya es la tabla de la subconsulta, `m`, con una fila por alumno. A una subconsulta en el `FROM` le ponemos un alias (`AS m`), como a las tablas: las versiones recientes de PostgreSQL no lo exigen, pero muchas otras bases de datos sí.
 
 ::::{div}
 :class: afondo
@@ -180,7 +180,7 @@ WHERE NOT EXISTS (SELECT 1 FROM notas AS n
 
 La primera consulta da cada alumno con su número de notas: Aisha 3, y los demás, 2. Los tres planes dicen cómo trabaja PostgreSQL:
 
-- La media del apartado 1 es un **`InitPlan`**: un plan que se hace una vez, al principio, y cuyo resultado usa el `Filter` (`nota > (InitPlan expr_1).col1`).
+- La media del apartado 1 es un **`InitPlan`**: un plan que se hace una sola vez, la primera que el `Filter` necesita su resultado (`nota > (InitPlan expr_1).col1`).
 - El recuento de notas del `SELECT` es un **`SubPlan`**: se ejecuta una vez por cada fila de `alumnos`, con su `a.id`. Con 8 alumnos no importa; con un millón, son un millón de búsquedas, y por eso PostgreSQL usa el índice de la clave primaria de `notas` (`Bitmap Index Scan on notas_pkey`).
 - El `NOT EXISTS` del apartado 3 no es ningún `SubPlan`: PostgreSQL lo ha convertido en un **`Hash Anti Join`**, el mismo plan que el `LEFT JOIN … IS NULL` del capítulo 8. Dos maneras de escribir la misma pregunta, y PostgreSQL lo sabe.
 
@@ -227,7 +227,7 @@ Hasta ahora, cada consulta daba una tabla, y si queríamos juntar dos resultados
 :class: afondo
 7. **Mayor que todas.** `nota > ALL (SELECT …)` es verdadero si la nota es mayor que todos los valores de la lista. ¿Qué alumnos tienen en Matemáticas (la columna `nota` de `alumnos`) más nota que todas las de Física?
 
-8. **Una lista vacía.** Inglés (asignatura 4) no tiene notas. ¿Cuántas filas da `SELECT count(*) FROM alumnos WHERE id NOT IN (SELECT alumno_id FROM notas WHERE asignatura_id = 4);`? ¿Por qué?
+8. **Una lista vacía.** Inglés (asignatura 4) no tiene notas. ¿Qué da `SELECT count(*) FROM alumnos WHERE id NOT IN (SELECT alumno_id FROM notas WHERE asignatura_id = 4);`? ¿Por qué?
 ::::
 
 ## Solucionario

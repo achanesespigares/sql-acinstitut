@@ -24,7 +24,7 @@ Cuando dos personas trabajan a la vez con la misma tabla, ¿qué ve cada una de 
 Cada persona conectada a PostgreSQL es una **sesión**: dos ventanas de psql son dos sesiones, como dos ordenadores. Cada sesión trabaja en **transacciones**: con `BEGIN`, una transacción dura hasta el `COMMIT` o el `ROLLBACK`; sin `BEGIN`, cada instrucción es una transacción entera.
 
 - **Lo que no tiene `COMMIT` solo lo ve quien lo ha hecho.** PostgreSQL guarda las dos versiones de la fila, la de antes y la nueva, y cada sesión lee la que le toca. Por eso se dice que es **multiversión** (MVCC, *multiversion concurrency control*).
-- **Leer no espera nunca.** Como hay versiones para todos, quien lee no tiene que esperar a quien escribe, ni al revés.
+- **Leer no espera a quien escribe.** Como hay versiones para todos, quien lee y quien escribe no tienen que esperarse.
 - **Escribir la misma fila, sí.** Quien cambia una fila la **bloquea** hasta que su transacción termina. Si otra sesión quiere cambiarla también, **espera**.
 - **El nivel de aislamiento** decide qué foto de la base de datos ve cada transacción. Con **`READ COMMITTED`**, el de siempre, cada instrucción ve lo guardado justo cuando empieza. Con **`REPEATABLE READ`**, toda la transacción ve lo guardado al empezar su primera consulta. **`SERIALIZABLE`** va más allá: el resultado tiene que ser el mismo que si las transacciones hubieran ido una detrás de otra.
 
@@ -74,7 +74,7 @@ WHERE alumno_id = 4 AND asignatura_id = 2;
 Hay dos versiones de la misma fila a la vez:
 
 - A ve **6.1**: su cambio, todavía provisional.
-- B ve **5.6**, la versión guardada, y la ve **en el acto**, sin esperar: leer no espera.
+- B ve **5.6**, la versión guardada, y la ve **en el acto**, sin esperar: leer no espera a quien escribe.
 - Lo guardado no cambia hasta el `COMMIT`. Desde ese paso, la nota es 6.1 para todos, y la siguiente consulta de B ya la ve.
 
 Que B no vea un cambio sin `COMMIT` es justo lo que se quiere: si A hubiera acabado con `ROLLBACK`, B habría trabajado con una nota que nunca existió. Esa lectura se llama **lectura sucia**, y PostgreSQL no la hace en ningún nivel de aislamiento.
@@ -225,7 +225,7 @@ ROLLBACK;
 
 Ahora B espera **en el `SELECT`**, no en el `UPDATE`: la fila está pedida por A. Cuando A guarda, el `SELECT` de B termina y lee **0**, el valor bueno. La mesa 2 ya sabe que no queda plaza antes de hacer nada, y cierra con `ROLLBACK`.
 
-Un `SELECT` normal, sin `FOR UPDATE`, no habría esperado: leer no espera nunca. Por eso, en el apartado 3, las dos mesas leyeron 1.
+Un `SELECT` normal, sin `FOR UPDATE`, no habría esperado: leer no espera a quien escribe. Por eso, en el apartado 3, las dos mesas leyeron 1.
 
 ::::{div}
 :class: afondo
@@ -297,7 +297,7 @@ Para todos hacen falta dos ventanas de psql contra la misma base de datos: la se
 
 4. **Una fila que no aparece.** En B: `BEGIN ISOLATION LEVEL REPEATABLE READ;` y cuenta las notas de Física. En A: `INSERT INTO notas VALUES (2, 2, 7.5);`, la primera nota de Física de Marc. ¿Cuántas cuenta B antes y después del `COMMIT`?
 
-5. **¿En qué nivel estoy?** `SHOW transaction_isolation;` dice el nivel de aislamiento. Pruébalo fuera de una transacción, dentro de una abierta con `BEGIN ISOLATION LEVEL REPEATABLE READ` y después del `COMMIT`. Este se puede hacer en el laboratorio, con un detalle: el laboratorio manda juntas todas las instrucciones de cada ejecución, y el nivel solo se puede elegir antes de la primera consulta. El `BEGIN ISOLATION LEVEL …` tiene que ir el primero.
+5. **¿En qué nivel estoy?** `SHOW transaction_isolation;` dice el nivel de aislamiento. Pruébalo fuera de una transacción, dentro de una abierta con `BEGIN ISOLATION LEVEL REPEATABLE READ` y después del `COMMIT`. Este se puede hacer en el laboratorio, con un detalle: el laboratorio manda juntas todas las instrucciones de cada ejecución, y el nivel solo se puede elegir antes de la primera consulta. El `BEGIN ISOLATION LEVEL …` tiene que ir antes de cualquier consulta (mirar el nivel no cuenta como una).
 
 6. **No esperar.** En A: `BEGIN` y la fila del 2C con `FOR UPDATE`. En B, sin `BEGIN`: `SELECT plazas FROM grupos WHERE nombre = '2C' FOR UPDATE NOWAIT;`. ¿Qué pasa? ¿Y con el mismo `SELECT` sin `FOR UPDATE NOWAIT`?
 
@@ -312,10 +312,10 @@ Para todos hacen falta dos ventanas de psql contra la misma base de datos: la se
 
 1. B ve **6.1** en cuanto A ejecuta el `UPDATE`. Sin `BEGIN`, el `UPDATE` es una transacción entera: se guarda al acabar.
 2. A ve 6.1 dentro de la transacción y **5.6** después del `ROLLBACK`. B ve 5.6 todo el tiempo: el 6.1 no llegó a guardarse nunca.
-3. B **no espera**: `UPDATE 1` en el acto. PostgreSQL bloquea filas, no tablas, y son filas distintas. Al final, Pau tiene **5.0** en Matemáticas (el cambio de B, guardado al acabar) y **5.6** en Física (el de A, deshecho).
+3. B **no espera**: `UPDATE 1` en el acto. Un `UPDATE` bloquea filas, no la tabla entera, y son filas distintas. Al final, Pau tiene **5.0** en Matemáticas (el cambio de B, guardado al acabar) y **5.6** en Física (el de A, deshecho).
 4. B cuenta **6** antes y después del `INSERT` de A, y **7** después de su `COMMIT`. Una fila que aparece entre dos consultas iguales se llama **fantasma**. El estándar de SQL permite que aparezca con `REPEATABLE READ`; PostgreSQL no lo hace, como dice la tabla de su [documentación](https://www.postgresql.org/docs/19/transaction-iso.html).
 5. `read committed`, `repeatable read` y otra vez `read committed`. El nivel es de cada transacción: al acabar, la sesión vuelve al de siempre. Si en el laboratorio el `BEGIN ISOLATION LEVEL …` va después de otra consulta, PostgreSQL contesta `SET TRANSACTION ISOLATION LEVEL must be called before any query`.
-6. Con `NOWAIT`, B no espera: da un error, **`could not obtain lock on row in relation "grupos"`** (no se ha podido bloquear la fila). Así un programa puede decir «está ocupada, prueba más tarde» en vez de quedarse colgado. Sin `FOR UPDATE NOWAIT`, el `SELECT` lee **1** al momento: leer no espera. Hay otra opción, `SKIP LOCKED`, que se salta las filas bloqueadas ([documentación de `SELECT`](https://www.postgresql.org/docs/19/sql-select.html#SQL-FOR-UPDATE-SHARE)).
+6. Con `NOWAIT`, B no espera: da un error, **`could not obtain lock on row in relation "grupos"`** (no se ha podido bloquear la fila). Así un programa puede decir «está ocupada, prueba más tarde» en vez de quedarse colgado. Sin `FOR UPDATE NOWAIT`, el `SELECT` lee **1** al momento: leer no espera a quien escribe. Hay otra opción, `SKIP LOCKED`, que se salta las filas bloqueadas ([documentación de `SELECT`](https://www.postgresql.org/docs/19/sql-select.html#SQL-FOR-UPDATE-SHARE)).
 
 ::::{div}
 :class: afondo

@@ -291,7 +291,7 @@ UNION ALL
 ```
 
 - `CREATE TABLE esperado AS` guarda las **4** filas del 2A, con su nota, antes de tocar nada.
-- Con el `JOIN` normal, la prueba enseña **Nora**, sin nota: estaba en lo esperado y ya no sale. Nora no tiene nota de Matemáticas, y un `JOIN` normal deja fuera a quien no tiene pareja (capítulo 8). Nadie lo habría visto mirando la vista: sus 3 filas tienen buena pinta.
+- Con el `JOIN` normal, la prueba enseña **Nora**, sin nota: estaba en lo esperado y ya no sale. Nora no tiene nota de Matemáticas, y un `JOIN` normal deja fuera a quien no tiene pareja (capítulo 8). Nadie lo habría visto mirando el resultado: sus 3 filas tienen buena pinta.
 - Con el `LEFT JOIN`, **0 filas**: la vista da exactamente lo mismo que la tabla de antes.
 
 Es `EXCEPT ALL`, y no `EXCEPT`, porque `EXCEPT` quita las filas repetidas (capítulo 10), y entonces una fila que estaba dos veces y ahora está una no se notaría (ejercicio 8).

@@ -13,7 +13,7 @@ El capítulo 21 terminó arreglando los datos y rompiendo las consultas. Para qu
 
 La nota no se ha perdido: está en `notas`, y un `LEFT JOIN` la saca. Pero escribir ese `JOIN` cada vez es largo y fácil de equivocar. Y, sobre todo, obliga a cambiar todas las consultas que ya estaban escritas.
 
-Con los cálculos pasa algo parecido. La calificación con palabras del capítulo 3 es un `CASE` de seis líneas, que habría que copiar en cada consulta que la necesite. Y si un día cambia la escala, habría que buscar todas las copias.
+Con los cálculos pasa algo parecido. La calificación con palabras del capítulo 3 es un `CASE` con seis respuestas posibles, que habría que copiar en cada consulta que la necesite. Y si un día cambia la escala, habría que buscar todas las copias.
 
 ## La pregunta
 
@@ -99,7 +99,7 @@ La tabla dice **4.5** y la vista dice **5.0**:
 - `CREATE TABLE … AS` ejecutó la consulta una vez y guardó lo que dio: psql escribe `SELECT 6`, las filas guardadas. Desde entonces es una tabla más, y el `UPDATE` de `notas` no la toca.
 - `CREATE VIEW` guardó la consulta. El `SELECT` del final la ha vuelto a ejecutar, con la nota de Hugo ya cambiada.
 
-Que la vista no caduque tiene un precio: cada vez que se usa, se hace la consulta entera. Para una consulta muy pesada que se lee mucho y cambia poco existe otra cosa, la **vista materializada**, que sí guarda sus filas y hay que refrescar a mano (ejercicio 7).
+Que la vista no caduque tiene un precio: cada vez que se usa, hay que volver a hacer su consulta. Para una consulta muy pesada que se lee mucho y cambia poco existe otra cosa, la **vista materializada**, que sí guarda sus filas y hay que refrescar a mano (ejercicio 7).
 
 ### 3 · Cambiar datos a través de una vista
 

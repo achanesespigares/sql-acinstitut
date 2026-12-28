@@ -10,7 +10,7 @@ const PRUEBAS = [
   ["SELECT * FROM signups ORDER BY row_no;", /Bruno/],
   ["SELECT nombre FROM alumnos;", /relation "alumnos" does not exist/],
   ["UPDATE students SET grade = 7 WHERE name = 'Nora';", /1 row affected/i],
-  ["", /Done\s*0 rows affected/i],
+  ["", /There is no statement to run/],
 ];
 (async () => {
   const b = await chromium.launch(process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY, bypass: 'localhost,127.0.0.1' } } : {});

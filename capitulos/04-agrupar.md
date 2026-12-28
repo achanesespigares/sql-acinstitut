@@ -30,7 +30,7 @@ HAVING    qué grupos
 ORDER BY  en qué orden
 ```
 
-:::{important} Las funciones de agregado se saltan los NULL
+:::{important} Estas funciones se saltan los NULL
 `count(nota)`, `sum(nota)` y `avg(nota)` no miran las filas en las que `nota` es `NULL`: hacen como si no existieran. La única que cuenta todas las filas es `count(*)`, que no mira ninguna columna.
 :::
 

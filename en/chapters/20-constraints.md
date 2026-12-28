@@ -262,7 +262,7 @@ With the rules in place, the table no longer accepts a grade of 11 or an email a
 
 ## Exercises
 
-Each exercise starts with the chapter's database. To avoid having to load it again, do each one between `BEGIN` and `ROLLBACK`. Number 7 needs its `COMMIT`: in the lab, **Reset the data** puts everything back the way it was.
+Each exercise starts with the chapter's database. To avoid having to load it again, do each one between `BEGIN` and `ROLLBACK`. Number 7 needs its `COMMIT`, and number 8 goes outside a transaction: in the lab, **Reset the data** puts everything back the way it was.
 
 1. **The name PostgreSQL chooses.** Add the rule `CHECK (hours > 0)` to `subjects`, **without a name**. Try to add the subject Art with 0 hours. What name has PostgreSQL given the rule?
 

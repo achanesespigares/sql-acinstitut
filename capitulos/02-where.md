@@ -129,7 +129,7 @@ Hay tres operadores que ahorran escribir:
 
 - `edad BETWEEN 17 AND 18` es `edad >= 17 AND edad <= 18`, con los dos extremos dentro.
 - `ciudad IN ('Barcelona', 'Terrassa')` es `ciudad = 'Barcelona' OR ciudad = 'Terrassa'`.
-- `nombre LIKE '%a'` compara con un patrón: `%` es «cualquier trozo de texto, también ninguno» y `_` es «exactamente una letra».
+- `nombre LIKE '%a'` compara con un patrón: `%` es «cualquier trozo de texto, también ninguno» y `_` es «exactamente un carácter».
 
 ```sql
 SELECT nombre, edad, ciudad
@@ -193,7 +193,7 @@ SELECT NULL AND false AS a,
 {"archivo":"datos/trazas/02-where-7.json","config":{"etiqueta":"tres valores","idea":"Cuando lo que se sabe basta para contestar, sale verdadero o falso; cuando la respuesta depende de lo que no se sabe, sale NULL.","titulo":"Verdadero, falso y desconocido"}}
 ```
 
-Por eso, en el apartado 4, Nora entra en la primera consulta: para ella, `grupo = '2A'` es verdadero, y un `OR` con algo verdadero es verdadero, aunque la otra parte sea `NULL`.
+Por eso, en el apartado 4, Nora entra en la primera consulta: para ella, `grupo = '2A'` es verdadero, y un `OR` con algo verdadero es verdadero, sea lo que sea la otra parte, también `NULL`.
 
 Para comparar sin que el `NULL` se cuele, PostgreSQL tiene **`IS DISTINCT FROM`**: es como `<>`, pero trata `NULL` como un valor más. `ciudad IS DISTINCT FROM 'Barcelona'` es verdadero para Elena, y con él salen los 5. Y `NULL IS NOT DISTINCT FROM NULL` es verdadero, cuando `NULL = NULL` es `NULL`.
 
@@ -209,7 +209,7 @@ Otra herramienta es **`coalesce`**, que da el primer valor que no sea `NULL` de 
 | Nora, sin nota, en lo contrario | no sale | **sale** | no sale |
 | Buscar lo que falta | `WHERE nota IS NULL` | `alumnos[alumnos["nota"].isna()]` | `filter(alumnos, is.na(nota))` |
 
-Comprobado con PostgreSQL 19, Python 3.13 con pandas 3.0 y R con dplyr 1.1. En SQL y en dplyr, comparar con un dato que falta da «no se sabe», y `filter` se queda solo con lo verdadero, como `WHERE`. En pandas, `NaN >= 5` da `False`, y su contrario da `True`: Nora sale en la lista de suspensos. Las tres reglas son razonables, pero no son la misma, y al pasar una consulta de un lenguaje a otro es fácil que cambie el resultado sin que nadie se dé cuenta.
+Comprobado con PostgreSQL 19, Python 3.13 con pandas 3.0 y R con dplyr 1.1. En SQL y en dplyr, comparar con un dato que falta da «no se sabe», y `filter` se queda solo con lo verdadero, como `WHERE`. En pandas, `NaN >= 5` da `False`, y su contrario da `True`: Nora sale en la lista de suspensos. Las dos reglas son razonables, pero no son la misma, y al pasar una consulta de un lenguaje a otro es fácil que cambie el resultado sin que nadie se dé cuenta.
 :::
 
 ## Conexiones

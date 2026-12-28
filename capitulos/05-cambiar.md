@@ -74,10 +74,10 @@ ORDER BY grupo;
 ```
 
 ```{anywidget} ../widgets/traza-sql.mjs
-{"archivo":"datos/trazas/05-cambiar-2.json","config":{"etiqueta":"INSERT","idea":"Las columnas que no se dan en un INSERT quedan en NULL: no se sabe.","titulo":"Una alumna nueva"}}
+{"archivo":"datos/trazas/05-cambiar-2.json","config":{"etiqueta":"INSERT","idea":"Aquí, las columnas que no se dan en el INSERT quedan en NULL: no se sabe.","titulo":"Una alumna nueva"}}
 ```
 
-Sara está en la tabla, con la fila en color, y su nota es `NULL`. Las columnas que no se dan quedan en `NULL`: es la manera de SQL de decir «todavía no se sabe». Por eso el 2B tiene ahora 5 alumnos, pero solo 4 con nota.
+Sara está en la tabla, con la fila en color, y su nota es `NULL`. En esta tabla, las columnas que no se dan quedan en `NULL`: es la manera de SQL de decir «todavía no se sabe». Por eso el 2B tiene ahora 5 alumnos, pero solo 4 con nota.
 
 Lo que no da el `INSERT` lo tiene que dar alguien: el `id` lo hemos puesto a mano, el 9. En el capítulo 6 veremos cómo puede ponerlo PostgreSQL solo.
 
@@ -167,7 +167,7 @@ Las tres instrucciones fallan, y la tabla no cambia:
 - Falta el nombre, y `nombre` es `NOT NULL`. psql enseña la fila que se iba a guardar, con su `null`.
 - `'notable'` no es un número, y la columna `nota` es `numeric`.
 
-Estas reglas se llaman **restricciones**. Sin ellas, los errores entrarían en la tabla sin avisar, y aparecerían mucho después, en una media que no cuadra o en dos alumnos con el mismo número.
+Las dos primeras reglas son **restricciones**; la tercera es el tipo de la columna. Sin reglas así, los errores entrarían en la tabla sin avisar, y aparecerían mucho después, en una media que no cuadra o en dos alumnos con el mismo número.
 
 ::::{div}
 :class: afondo
@@ -210,7 +210,7 @@ Comprobado con PostgreSQL 19, Python 3.13 con pandas 3.0 y R con dplyr 1.1. En d
 ## Conexiones
 
 - `UPDATE` y `DELETE` buscan las filas con el mismo `WHERE` que un `SELECT`, con su lógica de tres valores. Por eso conviene probar antes el `WHERE` con un `SELECT`: las filas que da son las que se van a cambiar.
-- La clave primaria, `NOT NULL` y los tipos son **restricciones**. Hay más (`UNIQUE`, `CHECK`, las claves que apuntan a otra tabla), y tienen su capítulo, el 20.
+- La clave primaria y `NOT NULL` son **restricciones**. Hay más (`UNIQUE`, `CHECK`, las claves que apuntan a otra tabla), y tienen su capítulo, el 20.
 - `BEGIN`, `COMMIT` y `ROLLBACK` son la puerta del capítulo 19, *Transacciones y aislamiento*.
 
 ## La grieta

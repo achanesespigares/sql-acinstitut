@@ -150,10 +150,10 @@ LINE 1: SELECT ANY FROM crudo LIMIT 1;
 
  parejas | alumnos | con_las_dos | primera | segunda | mejora | mejoran 
 ---------+---------+-------------+---------+---------+--------+---------
-   14312 |   14226 |       12515 |   47.34 |   55.59 |   8.43 |    8211
+   14312 |   14226 |       12515 |   47.41 |   55.84 |   8.43 |    8211
 (1 row)
 
-psql:65: NOTICE:  database "quart_eso_prueba" does not exist, skipping
+psql:66: NOTICE:  database "quart_eso_prueba" does not exist, skipping
 psql:1-cargar.sql:5: NOTICE:  table "resultados" does not exist, skipping
 psql:1-cargar.sql:5: NOTICE:  table "crudo" does not exist, skipping
 psql:2-limpiar.sql:9: NOTICE:  table "resultados" does not exist, skipping

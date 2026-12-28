@@ -204,7 +204,7 @@ function dibuja(el, C, D) {
       partes.push((py ? codigo("def") + " define la función " + codigo((cod.match(/def\s+(\w+)/) || [])[1] || "") : "Se define una función") +
         ": guarda sus instrucciones, que no se ejecutan hasta que alguien la llame. Todavía no habla con PostgreSQL.");
     else if (!p.envios.length && !p.error)
-      partes.push("Esta línea no habla con PostgreSQL: es " + L + " de siempre." + (p.salida ? " El programa escribe lo que se ve abajo." : ""));
+      partes.push((p.lineas[0] === p.lineas[1] ? "Esta línea no habla con PostgreSQL: es " : "Estas líneas no hablan con PostgreSQL: son ") + L + " de siempre." + (p.salida ? " El programa escribe lo que se ve abajo." : ""));
     const yaBegin = D.pasos.slice(0, n).some(x => x.envios.some(e => e.sql === "BEGIN"));
     if (deSuyo.some(e => e.sql === "BEGIN"))
       partes.push(yaBegin ? "psycopg vuelve a enviar " + codigo("BEGIN") + " por su cuenta: abre otra transacción."

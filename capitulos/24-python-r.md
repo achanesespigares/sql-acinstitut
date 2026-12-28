@@ -26,7 +26,7 @@ La consulta y los valores pueden viajar **por separado**. El programa envía la 
 | Pegar el valor | `SELECT … WHERE nombre = 'O'Brien'` | error de sintaxis |
 | Un parámetro | `SELECT … WHERE nombre = $1` y, aparte, `$1 = 'O''Brien'` | ninguna fila, sin error |
 
-Para ver qué le llega, en este capítulo se lo pregunta al propio PostgreSQL. Con `log_statement = all`, el servidor apunta cada instrucción que ejecuta, y con los parámetros aparte si los hay ([documentación de PostgreSQL, «log_statement»](https://www.postgresql.org/docs/19/runtime-config-logging.html#GUC-LOG-STATEMENT)). Los visualizadores enseñan esos apuntes: lo que recibe PostgreSQL, contado por PostgreSQL.
+Para ver qué le llega, en este capítulo se le pregunta al propio PostgreSQL. Con `log_statement = all`, el servidor apunta cada instrucción que ejecuta, y con los parámetros aparte si los hay ([documentación de PostgreSQL, «log_statement»](https://www.postgresql.org/docs/19/runtime-config-logging.html#GUC-LOG-STATEMENT)). Los visualizadores enseñan esos apuntes: lo que recibe PostgreSQL, contado por PostgreSQL.
 
 :::{important} Sin laboratorio, esta vez
 Los programas de este capítulo están escritos en Python, con **psycopg 3**, y en R, con **DBI** y **RPostgres**, las bibliotecas más usadas para hablar con PostgreSQL desde cada lenguaje. El laboratorio del libro solo ejecuta SQL. Lo que sí se puede probar en él es el equivalente en SQL: `PREPARE` y `EXECUTE` (ejercicio 1).

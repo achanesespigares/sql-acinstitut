@@ -58,7 +58,8 @@ FROM (SELECT prueba, avg(catalan) FILTER (WHERE mes = 1) AS ene, avg(catalan) FI
       FROM resultados WHERE edad = 16 GROUP BY prueba) x;
 -- ejercicio 7: los que se presentaron dos años seguidos
 SELECT count(*) AS parejas, count(DISTINCT a.alumno) AS alumnos,
-       count(b.mates - a.mates) AS con_las_dos, round(avg(a.mates), 2) AS primera, round(avg(b.mates), 2) AS segunda,
+       count(b.mates - a.mates) AS con_las_dos,
+       round(avg(a.mates) FILTER (WHERE b.mates IS NOT NULL), 2) AS primera, round(avg(b.mates) FILTER (WHERE a.mates IS NOT NULL), 2) AS segunda,
        round(avg(b.mates - a.mates), 2) AS mejora, count(*) FILTER (WHERE b.mates > a.mates) AS mejoran
 FROM resultados a JOIN resultados b ON b.alumno = a.alumno AND b.prueba = a.prueba + 1;
 -- el proyecto entero, en otra base de datos, como lo ejecutaría el lector

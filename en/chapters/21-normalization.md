@@ -286,7 +286,7 @@ The `sheet` table is the one from section 2, freshly created. Do every exercise 
 
 5. **A stored average.** Store each student's average with `CREATE TABLE averages AS SELECT student_id, round(avg(grade), 2) AS average FROM grades GROUP BY student_id`. Raise Hugo's Physics grade from 4.5 to 5.0. Which average is stored for Hugo, and which is the real one?
 
-6. **A column you don't write.** Do this one outside a transaction, so that an error doesn't stop the rest. With the `passed` column from section 5, try to insert a grade and say yourself whether it is a pass (`INSERT INTO grades (student_id, subject_id, grade, passed) VALUES (2, 2, 6.5, true)`), and to change `passed` with an `UPDATE`. How many grades are passes, and how many aren't?
+6. **A column you don't write.** Do this one outside a transaction, so that an error doesn't stop the rest. With the `passed` column from section 5, try to insert a grade and say yourself whether it is a pass (`INSERT INTO grades (student_id, subject_id, grade, passed) VALUES (2, 2, 6.5, true)`), and to change `passed` with an `UPDATE`. How many grades are passes, and how many aren't? When you finish, remove the column with `ALTER TABLE grades DROP COLUMN passed;`.
 
 ::::{div}
 :class: afondo

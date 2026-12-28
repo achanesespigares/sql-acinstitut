@@ -81,7 +81,7 @@ ALTER TABLE crudo ADD COLUMN fila integer GENERATED ALWAYS AS IDENTITY PRIMARY K
 
 Tres decisiones, cada una con su porqué:
 
-- **Todo texto.** Si una columna fuera `integer` y una sola fila trajera algo raro, la carga entera fallaría, y no sabríamos qué ni dónde. Con texto entra todo, y lo raro se busca después con SQL.
+- **Todo texto.** Si una columna fuera `integer` y una sola fila trajera algo raro, la carga entera fallaría, y solo nos enteraríamos de esa fila, no de las demás. Con texto entra todo, y lo raro se busca después con SQL.
 - **Los nombres de siempre, entre comillas.** Así se sabe siempre qué columna del archivo es cada una. Las comillas hacen falta: `ANY` es una palabra de SQL (sin comillas, `SELECT ANY FROM crudo` da `syntax error at or near "ANY"`, comprobado), y otras llevan acentos o espacios.
 - **Un número para cada fila.** `fila` cuenta las filas en el orden del archivo: la fila 1 es la línea 2 (la 1 es la cabecera). Cuando algo no cuadre, se podrá ir a buscarlo al archivo.
 
@@ -328,7 +328,7 @@ Casi todos los que salen dos o tres veces lo hacen en años distintos: es lo que
 | Los tipos | los decides tú: aquí, todo texto | los adivina | los adivina |
 | Todo como texto | `text` en cada columna | `pd.read_csv(…, dtype=str)` | `read_csv(…, col_types = cols(.default = col_character()))` |
 
-Comprobado con pandas 3.0 y readr 2.1: los dos leen las 929 604 filas en unos pocos segundos, y adivinar los tipos sale caro. pandas lee `CODI_ALUMNE` como un número con decimales, `1234567890.0` en vez de `1234567890`, porque una columna de enteros con huecos no cabe en su tipo de enteros, y un código no es un número. Y readr decide el tipo de cada columna mirando las primeras 1000 filas: las del alemán están vacías al principio, así que las toma por lógicas (verdadero o falso), y las **921** notas de alemán se pierden, con un aviso. Leyendo todo como texto, se quedan las 921.
+Comprobado con pandas 3.0 y readr 2.1: los dos leen las 929 604 filas en unos pocos segundos, y adivinar los tipos sale caro. pandas lee `CODI_ALUMNE` como un número con decimales, `1234567890.0` en vez de `1234567890`, porque una columna de enteros con huecos no cabe en su tipo de enteros, y un código no es un número. Y readr decide el tipo de cada columna mirando 1000 filas repartidas por todo el archivo: las columnas del alemán están casi vacías, y ninguna de esas filas tiene un valor en ellas, así que las toma por lógicas (verdadero o falso), y las **921** notas de alemán se pierden, con un aviso. Leyendo todo como texto, se quedan las 921.
 
 En SQL no hay que adivinar: la tabla dice el tipo de cada columna antes de cargar nada. Por eso el primer paso es todo texto, y el segundo, los tipos que tú decides.
 :::
@@ -382,6 +382,6 @@ Los ejercicios se hacen con la base de datos del proyecto, después de `todo.sql
 
 ::::{div}
 :class: afondo
-7. **14 312** parejas, de **14 226** alumnos: algunos tienen más de una pareja, como los de 2019 partidos en dos. Con nota de matemáticas las dos veces hay **12 515**: la primera vez, una media de **47,34**; la segunda, **55,59**. Mejoran de media **8,43** puntos, y mejoran **8211** de los 12 515. Ojo: cada año la prueba es otra ([el repositorio del Departament d'Educació publica una por curso](https://repositori.educacio.gencat.cat/handle/20.500.12694/1682)), y los que repiten no son un grupo al azar. La mejora no mide lo que ha servido repetir.
+7. **14 312** parejas, de **14 226** alumnos: algunos tienen más de una pareja, casi siempre porque se presentaron tres años seguidos, y una vez, por una prueba de 2019 partida en dos. Con nota de matemáticas las dos veces hay **12 515**: la primera vez, una media de **47,41**; la segunda, **55,84**. Mejoran de media **8,43** puntos, y mejoran **8211** de los 12 515. Ojo: cada año la prueba es otra ([el repositorio del Departament d'Educació publica una por curso](https://repositori.educacio.gencat.cat/handle/20.500.12694/1682)), y los que repiten no son un grupo al azar. La mejora no mide lo que ha servido repetir.
 8. Enero: media **69,43**, desviación **20,58**, error típico **0,079**, con 67 112 alumnos. Diciembre: **68,16**, **20,46** y **0,083**, con 60 892. El error típico de la diferencia es √(0,079² + 0,083²) ≈ **0,115**, y la diferencia, 1,27, son unos **11** errores típicos. Por azar, la diferencia casi nunca pasaría de 2 o 3: no parece casualidad. Con tantos alumnos, hasta una diferencia de un punto se distingue del azar. Que sea importante es otra pregunta.
 ::::

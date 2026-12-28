@@ -31,7 +31,7 @@ Para cada fila, PostgreSQL calcula la función con las filas de **su ventana**, 
 - **`ORDER BY`** ordena las filas dentro de cada partición. Sin él, la ventana de cada fila es su partición entera. Con él, por defecto, va del principio de la partición hasta la fila.
 - **El marco**, como `ROWS BETWEEN 1 PRECEDING AND CURRENT ROW`, dice exactamente qué filas: aquí, la de antes y ella.
 
-Hay funciones que solo existen como ventana: `row_number`, `rank` y `dense_rank` dan el puesto de cada fila en el orden, y `lag` y `lead` copian el valor de la fila de antes o de después.
+Hay funciones hechas para las ventanas: `row_number`, `rank` y `dense_rank` dan el puesto de cada fila en el orden, y `lag` y `lead` copian el valor de la fila de antes o de después.
 
 :::{important} Las ventanas se calculan después del WHERE y antes del ORDER BY
 En el orden de las etapas, las funciones de ventana van justo antes del `SELECT`, después de `FROM`, `WHERE`, `GROUP BY` y `HAVING`. Por eso no se pueden usar en un `WHERE`: cuando el `WHERE` filtra, todavía no existen.
@@ -209,7 +209,7 @@ Comprobado con PostgreSQL 19, Python 3.13 con pandas 3.0 y R con dplyr 1.1: las 
 
 - Una partición es un grupo del `GROUP BY` (capítulo 4) que no se junta en una fila.
 - El `NULL` va primero con `DESC` (capítulo 3), y eso cambia los puestos.
-- Para filtrar por una ventana hace falta un `WITH` (capítulo 11), porque el `WHERE` va antes.
+- Para filtrar por una ventana, primero se calcula en un `WITH` (capítulo 11) o en una subconsulta, porque el `WHERE` va antes.
 
 ## La grieta
 

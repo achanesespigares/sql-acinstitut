@@ -232,7 +232,7 @@ WHERE n.alumno_id = 9;
 
 Si al `COMMIT` la alumna no estuviera, el `COMMIT` fallaría y se desharía todo. Lo que cuenta es cómo queda la base de datos al final de la transacción.
 
-Aquí está la diferencia entre `NO ACTION` y `RESTRICT`. Las dos prohíben borrar una fila señalada, pero `NO ACTION` se puede aplazar al final de la transacción y `RESTRICT` no: lo comprueba en el acto. Según la [documentación](https://www.postgresql.org/docs/19/ddl-constraints.html), esa es la diferencia esencial entre las dos. En PostgreSQL 19, de momento, solo las claves foráneas pueden cambiar con `ALTER CONSTRAINT` si se aplazan o no.
+Aquí está la diferencia entre `NO ACTION` y `RESTRICT`. Las dos prohíben borrar una fila señalada, pero `NO ACTION` se puede aplazar al final de la transacción y `RESTRICT` no: lo comprueba en el acto. Lo dice la [documentación](https://www.postgresql.org/docs/19/ddl-constraints.html): `RESTRICT` es la más estricta de las dos, y no deja la comprobación para más tarde en la transacción. En PostgreSQL 19, de momento, solo las claves foráneas pueden cambiar con `ALTER CONSTRAINT` si se aplazan o no.
 ::::
 
 :::{admonition} La misma idea en tres lenguajes
@@ -262,7 +262,7 @@ Con las reglas puestas, la tabla ya no admite una nota de 11 ni un correo sin pu
 
 ## Ejercicios
 
-Cada ejercicio empieza con la base de datos del capítulo. Para no tener que volver a cargarla, haz cada uno entre `BEGIN` y `ROLLBACK`. El 7 necesita su `COMMIT`: en el laboratorio, **Datos como al principio** lo deja todo como estaba.
+Cada ejercicio empieza con la base de datos del capítulo. Para no tener que volver a cargarla, haz cada uno entre `BEGIN` y `ROLLBACK`. El 7 necesita su `COMMIT`, y el 8 va fuera de una transacción: en el laboratorio, **Datos como al principio** lo deja todo como estaba.
 
 1. **El nombre que pone PostgreSQL.** Añade a `asignaturas` la regla `CHECK (horas > 0)`, **sin nombre**. Intenta añadir la asignatura Dibujo con 0 horas. ¿Qué nombre le ha puesto PostgreSQL a la regla?
 
@@ -280,14 +280,14 @@ Cada ejercicio empieza con la base de datos del capítulo. Para no tener que vol
 :class: afondo
 7. **NO ACTION o RESTRICT.** Cambia `examenes_grupo_fkey` a `ON DELETE NO ACTION DEFERRABLE INITIALLY DEFERRED`. Dentro de una transacción, borra el 2C y vuelve a crearlo (`INSERT INTO grupos VALUES ('2C', 'tarde', 1)`) antes del `COMMIT`. ¿Funciona? Hazlo otra vez con `ON DELETE RESTRICT DEFERRABLE INITIALLY DEFERRED`. ¿Y si con `NO ACTION` no vuelves a crear el 2C?
 
-8. **Un tipo con su regla.** `CREATE DOMAIN nota10 AS numeric(3, 1) CHECK (VALUE BETWEEN 0 AND 10);` crea un **dominio**: un tipo con una regla dentro. Crea una tabla `recuperaciones (alumno_id integer REFERENCES alumnos (id), nota nota10)` y mete (4, 5.5), (6, NULL) y (8, 10.5). ¿Qué entra? ¿Qué da `SELECT 11::nota10`?
+8. **Un tipo con su regla.** Este, fuera de una transacción, para que un error no pare lo demás. `CREATE DOMAIN nota10 AS numeric(3, 1) CHECK (VALUE BETWEEN 0 AND 10);` crea un **dominio**: un tipo con una regla dentro. Crea una tabla `recuperaciones (alumno_id integer REFERENCES alumnos (id), nota nota10)` y mete, de una en una, (4, 5.5), (6, NULL) y (8, 10.5). ¿Qué entra? ¿Qué da `SELECT 11::nota10`?
 ::::
 
 ## Solucionario
 
-1. `new row for relation "asignaturas" violates check constraint "asignaturas_horas_check"`. Sin nombre, PostgreSQL lo forma con la tabla, la columna y `check`, como hacía con `_fkey` y `_key` (capítulo 6).
+1. `new row for relation "asignaturas" violates check constraint "asignaturas_horas_check"`. Sin nombre, PostgreSQL lo forma con la tabla, la columna y `check`, como hacía con `_fkey` (capítulo 6) y con el `_key` de los `UNIQUE`.
 2. Se añade: en Números, `NULL <> 1` da NULL, y el NULL pasa. El `UPDATE` falla con `violates check constraint "previo_distinto"` (si la llamaste así), con la fila `(3, Ecuaciones, 3)`.
-3. No la cumplen **Marc** (`622 345 678`), **Aisha** (`+34 699 112 233`), **Elena** (`61234567`, ocho cifras) y **Hugo** (`655-443-322`). Iker no sale, porque su teléfono es NULL. La regla no se puede añadir: `check constraint "telefono_nueve" of relation "alumnos" is violated by some row`. Habría que limpiar antes los teléfonos, como en el capítulo 14, o añadirla con `NOT VALID`.
+3. No la cumplen **Marc** (`622 345 678`), **Aisha** (`+34 699 112 233`), **Elena** (`61234567`, ocho cifras) y **Hugo** (`655-443-322`). Iker no sale, porque su teléfono es NULL. La regla no se puede añadir: `check constraint "alumnos_telefono_check" of relation "alumnos" is violated by some row`. Habría que limpiar antes los teléfonos, como en el capítulo 14, o añadirla con `NOT VALID`.
 4. Los dos alumnos sin correo entran: con ellos y Nora, hay 3 sin correo. Para `UNIQUE`, dos NULL no son iguales. El de Lucía no entra: `duplicate key value violates unique constraint "alumnos_correo_key"`, con `Key (correo)=(lucia.martin@aula.test) already exists`. Con **`NULLS NOT DISTINCT`**, que existe desde PostgreSQL 15 ([notas de la versión 15](https://www.postgresql.org/docs/release/15.0/)), los NULL cuentan como iguales: el alumno sin correo choca con Nora, `Key (correo)=(null) already exists`.
 5. Queda **1**, Números. Al borrar Fracciones se borran Ecuaciones y Probabilidad, que la señalan, y después lo que señala a esas, y así hasta el final: la cascada sigue la cadena entera del capítulo 11. psql solo cuenta la fila que se pidió borrar.
 6. Falla: `null value in column "grupo" of relation "examenes" violates not-null constraint`. `SET NULL` intenta dejar el examen 10 sin grupo, pero en el capítulo 13 la columna `grupo` se creó `NOT NULL`. La documentación lo avisa: estas acciones no se saltan las demás reglas de la tabla. El `CONTEXT` del error enseña el `UPDATE` que PostgreSQL hace por dentro: `UPDATE ONLY "public"."examenes" SET "grupo" = NULL …`.

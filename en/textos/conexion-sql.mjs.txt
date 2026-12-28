@@ -31,7 +31,7 @@ Todavía no ha llegado nada.⟹Nothing has arrived yet.
 " define la función "⟹" defines the function "
 "Se define una función"⟹"A function is defined"
 ": guarda sus instrucciones, que no se ejecutan hasta que alguien la llame. Todavía no habla con PostgreSQL."⟹": it stores its instructions, which don't run until someone calls it. It doesn't talk to PostgreSQL yet."
-"Esta línea no habla con PostgreSQL: es " + L + " de siempre."⟹(p.lineas[0] === p.lineas[1] ? "This line doesn't" : "These lines don't") + " talk to PostgreSQL: " + (p.lineas[0] === p.lineas[1] ? "it is" : "they are") + " ordinary " + L + "."
+(p.lineas[0] === p.lineas[1] ? "Esta línea no habla con PostgreSQL: es " : "Estas líneas no hablan con PostgreSQL: son ") + L + " de siempre."⟹(p.lineas[0] === p.lineas[1] ? "This line doesn't" : "These lines don't") + " talk to PostgreSQL: " + (p.lineas[0] === p.lineas[1] ? "it is" : "they are") + " ordinary " + L + "."
 " El programa escribe lo que se ve abajo."⟹" The program prints what you see below."
 # ── Las transacciones que abre psycopg ──
 "psycopg vuelve a enviar " + codigo("BEGIN") + " por su cuenta: abre otra transacción."⟹"psycopg sends " + codigo("BEGIN") + " on its own again: it opens another transaction."

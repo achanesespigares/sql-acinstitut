@@ -77,7 +77,7 @@ Badalona y Barcelona. La segunda Barcelona del 2A no sale, porque `INTERSECT` no
 
 ### 3 · En una y no en la otra: EXCEPT
 
-¿Qué ciudades son solo del 2B? Es la pregunta de la trampa de `NOT IN` del capítulo 9, al revés: allí, el `NULL` de Elena estaba en la lista y la consulta no daba nada.
+¿Qué ciudades son solo del 2B? Es la pregunta de la trampa de `NOT IN` del capítulo 9. Allí, el `NULL` de Elena estaba en la lista y la consulta no daba nada.
 
 :::{tip} Predice
 ¿Qué da la primera consulta? ¿Y la segunda, con los grupos cambiados de sitio?
@@ -192,7 +192,7 @@ Cuando se juntan más de dos consultas con operaciones distintas, `INTERSECT` va
 | En las dos | `INTERSECT` | `a.merge(b).drop_duplicates()` | `intersect(a, b)` |
 | En una y no en la otra | `EXCEPT` | `merge(…, how="left", indicator=True)` y quedarse con `"left_only"` | `setdiff(a, b)` |
 
-Comprobado con PostgreSQL 19, Python 3.13 con pandas 3.0 y R con dplyr 1.1, con las ciudades del 2A y del 2B. Esta vez los tres coinciden, también con lo que falta: los tres dan las 5 ciudades con la que falta, Badalona y Barcelona en las dos, y del 2A y no del 2B, la que falta. Para comparar filas enteras, en los tres lenguajes lo que falta es igual a lo que falta. Ojo, pandas lo hace también en un `merge` normal: empareja `NaN` con `NaN`, cosa que un `JOIN` de SQL no hace nunca.
+Comprobado con PostgreSQL 19, Python 3.13 con pandas 3.0 y R con dplyr 1.1, con las ciudades del 2A y del 2B. Esta vez los tres coinciden, también con lo que falta: los tres dan las 5 ciudades con la que falta, Badalona y Barcelona en las dos, y del 2A y no del 2B, la que falta. Para comparar filas enteras, en los tres lenguajes lo que falta es igual a lo que falta. Ojo, pandas lo hace también en un `merge` normal, y dplyr, en un `inner_join` o un `left_join`: emparejan lo que falta con lo que falta, cosa que un `JOIN` de SQL con un signo igual no hace nunca.
 :::
 
 ## Conexiones

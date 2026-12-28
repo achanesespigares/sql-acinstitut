@@ -17,7 +17,7 @@ ROLLBACK;
 -- ejercicio 3: teléfonos de nueve cifras
 SELECT id, nombre, telefono FROM alumnos WHERE NOT (telefono ~ '^[0-9]{9}$') ORDER BY id;
 BEGIN;
-ALTER TABLE alumnos ADD CONSTRAINT telefono_nueve CHECK (telefono ~ '^[0-9]{9}$');
+ALTER TABLE alumnos ADD CHECK (telefono ~ '^[0-9]{9}$');
 ROLLBACK;
 -- ejercicio 4: UNIQUE y NULL
 BEGIN;

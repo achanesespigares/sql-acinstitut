@@ -222,7 +222,6 @@ edad_que_viene⟹age_next_year
 nota10⟹grade10
 recuperaciones⟹retakes
 previo_distinto⟹not_its_own_prerequisite
-telefono_nueve⟹phone_nine
 notas_de_alguien⟹grades_of_someone
 veces⟹times
 vacias⟹empty_cells

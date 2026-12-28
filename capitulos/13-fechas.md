@@ -116,7 +116,7 @@ ORDER BY mes;
 {"archivo":"datos/trazas/13-fechas-3.json","config":{"etiqueta":"date_trunc","idea":"date_trunc recorta una fecha: todos los días de un mes dan el primer día de ese mes, y se pueden agrupar.","titulo":"Mes a mes"}}
 ```
 
-En marzo hay **2** exámenes, como en octubre, noviembre y diciembre; en abril y en mayo, 1. Salen 6 meses, pero el curso va de octubre a mayo, que son 8: **enero y febrero no salen**. `GROUP BY` solo hace grupos con las filas que hay, y en enero y febrero no hay ningún examen.
+En marzo hay **2** exámenes, como en octubre, noviembre y diciembre; en abril y en mayo, 1. Salen 6 meses, pero el calendario de exámenes va de octubre a mayo, que son 8: **enero y febrero no salen**. `GROUP BY` solo hace grupos con las filas que hay, y en enero y febrero no hay ningún examen.
 
 ### 4 · Un calendario sin huecos
 

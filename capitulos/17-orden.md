@@ -176,7 +176,7 @@ El puesto también es el del 2B, no el de la clase: Iker es el **2.º** del 2B, 
 :class: afondo
 ### 6 · El orden físico
 
-El orden lógico dice qué sale. Cómo lo calcula PostgreSQL lo dice el **plan**, que se ve con `EXPLAIN` (capítulo 7). El plan se lee de dentro afuera: lo más metido a la derecha es lo primero que se hace.
+El orden lógico dice qué sale. Cómo lo calcula PostgreSQL lo dice el **plan**, que se ve con `EXPLAIN` (capítulo 7). El plan se lee de dentro afuera: cada paso trabaja con las filas que le dan los que tiene debajo, más metidos a la derecha.
 
 ```sql
 EXPLAIN (COSTS OFF)
@@ -224,7 +224,7 @@ Comprobado con PostgreSQL 19, pandas 3.0 y dplyr 1.1: el tramo 4 (7 notas), el 2
 
 - El tubo de etapas del visualizador, desde el capítulo 1, es el orden lógico de este capítulo.
 - `aggregate functions are not allowed in WHERE` (capítulo 4) y `window functions are not allowed in WHERE` (capítulo 12) son el mismo error que el de este capítulo: los grupos y las ventanas aún no existen en el `WHERE`.
-- `DISTINCT ON` (capítulo 15) pide un `ORDER BY` que empiece por sus columnas por la misma razón que el apartado 4: el orden se decide antes de quitar filas.
+- `DISTINCT ON` (capítulo 15) no funciona como el `DISTINCT` del apartado 4: se queda con la primera fila de cada grupo, así que el orden se decide antes de quitar filas. Por eso pide un `ORDER BY` que empiece por sus columnas.
 - Un `WITH` (capítulo 11) o una subconsulta en el `FROM` (capítulo 9) ponen una consulta entera antes que otra: es la manera de usar un nombre en el `WHERE` de fuera.
 
 ## La grieta

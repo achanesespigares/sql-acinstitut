@@ -27,14 +27,14 @@ Para buscar una palabra en un libro de 500 páginas no se lee el libro entero: s
 - PostgreSQL **decide** si lo usa. Antes de ejecutar una consulta, el **planificador** calcula cuántas filas espera y elige el camino más barato. **`EXPLAIN`** enseña el camino elegido; **`EXPLAIN ANALYZE`** ejecuta la consulta y enseña, además, lo que pasó de verdad.
 
 :::{important} Un índice no es gratis
-Ocupa sitio, y cada `INSERT`, `UPDATE` o `DELETE` tiene que cambiar también todos los índices de la tabla. Se crea un índice para las búsquedas que se hacen a menudo, no para todas las columnas.
+Ocupa sitio, y los cambios con `INSERT`, `UPDATE` o `DELETE` dan más trabajo, porque hay que tener al día todos los índices de la tabla. Se crea un índice para las búsquedas que se hacen a menudo, no para todas las columnas.
 :::
 
 ## Construcción
 
 ### 1 · Leer la tabla entera
 
-Las cinco notas del alumno 2468, primero con un `SELECT` y después con `EXPLAIN ANALYZE`. Las opciones `COSTS OFF`, `TIMING OFF`, `SUMMARY OFF` y `BUFFERS OFF` quitan del plan lo que cambia de un ordenador a otro (costes estimados, tiempos, memoria), para que el libro y el laboratorio den lo mismo. `BUFFERS OFF` hace falta desde PostgreSQL 18, que añade esa información a `ANALYZE` por su cuenta ([notas de la versión 18](https://www.postgresql.org/docs/release/18.0/)).
+Las cinco notas del alumno 2468, primero con un `SELECT` y después con `EXPLAIN ANALYZE`. Las opciones `COSTS OFF`, `TIMING OFF`, `SUMMARY OFF` y `BUFFERS OFF` quitan del plan lo que cambia de un servidor a otro (costes estimados, tiempos, memoria), para que el libro y el laboratorio den lo mismo. `BUFFERS OFF` hace falta desde PostgreSQL 18, que añade esa información a `ANALYZE` por su cuenta ([notas de la versión 18](https://www.postgresql.org/docs/release/18.0/)).
 
 :::{tip} Predice
 Para encontrar 5 filas, ¿cuántas tiene que mirar PostgreSQL?
@@ -201,7 +201,7 @@ WHERE NOT EXISTS (SELECT 1 FROM historico h WHERE h.asignatura_id = s.id);
 {"archivo":"datos/trazas/18-indices-6.json","config":{"etiqueta":"métodos de unión","idea":"Nested Loop busca la pareja de cada fila; Hash Join prepara una tabla para encontrarlas de golpe. Pocas filas, lo primero; muchas, lo segundo.","titulo":"Cómo se juntan"}}
 ```
 
-- **`Nested Loop`** (bucle anidado): para cada fila de fuera, busca su pareja dentro. Con las 5 notas del alumno 2468, busca 5 veces la asignatura en su índice (`asignaturas_pkey`). **`Memoize`** recuerda las que ya ha buscado: el alumno 2468 tiene dos notas de la asignatura 1 y dos de la 3, y la segunda vez no las busca.
+- **`Nested Loop`** (bucle anidado): para cada fila de fuera, busca su pareja dentro. Con las 5 notas del alumno 2468, necesita 5 veces la asignatura, y la busca en su índice (`asignaturas_pkey`). **`Memoize`** recuerda las que ya ha buscado: el alumno 2468 tiene dos notas de la asignatura 1 y dos de la 3, y la segunda vez no las busca.
 - **`Hash Join`**: con las 20 000 notas, buscar 20 000 veces sería caro. Primero lee la tabla pequeña, `asignaturas`, y la guarda en memoria en una **tabla hash** (`Hash`), donde cada id se encuentra de un golpe, como en un diccionario de Python. Después lee `historico` una vez y, para cada nota, mira en el hash.
 - **`Hash Right Anti Join`**: el `NOT EXISTS` (capítulo 9), y el `LEFT JOIN … IS NULL` (capítulo 8), son un *anti join*: se queda con lo que **no** tiene pareja. Prepara el hash con `asignaturas`, recorre `historico` marcando las que encuentra, y al final da las que nadie ha marcado: Inglés, que no tiene ninguna nota en el histórico.
 
@@ -222,7 +222,7 @@ La diferencia de fondo: en pandas y en R, quien escribe el código elige el cami
 
 ## Conexiones
 
-- Los planes de los capítulos 7 a 12 (`Hash Join`, `Hash Anti Join`, `Bitmap Index Scan on notas_pkey`, `Index Scan using temas_nombre_key`) usaban los índices que crean solas las claves primarias y los `UNIQUE` del capítulo 6.
+- En los capítulos 7 a 12, los `Hash Join` leían sus tablas enteras, pero otros planes ya usaban los índices que crean solas las claves primarias y los `UNIQUE` del capítulo 6: el `Hash Anti Join`, con su `Bitmap Index Scan on notas_pkey`, y el de `Index Scan using temas_nombre_key`.
 - El orden físico del capítulo 17 lo decide el planificador, y este capítulo enseña con qué: estadísticas, índices y una estimación del coste.
 - El `ORDER BY … LIMIT` del capítulo 3 puede no ordenar nada si hay un índice por esa columna.
 - El `NOT EXISTS` del capítulo 9 y el `LEFT JOIN … IS NULL` del capítulo 8 acaban en el mismo *anti join*.

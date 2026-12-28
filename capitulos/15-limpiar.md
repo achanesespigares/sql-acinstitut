@@ -51,7 +51,7 @@ ORDER BY fila;
 {"archivo":"datos/trazas/15-limpiar-1.json","config":{"etiqueta":"mirar","idea":"Entre corchetes se ven los espacios que sobran. Una casilla vacía es '', no NULL.","titulo":"Lo que no se ve"}}
 ```
 
-`Sara Gil` tiene 8 letras y un espacio, pero `length` da **10**: la fila 1 empieza con dos espacios. La fila 4 tiene dos espacios entre `Omar` y `Haddad`; la ciudad de la fila 2 acaba en un espacio, `[Badalona ]`, y el correo de la fila 5 empieza por otro. La ciudad de Júlia, en la fila 6, sale `[]`: es un texto vacío, no un `NULL`. Si fuera `NULL`, con `||` saldría `NULL` entero (capítulo 1). El formulario guardó la casilla vacía como un texto sin nada.
+`Sara Gil` tiene 8 caracteres, contando el espacio de en medio, pero `length` da **10**: la fila 1 empieza con dos espacios. La fila 4 tiene dos espacios entre `Omar` y `Haddad`; la ciudad de la fila 2 acaba en un espacio, `[Badalona ]`, y el correo de la fila 5 empieza por otro. La ciudad de Júlia, en la fila 6, sale `[]`: es un texto vacío, no un `NULL`. Si fuera `NULL`, con `||` saldría `NULL` entero (capítulo 1). El formulario guardó la casilla vacía como un texto sin nada.
 
 Y hay dos personas repetidas: Sara, en las filas 1 y 5, y Bruno, en las 2 y 7.
 
@@ -78,7 +78,7 @@ ORDER BY ciudad;
 {"archivo":"datos/trazas/15-limpiar-2.json","config":{"etiqueta":"trim, nullif, initcap","idea":"Para agrupar, dos textos tienen que ser idénticos, letra a letra. Limpiar antes de agrupar junta lo que es lo mismo.","titulo":"¿De dónde son?"}}
 ```
 
-La primera da **7 grupos**, uno por persona: `barcelona`, `BARCELONA` y `Barcelona` son tres textos distintos para PostgreSQL, y `Badalona ` (con espacio) y `Badalona`, dos. Ningún grupo tiene más de una persona.
+La primera da **7 grupos**, uno por fila: `barcelona`, `BARCELONA` y `Barcelona` son tres textos distintos para PostgreSQL, y `Badalona ` (con espacio) y `Badalona`, dos. Ningún grupo tiene más de una fila.
 
 La segunda da 4: Barcelona 3, Badalona 2, Sabadell 1 y `NULL` 1. Las funciones se aplican de dentro afuera. `trim` quita los espacios del principio y del final; `nullif(…, '')` convierte el texto vacío de Júlia en `NULL`, que forma su propio grupo y va al final; `initcap` pone la primera letra de cada palabra en mayúscula y las demás en minúscula.
 
@@ -204,7 +204,7 @@ SELECT * FROM inscritos ORDER BY nombre;
 
 psql escribe `INSERT 0 5`: de 7 filas, entran 5. Las filas se insertan en el orden del `ORDER BY fila DESC`, de la 7 a la 1. Cuando llega la fila 5 de Sara, su correo todavía no está, y entra. Cuando llega la 1, con el mismo correo, choca con la clave primaria: sin `ON CONFLICT`, sería el error `duplicate key value` del capítulo 5, y no entraría nadie. Con `DO NOTHING`, esa fila se salta y las demás siguen.
 
-La tabla nueva ya no deja que se repita un correo, ni un nombre vacío (`NOT NULL`), ni una nota que no sea un número. Limpiar una vez no basta si mañana llegan más datos: las restricciones de la tabla son las que vigilan siempre. Es el tema del capítulo 20.
+La tabla nueva ya no deja que se repita un correo, ni que falte un nombre (`NOT NULL`), ni que entre una nota que no sea un número. Limpiar una vez no basta si mañana llegan más datos: las restricciones de la tabla son las que vigilan siempre. Es el tema del capítulo 20.
 ::::
 
 :::{admonition} La misma idea en tres lenguajes
@@ -223,7 +223,7 @@ La trampa de las fechas está en los tres: `pd.to_datetime("01/12/2026")` da tam
 
 ## Conexiones
 
-- `trim`, `lower`, `initcap` y las expresiones regulares son las del capítulo 14, ahora para arreglar.
+- `lower` y las expresiones regulares son las del capítulo 14, ahora para arreglar; `trim` e `initcap` son otras dos funciones de texto.
 - Un `''` no es un `NULL` (capítulo 14); `nullif` convierte uno en el otro, y `count(columna)` ya no lo cuenta (capítulo 4).
 - `DISTINCT ON` es un pariente del `DISTINCT` del capítulo 3 y del «primero de cada grupo» con `rank` del capítulo 12.
 - La clave primaria y el error de clave repetida son los de los capítulos 5 y 6.

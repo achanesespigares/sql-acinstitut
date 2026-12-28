@@ -209,7 +209,7 @@ Checked with PostgreSQL 19, Python 3.13 with pandas 3.0 and R with dplyr 1.1: th
 
 - A partition is a `GROUP BY` group (chapter 4) that isn't merged into one row.
 - `NULL` goes first with `DESC` (chapter 3), and that changes the places.
-- To filter by a window, you calculate it first in a `WITH` (chapter 11), because the `WHERE` comes before the windows.
+- To filter by a window, you calculate it first in a `WITH` (chapter 11) or in a subquery, because the `WHERE` comes before the windows.
 
 ## What is still missing
 

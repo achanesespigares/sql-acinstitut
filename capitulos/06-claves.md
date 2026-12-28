@@ -82,7 +82,7 @@ VALUES (10, 'Dibujo', 2);
 {"archivo":"datos/trazas/06-claves-1.json","config":{"etiqueta":"IDENTITY","idea":"Con GENERATED ALWAYS AS IDENTITY, el id lo pone PostgreSQL: el siguiente número, sin que se repita nunca.","titulo":"Una asignatura nueva"}}
 ```
 
-Biología recibe el `id` 4. Con `ALWAYS`, PostgreSQL no deja poner el `id` a mano: el segundo `INSERT` falla, y el `HINT` de psql dice cómo saltarse la regla si de verdad hace falta (`OVERRIDING SYSTEM VALUE`). Así nadie puede escoger un número que luego choque con uno automático.
+Biología recibe el `id` 4. Con `ALWAYS`, PostgreSQL no deja poner el `id` a mano: el segundo `INSERT` falla, y el `HINT` de psql dice cómo saltarse la regla si de verdad hace falta (`OVERRIDING SYSTEM VALUE`). Así nadie escoge sin querer un número que luego choque con uno automático.
 
 ### 2 · Las notas de Lucía
 
@@ -146,7 +146,7 @@ Las tres instrucciones fallan:
 - Tampoco hay asignatura 7.
 - Iker no se puede borrar: tiene notas, y se quedarían apuntando a un alumno que ya no existe. psql lo dice así: `Key (id)=(8) is still referenced from table "notas"`.
 
-A esto se le llama **integridad referencial**: cada referencia apunta a algo que existe. La tercera instrucción es la del capítulo 5, cuando los alumnos de Badalona se iban. Ahora, para borrar a Iker, primero hay que decidir qué pasa con sus notas.
+A esto se le llama **integridad referencial**: cada referencia apunta a algo que existe. La tercera instrucción es como la del capítulo 5, cuando los alumnos de Badalona se iban. Ahora, para borrar a Iker, primero hay que decidir qué pasa con sus notas.
 
 ### 5 · Una nota por alumno y asignatura
 
@@ -168,7 +168,7 @@ WHERE alumno_id = 1 AND asignatura_id = 1;
 {"archivo":"datos/trazas/06-claves-5.json","config":{"etiqueta":"clave de dos columnas","idea":"La clave primaria de notas es la pareja (alumno, asignatura): no puede haber dos notas de Lucía en Matemáticas.","titulo":"Lucía revisa su examen"}}
 ```
 
-El `INSERT` falla: `Key (alumno_id, asignatura_id)=(1, 1) already exists`. Lucía puede tener otra nota de Física o de Química, pero no una segunda de Matemáticas. Para cambiarla, `UPDATE`, con las dos columnas de la clave en el `WHERE`: así se toca una fila y solo una, `UPDATE 1`.
+El `INSERT` falla: `Key (alumno_id, asignatura_id)=(1, 1) already exists`. Lucía puede tener una nota de Matemáticas, una de Física y una de Química, pero no una segunda de Matemáticas. Para cambiarla, `UPDATE`, con las dos columnas de la clave en el `WHERE`: así se toca una fila y solo una, `UPDATE 1`.
 
 ::::{div}
 :class: afondo
@@ -252,5 +252,5 @@ Las notas están bien guardadas, pero se leen mal: «alumno 1, asignatura 2, 7.9
 ::::{div}
 :class: afondo
 7. Dibujo recibe el 5, no el 4: los números de una identidad no se reutilizan, aunque la fila que tenía el 4 ya no exista. Y si un `INSERT` falla antes, también gasta su número: Dibujo recibiría el 6. Ni siquiera un `ROLLBACK` devuelve los números gastados. Los huecos en los `id` son normales, y no significan nada. Un `id` sirve para identificar, no para contar.
-8. `(1, 'a')` se guarda. Al añadir `'b'`, PostgreSQL le da el primer número automático, el 1, que ya está ocupado: `duplicate key value violates unique constraint "t_pkey"`. `'c'` recibe el 2. Con `ALWAYS`, nadie puede poner un `id` a mano, y el número automático nunca choca con uno escrito por alguien.
+8. `(1, 'a')` se guarda. Al añadir `'b'`, PostgreSQL le da el primer número automático, el 1, que ya está ocupado: `duplicate key value violates unique constraint "t_pkey"`. `'c'` recibe el 2. Con `ALWAYS`, PostgreSQL no acepta un `id` puesto a mano, y el número automático nunca choca con uno escrito por alguien.
 ::::

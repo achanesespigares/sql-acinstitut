@@ -28,7 +28,7 @@ DETAIL:  Failing row contains (3, Ecuaciones, 3).
   6 | Hugo   | 655-443-322
 (4 rows)
 
-psql:20: ERROR:  check constraint "telefono_nueve" of relation "alumnos" is violated by some row
+psql:20: ERROR:  check constraint "alumnos_telefono_check" of relation "alumnos" is violated by some row
  sin_correo 
 ------------
           3

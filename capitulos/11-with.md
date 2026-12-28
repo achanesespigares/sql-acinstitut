@@ -30,10 +30,10 @@ SELECT … FROM nombre …
 
 PostgreSQL calcula la consulta de dentro, y en el resto, `nombre` se usa como una tabla más. Puede haber varios, separados por comas, y cada uno puede usar los de antes. Fuera de esa consulta, el nombre no existe.
 
-**`WITH RECURSIVE`** permite que la consulta de dentro se use a sí misma. Siempre tiene dos partes, unidas con `UNION ALL`:
+**`WITH RECURSIVE`** permite que la consulta de dentro se use a sí misma. Siempre tiene dos partes, que uniremos con `UNION ALL`:
 
 1. **La de arriba** no se usa a sí misma: da las primeras filas. Es la **vuelta 0**.
-2. **La de abajo** sí se usa a sí misma. En cada vuelta, PostgreSQL la ejecuta con las filas de **la vuelta anterior**, no con todas, y lo que da son las filas de la vuelta siguiente.
+2. **La de abajo** sí se usa a sí misma. En cada vuelta, PostgreSQL la ejecuta con las filas de **la vuelta anterior**, no con todas, y las filas que da son las que usará la vuelta siguiente.
 
 Cuando una vuelta no da ninguna fila, se para. El resultado son las filas de todas las vueltas, una debajo de otra.
 
@@ -216,7 +216,7 @@ La vuelta 1 da dos filas, Ecuaciones y Probabilidad, porque las dos tienen a Fra
 
 El primer plan dice cómo lo hace PostgreSQL. **`Recursive Union`** tiene dos hijos: la parte de arriba (un `Index Scan` por el índice que crea `UNIQUE` en `nombre`) y la de abajo, un `Hash Join` con **`WorkTable Scan on antes`**. La *work table*, la tabla de trabajo, es lo que vale `antes` en cada vuelta: solo las filas de la vuelta anterior.
 
-El segundo plan es una sorpresa: no hay ni rastro del `WITH`. Desde la versión 12, si un `WITH` no es recursivo y se usa una sola vez, PostgreSQL lo mete dentro de la consulta, como si fuera una subconsulta, y la optimiza entera. Si se usa dos veces, como en el apartado 2, sí lo calcula aparte y lo guarda (en el plan sale `CTE medias` y dos `CTE Scan`). Se puede obligar con `WITH medias AS MATERIALIZED (…)` o `NOT MATERIALIZED`. Así que `WITH` es, sobre todo, una forma de escribir mejor, y no hace la consulta más lenta.
+El segundo plan es una sorpresa: no hay ni rastro del `WITH`. Desde la versión 12, si un `WITH` no es recursivo y se usa una sola vez, PostgreSQL lo mete dentro de la consulta, como si fuera una subconsulta, y la optimiza entera. Si se usa dos veces, como en el apartado 2, sí lo calcula aparte y lo guarda (en el plan sale `CTE medias` y dos `CTE Scan`). Se puede obligar con `WITH medias AS MATERIALIZED (…)` o `NOT MATERIALIZED`. Así que `WITH` es, sobre todo, una forma de escribir mejor, y, si se usa una sola vez, no hace la consulta más lenta.
 
 Una recursiva puede no pararse nunca si los datos tienen un **ciclo**: si a Números le pusiéramos de previo Integrales, la cadena daría vueltas para siempre. Desde la versión 14, PostgreSQL lo detecta con la cláusula `CYCLE` (ejercicio 8).
 ::::
@@ -260,7 +260,7 @@ Para saber qué alumnos superan la media, en el apartado 2 hubo que calcular la 
 :class: afondo
 7. **Fibonacci.** Cada número de la sucesión de Fibonacci es la suma de los dos anteriores: 0, 1, 1, 2, 3… Escribe los diez primeros con `WITH RECURSIVE`. Pista: cada fila puede llevar dos números, el de ahora y el siguiente.
 
-8. **Un ciclo.** Dentro de una transacción, pon a Números el previo 6 (Integrales) y ejecuta la consulta del apartado 5 con `CYCLE id SET ciclo USING ruta` después del paréntesis del `WITH`. ¿Qué da? Deshaz el cambio con `ROLLBACK`.
+8. **Un ciclo.** Dentro de una transacción, pon a Números el previo 6 (Integrales) y ejecuta la consulta del apartado 5 con `CYCLE id SET ciclo USING ruta` después del paréntesis del `WITH`, y enseña también la columna nueva, la que marca el ciclo. ¿Qué da? Deshaz el cambio con `ROLLBACK`.
 ::::
 
 ## Solucionario
@@ -269,7 +269,7 @@ Para saber qué alumnos superan la media, en el apartado 2 hubo que calcular la 
 2. `WITH RECURSIVE numeros (n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM numeros WHERE n < 10) SELECT sum(n) FROM numeros;` da 55.
 3. `WITH RECURSIVE potencias (p) AS (SELECT 1 UNION ALL SELECT p * 2 FROM potencias WHERE p * 2 < 100) SELECT p FROM potencias;` da 1, 2, 4, 8, 16, 32 y 64. La condición mira el número que va a salir, `p * 2`: si mirara `p < 100`, saldría también el 128.
 4. Basta con cambiar `'Integrales'` por `'Estadística'`: paso 0 Estadística, 1 Probabilidad, 2 Fracciones y 3 Números.
-5. Sin el `WHERE`, la parte de abajo siempre da una fila, y la consulta no termina nunca: hay que pararla (en psql, Ctrl+C). Con `LIMIT 5` fuera, sí termina y da del 1 al 5: con `UNION ALL`, PostgreSQL calcula las vueltas a medida que la consulta de fuera pide filas, y deja de pedirlas al tener 5. Es un truco que no conviene usar: cualquier cosa que necesite todas las filas, como un `count(*)` o un `ORDER BY`, la vuelve a dejar sin fin.
+5. Sin el `WHERE`, la parte de abajo siempre da una fila, y la consulta sigue y sigue: hay que pararla (en psql, Ctrl+C). Con `LIMIT 5` fuera, sí termina y da del 1 al 5: con `UNION ALL`, PostgreSQL calcula las vueltas a medida que la consulta de fuera pide filas, y deja de pedirlas al tener 5. Es un truco que no conviene usar: cualquier cosa que necesite todas las filas, como un `count(*)` o un `ORDER BY`, la vuelve a dejar sin fin.
 6. `WITH fisica AS (SELECT alumno_id, nota FROM notas WHERE asignatura_id = 2) SELECT a.nombre FROM fisica AS f JOIN alumnos AS a ON a.id = f.alumno_id WHERE f.nota = (SELECT max(nota) FROM fisica);` da Aisha.
 
 ::::{div}

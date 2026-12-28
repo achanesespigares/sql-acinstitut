@@ -54,7 +54,7 @@ CROSS JOIN asignaturas AS s;
 {"archivo":"datos/trazas/07-join-1.json","config":{"etiqueta":"CROSS JOIN","idea":"CROSS JOIN junta cada fila de una tabla con cada fila de la otra: todas las parejas posibles.","titulo":"Cada alumno con cada asignatura"}}
 ```
 
-Salen 24 filas: 8 × 3. Cada alumno aparece tres veces, una con cada asignatura. En la cabecera de la tabla, encima del tipo, se ve de qué tabla viene cada columna: `alumnos` o `asignaturas`. Por eso las dos se llaman `nombre`, y el `SELECT` les cambia el nombre con `AS`.
+Salen 24 filas: 8 × 3. Cada alumno aparece tres veces, una con cada asignatura. En la cabecera de la tabla, al lado del tipo, se ve de qué tabla viene cada columna: `alumnos` o `asignaturas`. Por eso las dos se llaman `nombre`, y el `SELECT` les cambia el nombre con `AS`.
 
 Esta tabla no dice nada que sea verdad: es la lista de todas las combinaciones posibles, no la de quién cursa qué. Para eso falta el segundo paso, el `ON`.
 
@@ -172,7 +172,7 @@ El plan se lee de dentro afuera, empezando por las líneas más metidas:
 - `Seq Scan on notas n`: lee las notas una a una.
 - `Hash Join` con `Hash Cond: (n.alumno_id = a.id)`: para cada nota, busca su alumno en la tabla hash.
 
-Son 17 búsquedas, no 136 comparaciones. Es un **hash join**, uno de los tres métodos de PostgreSQL. Los otros son el *nested loop*, que recorre una tabla por cada fila de la otra, y el *merge join*, que junta dos tablas ordenadas. El planificador elige uno según el tamaño de las tablas y los índices que haya. `(COSTS OFF)` quita del plan los costes estimados, que dependen de la máquina.
+Son 17 búsquedas, no 136 comparaciones. Es un **hash join**, uno de los tres métodos de PostgreSQL. Los otros son el *nested loop*, que recorre una tabla por cada fila de la otra, y el *merge join*, que junta dos tablas ordenadas. El planificador elige uno según el tamaño de las tablas y los índices que haya. `(COSTS OFF)` quita del plan los costes estimados, que dependen de cómo esté configurado cada servidor.
 
 `EXPLAIN` y los índices son el capítulo 18. Lo importante ahora: el resultado de un `JOIN` es siempre el mismo, el de las parejas que cumplen el `ON`. El camino para llegar a él lo elige PostgreSQL.
 ::::
@@ -184,7 +184,7 @@ Son 17 búsquedas, no 136 comparaciones. Es un **hash join**, uno de los tres m�
 | Juntar notas con alumnos | `JOIN alumnos AS a ON a.id = n.alumno_id` | `pd.merge(notas, alumnos, left_on="alumno_id", right_on="id")` | `inner_join(notas, alumnos, by = join_by(alumno_id == id))` |
 | Todas las parejas | `CROSS JOIN` | `pd.merge(a, b, how="cross")` | `cross_join(a, b)` |
 | Las dos columnas `nota` | `n.nota` y `a.nota`: hay que decir cuál | `nota_x` y `nota_y` | `nota.x` y `nota.y` |
-| Sin decir por qué columnas | `NATURAL JOIN`: por las que se llaman igual | `pd.merge(notas, alumnos)`: por `nota`, sin avisar | `inner_join(notas, alumnos)`: por `nota`, con un aviso |
+| Sin decir por qué columnas | `NATURAL JOIN`: por las que se llaman igual | `pd.merge(notas, alumnos)`: por `nota`, sin avisar | `inner_join(notas, alumnos)`: por `nota`, con un mensaje |
 
 Comprobado con PostgreSQL 19, Python 3.13 con pandas 3.0 y R con dplyr 1.1. La última fila es una trampa en los tres lenguajes: `notas` y `alumnos` tienen una columna que se llama igual, `nota`, y si no se dice por qué columnas juntar, se juntan por esa. Por eso conviene escribir siempre el `ON`, el `on=` o el `by =`.
 :::
@@ -203,7 +203,7 @@ Con `JOIN`, una fila sin pareja desaparece. Nora no tiene nota de Matemáticas, 
 
 1. **Física.** Escribe las notas de Física con el nombre de cada alumno, de mayor a menor.
 
-2. **Parejas.** ¿Cuántas filas da `SELECT count(*) FROM alumnos CROSS JOIN alumnos AS otros;`? ¿Por qué hace falta el alias?
+2. **Parejas.** ¿Qué número da `SELECT count(*) FROM alumnos CROSS JOIN alumnos AS otros;`? ¿Por qué hace falta el alias?
 
 3. **La media de cada alumno.** Calcula la media de las notas de cada alumno, con su nombre, de mayor a menor.
 

@@ -119,7 +119,7 @@ Cada regla lleva un nombre que dice qué vigila, como recomendaba el capítulo 2
 
 En `horario` hay algo que el capítulo 21 no dejaría pasar: el **profesor está repetido**. Quién da Física en el 2A ya está en `clases`, y en `horario` se vuelve a escribir en cada una de sus tres horas. Depende de la asignatura y del grupo, no de la clave de `horario`.
 
-Es a propósito, y está vigilado. La clave foránea de tres columnas, `(grupo, asignatura, profesor)`, obliga a que cada fila de `horario` tenga exactamente el profesor de su clase: no puede contradecirse. A cambio, el profesor está en la fila, y una regla `UNIQUE` puede vigilar que no esté en dos sitios a la vez. Sin la copia, esa regla necesitaría mirar otra tabla, y una restricción no puede.
+Es a propósito, y está vigilado. La clave foránea de tres columnas, `(grupo, asignatura, profesor)`, obliga a que cada fila de `horario` tenga exactamente el profesor de su clase: no puede contradecirse. A cambio, el profesor está en la fila, y una regla `UNIQUE` puede vigilar que no esté en dos sitios a la vez. Sin la copia, esa regla necesitaría mirar otra tabla, y una regla `UNIQUE` no puede.
 
 Para que la clave foránea pueda señalar las tres columnas, `clases` declara `UNIQUE (grupo, asignatura, profesor)`. Y con `ON UPDATE CASCADE`, si cambia el profesor de una clase, cambia también en todas sus horas (ejercicio 1).
 
@@ -154,7 +154,7 @@ INSERT INTO horario VALUES ('2B', 'Química', 3, 5, 2, 'Laboratorio');
 - **Química con Laia el jueves**: Laia está libre, pero el Laboratorio no. **`horario_aula`**.
 - **Química con Laia el viernes a las 10:00**: todo libre. `INSERT 0 1`.
 
-La última fila entra, y aun así está mal: el 2B tendría cuatro horas de Química, y la asignatura tiene tres. Ninguna restricción lo ve, porque mira una sola fila y aquí hay que contar varias. Esa regla irá a las pruebas (apartado 6).
+La última fila entra, y aun así está mal: el 2B tendría cuatro horas de Química, y la asignatura tiene tres. Ninguna restricción lo ve, porque mira las filas de una en una, y aquí hay que contar varias. Esa regla irá a las pruebas (apartado 6).
 
 ### 3 · Matrículas con fechas
 
@@ -237,7 +237,7 @@ SELECT * FROM boletin WHERE con_nota < examenes ORDER BY alumno;
 {"archivo":"datos/trazas/27-proyecto-academia-3.json","config":{"etiqueta":"una vista con cuatro tablas","idea":"La vista junta cada alumno con los exámenes de su grupo el día del examen. Una media ponderada es la suma de nota por peso entre la suma de los pesos.","titulo":"El boletín"}}
 ```
 
-- Hugo tiene **dos exámenes** en Matemáticas y en Física: el parcial del 2B y el final del 2A. Sus pesos, 0,4 y 0,6, suman 1, como si hubiera estado todo el curso en el mismo grupo. En Matemáticas, 5,5 × 0,4 + 6,0 × 0,6 = **5,80**.
+- Hugo tiene **dos exámenes** en Matemáticas y otros dos en Física: el parcial del 2B y el final del 2A. En Matemáticas, los pesos, 0,4 y 0,6, suman 1, como si hubiera estado todo el curso en el mismo grupo, y 5,5 × 0,4 + 6,0 × 0,6 = **5,80**.
 - Dos alumnos tienen un examen sin nota: **Nora**, el parcial de Matemáticas, y **Pau**, el examen de Inglés. No se presentaron. La media de Nora sale de su único examen, **6,80**, y la de Pau en Inglés, `NULL`.
 
 Lo de Nora es una **decisión**, no un cálculo: la vista divide entre los pesos de los exámenes con nota, así que un examen al que no te presentas no cuenta. ¿Es lo que quiere la academia? Si no lo es, hay que cambiar las reglas con el curso empezado (apartado 7).
@@ -284,9 +284,9 @@ ORDER BY f.franja;
 
 ### 6 · Lo que no cabe en una tabla: las pruebas
 
-Una restricción mira **una fila**. «Una nota es de un alumno que estaba en el grupo del examen ese día» mira tres tablas: `notas`, `examenes` y `matriculas`. Por eso va en las pruebas, como en el capítulo 23: un bloque `DO` con `ASSERT`, que no dice nada si todo va bien.
+Una restricción mira **una fila** cada vez. «Una nota es de un alumno que estaba en el grupo del examen ese día» mira tres tablas: `notas`, `examenes` y `matriculas`. Por eso va en las pruebas, como en el capítulo 23: un bloque `DO` con `ASSERT`, que no dice nada si todo va bien.
 
-`4-pruebas.sql` tiene seis. Además de esta, las del apartado 1: los pesos de los exámenes de una clase no pasan de 1, cada clase tiene en el horario las horas de su asignatura, ningún grupo tiene más alumnos que plazas, cada grupo cabe en sus aulas y cada examen cae en un día de clase de su asignatura.
+`4-pruebas.sql` tiene seis. Están esta y las otras dos del apartado 1 (los pesos de los exámenes de una clase no pasan de 1, y ningún grupo tiene más alumnos que plazas), y hay tres más: cada clase tiene en el horario las horas de su asignatura, cada grupo cabe en sus aulas y cada examen cae en un día de clase de su asignatura.
 
 Esta última se ganó el puesto escribiendo este proyecto. La primera vez que se ejecutó, falló: seis de los doce exámenes estaban puestos en días sin clase de su asignatura. Se cambiaron las fechas en `2-datos.sql`.
 
@@ -322,7 +322,7 @@ WHERE NOT EXISTS (SELECT 1 FROM matriculas m
 ```
 
 ```{anywidget} ../widgets/traza-sql.mjs
-{"archivo":"datos/trazas/27-proyecto-academia-5.json","config":{"etiqueta":"DO y ASSERT","idea":"Una restricción mira una fila; una prueba puede mirar varias tablas. La nota entra, pero la prueba la encuentra.","titulo":"La nota que no cuadra"}}
+{"archivo":"datos/trazas/27-proyecto-academia-5.json","config":{"etiqueta":"DO y ASSERT","idea":"Una restricción mira una fila cada vez; una prueba puede mirar varias tablas. La nota entra, pero la prueba la encuentra.","titulo":"La nota que no cuadra"}}
 ```
 
 - La primera prueba pasa: `DO`.

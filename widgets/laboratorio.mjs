@@ -77,7 +77,7 @@ function render({ el }) {
       const caja = document.createElement("div");
       caja.className = "lq-caja";
       if (!r.fields || !r.fields.length) {
-        caja.innerHTML = '<div class="lq-barra negro"><span>Hecho</span><span>' + (r.affectedRows != null ? r.affectedRows + " filas afectadas" : "") + "</span></div>";
+        caja.innerHTML = '<div class="lq-barra negro"><span>Hecho</span><span>' + (r.affectedRows != null ? r.affectedRows + (r.affectedRows === 1 ? " fila afectada" : " filas afectadas") : "") + "</span></div>";
         res.appendChild(caja);
         continue;
       }
@@ -93,12 +93,16 @@ function render({ el }) {
     }
   }
   async function ejecuta() {
+    // sin instrucciones (nada escrito, o solo comentarios y puntos y comas) no hay nada que mandar
+    if (!ta.value.replace(/--.*|\/\*[\s\S]*?\*\//g, "").replace(/[\s;]/g, "")) {
+      res.innerHTML = '<p class="lq-msg">No hay ninguna instrucción que ejecutar.</p>';
+      return;
+    }
     q(".ejecuta").disabled = true;
     try {
       // las consultas de una en una no las separa PGlite: exec las ejecuta todas y devuelve un resultado por cada una
       const r = await db.exec(ta.value);
       await pinta(r);
-      if (!r.length) res.innerHTML = '<p class="lq-msg">No hay ninguna instrucción que ejecutar.</p>';
     } catch (e) {
       res.innerHTML = '<p class="lq-msg error"><b>ERROR:</b> ' + esc(e.message) + "</p>";
     }

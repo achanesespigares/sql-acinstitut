@@ -23,7 +23,7 @@ Los dos problemas tienen la misma raíz: un dato guardado en dos sitios, o un da
 
 La pregunta que guía el diseño es **qué determina qué**. Si conocer el alumno basta para saber su grupo, se dice que el grupo **depende** del alumno (es una *dependencia funcional*: alumno → grupo). Cada dependencia es un hecho, y cada hecho tiene que guardarse **una vez**, en la tabla cuya clave lo determina.
 
-William Kent lo resumió en 1983 con una frase que parodia el juramento de los tribunales. Cada columna que no es clave tiene que decir algo de la clave, de toda la clave y nada más que de la clave (*A Simple Guide to Five Normal Forms in Relational Database Theory*, Communications of the ACM 26(2), 120–125). Las tres partes de la frase son las tres primeras **formas normales**:
+William Kent lo resumió en 1983 con una frase que parodia el juramento de los tribunales. Cada columna que no es clave tiene que decir algo de la clave, de toda la clave y nada más que de la clave (*A Simple Guide to Five Normal Forms in Relational Database Theory*, Communications of the ACM 26(2), 120–125). Las tres partes de la frase se suelen leer como las tres primeras **formas normales**:
 
 | Forma normal | Lo que pide | Lo que falla si no |
 |---|---|---|
@@ -180,7 +180,7 @@ ORDER BY dia;
 {"archivo":"datos/trazas/21-normalizacion-4.json","config":{"etiqueta":"primera forma normal","idea":"Una lista dentro de una celda no se puede contar, unir ni vigilar. Una fila por valor, sí.","titulo":"Los días de tutoría"}}
 ```
 
-- Con `LIKE '%jueves%'` sale solo Lucía. Pau no sale, por la errata, y ninguna regla podía pararla: para la columna `dias`, `'juves'` es un texto tan bueno como otro.
+- Con `LIKE '%jueves%'` sale solo Lucía. Pau no sale, por la errata, y nada la paró al entrar: para la columna `dias`, `'juves'` es un texto tan bueno como otro.
 - Para contar alumnos por día, primero hay que partir cada lista: **`string_to_table(texto, separador)`** devuelve una fila por trozo, como el `regexp_matches` del capítulo 14. Y ahí aparece `juves`, como un día más.
 
 Con una fila por alumno y día, en una tabla `tutoria_dias (alumno, dia)`, contar es un `GROUP BY`. Y la errata no habría entrado: con un `CHECK (dia IN ('lunes', 'martes', …))` o una clave foránea a una tabla de días (capítulo 20), `'juves'` se habría parado al escribirlo.
@@ -257,13 +257,13 @@ Normalizar al principio es barato; normalizar tarde, cuando ya hay consultas esc
 
 Comprobado con pandas 3.0.5, dplyr 1.1.4 y tidyr 1.3.1 sobre la tabla de tutorías y la hoja: salen los mismos 6 días distintos (con `juves`, y el lunes dos veces), las mismas 3 asignaturas con sus horas y un 1 para cada asignatura, igual que en SQL.
 
-En ciencia de datos se habla de datos **ordenados** (*tidy data*): una variable por columna, una observación por fila y cada tipo de unidad observada en su propia tabla. Hadley Wickham lo propuso en *Tidy Data* (Journal of Statistical Software 59(10), 2014), y dice allí mismo que sus principios están muy ligados a los de las bases de datos relacionales. Las dos primeras reglas son, con otras palabras, la primera forma normal; la tercera es partir la hoja.
+En ciencia de datos se habla de datos **ordenados** (*tidy data*): una variable por columna, una observación por fila y cada tipo de unidad observada en su propia tabla. Hadley Wickham lo propuso en *Tidy Data* (Journal of Statistical Software 59(10), 2014), y dice allí mismo que sus principios están muy ligados a los de las bases de datos relacionales. Las tres reglas juntas, añade, son la tercera forma normal con palabras de estadística. La tercera regla es partir la hoja.
 :::
 
 ## Conexiones
 
 - Las tablas del libro (`alumnos`, `asignaturas`, `notas`, `grupos`, capítulos 6 y 8) ya estaban normalizadas: este capítulo explica por qué se partieron así.
-- La anomalía de actualización es el «uno se queda con la nota de antes» del capítulo 19, pero sin dos sesiones: basta con olvidarse de una copia.
+- La anomalía de actualización se parece a lo del capítulo 19, donde alguien puede seguir viendo la nota de antes, pero sin dos sesiones: basta con olvidarse de una copia.
 - Las restricciones del capítulo 20 vigilan cada fila; la normalización evita que haya dos filas, o dos columnas, que puedan contradecirse.
 - `EXCEPT` (capítulo 10) comprueba que partir una tabla no pierde nada, y `string_to_table` parte una celda como `regexp_matches` (capítulo 14).
 - La edad del capítulo 13 se calcula en la consulta; no se puede guardar ni como columna calculada.
@@ -286,7 +286,7 @@ La tabla `hoja` es la del apartado 2, recién creada. Haz cada ejercicio que cam
 
 5. **Una media guardada.** Guarda la media de cada alumno con `CREATE TABLE medias AS SELECT alumno_id, round(avg(nota), 2) AS media FROM notas GROUP BY alumno_id`. Sube la nota de Física de Hugo de 4.5 a 5.0. ¿Qué media de Hugo está guardada y cuál es la de verdad?
 
-6. **Una columna que no se escribe.** Con la columna `aprobado` del apartado 5, intenta meter una nota diciendo tú si está aprobada (`INSERT INTO notas (alumno_id, asignatura_id, nota, aprobado) VALUES (2, 2, 6.5, true)`), y cambiar `aprobado` con un `UPDATE`. ¿Cuántas notas hay aprobadas y cuántas no?
+6. **Una columna que no se escribe.** Este, fuera de una transacción, para que un error no pare lo demás. Con la columna `aprobado` del apartado 5, intenta meter una nota diciendo tú si está aprobada (`INSERT INTO notas (alumno_id, asignatura_id, nota, aprobado) VALUES (2, 2, 6.5, true)`), y cambiar `aprobado` con un `UPDATE`. ¿Cuántas notas hay aprobadas y cuántas no? Al acabar, quita la columna con `ALTER TABLE notas DROP COLUMN aprobado;`.
 
 ::::{div}
 :class: afondo

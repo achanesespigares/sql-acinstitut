@@ -141,6 +141,8 @@ const NUMERICOS = /^(integer|bigint|smallint|numeric|real|double precision)/;
 const num = n => typeof n === "number" && n >= 10000 ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f") : String(n);
 const filas = n => num(n) + (n === 1 ? " fila" : " filas");
 const cols = n => n + (n === 1 ? " columna" : " columnas");
+const quedan = n => (n === 1 ? "Queda " : "Quedan ") + filas(n);
+const enLista = xs => xs.length < 3 ? xs.join(" y ") : xs.slice(0, -1).join(", ") + " y " + xs[xs.length - 1];
 
 function render({ model, el }) {
   const C = model.get("config") || {};
@@ -204,9 +206,9 @@ function dibuja(el, C, D) {
     if (e.tipo === "desplaza") {
       const otra = e.filas.find(g => g[iP] === f[iP] && Number(g[iR]) === d);
       t += otra ? "mira la fila " + d + ", " + (cq.nombre === "nombre" ? "la de " + valor(otra) : "la que tiene " + cq.nombre + " = " + valor(otra)) + "." : "no hay fila " + d + " en su partición, y por eso da NULL.";
-    } else if (e.tipo === "orden") t += "su puesto se cuenta con el orden de las " + tam + " filas de su partición.";
+    } else if (e.tipo === "orden") t += "su puesto se cuenta con el orden de " + (tam === 1 ? "la única fila" : "las " + tam + " filas") + " de su partición.";
     else if (d === 1 && h === tam) t += "su ventana es la partición entera, " + filas(tam) + ".";
-    else t += "su ventana son las filas " + (d === h ? d : d + " a " + h) + " de su partición (" + filas(h - d + 1) + ").";
+    else t += (d === h ? "su ventana es la fila " + d : "su ventana son las filas " + d + " a " + h) + " de su partición (" + filas(h - d + 1) + ").";
     return t + " Toca otra fila para ver la suya.";
   }
 
@@ -332,9 +334,9 @@ function dibuja(el, C, D) {
       : e.etapa === "SUBCONSULTA" ? "Resultado de la subconsulta" : e.etapa === "CONSULTA" ? "Resultado de la consulta " + e.rama :
         e.etapa === "CONJUNTO" ? "Las " + e.ramas + " consultas, una debajo de otra" : e.etapa === "RESULTADO" ? "Resultado de " + e.op :
         e.etapa === "VENTANA" ? "Las filas, cada una con su ventana" + (e.ventanas > 1 ? " (" + e.ventana + " de " + e.ventanas + ")" : "") :
-        e.etapa === "WITH" ? "Resultado de WITH " + e.nombre : e.etapa === "VUELTA" ? e.nombre + (e.vuelta ? " después de la vuelta " + e.vuelta : ": la vuelta 0") :
+        e.etapa === "WITH" ? "Resultado de WITH " + e.nombre : e.etapa === "VUELTA" ? e.nombre + (e.vuelta ? ": hasta la vuelta " + e.vuelta : ": la vuelta 0") :
         "Tabla después de " + nombre;
-    q(".tq-tabla-tam").textContent = iH >= 0 ? num(e.total) + " grupos" : filas(e.total) + " × " + cols(vis.length);
+    q(".tq-tabla-tam").textContent = iH >= 0 ? num(e.total) + (e.total === 1 ? " grupo" : " grupos") : filas(e.total) + " × " + cols(vis.length);
     pie.textContent = e.total > e.filas.length ? "Se ven las " + e.filas.length + " primeras de " + num(e.total) + " filas." : "";
     if (e.etapa === "VENTANA") { etapaVentana = e; pie.textContent = cuentaVentana(e, elegida); } else etapaVentana = null;
     pie.style.display = pie.textContent ? "" : "none";
@@ -369,7 +371,7 @@ function dibuja(el, C, D) {
       const r = e.recuentos && e.recuentos[nombre];   // con todas las filas, aunque no se vean todas
       const n = x => r ? r[x === null ? "nulo" : x] : v.filter(y => y === x).length;
       const pl = (x, s, p) => num(x) + " " + (x === 1 ? s : p);
-      return " Al lado de cada fila, lo que vale para ella " + quien + ": " + pl(n("t"), "verdadera", "verdaderas") + ", " + pl(n("f"), "falsa", "falsas") +
+      return " Al lado de cada fila, lo que vale para ella " + quien + ": " + pl(n("t"), "verdadera", "verdaderas") + (n(null) ? ", " : " y ") + pl(n("f"), "falsa", "falsas") +
         (n(null) ? " y " + num(n(null)) + " NULL (no se sabe)" : "") + ".";
     };
     const multi = p.etapas.some(x => x.etapa === "JOIN" || x.etapa === "ON");
@@ -377,6 +379,8 @@ function dibuja(el, C, D) {
     const subs = p.subconsultas || [];
     const correlDentro = nombre => { const r = p.tramos && p.tramos[nombre]; return r && subs.some(s => s.correlacionada && s.inicio >= r[0] && s.fin <= r[1]); };
     const notaCorrel = " La subconsulta mira la fila de fuera, así que no se puede calcular de una vez: PostgreSQL la calcula otra vez para cada fila, con los datos de esa fila.";
+    // la condición del WHERE se ve en la última etapa antes de él: el FROM o, si hay JOIN, su ON
+    const condicionWhere = () => { const r = recuento("__where", "la condición del WHERE"); return r && r + (correlDentro("WHERE") ? notaCorrel : ""); };
     switch (e.etapa) {
       case "SUBCONSULTA": {
         const sub = subs[e.sub - 1] || {};
@@ -407,14 +411,13 @@ function dibuja(el, C, D) {
         const iD = e.columnas.findIndex(c => c.nombre === "__de"), iQ = e.columnas.findIndex(c => c.nombre === "__queda");
         const base = e.op.split(" ")[0], todo = / ALL$/.test(e.op);
         const ops = Object.keys(p.tramos).filter(x => x.startsWith("OP·")).map(x => textoDe(p, x));
-        const cuantas = e.filas.reduce((m, f) => (m[f[iD]] = (m[f[iD]] || 0) + 1, m), {});
-        const suma = Object.values(cuantas).join(" + ");
+        const suma = p.etapas.filter(x => x.etapa === "CONSULTA").map(x => num(x.total)).join(" + ");   // también las que no dan ninguna fila
         t = codigo(ops[0]) + ": pone las filas de " + (e.ramas === 2 ? "las dos consultas" : "las " + e.ramas + " consultas") + " una debajo de otra (" + suma + " = " + filas(e.total) + ")";
-        if (base === "UNION") t += todo ? ". Con <b>ALL</b> no quita nada: se quedan todas." : " y quita las repetidas, como DISTINCT: de cada fila, se queda la primera vez que sale. Quedan " + e.quedan + ".";
+        if (base === "UNION") t += todo ? ". Con <b>ALL</b> no quita nada: se quedan todas." : " y quita las repetidas, como DISTINCT: de cada fila, se queda la primera vez que sale. " + quedan(e.quedan) + ".";
         else if (base === "INTERSECT") t += ". Se queda con las filas de la primera que también salen en la segunda" + (todo ? ": con ALL, tantas veces como salgan en las dos." : ", sin repetir.") +
-          " Las de la segunda solo sirven para comparar. Quedan " + e.quedan + ".";
+          " Las de la segunda solo sirven para comparar. " + quedan(e.quedan) + ".";
         else t += ". Se queda con las filas de la primera que <b>no</b> salen en la segunda" + (todo ? ": con ALL, cada vez que sale en la segunda se quita una copia." : ", sin repetir.") +
-          " Las de la segunda solo sirven para comparar. Quedan " + e.quedan + ".";
+          " Las de la segunda solo sirven para comparar. " + quedan(e.quedan) + ".";
         // un NULL que hay que comparar: aquí cuenta como un valor más
         const conNulo = e.filas.filter(f => f.slice(0, iD).includes(null));
         const clave = f => JSON.stringify(f.slice(0, iD));
@@ -426,17 +429,17 @@ function dibuja(el, C, D) {
         const iP = colDe(e, "__particion");
         const np = new Set(e.filas.map(f => f[iP])).size;
         const nombres = e.texto.map(x => (x.match(/\b(\w+)\s*\(/g) || []).map(y => y.replace(/\s*\($/, "").toLowerCase())).flat().filter(y => /^(avg|sum|count|min|max|rank|dense_rank|row_number|lag|lead|ntile|percent_rank|cume_dist|first_value|last_value|nth_value)$/.test(y));
-        const fn = [...new Set(nombres)].map(codigo).join(" y ");
-        t = (e.ventanas > 1 ? "Ventana " + e.ventana + " de " + e.ventanas + ". " : "") + "Las funciones de ventana (" + fn + ") se calculan ahora, después del FROM" + (p.tramos && p.tramos.WHERE ? " y el WHERE" : "") + " y antes del SELECT.";
-        t += e.particion.length ? " " + codigo("PARTITION BY " + e.particion.join(", ")) + " reparte las filas en " + np + " particiones, pero <b>no las junta</b>: siguen siendo " + filas(e.total) + "." :
+        const fn = enLista([...new Set(nombres)].map(codigo)), una = new Set(nombres).size === 1;
+        t = (e.ventanas > 1 ? "Ventana " + e.ventana + " de " + e.ventanas + ". " : "") + (una ? "La función de ventana (" + fn + ") se calcula" : "Las funciones de ventana (" + fn + ") se calculan") + " ahora, después del FROM" + (p.tramos && p.tramos.WHERE ? " y el WHERE" : "") + " y antes del SELECT.";
+        t += e.particion.length ? " " + codigo("PARTITION BY " + e.particion.join(", ")) + " reparte las filas en " + np + (np === 1 ? " partición" : " particiones") + ", pero <b>no las junta</b>: siguen siendo " + filas(e.total) + "." :
           " Sin PARTITION BY, todas las filas forman una sola partición, y <b>no se juntan</b>: siguen siendo " + filas(e.total) + ".";
         if (e.orden) t += (e.particion.length ? " Dentro de cada partición, se ordenan: " : " Se ordenan: ") + codigo(e.orden) + ".";
         if (e.tipo === "particion") t += " Sin ORDER BY, la ventana de cada fila es <b>su partición entera</b>: todas las filas de una partición reciben el mismo valor.";
-        else if (e.tipo === "orden") t += " Estas funciones no resumen valores: dan a cada fila su <b>puesto</b> en ese orden.";
-        else if (e.tipo === "desplaza") t += " No resumen nada: copian el valor de <b>otra fila</b> de la partición, en ese orden. Si esa fila no existe, dan NULL.";
+        else if (e.tipo === "orden") t += (una ? " Esta función no resume valores: da" : " Estas funciones no resumen valores: dan") + " a cada fila su <b>puesto</b> en ese orden.";
+        else if (e.tipo === "desplaza") t += (una ? " No resume nada: copia" : " No resumen nada: copian") + " el valor de <b>otra fila</b> de la partición, en ese orden. Si esa fila no existe, el resultado es NULL.";
         else if (e.marco) t += " Con " + codigo(e.marco) + ", la ventana de cada fila son esas filas de su partición, contadas una a una.";
         else t += " Con ORDER BY, la ventana de cada fila va <b>del principio de su partición hasta ella</b>, y también las que empatan con ella en el orden.";
-        t += " En color, las columnas de las funciones.";
+        t += (e.funciones.length === 1 ? " En color, la columna de la función." : " En color, las columnas de las funciones.");
         break;
       }
       case "WITH": {
@@ -469,8 +472,7 @@ function dibuja(el, C, D) {
         if (leida && (p.vistas || []).includes(leida)) t += " " + codigo(leida) + " no es una tabla guardada: es una <b>vista</b>. PostgreSQL pone en su lugar la consulta de la vista y la ejecuta ahora, con los datos de este momento.";
         if (leida && (p.ctes || []).includes(leida)) t += " " + codigo(leida) + " no es una tabla guardada: es el resultado del WITH.";
         if (subs.some(s => s.tipo === "tabla")) t += " Lo que hay en el FROM es una subconsulta: PostgreSQL la calcula primero, y su resultado es la tabla que lee el resto de la consulta.";
-        t += recuento("__where", "la condición del WHERE");
-        if (correlDentro("WHERE")) t += notaCorrel;
+        t += condicionWhere();
         break;
       }
       case "JOIN": {
@@ -480,14 +482,14 @@ function dibuja(el, C, D) {
           : codigo(textoDe(p, "JOIN·" + e.join)) + ": junta cada una de las " + filas(izq) + " que hay con cada una de las " + der + " de " + codigo(nombreTabla(e.tabla)) +
           ": " + izq + " × " + der + " = " + e.total + " parejas, todas las combinaciones.";
         if ((p.vistas || []).includes(e.tabla)) t += " " + codigo(e.tabla) + " es una vista: sus filas salen de ejecutar ahora su consulta.";
-        if (e.cruzado) t += " Sin ON, se quedan todas." + recuento("__where", "la condición del WHERE");
+        if (e.cruzado) t += " Sin ON, se quedan todas." + condicionWhere();
         else t += recuento("__on", "el ON");
         break;
       }
       case "ON": {
         const antes = previa ? previa.total : e.total;
         const solas = e.sin_pareja || 0, encajan = e.total - solas;
-        t = codigo(textoDe(p, "ON·" + e.join)) + ": de las " + antes + " parejas, se queda con las " + encajan + " en las que el ON es <b>verdadero</b>.";
+        t = codigo(textoDe(p, "ON·" + e.join)) + ": de las " + antes + " parejas, se queda con " + (encajan === 1 ? "la única en la que" : "las " + encajan + " en las que") + " el ON es <b>verdadero</b>.";
         if (e.lado) {
           const quien = { LEFT: "de la izquierda (lo que había antes del JOIN)", RIGHT: "de " + codigo(nombreTabla(e.tabla)) + ", la tabla de la derecha", FULL: "de los dos lados" }[e.lado];
           const vacias = { LEFT: "las columnas de " + codigo(nombreTabla(e.tabla)), RIGHT: "las columnas de la izquierda", FULL: "las columnas del otro lado" }[e.lado];
@@ -495,7 +497,7 @@ function dibuja(el, C, D) {
             " ninguna pareja, en color, con NULL en " + vacias + ". Quedan " + filas(e.total) + ".";
           if (!solas) t = t.replace(/añade además .*? Quedan/, "no tiene que añadir nada: todas las filas tienen pareja. Quedan");
         } else t += " Las demás no llegan al resultado.";
-        t += recuento("__where", "la condición del WHERE");
+        t += condicionWhere();
         break;
       }
       case "WHERE": {
@@ -503,7 +505,8 @@ function dibuja(el, C, D) {
         t = codigo(textoDe(p, "WHERE")) + ": se queda solo con las filas en las que la condición es <b>verdadera</b>: " + num(e.total) + " de " + num(antes) + ".";
         if (previa) {
           const iW = previa.columnas.findIndex(c => c.nombre === "__where");
-          const nulos = previa.filas.filter(f => f[iW] === null).length;
+          const rec = previa.recuentos && previa.recuentos.__where;                        // con todas las filas, aunque no se vean todas
+          const nulos = rec ? rec.nulo : previa.filas.filter(f => f[iW] === null).length;
           if (nulos) t += " Las que dan NULL tampoco pasan: NULL no es verdadero.";
         }
         break;
@@ -515,17 +518,22 @@ function dibuja(el, C, D) {
           ? codigo(textoDe(p, "GROUP BY")) + ": no queda ninguna fila que repartir. Sin filas no hay grupos, y sin grupos no habrá ninguna fila."
           : codigo(textoDe(p, "GROUP BY")) + ": reparte las " + filas(e.total) + " en " + (g === 1 ? "un solo grupo" : g + " grupos") + ", uno por cada valor distinto. A partir de aquí, cada grupo será una sola fila.";
         const enGB = (p.funciones || []).filter(f => new RegExp("\\b" + f + "\\s*\\(").test(textoDe(p, "GROUP BY")));
-        if (enGB.length && e.total) t += " Para saber de qué grupo es cada fila, PostgreSQL ejecuta " + enGB.map(codigo).join(" y ") + " con los valores de la fila: los grupos son los resultados distintos.";
+        if (enGB.length && e.total) t += " Para saber de qué grupo es cada fila, PostgreSQL ejecuta " + enLista(enGB.map(codigo)) + " con los valores de la fila: los grupos son los resultados distintos.";
         // un NULL en la clave: todos los NULL van juntos, en un grupo propio
-        const iK = (e.claves || []).map(k => e.columnas.findIndex(c => c.nombre === k)).filter(i => i >= 0);
-        if (iK.some(i => e.filas.some(f => f[i] === null)))
+        const sinComillas = k => k.trim().replace(/^"(.*)"$/, "$1");
+        const iK = (e.claves || []).map(k => e.columnas.findIndex(c => c.nombre === sinComillas(k))).filter(i => i >= 0);
+        // si no se ven todas las filas, se mira en el resultado: una clave que está en el SELECT, por su nombre o por su número
+        const res = e.total > e.filas.length && !p.tramos.HAVING && p.etapas.find(x => x.etapa === "SELECT");
+        const enRes = res ? textoDe(p, "GROUP BY").replace(/^GROUP BY/i, "").split(",").map(sinComillas)
+          .map(k => /^\d+$/.test(k) ? Number(k) - 1 : res.columnas.findIndex(c => c.nombre === k)).filter(i => i >= 0) : [];
+        if (iK.some(i => e.filas.some(f => f[i] === null)) || enRes.some(i => res.filas.some(f => f[i] === null)))
           t += " Las filas con NULL en la clave van todas juntas, en un grupo propio: para agrupar, como en DISTINCT, todos los NULL cuentan como iguales.";
         break;
       }
       case "HAVING": {
         const iH = e.columnas.findIndex(c => c.nombre === "__having");
         const si = e.filas.filter(f => f[iH] === "t").length;
-        t = codigo(textoDe(p, "HAVING")) + ": la condición se mira en cada grupo, no en cada fila. Pasan " + si + " de " + e.total + " grupos.";
+        t = codigo(textoDe(p, "HAVING")) + ": la condición se mira en cada grupo, no en cada fila. " + (si === 1 ? "Pasa " : "Pasan ") + si + " de " + e.total + (e.total === 1 ? " grupo." : " grupos.");
         break;
       }
       case "SELECT": {
@@ -542,7 +550,7 @@ function dibuja(el, C, D) {
         if (p.tramos && p.tramos.FROM && !p.tramos["GROUP BY"] && !p.agrega && previa && e.total > previa.total)
           t += " Pero ahora hay más filas que antes: de " + previa.total + " salen " + e.total + ". Una función del SELECT devuelve varios valores para una misma fila, y cada valor sale en una fila propia, con el resto de la fila repetido.";
         const enSel = (p.funciones || []).filter(f => new RegExp("\\b" + f + "\\s*\\(").test(sel));
-        if (enSel.length && !p.tramos["GROUP BY"]) t += " " + enSel.map(codigo).join(" y ") + (enSel.length === 1 ? " es una función propia" : " son funciones propias") + ": para cada fila, PostgreSQL ejecuta su cuerpo con los valores de esa fila.";
+        if (enSel.length && !p.tramos["GROUP BY"]) t += " " + enLista(enSel.map(codigo)) + (enSel.length === 1 ? " es una función propia" : " son funciones propias") + ": para cada fila, PostgreSQL ejecuta su cuerpo con los valores de esa fila.";
         if (correlDentro("SELECT")) t += notaCorrel;
         break;
       }
@@ -642,7 +650,7 @@ function dibuja(el, C, D) {
         const ix = T.slice(p.inicio, p.fin).match(/CREATE\s+(UNIQUE\s+)?INDEX\s+(\w+)\s+ON\s+(\w+)\s*\(([\s\S]*)\)/i);
         if (p.estado === "CREATE INDEX" && ix)
           return codigo("CREATE INDEX") + " crea el índice " + codigo(ix[2]) + " sobre " + codigo(ix[3]) + ": una estructura aparte, ordenada por " + codigo(ix[4].trim()) +
-            ", que guarda para cada valor dónde están sus filas. No cambia ninguna fila de la tabla, pero ocupa sitio, y desde ahora cada cambio en la tabla tiene que cambiar también el índice. psql escribe " + codigo("CREATE INDEX") + ".";
+            ", que guarda para cada valor dónde están sus filas. No cambia ninguna fila de la tabla, pero ocupa sitio, y desde ahora los cambios en la tabla dan más trabajo, porque hay que tener al día el índice. psql escribe " + codigo("CREATE INDEX") + ".";
       }
       // falls through
       case "create_tabla":
@@ -660,7 +668,7 @@ function dibuja(el, C, D) {
         if (/\bON\s+CONFLICT\b[\s\S]*\bDO\s+NOTHING\b/i.test(instr))
           s += " Con " + codigo("ON CONFLICT … DO NOTHING") + ", cada fila que chocaría con la clave (una que ya está, o una que acaba de entrar en esta misma instrucción) se salta, sin error.";
         else if (nuevas.some(f => f.slice(0, -1).includes(null)))
-          s += /^\s*INSERT\s+INTO\s+\w+\s+VALUES\b/i.test(instr) && /\bNULL\b/i.test(instr) ? " Un " + codigo("NULL") + " escrito en los " + codigo("VALUES") + " es un valor más: deja esa casilla vacía." : " Las columnas que no se dan quedan en NULL.";
+          s += /^\s*INSERT\s+INTO\s+\w+\s+VALUES\b/i.test(instr) && /\bNULL\b/i.test(instr) ? " Un " + codigo("NULL") + " escrito en los " + codigo("VALUES") + " es un valor más: deja esa casilla vacía." : " Aquí, las columnas que no se dan quedan en NULL.";
         return s + " psql escribe " + codigo(p.estado) + ": el último número son las filas añadidas (el 0 de en medio es de versiones antiguas y ya no significa nada).";
       }
       case "update":

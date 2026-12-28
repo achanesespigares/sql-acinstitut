@@ -7,7 +7,7 @@ aria-label="Escribe aquí tus instrucciones de SQL"⟹aria-label="Write your SQL
 >Datos como al principio<⟹>Reset the data<
 Cargando PostgreSQL…⟹Loading PostgreSQL…
 <span>Hecho</span>⟹<span>Done</span>
-r.affectedRows + " filas afectadas"⟹r.affectedRows + (r.affectedRows === 1 ? " row affected" : " rows affected")
+r.affectedRows + (r.affectedRows === 1 ? " fila afectada" : " filas afectadas")⟹r.affectedRows + (r.affectedRows === 1 ? " row affected" : " rows affected")
 <span>Resultado</span>⟹<span>Result</span>
 " fila" : " filas"⟹" row" : " rows"
 No hay ninguna instrucción que ejecutar.⟹There is no statement to run.

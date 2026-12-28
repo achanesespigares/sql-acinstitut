@@ -151,7 +151,7 @@ ORDER BY alumnos DESC, dominio;
 {"archivo":"datos/trazas/14-texto-4.json","config":{"etiqueta":"split_part","idea":"split_part parte un texto por un separador. Un texto vacío no es NULL: es un texto sin ningún carácter, y tiene length 0.","titulo":"Los dominios"}}
 ```
 
-`aula.test` gana con 3. Pero hay dos filas que en la ventana de psql parecen vacías, y no son lo mismo. La de Iker es un texto **vacío**, `''`: su correo tiene dos arrobas seguidas, y el segundo trozo es lo que hay entre ellas, nada. La de Nora es **`NULL`**: no tiene correo, y no hay nada que partir. psql escribe las dos igual; el visualizador marca el `NULL` y escribe el vacío como `''`. Un texto vacío es un valor, con `length` 0; `NULL` es la falta de valor. Por eso forman dos grupos, y al ordenar, el vacío va el primero y el `NULL`, el último.
+`aula.test` gana con 3. Pero hay dos filas que en la ventana de psql parecen vacías, y no son lo mismo. La de Iker es un texto **vacío**, `''`: su correo tiene dos arrobas seguidas, y el segundo trozo es lo que hay entre ellas, nada. La de Nora es **`NULL`**: no tiene correo, y no hay nada que partir. psql escribe las dos igual; el visualizador marca el `NULL` y escribe el vacío como `''`. Un texto vacío es un valor, con `length` 0; `NULL` es la falta de valor. Por eso forman dos grupos, y por eso, entre los dominios con un solo alumno, el vacío va el primero y el `NULL`, el último.
 
 ### 5 · Limpiar los teléfonos
 
@@ -181,7 +181,7 @@ ORDER BY nombre;
 {"archivo":"datos/trazas/14-texto-5.json","config":{"etiqueta":"regexp_replace","idea":"regexp_replace cambia lo que encaja con el patrón. Con 'g', todas las veces; sin él, solo la primera.","titulo":"Móvil, fijo o mal escrito"}}
 ```
 
-El `WITH` (capítulo 11) limpia una vez, y la consulta de fuera usa `cifras` tres veces. El patrón `^\+34|[^0-9]` se lee «un `+34` al principio, o cualquier carácter que no sea una cifra». El `+` lleva barra porque, sin ella, significaría «una o más veces». Así, `+34 699 112 233` queda en `699112233`, y `655-443-322` en `655443322`.
+El `WITH` (capítulo 11) limpia una vez, y el `CASE` usa `cifras` tres veces. El patrón `^\+34|[^0-9]` se lee «un `+34` al principio, o cualquier carácter que no sea una cifra». El `+` lleva barra porque, sin ella, significaría «una o más veces». Así, `+34 699 112 233` queda en `699112233`, y `655-443-322` en `655443322`.
 
 La `'g'` del final importa: sin ella, `regexp_replace` cambia solo la **primera** vez que encaja ([documentación de PostgreSQL](https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP-REPLACE)), y `622 345 678` se quedaría en `622345 678`.
 

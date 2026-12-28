@@ -217,7 +217,7 @@ Para encontrar lo que falta hemos juntado tablas, aunque la pregunta no pedía j
 :class: afondo
 7. **Al revés.** Escribe el recuento de alumnos por grupo del apartado 4 con `RIGHT JOIN`, empezando por `alumnos`. ¿Da lo mismo?
 
-8. **Más filas que alumnos.** ¿Cuántas filas da `SELECT count(*) FROM alumnos AS a LEFT JOIN notas AS n ON n.alumno_id = a.id;`? ¿Por qué no da 8? ¿Por qué da lo mismo que con `JOIN`?
+8. **Más filas que alumnos.** ¿Qué número da `SELECT count(*) FROM alumnos AS a LEFT JOIN notas AS n ON n.alumno_id = a.id;`? ¿Por qué no da 8? ¿Por qué da lo mismo que con `JOIN`?
 ::::
 
 ## Solucionario

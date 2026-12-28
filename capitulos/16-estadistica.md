@@ -97,7 +97,7 @@ Ordenadas, las notas son 4.5, 5.6, 6.4, 7.0, 7.9 y 8.8. Con un número par, en m
 
 En Física, la mediana coincide con la media, 6.70: las notas están repartidas por igual a los dos lados. Cuando la media y la mediana se separan mucho, hay notas extremas que tiran de la media.
 
-Con un `ARRAY` de fracciones, `percentile_cont` da varios percentiles a la vez, en una lista: `{5.8,6.7,7.675000000000001}`. El 25 % de la clase está por debajo de 5.8, y el 25 % por encima de 7.675.
+Con un `ARRAY` de fracciones, `percentile_cont` da varios percentiles a la vez, en una lista: `{5.8,6.7,7.675000000000001}`. El 25 % más bajo de las notas acaba en 5.8, y el 25 % más alto empieza en 7.675. Con solo seis notas, el corte no puede ser exacto: hay dos en cada extremo.
 
 ¿Y ese `000000000001`? `percentile_cont` calcula con números de tipo `double precision`, que guardan las cifras en binario, y en binario la mayoría de los decimales no son exactos: 0.9 o 7.675 se guardan con un error minúsculo, que a veces asoma en la última cifra. La nota era `numeric`, que guarda las cifras decimales tal cual; el resultado ya no. El arreglo es redondear, como en el apartado siguiente.
 
@@ -157,7 +157,7 @@ Cada tramo incluye su borde de abajo y no el de arriba: un 6.0 cae en el tramo 4
 
 Los tramos 1 y 2 no salen: el `GROUP BY` solo hace grupos con lo que hay, y ningún tramo vacío tiene filas. Para que salgan con un 0, hay que juntar la lista de tramos con un `LEFT JOIN` (ejercicio 7).
 
-La segunda consulta usa **`mode()`**, la **moda**: el valor que más se repite. También necesita `WITHIN GROUP (ORDER BY …)`, aunque no lleva nada entre sus paréntesis. Da el tramo **4**, el que tiene 7 notas. La moda es el único de estos resúmenes que sirve también para texto: la ciudad que más se repite entre los alumnos es `mode() WITHIN GROUP (ORDER BY ciudad)`, Barcelona.
+La segunda consulta usa **`mode()`**, la **moda**: el valor que más se repite. También necesita `WITHIN GROUP (ORDER BY …)`, aunque no lleva nada entre sus paréntesis. Da el tramo **4**, el que tiene 7 notas. A diferencia de la media o la desviación, la moda sirve también para texto: la ciudad que más se repite entre los alumnos es `mode() WITHIN GROUP (ORDER BY ciudad)`, Barcelona.
 
 ### 5 · Matemáticas y Física, ¿van juntas?
 
@@ -235,7 +235,7 @@ El segundo `WITH`, `recta`, resume las 5 parejas en una sola fila: pendiente 0.8
 
 Para los que tienen las dos notas, la prevista se parece a la de verdad: Aisha sacó 8.8 y la recta dice 8.7. Para Marc y Elena, que no tienen nota de Física, es una **estimación**: 6.0 y 6.9. Nora no tiene prevista: sin nota de Matemáticas, `corte + pendiente × NULL` es `NULL`.
 
-**`regr_r2`** dice qué parte de las diferencias entre las notas de Física explica la recta: 0.85, el cuadrado de la correlación. Y el orden de los argumentos importa: en todas estas funciones, primero va lo que se quiere prever (`y`) y después lo que se usa para preverlo (`x`). `regr_slope(mates, fisica)` da otra recta, con pendiente 1.01. `corr` es la única a la que le da igual el orden.
+**`regr_r2`** dice qué parte de las diferencias entre las notas de Física explica la recta: 0.85, el cuadrado de la correlación. Y el orden de los argumentos importa: en todas estas funciones, primero va lo que se quiere prever (`y`) y después lo que se usa para preverlo (`x`). `regr_slope(mates, fisica)` da otra recta, con pendiente 1.01. A `corr` y a `regr_count` les da igual el orden, y el cuadrado de la correlación tampoco cambia.
 ::::
 
 :::{admonition} La misma idea en tres lenguajes
@@ -288,7 +288,7 @@ En el histograma, la columna se llama `tramo`, y el `ORDER BY tramo` la encuentr
 ## Solucionario
 
 1. `SELECT round(avg(nota), 2) AS media, round(var_pop(nota), 2) AS varianza, round(stddev_pop(nota), 2) AS desviacion, round(stddev_samp(nota), 2) AS desviacion_muestra FROM notas WHERE asignatura_id = 3;` da 7.40, 2.53, **1.59** y **1.83**. Química es la más repartida, con las dos desviaciones (en Física, 1.42 y 1.55).
-2. `SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY nota) AS nota, percentile_cont(0.5) WITHIN GROUP (ORDER BY edad) AS edad FROM alumnos;` da **6.7** y **18**. La de la nota se calcula entre **7** notas: como todas las funciones de agregado, salvo `count(*)`, se salta el `NULL` de Nora. Con 7 notas, en medio hay una, la cuarta: 6.7, la de Iker.
+2. `SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY nota) AS nota, percentile_cont(0.5) WITHIN GROUP (ORDER BY edad) AS edad FROM alumnos;` da **6.7** y **18**. La de la nota se calcula entre **7** notas: como casi todas las funciones de agregado (`count(*)` es una excepción), se salta el `NULL` de Nora. Con 7 notas, en medio hay una, la cuarta: 6.7, la de Iker.
 3. `SELECT percentile_cont(0.9) WITHIN GROUP (ORDER BY nota) AS cont, percentile_disc(0.9) WITHIN GROUP (ORDER BY nota) AS disc FROM notas;` da **8.96** y **9.2**. El 90 % cae entre dos notas, 8.8 y 9.2: `percentile_cont` da un punto intermedio entre las dos, y `percentile_disc` da la primera nota con la que se llega al 90 %, 9.2.
 4. `SELECT width_bucket(nota, 0, 10, 10) AS tramo, count(*) AS notas FROM notas GROUP BY width_bucket(nota, 0, 10, 10) ORDER BY tramo;` da 5: 2, 6: 3, **7: 4**, 8: 3, 9: 3 y 10: 2. El tramo 7 va de 6 a 7 sin incluir el 7: 6.0, 6.4, 6.7 y 6.8.
 5. El 2A y el 2B tienen 4 alumnos cada uno: hay un empate. `mode()` da uno solo, **el primero en el orden** del `WITHIN GROUP`: `2A` con `ORDER BY grupo` y `2B` con `ORDER BY grupo DESC`. Un empate no avisa: conviene contar.
