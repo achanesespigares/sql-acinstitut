@@ -191,7 +191,7 @@ Checked with PostgreSQL 19, Python 3.13 with pandas 3.0 and R with dplyr 1.1. In
 ## Connections
 
 - An SQL table is the same thing as an R data frame or a pandas `DataFrame`: rows, columns with names and one type per column. In the [R book](https://r.antonychanes.com/en/) you work with them from inside R.
-- Integer division and number types are the same story as in [chapter 21 of the MATLAB book](https://matlab.antonychanes.com/capitulos/precision) (in Spanish): the type decides how the math is done.
+- Integer division and number types are the same story as in [chapter 21 of the MATLAB book](https://matlab.antonychanes.com/en/chapters/precision): the type decides how the math is done.
 
 ## What is still missing
 
